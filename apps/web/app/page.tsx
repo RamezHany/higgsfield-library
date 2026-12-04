@@ -96,6 +96,7 @@ const showcases = [
   { number: "53", name: "Design school", technique: "Curriculum pin, term scrub, work sheets" },
   { number: "54", name: "Bicycle brand", technique: "Wheel scrub, frame chapters, trail plates" },
   { number: "55", name: "Outdoor gear", technique: "Terrain pin, pack plates, layer art" },
+  { number: "56", name: "Logistics company", technique: "Route scrub, hub handoff, manifest plates" },
 ];
 
 export default function Home() {
