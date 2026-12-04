@@ -16,11 +16,14 @@ The library-pick column in the review file is empty. Nothing was marked yet.
 
 ## Planned showcases (Next.js, Vercel)
 
+This topic is a trend. The brands below are examples, not a limit. Add more showcases freely, especially trending brand and site types.
+
+Examples:
 1. Marketing company
 2. Pen brand
 3. Clothing brand
 4. Stickers brand
-5. One more brand site
-6. One more brand site
 
 Each showcase can be its own repo. Target feel: the GSAP site, scroll-driven cinematic motion, polished and not generic.
+
+Do not use the name Syncode anywhere.
