@@ -148,7 +148,7 @@ export default function Home() {
             <div className="showcase" key={showcase.number}>
               <div className="showcase__top">
                 <span className="showcase__number">{showcase.number}</span>
-                <span className="showcase__status">Planned</span>
+                <span className="showcase__status">Live</span>
               </div>
               <div className="showcase__name">{showcase.name}</div>
               <div className="showcase__technique">{showcase.technique}</div>
