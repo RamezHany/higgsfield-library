@@ -115,7 +115,7 @@ Each showcase can be its own repo. Target feel: the GSAP site, scroll-driven cin
 
 ## Running the showcases
 
-The first version keeps every showcase as a Next.js app in this workspace so each one imports the library directly. They can be split into separate repos under RamezHany later without changing their code.
+Every showcase is a Next.js app in this workspace so each one imports the library directly. They can be split into separate repos under RamezHany later without changing their code.
 
 | App | Brand | Run |
 | --- | --- | --- |
@@ -127,6 +127,30 @@ The first version keeps every showcase as a Next.js app in this workspace so eac
 | `@higgsfield/showcase-coffee` | SLOW BURN | `npm run dev -w @higgsfield/showcase-coffee` |
 | `@higgsfield/showcase-sneaker` | GROUNDWORK | `npm run dev -w @higgsfield/showcase-sneaker` |
 | `@higgsfield/showcase-festival` | FREQUENCY | `npm run dev -w @higgsfield/showcase-festival` |
+| `@higgsfield/showcase-perfume` | NOIR / 07 | `npm run dev -w @higgsfield/showcase-perfume` |
+| `@higgsfield/showcase-skincare` | SKIN / 04 | `npm run dev -w @higgsfield/showcase-skincare` |
+| `@higgsfield/showcase-watch` | MERIDIAN | `npm run dev -w @higgsfield/showcase-watch` |
+| `@higgsfield/showcase-car` | VOLT / 01 | `npm run dev -w @higgsfield/showcase-car` |
+| `@higgsfield/showcase-fintech` | LEDGER | `npm run dev -w @higgsfield/showcase-fintech` |
+| `@higgsfield/showcase-travel` | NORTH / SOUTH | `npm run dev -w @higgsfield/showcase-travel` |
+| `@higgsfield/showcase-realestate` | PLAN / 01 | `npm run dev -w @higgsfield/showcase-realestate` |
+| `@higgsfield/showcase-restaurant` | TABLE / NINE | `npm run dev -w @higgsfield/showcase-restaurant` |
+| `@higgsfield/showcase-bakery` | CRUMB / 06 | `npm run dev -w @higgsfield/showcase-bakery` |
+| `@higgsfield/showcase-jewelry` | AUREL | `npm run dev -w @higgsfield/showcase-jewelry` |
+| `@higgsfield/showcase-furniture` | JOIN / 03 | `npm run dev -w @higgsfield/showcase-furniture` |
+| `@higgsfield/showcase-skate` | CURB | `npm run dev -w @higgsfield/showcase-skate` |
+| `@higgsfield/showcase-gaming` | PIXEL / FORGE | `npm run dev -w @higgsfield/showcase-gaming` |
+| `@higgsfield/showcase-photography` | STILL / HERE | `npm run dev -w @higgsfield/showcase-photography` |
+| `@higgsfield/showcase-record` | SIDE A | `npm run dev -w @higgsfield/showcase-record` |
+| `@higgsfield/showcase-fitness` | REP / 01 | `npm run dev -w @higgsfield/showcase-fitness` |
+| `@higgsfield/showcase-tea` | STEEP / 12 | `npm run dev -w @higgsfield/showcase-tea` |
+| `@higgsfield/showcase-bookstore` | MARGIN | `npm run dev -w @higgsfield/showcase-bookstore` |
+| `@higgsfield/showcase-eyewear` | FRAME / 02 | `npm run dev -w @higgsfield/showcase-eyewear` |
+| `@higgsfield/showcase-headphones` | AURAL / 9 | `npm run dev -w @higgsfield/showcase-headphones` |
+| `@higgsfield/showcase-florist` | STEM / 05 | `npm run dev -w @higgsfield/showcase-florist` |
+| `@higgsfield/showcase-juice` | PULP / 3 | `npm run dev -w @higgsfield/showcase-juice` |
+| `@higgsfield/showcase-designstudio` | GRID / 08 | `npm run dev -w @higgsfield/showcase-designstudio` |
+| `@higgsfield/showcase-magazine` | SECTION | `npm run dev -w @higgsfield/showcase-magazine` |
 
 Use `npm run dev:all` to start every app, or `npm run build` to build all workspaces. Every showcase uses CSS-only visuals; no external images, fonts, or video assets.
 
