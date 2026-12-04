@@ -77,6 +77,7 @@ const showcases = [
   { number: "34", name: "Distillery", technique: "Distillation layers, ABV scrub, bottle plates" },
   { number: "35", name: "Backpack maker", technique: "Compartment pin, material plates, carry modes" },
   { number: "36", name: "Running club", technique: "Pace scrub, mile markers, route plates" },
+  { number: "37", name: "Interior studio", technique: "Room assembly pin, material plates, joinery" },
 ];
 
 export default function Home() {
