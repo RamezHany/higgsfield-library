@@ -1,6 +1,10 @@
-# Higgsfield-inspired motion library
+# Motion library
 
 Our own animation library and showcase sites, built from techniques in the sites we collected. Do not copy other people's code or assets wholesale.
+
+## Attribution
+
+Any component taken from someone else must include a link to that component's original source, next to the component in the docs and in the code comments.
 
 ## Source catalog
 
