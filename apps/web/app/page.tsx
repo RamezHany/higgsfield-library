@@ -71,6 +71,7 @@ const showcases = [
   { number: "28", name: "Architecture magazine", technique: "Issue spread, cover plates, section pin" },
   { number: "29", name: "Florist", technique: "Stem assembly pin, bouquet reveals, placement ledger" },
   { number: "30", name: "Juice brand", technique: "Press cycle scrub, blend chapters, bottle plates" },
+  { number: "31", name: "Tea house", technique: "Steep timer, leaf chapters, tin reveals" },
 ];
 
 export default function Home() {
