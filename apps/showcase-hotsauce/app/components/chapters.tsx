@@ -52,7 +52,11 @@ function ChapterVisual({ kind }: { kind: (typeof chapters)[number]["visual"] }) 
   return <SauceBottle className="chapter__bottle" />;
 }
 
-/** Three pinned chapters: fruit, ferment, bottle. */
+/**
+ * Three pinned chapters. The panels are stacked in one grid cell and swap on a
+ * hard threshold: the outgoing panel is at opacity 0 / visibility hidden before
+ * the incoming one is shown, so two headlines never occupy the same space.
+ */
 export function Chapters() {
   return (
     <section className="chapters" id="process" aria-labelledby="chapters-title">
@@ -61,9 +65,12 @@ export function Chapters() {
         stageClassName="chapters__stage"
         length="240vh"
       >
-        {(progress) => {
-          const position = Math.min(2, progress * 3);
-          const active = Math.floor(position);
+        {(rawProgress) => {
+          const progress = Math.min(1, Math.max(0, rawProgress));
+          const active = Math.min(
+            chapters.length - 1,
+            Math.floor(progress * chapters.length + 0.5),
+          );
 
           return (
             <div className="chapters__grid">
@@ -84,18 +91,22 @@ export function Chapters() {
 
               <div className="chapters__panels">
                 {chapters.map((chapter, index) => {
-                  const visibility = Math.max(0, 1 - Math.abs(position - index));
+                  const isActive = index === active;
                   const style = {
-                    opacity: visibility,
-                    transform: `translate3d(0, ${(1 - visibility) * 64}px, 0)`,
+                    opacity: isActive ? 1 : 0,
+                    visibility: isActive ? "visible" : "hidden",
+                    pointerEvents: isActive ? "auto" : "none",
+                    transform: `translate3d(0, ${isActive ? 0 : 24}px, 0)`,
                   } as CSSProperties;
 
                   return (
                     <article
-                      className="chapter__panel"
+                      className={["chapter__panel", isActive ? "is-active" : ""]
+                        .filter(Boolean)
+                        .join(" ")}
                       key={chapter.number}
                       style={style}
-                      aria-hidden={index !== active}
+                      aria-hidden={!isActive}
                     >
                       <div className="chapter__copy">
                         <span className="chapter__number">
