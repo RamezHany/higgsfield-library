@@ -57,6 +57,7 @@ const showcases = [
   { number: "14", name: "Travel agency", technique: "Pinned route, postcard reveals, departures" },
   { number: "15", name: "Eyewear maker", technique: "Frame rotation, material chapters, plate reveals" },
   { number: "16", name: "Headphones", technique: "Spectrum scrub, chamber layers, driver reveals" },
+  { number: "17", name: "Furniture maker", technique: "Room planes, joinery reveals, pinned assembly" },
 ];
 
 export default function Home() {
