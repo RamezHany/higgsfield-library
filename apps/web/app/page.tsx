@@ -73,6 +73,7 @@ const showcases = [
   { number: "30", name: "Juice brand", technique: "Press cycle scrub, blend chapters, bottle plates", href: "/showcase/juice" },
   { number: "31", name: "Tea house", technique: "Steep timer, leaf chapters, tin reveals", href: "/showcase/tea" },
   { number: "32", name: "Bookstore", technique: "Shelf walk, cover reveals, type plates", href: "/showcase/bookstore" },
+  { number: "33", name: "Craft brewery", technique: "Brew stages pin, can labels, process rail" },
 ];
 
 export default function Home() {
