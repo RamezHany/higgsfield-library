@@ -49,6 +49,7 @@ const showcases = [
   { number: "06", name: "Coffee roaster", technique: "Brew story, scroll-scrub video" },
   { number: "07", name: "Sneaker label", technique: "Orbit turntable, hotspot tour" },
   { number: "08", name: "Music festival", technique: "Kinetic lineup typography" },
+  { number: "09", name: "Real estate studio", technique: "Plan reveals, pinned tour, survey plates" },
 ];
 
 export default function Home() {
