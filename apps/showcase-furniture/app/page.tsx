@@ -78,8 +78,18 @@ export default function Page() {
         </a>
 
         <footer className="foot">
-          <span>JOIN / 03 — Bristol, UK</span>
-          <span>Solid ash. Mortise and tenon. Six weeks.</span>
+          <div className="foot__brand">
+            <span>JOIN / 03 — Bristol, UK</span>
+            <span>Solid ash. Mortise and tenon. Six weeks.</span>
+          </div>
+          <div className="foot__credit">
+            <span>Original art and code · Built with Higgsfield Motion.</span>
+            <nav className="foot__links" aria-label="Project links">
+              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+            </nav>
+          </div>
         </footer>
       </section>
     </main>
