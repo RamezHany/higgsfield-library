@@ -88,6 +88,7 @@ const showcases = [
   { number: "45", name: "Ceramics studio", technique: "Throwing stages pin, vessel reveals" },
   { number: "46", name: "Plant shop", technique: "Leaf assembly pin, pot plates, care cards" },
   { number: "47", name: "Chocolate maker", technique: "Temper scrub, making chapters, bar plates" },
+  { number: "48", name: "Ice cream brand", technique: "Scoop stack pin, tub-label reveals" },
 ];
 
 export default function Home() {
