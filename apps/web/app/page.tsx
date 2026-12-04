@@ -91,6 +91,7 @@ const showcases = [
   { number: "48", name: "Ice cream brand", technique: "Scoop stack pin, tub-label reveals" },
   { number: "49", name: "Hot sauce maker", technique: "Heat scrub, ferment chapters, label plates" },
   { number: "50", name: "Camera maker", technique: "Aperture scrub, body chapters, sensor plates" },
+  { number: "51", name: "Smart home", technique: "Room scenes pin, mesh scrub, device plates" },
 ];
 
 export default function Home() {
