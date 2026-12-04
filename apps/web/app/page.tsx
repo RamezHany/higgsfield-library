@@ -63,6 +63,7 @@ const showcases = [
   { number: "20", name: "Electric car", technique: "Drive scrub, scene chapters, silhouette reveals" },
   { number: "21", name: "Bakery", technique: "Dough fold scrub, bake chapters, loaf reveals" },
   { number: "22", name: "Jewelry studio", technique: "Ring assembly pin, stone reveals, detail plates" },
+  { number: "23", name: "Gaming studio", technique: "World chapters, level-map scrub, field plates" },
 ];
 
 export default function Home() {
