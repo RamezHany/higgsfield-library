@@ -93,6 +93,7 @@ const showcases = [
   { number: "50", name: "Camera maker", technique: "Aperture scrub, body chapters, sensor plates" },
   { number: "51", name: "Smart home", technique: "Room scenes pin, mesh scrub, device plates" },
   { number: "52", name: "Design museum", technique: "Hall walk pin, artefact plates, visit ledger" },
+  { number: "53", name: "Design school", technique: "Curriculum pin, term scrub, work sheets" },
 ];
 
 export default function Home() {
