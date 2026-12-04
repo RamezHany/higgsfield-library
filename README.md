@@ -160,25 +160,25 @@ Every showcase is a Next.js app in this workspace so each one imports the librar
 | `@higgsfield/showcase-backpack` | Backpack maker | `npm run dev -w @higgsfield/showcase-backpack` |
 | `@higgsfield/showcase-running` | Running club | `npm run dev -w @higgsfield/showcase-running` |
 | `@higgsfield/showcase-interior` | Interior studio | `npm run dev -w @higgsfield/showcase-interior` |
-| `@higgsfield/showcase-logistics` | Security company | `npm run dev -w @higgsfield/showcase-logistics` |
-| `@higgsfield/showcase-cybersecurity` | Film studio | `npm run dev -w @higgsfield/showcase-cybersecurity` |
-| `@higgsfield/showcase-film` | Makeup brand | `npm run dev -w @higgsfield/showcase-film` |
-| `@higgsfield/showcase-makeup` | Hair salon | `npm run dev -w @higgsfield/showcase-makeup` |
-| `@higgsfield/showcase-salon` | Pet brand | `npm run dev -w @higgsfield/showcase-salon` |
-| `@higgsfield/showcase-pet` | Baby brand | `npm run dev -w @higgsfield/showcase-pet` |
-| `@higgsfield/showcase-baby` | Candle studio | `npm run dev -w @higgsfield/showcase-baby` |
-| `@higgsfield/showcase-candle` | Ceramics studio | `npm run dev -w @higgsfield/showcase-candle` |
-| `@higgsfield/showcase-ceramics` | Plant shop | `npm run dev -w @higgsfield/showcase-ceramics` |
-| `@higgsfield/showcase-plant` | Chocolate maker | `npm run dev -w @higgsfield/showcase-plant` |
-| `@higgsfield/showcase-chocolate` | Ice cream brand | `npm run dev -w @higgsfield/showcase-chocolate` |
-| `@higgsfield/showcase-icecream` | Hot sauce maker | `npm run dev -w @higgsfield/showcase-icecream` |
-| `@higgsfield/showcase-hotsauce` | Camera maker | `npm run dev -w @higgsfield/showcase-hotsauce` |
-| `@higgsfield/showcase-camera` | Smart home | `npm run dev -w @higgsfield/showcase-camera` |
-| `@higgsfield/showcase-smarthome` | Design museum | `npm run dev -w @higgsfield/showcase-smarthome` |
-| `@higgsfield/showcase-museum` | Design school | `npm run dev -w @higgsfield/showcase-museum` |
-| `@higgsfield/showcase-university` | Bicycle brand | `npm run dev -w @higgsfield/showcase-university` |
-| `@higgsfield/showcase-bicycle` | Outdoor gear | `npm run dev -w @higgsfield/showcase-bicycle` |
-| `@higgsfield/showcase-outdoor` | Logistics company | `npm run dev -w @higgsfield/showcase-outdoor` |
+| `@higgsfield/showcase-cybersecurity` | Security company | `npm run dev -w @higgsfield/showcase-cybersecurity` |
+| `@higgsfield/showcase-film` | Film studio | `npm run dev -w @higgsfield/showcase-film` |
+| `@higgsfield/showcase-makeup` | Makeup brand | `npm run dev -w @higgsfield/showcase-makeup` |
+| `@higgsfield/showcase-salon` | Hair salon | `npm run dev -w @higgsfield/showcase-salon` |
+| `@higgsfield/showcase-pet` | Pet brand | `npm run dev -w @higgsfield/showcase-pet` |
+| `@higgsfield/showcase-baby` | Baby brand | `npm run dev -w @higgsfield/showcase-baby` |
+| `@higgsfield/showcase-candle` | Candle studio | `npm run dev -w @higgsfield/showcase-candle` |
+| `@higgsfield/showcase-ceramics` | Ceramics studio | `npm run dev -w @higgsfield/showcase-ceramics` |
+| `@higgsfield/showcase-plant` | Plant shop | `npm run dev -w @higgsfield/showcase-plant` |
+| `@higgsfield/showcase-chocolate` | Chocolate maker | `npm run dev -w @higgsfield/showcase-chocolate` |
+| `@higgsfield/showcase-icecream` | Ice cream brand | `npm run dev -w @higgsfield/showcase-icecream` |
+| `@higgsfield/showcase-hotsauce` | Hot sauce maker | `npm run dev -w @higgsfield/showcase-hotsauce` |
+| `@higgsfield/showcase-camera` | Camera maker | `npm run dev -w @higgsfield/showcase-camera` |
+| `@higgsfield/showcase-smarthome` | Smart home | `npm run dev -w @higgsfield/showcase-smarthome` |
+| `@higgsfield/showcase-museum` | Design museum | `npm run dev -w @higgsfield/showcase-museum` |
+| `@higgsfield/showcase-university` | Design school | `npm run dev -w @higgsfield/showcase-university` |
+| `@higgsfield/showcase-bicycle` | Bicycle brand | `npm run dev -w @higgsfield/showcase-bicycle` |
+| `@higgsfield/showcase-outdoor` | Outdoor gear | `npm run dev -w @higgsfield/showcase-outdoor` |
+| `@higgsfield/showcase-logistics` | Logistics company | `npm run dev -w @higgsfield/showcase-logistics` |
 
 Use `npm run dev:all` to start every app, or `npm run build` to build all workspaces. Every showcase uses CSS-only visuals; no external images, fonts, or video assets.
 
