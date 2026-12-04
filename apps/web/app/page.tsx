@@ -56,6 +56,7 @@ const showcases = [
   { number: "13", name: "Fintech app", technique: "Ledger scrub, close sequence, editorial charts" },
   { number: "14", name: "Travel agency", technique: "Pinned route, postcard reveals, departures" },
   { number: "15", name: "Eyewear maker", technique: "Frame rotation, material chapters, plate reveals" },
+  { number: "16", name: "Headphones", technique: "Spectrum scrub, chamber layers, driver reveals" },
 ];
 
 export default function Home() {
