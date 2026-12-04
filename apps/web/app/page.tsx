@@ -83,6 +83,7 @@ const showcases = [
   { number: "40", name: "Makeup brand", technique: "Shade scrub, colour chapters, compact plates" },
   { number: "41", name: "Hair salon", technique: "Cut chapters pin, style plates, finish rail" },
   { number: "42", name: "Pet brand", technique: "Leash scrub, care chapters, product plates" },
+  { number: "43", name: "Baby brand", technique: "Growth stages pin, layette reveals, size system" },
 ];
 
 export default function Home() {
