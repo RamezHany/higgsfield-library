@@ -65,6 +65,7 @@ const showcases = [
   { number: "22", name: "Jewelry studio", technique: "Ring assembly pin, stone reveals, detail plates" },
   { number: "23", name: "Gaming studio", technique: "World chapters, level-map scrub, field plates" },
   { number: "24", name: "Photography portfolio", technique: "Series walk, gallery rail, print reveals" },
+  { number: "25", name: "Record label", technique: "Vinyl pin, track timeline, sleeve reveals" },
 ];
 
 export default function Home() {
