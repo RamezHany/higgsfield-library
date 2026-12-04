@@ -1,0 +1,1170 @@
+:root {
+  --canvas: #0a0a09;
+  --panel: #10100e;
+  --ivory: #eae5d9;
+  --muted: #8a8477;
+  --rule: #37352f;
+  --brass: #b08d55;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ivory);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+dl,
+dd,
+dt {
+  margin: 0;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--canvas);
+}
+
+.eyebrow,
+.hero__meta,
+.hero__kicker,
+.hero__cue,
+.button,
+.house__diagram-caption,
+.rig__phase,
+.rig__index,
+.rig__readout,
+.rig__foot,
+.column__name,
+.column__base,
+.rig__condenser-name,
+.rig__cask-name,
+.rig__cask-base,
+.abv__head,
+.abv__label,
+.abv__scale,
+.abv__foot,
+.abv__mark,
+.bottle-label__top,
+.bottle-label__meta,
+.bottle__style,
+.spec__row dt,
+.footer {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* 00 — Shared */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 0.95rem 1.2rem;
+  border: 1px solid var(--ivory);
+  white-space: nowrap;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+.button:hover {
+  background: var(--ivory);
+  color: var(--canvas);
+}
+
+.button--accent {
+  border-color: var(--brass);
+  background: var(--brass);
+  color: var(--canvas);
+}
+
+.button--accent:hover {
+  background: transparent;
+  color: var(--brass);
+}
+
+/* 01 — Hero */
+
+.hero {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  padding: 3vh 5vw 2.5vh;
+  border-bottom: 1px solid var(--ivory);
+}
+
+.hero__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.mark__glyph {
+  width: 10px;
+  height: 10px;
+  background: var(--brass);
+}
+
+.hero__meta {
+  color: var(--muted);
+}
+
+.hero__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7vh 0 5vh;
+}
+
+.hero__kicker {
+  margin-bottom: 2rem;
+  color: var(--brass);
+}
+
+.hero__title {
+  font-size: clamp(4.5rem, 17vw, 17rem);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.085em;
+}
+
+.hero__word {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__word--secondary {
+  margin-top: 0.08em;
+  color: var(--brass);
+  font-size: 0.4em;
+  letter-spacing: -0.05em;
+}
+
+.hero__statement {
+  max-width: 32ch;
+  margin-top: 3rem;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.6vw, 2.6rem);
+  line-height: 1.25;
+}
+
+.hero__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 5vh;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.hero__lead {
+  max-width: 50ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.hero__cue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  color: var(--muted);
+}
+
+.hero__cue-rule {
+  flex: 1;
+  max-width: 22vw;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* 02 — House */
+
+.house {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) 3fr;
+  gap: 5vw;
+  padding: 16vh 5vw;
+  border-bottom: 1px solid var(--rule);
+}
+
+.house__body {
+  max-width: 74rem;
+}
+
+.house__title {
+  max-width: 24ch;
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5.8vw, 6rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.house__title em {
+  color: var(--brass);
+  font-style: italic;
+}
+
+.house__copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  margin-top: 4rem;
+}
+
+.house__copy p {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.house__diagram {
+  margin-top: 7vh;
+}
+
+.diagram {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 240px;
+  align-items: flex-end;
+  gap: 0;
+  border-bottom: 1px solid var(--ivory);
+}
+
+.diagram__neck {
+  width: 8%;
+  height: 46%;
+  margin-left: 32%;
+  border: 1px solid var(--ivory);
+  background: var(--canvas);
+}
+
+.diagram__head {
+  width: 14%;
+  height: 12%;
+  border: 1px solid var(--ivory);
+  background: var(--panel);
+}
+
+.diagram__pot {
+  position: relative;
+  width: 22%;
+  height: 62%;
+  border: 1px solid var(--ivory);
+  background: var(--canvas);
+}
+
+.diagram__charge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 42%;
+  background: var(--brass);
+}
+
+.diagram__worm {
+  width: 24%;
+  height: 22%;
+  margin-left: 4%;
+  border-top: 1px solid var(--ivory);
+  border-bottom: 1px solid var(--ivory);
+  background: var(--panel);
+}
+
+.diagram__tag {
+  position: absolute;
+  top: 1rem;
+  left: 0;
+  color: var(--brass);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.house__diagram-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  color: var(--muted);
+}
+
+/* 03 — Pinned distillation columns */
+
+.chapter {
+  border-bottom: 1px solid var(--rule);
+}
+
+.chapter__head,
+.story__head {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) 3fr;
+  gap: 5vw;
+  padding: 12vh 5vw 8vh;
+}
+
+.chapter__head h2,
+.story__head h2,
+.spec__head h2 {
+  font-size: clamp(2.2rem, 5.5vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.chapter__head p,
+.story__head p {
+  max-width: 46ch;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.rig-pin__stage {
+  background: var(--panel);
+}
+
+.rig__inner {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 4vh 5vw;
+}
+
+.rig__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ivory);
+}
+
+.rig__phase {
+  color: var(--brass);
+}
+
+.rig__scene {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  gap: 5vw;
+  min-height: 0;
+}
+
+.rig__ghost {
+  position: absolute;
+  top: 36%;
+  left: -2vw;
+  color: var(--ivory);
+  font-size: clamp(15rem, 44vw, 44rem);
+  font-weight: 800;
+  line-height: 0.7;
+  letter-spacing: -0.1em;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.rig {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: min(56vh, 520px);
+}
+
+.column {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.column--wash {
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 42%;
+  height: 82%;
+}
+
+.column--spirit {
+  bottom: 6%;
+  left: 26%;
+  z-index: 3;
+  width: 34%;
+  height: 96%;
+}
+
+.column__shell {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--canvas);
+}
+
+.column--spirit .column__shell {
+  border-color: var(--ivory);
+}
+
+.column__fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--brass);
+  transition: height 140ms linear;
+}
+
+.column__plates {
+  position: absolute;
+  z-index: 1;
+  inset: 8% 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.column__plates i {
+  height: 1px;
+  margin: 0 10%;
+  background: var(--ivory);
+  opacity: 0.26;
+}
+
+.column__name,
+.column__base {
+  color: var(--muted);
+}
+
+.column.is-active .column__name,
+.column.is-active .column__base {
+  color: var(--brass);
+}
+
+.rig__transfer {
+  position: absolute;
+  z-index: 4;
+  top: 18%;
+  left: 34%;
+  width: 28%;
+  height: 1px;
+  background: var(--rule);
+}
+
+.rig__transfer span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--brass);
+  transform-origin: left center;
+}
+
+.rig__condenser {
+  position: absolute;
+  z-index: 2;
+  top: 12%;
+  right: 0;
+  width: 22%;
+}
+
+.rig__condenser-name {
+  color: var(--muted);
+}
+
+.rig__coil {
+  display: flex;
+  height: 150px;
+  flex-direction: column;
+  justify-content: space-around;
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--ivory);
+  border-bottom: 1px solid var(--ivory);
+}
+
+.rig__coil i {
+  width: 72%;
+  height: 1px;
+  background: var(--rule);
+}
+
+.rig__coil i:nth-child(2) {
+  width: 100%;
+  background: var(--brass);
+}
+
+.rig__cask {
+  position: absolute;
+  z-index: 4;
+  right: 2%;
+  bottom: 0;
+  display: flex;
+  width: 30%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rig__cask-name,
+.rig__cask-base {
+  color: var(--muted);
+}
+
+.rig__cask.is-active .rig__cask-name,
+.rig__cask.is-active .rig__cask-base {
+  color: var(--brass);
+}
+
+.rig__cask-body {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 96px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--canvas);
+}
+
+.rig__cask.is-active .rig__cask-body {
+  border-color: var(--brass);
+}
+
+.rig__cask-band {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 100%;
+  background: var(--brass);
+  transition: width 140ms linear;
+}
+
+.rig__cask-body strong {
+  position: relative;
+  z-index: 1;
+  font-size: 2.6rem;
+  letter-spacing: -0.07em;
+}
+
+.rig__notes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rig__index {
+  color: var(--brass);
+}
+
+.rig__notes h3 {
+  margin-top: 1.5rem;
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+}
+
+.rig__note {
+  max-width: 38ch;
+  margin-top: 1.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  line-height: 1.45;
+}
+
+.rig__detail {
+  max-width: 38ch;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.rig__readout {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--ivory);
+  border-bottom: 1px solid var(--rule);
+}
+
+.rig__readout span:last-child {
+  color: var(--brass);
+}
+
+.rig__bar {
+  width: 100%;
+  height: 1px;
+  margin-top: 1rem;
+  background: var(--rule);
+}
+
+.rig__bar span {
+  display: block;
+  height: 1px;
+  background: var(--brass);
+}
+
+.rig__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ivory);
+}
+
+.rig__foot p {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.rig__foot span:last-child {
+  color: var(--brass);
+}
+
+.rig__track {
+  height: 1px;
+  margin-top: 1rem;
+  background: var(--rule);
+}
+
+.rig__track span {
+  display: block;
+  height: 1px;
+  background: var(--brass);
+}
+
+/* 04 — Scroll-scrubbed ABV readout */
+
+.abv {
+  height: 230vh;
+  border-bottom: 1px solid var(--rule);
+}
+
+.abv__inner {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  padding: 4vh 5vw;
+}
+
+.abv__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ivory);
+}
+
+.abv__state {
+  color: var(--brass);
+}
+
+.abv__body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6vw;
+  min-height: 0;
+}
+
+.abv__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.abv__label {
+  color: var(--muted);
+}
+
+.abv__value {
+  display: flex;
+  align-items: flex-start;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.8;
+}
+
+.abv__value strong {
+  font-size: clamp(6rem, 19vw, 19rem);
+  font-weight: 700;
+  letter-spacing: -0.09em;
+}
+
+.abv__value em {
+  margin-top: 0.15em;
+  color: var(--brass);
+  font-size: clamp(2rem, 5vw, 5rem);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.abv__caption {
+  margin-top: 2rem;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
+  color: var(--muted);
+}
+
+.abv__gauge {
+  align-self: center;
+}
+
+.abv__ruler {
+  position: relative;
+  display: flex;
+  height: 70px;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ivory);
+}
+
+.abv__ruler i {
+  width: 1px;
+  height: 16px;
+  background: var(--rule);
+}
+
+.abv__ruler i:nth-child(5n + 1) {
+  height: 34px;
+  background: var(--ivory);
+}
+
+.abv__needle {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  height: 58px;
+  background: var(--brass);
+  transition: left 120ms linear;
+}
+
+.abv__scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.abv__gauge p {
+  max-width: 40ch;
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.abv__mark {
+  color: var(--brass);
+}
+
+.abv__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ivory);
+  color: var(--muted);
+}
+
+.abv__foot span:last-child {
+  color: var(--brass);
+}
+
+.abv__track {
+  height: 1px;
+  margin-top: 1rem;
+  background: var(--rule);
+}
+
+.abv__track span {
+  display: block;
+  height: 1px;
+  background: var(--brass);
+}
+
+/* 05 — Bottle plates */
+
+.story {
+  padding: 14vh 5vw;
+}
+
+.bottles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5vw;
+  margin-top: 8vh;
+}
+
+.bottle {
+  position: relative;
+  min-width: 0;
+}
+
+.bottle__drift {
+  position: absolute;
+  top: -3rem;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bottle__drift span {
+  color: var(--ivory);
+  font-size: clamp(5rem, 10vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.09em;
+  opacity: 0.05;
+}
+
+.bottle__reveal {
+  position: relative;
+  z-index: 1;
+}
+
+.bottle-label {
+  display: flex;
+  min-height: clamp(380px, 42vw, 520px);
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+.bottle-label__top,
+.bottle-label__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem;
+  color: var(--muted);
+}
+
+.bottle-label__top {
+  border-bottom: 1px solid var(--rule);
+}
+
+.bottle-label__meta {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+}
+
+.bottle-label__art {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottle-art {
+  display: flex;
+  width: 138px;
+  height: 290px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bottle-art__neck {
+  width: 22%;
+  height: 15%;
+  border: 1px solid var(--ivory);
+  background: var(--panel);
+}
+
+.bottle-art__shoulder {
+  width: 100%;
+  height: 10%;
+  background: var(--ivory);
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+}
+
+.bottle-art__body {
+  display: grid;
+  flex: 1;
+  width: 100%;
+  place-items: center;
+  border: 1px solid var(--ivory);
+  background: var(--panel);
+}
+
+.bottle-art__plate {
+  display: flex;
+  width: 78%;
+  min-height: 58%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: var(--brass);
+  color: var(--canvas);
+  text-align: center;
+}
+
+.bottle-art__plate strong {
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+}
+
+.bottle-art__plate em {
+  font-size: 0.6rem;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.bottle-art__plate i {
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--canvas);
+  font-size: 0.55rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.bottle__title {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  font-weight: 400;
+}
+
+.bottle__style {
+  margin-top: 0.75rem;
+  color: var(--brass);
+}
+
+.bottle__copy {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+/* 06 — Details and close */
+
+.spec {
+  padding: 14vh 5vw 0;
+  border-top: 1px solid var(--ivory);
+}
+
+.spec__head {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) 3fr;
+  gap: 5vw;
+  align-items: end;
+}
+
+.spec__list {
+  margin-top: 6vh;
+  border-top: 1px solid var(--ivory);
+}
+
+.spec__row {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) 3fr;
+  gap: 5vw;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.spec__row dt {
+  color: var(--muted);
+}
+
+.spec__row dd {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.7rem);
+}
+
+.endcap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-top: 16vh;
+  padding: 8vh 0;
+  border-top: 1px solid var(--ivory);
+}
+
+.endcap h2 {
+  max-width: 16ch;
+  font-size: clamp(2.4rem, 7vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.endcap__side {
+  display: flex;
+  max-width: 34ch;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.endcap__side p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+/* 07 — Narrow viewports */
+
+@media (max-width: 900px) {
+  .house,
+  .chapter__head,
+  .story__head,
+  .spec__head,
+  .spec__row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .house__copy,
+  .abv__body {
+    grid-template-columns: 1fr;
+  }
+
+  .bottles {
+    grid-template-columns: 1fr;
+    gap: 5rem;
+  }
+
+  .rig__scene {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 4vh;
+  }
+
+  .rig {
+    height: 34vh;
+  }
+
+  .rig__ghost {
+    font-size: 60vw;
+  }
+
+  .rig__notes h3 {
+    font-size: clamp(2.6rem, 9vw, 5rem);
+  }
+
+  .rig__note,
+  .rig__detail {
+    max-width: 52ch;
+  }
+
+  .rig__readout {
+    margin-top: 1.5rem;
+  }
+
+  .abv__value strong {
+    font-size: clamp(5rem, 22vw, 12rem);
+  }
+
+  .abv__gauge p {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__bar .hero__meta:last-child {
+    display: none;
+  }
+
+  .hero__title {
+    font-size: clamp(4rem, 22vw, 8rem);
+  }
+
+  .rig__transfer {
+    display: none;
+  }
+
+  .rig__foot,
+  .abv__foot {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

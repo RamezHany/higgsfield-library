@@ -74,6 +74,7 @@ const showcases = [
   { number: "31", name: "Tea house", technique: "Steep timer, leaf chapters, tin reveals", href: "/showcase/tea" },
   { number: "32", name: "Bookstore", technique: "Shelf walk, cover reveals, type plates", href: "/showcase/bookstore" },
   { number: "33", name: "Craft brewery", technique: "Brew stages pin, can labels, process rail" },
+  { number: "34", name: "Distillery", technique: "Distillation layers, ABV scrub, bottle plates" },
 ];
 
 export default function Home() {
