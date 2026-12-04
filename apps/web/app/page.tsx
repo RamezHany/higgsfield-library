@@ -89,6 +89,7 @@ const showcases = [
   { number: "46", name: "Plant shop", technique: "Leaf assembly pin, pot plates, care cards" },
   { number: "47", name: "Chocolate maker", technique: "Temper scrub, making chapters, bar plates" },
   { number: "48", name: "Ice cream brand", technique: "Scoop stack pin, tub-label reveals" },
+  { number: "49", name: "Hot sauce maker", technique: "Heat scrub, ferment chapters, label plates" },
 ];
 
 export default function Home() {
