@@ -59,6 +59,7 @@ const showcases = [
   { number: "16", name: "Headphones", technique: "Spectrum scrub, chamber layers, driver reveals" },
   { number: "17", name: "Furniture maker", technique: "Room planes, joinery reveals, pinned assembly" },
   { number: "18", name: "Skate brand", technique: "Kickflip scrub, spot chapters, ply plates" },
+  { number: "19", name: "Watch brand", technique: "Movement layers, pinned assembly, dial reveals" },
 ];
 
 export default function Home() {
