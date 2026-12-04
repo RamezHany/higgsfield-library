@@ -1,10 +1,12 @@
 # Motion library
 
-Our own animation library and showcase sites, built from techniques in the sites we collected. Do not copy other people's code or assets wholesale.
+Our own animation library and showcase sites, built from techniques in the sites we collected. No code, images, or assets are copied wholesale.
 
 ## Attribution
 
 Any component taken from someone else must include a link to that component's original source, next to the component in the docs and in the code comments.
+
+Version 0.1 contains only original implementations. No component, image, or asset was borrowed. The links under "Techniques studied" point to documentation of ideas and visual patterns; they are not sources of copied code.
 
 ## Source catalog
 
@@ -12,18 +14,107 @@ Any component taken from someone else must include a link to that component's or
 - `references/higgsfield-kits-and-clones.csv` — 12 kits, skills, and alternatives.
 - `references/higgsfield-worthy-repos.csv` — same 43 repos without the library-pick column.
 
-The library-pick column in the review file is empty. Nothing was marked yet.
+The review file and the worthy file contain the same repo data. The library-pick column is empty. Nothing was marked yet. The kits file lists generators and prompt packs, not sites to imitate.
+
+## Packages
+
+| Path | What it is |
+| --- | --- |
+| `packages/higgsfield-motion` | `@higgsfield/motion` — reusable hooks, effects, and stylesheet |
+| `apps/web` | Live docs at `/docs` and the showcase index at `/` |
+
+## Quick start
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run typecheck
+npm test
+npm run build
+```
+
+The library is linked into the web app through npm workspaces. It is not published to a registry. Do not publish or deploy without saying so in the session.
+
+## Use in another Next.js site
+
+After the package is published:
+
+```bash
+npm install @higgsfield/motion
+```
+
+```tsx
+// app/layout.tsx
+import "@higgsfield/motion/styles.css";
+```
+
+```tsx
+// app/page.tsx
+import { Reveal, TextReveal, PinnedSection } from "@higgsfield/motion";
+
+<Reveal as="h1" variant="up">Built to move</Reveal>
+<TextReveal text="Every frame earns its place" split="chars" stagger={30} />
+<PinnedSection length="150vh">
+  {(progress) => <h2>{(progress * 100).toFixed(0)}%</h2>}
+</PinnedSection>
+```
+
+Every effect is a client component. Hooks and effects are SSR-safe and honor `prefers-reduced-motion`.
+
+## API
+
+| API | Kind | What it does |
+| --- | --- | --- |
+| `useScrollProgress` | hook | 0–1 progress of an element through the viewport |
+| `useInView` | hook | viewport entry with threshold and once options |
+| `useReducedMotion` | hook | live reduced-motion preference |
+| `clamp`, `lerp`, `mapRange`, `progressBetween`, `easeOutCubic` | utilities | numeric helpers used by the effects |
+| `ScrollScrub` | component | headless progress via render prop and `--hf-progress` |
+| `Reveal` | component | directional, scale, blur, or clip reveal on entry |
+| `Parallax` | component | x/y offset driven by scroll |
+| `PinnedSection` | component | sticky full-viewport stage with progress |
+| `TextReveal` | component | word or character staging, on entry or on scroll |
+| `ImageReveal` | component | clip-edge reveal with slight scale |
+| `VideoScrub` | component | scroll position drives a video playhead |
+| `FrameSequence` | component | canvas image-sequence scrub |
+
+Full props, code samples, and live demos: `/docs`.
+
+## Techniques studied
+
+| Technique | Our implementation | Reference documentation |
+| --- | --- | --- |
+| Scroll-scrub video with matched first frame and frequent keyframes | `VideoScrub` | [Arko build notes](https://github.com/midudev/mcp-higgsfield-landing), [Flight build notes](https://github.com/Moh4696/How-I-built-Flight-Website), [Comet design notes](https://github.com/ankitstage21/comet-to-the-moon) |
+| Canvas frame sequence for the "3D scroll" look | `FrameSequence` | [Comet design notes](https://github.com/ankitstage21/comet-to-the-moon), [gb-website](https://github.com/adi26nova12/gb-website) |
+| Pinned cinematic chapters and lift-off handoff | `PinnedSection` | [Ferrow detail sheet](https://sam1983aing.github.io/ferrow-3d-landing/detail-sheet/), [CERAMM](https://github.com/nadergerges/ceramm_website) |
+| Scroll reveal and staged copy | `Reveal`, `TextReveal` | [Ferrow detail sheet](https://sam1983aing.github.io/ferrow-3d-landing/detail-sheet/), [Arko](https://github.com/midudev/mcp-higgsfield-landing) |
+| Two-layer parallax | `Parallax` | [MontsViet](https://github.com/MichelPogossian/MontsViet) |
+| Clip-edge product reveal | `ImageReveal` | [Comet](https://github.com/ankitstage21/comet-to-the-moon), [Shehwaz transport](https://github.com/Shehwaz81/shehwaz-transport) |
+| Reduced-motion and poster fallbacks | all effects | [Arko](https://github.com/midudev/mcp-higgsfield-landing), [Comet](https://github.com/ankitstage21/comet-to-the-moon) |
+
+The kits and prompt packs in `references/higgsfield-kits-and-clones.csv` generate sites. They are tooling notes, not design references.
+
+## Visual direction
+
+The showcase index takes its structure from the [GSAP homepage](https://gsap.com/): oversized headline, a tools grid, and a showcase wall. Our treatment uses a near-black canvas, one signal accent, hard rules, and short factual copy. No generic gradients, glow, purple SaaS styling, or filler text.
 
 ## Planned showcases (Next.js, Vercel)
 
 This topic is a trend. The brands below are examples, not a limit. Add more showcases freely, especially trending brand and site types.
 
 Examples:
+
 1. Marketing company
 2. Pen brand
 3. Clothing brand
 4. Stickers brand
 
+The current index previews eight directions: marketing studio, pen brand, clothing brand, sticker brand, architecture studio, coffee roaster, sneaker label, and music festival.
+
 Each showcase can be its own repo. Target feel: the GSAP site, scroll-driven cinematic motion, polished and not generic.
 
 Do not use the name Syncode anywhere.
+
+## Workflow
+
+Work in small pull requests, one concern per pull request. Merge each when it is ready so the branch stays clean. Do not publish or deploy without saying so in the session.
