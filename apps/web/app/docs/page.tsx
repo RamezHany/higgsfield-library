@@ -33,7 +33,8 @@ export default function DocsPage() {
         <p className="docs__lead">
           Small primitives for scroll-driven sites: view tracking, reveals, parallax,
           pinned stages, staged type, and frame-accurate media. Every effect on this
-          page is running the library itself.
+          page is running the library itself. Every implementation is original; no
+          third-party component code or assets are used.
         </p>
       </div>
 

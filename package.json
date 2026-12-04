@@ -7,8 +7,9 @@
   ],
   "scripts": {
     "dev": "npm run dev -w @higgsfield/web",
-    "build": "npm run build -w @higgsfield/motion && npm run build -w @higgsfield/web",
-    "typecheck": "npm run typecheck -w @higgsfield/motion && npm run typecheck -w @higgsfield/web",
+    "dev:all": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test -w @higgsfield/motion"
   },
   "engines": {
