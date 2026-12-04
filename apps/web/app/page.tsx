@@ -62,6 +62,7 @@ const showcases = [
   { number: "19", name: "Watch brand", technique: "Movement layers, pinned assembly, dial reveals" },
   { number: "20", name: "Electric car", technique: "Drive scrub, scene chapters, silhouette reveals" },
   { number: "21", name: "Bakery", technique: "Dough fold scrub, bake chapters, loaf reveals" },
+  { number: "22", name: "Jewelry studio", technique: "Ring assembly pin, stone reveals, detail plates" },
 ];
 
 export default function Home() {
