@@ -50,6 +50,7 @@ const showcases = [
   { number: "07", name: "Sneaker label", technique: "Orbit turntable, hotspot tour" },
   { number: "08", name: "Music festival", technique: "Kinetic lineup typography" },
   { number: "09", name: "Real estate studio", technique: "Plan reveals, pinned tour, survey plates" },
+  { number: "10", name: "Restaurant", technique: "Service chapters, menu reveals, progress rail" },
 ];
 
 export default function Home() {
