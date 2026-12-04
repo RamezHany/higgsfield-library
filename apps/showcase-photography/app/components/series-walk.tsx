@@ -1,0 +1,116 @@
+"use client";
+
+import { PinnedSection } from "@higgsfield/motion";
+
+const series = [
+  {
+    id: "01",
+    name: "LOW TIDE",
+    place: "Cascais, Portugal · 2024",
+    count: "8 PRINTS",
+    format: "6×6 NEGATIVE / 40 × 50 CM",
+    note: "Salt flats at first light. Eight frames made over eleven mornings, all printed at the same scale so the horizon lands at the same height on every sheet.",
+  },
+  {
+    id: "02",
+    name: "NORTH WINDOW",
+    place: "Copenhagen, Denmark · 2025",
+    count: "8 PRINTS",
+    format: "6×7 NEGATIVE / 60 × 75 CM",
+    note: "Rooms measured by the light that enters them. Eight interiors photographed at the same hour across one winter, with no artificial light added.",
+  },
+  {
+    id: "03",
+    name: "NIGHT TRANSIT",
+    place: "Lisbon & Berlin · 2026",
+    count: "8 PRINTS",
+    format: "35 MM / 40 × 50 CM",
+    note: "Last buses, empty platforms, long exposures. Eight frames made between 23:40 and 01:15, printed at full frame with the border left visible.",
+  },
+];
+
+function clamp01(value: number) {
+  return Math.min(1, Math.max(0, value));
+}
+
+export function SeriesWalk() {
+  return (
+    <section className="series" id="series">
+      <PinnedSection
+        length="240vh"
+        className="series__pin"
+        stageClassName="series__stage"
+      >
+        {(progress) => {
+          const band = clamp01(progress) * series.length;
+          const active = Math.min(series.length - 1, Math.floor(band));
+          const current = series[active];
+
+          return (
+            <>
+              <div className="series__head shell">
+                <span className="eyebrow">01 / Three series</span>
+                <h2>Light, filed in order.</h2>
+              </div>
+
+              <div className="series__body shell">
+                <div className="series__frames" aria-hidden="true">
+                  {series.map((item, index) => {
+                    const weight = clamp01(1 - Math.abs(band - index));
+                    const offset = (1 - weight) * (index <= active ? -24 : 24);
+                    return (
+                      <div
+                        key={item.id}
+                        className={`frame frame--${index + 1}`}
+                        style={{
+                          opacity: weight,
+                          transform: `translate3d(0, ${offset}px, 0)`,
+                          zIndex: weight > 0.5 ? 2 : 1,
+                        }}
+                      >
+                        <div className="frame__field">
+                          {Array.from({ length: 12 }, (_, i) => (
+                            <span key={i} />
+                          ))}
+                        </div>
+                        <span className="frame__index">{item.id}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="series__copy">
+                  <span className="series__index">
+                    {current.id} / 03 — {current.count}
+                  </span>
+                  <h3>{current.name}</h3>
+                  <p>{current.note}</p>
+                  <dl className="series__facts">
+                    <div>
+                      <dt>Place</dt>
+                      <dd>{current.place}</dd>
+                    </div>
+                    <div>
+                      <dt>Format</dt>
+                      <dd>{current.format}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <div className="series__foot shell">
+                <span className="eyebrow">SCROLL TO ADVANCE THE SERIES</span>
+                <div className="series__rail">
+                  <span style={{ width: `${clamp01(progress) * 100}%` }} />
+                </div>
+                <span className="series__percent">
+                  {Math.round(clamp01(progress) * 100)}%
+                </span>
+              </div>
+            </>
+          );
+        }}
+      </PinnedSection>
+    </section>
+  );
+}
