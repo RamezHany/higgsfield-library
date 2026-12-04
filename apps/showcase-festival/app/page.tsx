@@ -1,4 +1,6 @@
-import { ImageReveal, Parallax, Reveal, TextReveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal, TextReveal } from "@higgsfield/motion";
+import { HeroEqualizer } from "./components/hero-equalizer";
+import { PosterArt } from "./components/poster-art";
 import { StageSequence } from "./components/stage-sequence";
 
 const ACTS = [
@@ -23,17 +25,17 @@ const ACTS = [
     time: "19:15",
     role: "Opening · ambient",
   },
-];
+] as const;
 
 const SCHEDULE = [
-  { time: "18:00", act: "Gates open / Pier 3", where: "Entry" },
-  { time: "19:15", act: "Slow Signal", where: "Stage 03 / Pier" },
-  { time: "20:30", act: "Kant", where: "Stage 02 / Concrete" },
-  { time: "21:30", act: "Drift Index", where: "Stage 02 / Concrete" },
-  { time: "23:40", act: "Aural State", where: "Stage 01 / Main" },
-  { time: "02:00", act: "Low Orbit", where: "Stage 01 / Main" },
-  { time: "04:00", act: "Curfew / last ferry 04:20", where: "Exit" },
-];
+  { time: "18:00", act: "Gates open / Pier 3", where: "Entry", mark: 0 },
+  { time: "19:15", act: "Slow Signal", where: "Stage 03 / Pier", mark: 2 },
+  { time: "20:30", act: "Kant", where: "Stage 02 / Concrete", mark: 1 },
+  { time: "21:30", act: "Drift Index", where: "Stage 02 / Concrete", mark: 1 },
+  { time: "23:40", act: "Aural State", where: "Stage 01 / Main", mark: 0 },
+  { time: "02:00", act: "Low Orbit", where: "Stage 01 / Main", mark: 0 },
+  { time: "04:00", act: "Curfew / last ferry 04:20", where: "Exit", mark: 3 },
+] as const;
 
 export default function Page() {
   return (
@@ -56,26 +58,53 @@ export default function Page() {
           <span className="eyebrow">18 acts / 3 stages / 10 hours</span>
         </div>
 
-        <TextReveal
-          as="h1"
-          className="hero__title"
-          text="THREE STAGES. ONE SIGNAL."
-          split="words"
-          mode="inView"
-          stagger={80}
-          duration={760}
-        />
+        <div className="hero__grid">
+          <div className="hero__copy">
+            <TextReveal
+              as="h1"
+              className="hero__title"
+              text="THREE STAGES. ONE SIGNAL."
+              split="words"
+              mode="inView"
+              stagger={80}
+              duration={760}
+            />
+            <div className="hero__foot">
+              <p className="hero__lead">
+                FREQUENCY 07 runs 18:00 to 04:00 on the Maasvlakte pier in
+                Rotterdam. Eighteen acts move between the Main field, the
+                Concrete room and the Pier stage. No overlap, no re-entry after
+                01:00.
+              </p>
+              <a className="button" href="#lineup">
+                See the running order <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
 
-        <div className="hero__foot">
-          <p className="hero__lead">
-            FREQUENCY 07 runs 18:00 to 04:00 on the Maasvlakte pier in Rotterdam.
-            Eighteen acts move between the Main field, the Concrete room and the
-            Pier stage. No overlap, no re-entry after 01:00.
-          </p>
-          <a className="button" href="#lineup">
-            See the running order <span aria-hidden="true">↓</span>
-          </a>
+          <div className="hero__edition" aria-hidden="true">
+            <span className="hero__edition-num">07</span>
+            <span className="hero__edition-rule" />
+            <span className="hero__edition-label">
+              ROTTERDAM
+              <br />
+              PIER 03
+            </span>
+            <svg className="hero__edition-dots" viewBox="0 0 120 120" aria-hidden="true">
+              {Array.from({ length: 64 }, (_, i) => (
+                <circle
+                  key={i}
+                  cx={8 + (i % 8) * 15}
+                  cy={8 + Math.floor(i / 8) * 15}
+                  r="2.6"
+                  fill="var(--paper)"
+                />
+              ))}
+            </svg>
+          </div>
         </div>
+
+        <HeroEqualizer />
 
         <div className="hero__cue">
           <span>Scroll to move through the stages</span>
@@ -107,10 +136,6 @@ export default function Page() {
           </div>
 
           <div className="lineup__plates">
-            <Parallax className="lineup__ghost" distance={220} axis="y" reverse>
-              <span aria-hidden="true">07</span>
-            </Parallax>
-
             <div className="plate-grid">
               {ACTS.map((act, index) => (
                 <ImageReveal
@@ -121,20 +146,15 @@ export default function Page() {
                   duration={900}
                 >
                   <article className="plate">
-                    <span className="plate__index">
-                      {act.stage} / {act.time}
-                    </span>
-                    <span className="plate__initials" aria-hidden="true">
-                      {act.initials}
-                    </span>
-                    <div>
+                    <div className="plate__art">
+                      <PosterArt variant={index as 0 | 1 | 2} />
+                    </div>
+                    <div className="plate__info">
+                      <span className="plate__index">{act.stage}</span>
                       <p className="plate__name">{act.name}</p>
-                      <p className="plate__role">{act.role}</p>
-                      <div className="plate__bars" aria-hidden="true">
-                        <span />
-                        <span />
-                        <span />
-                        <span />
+                      <div className="plate__meta">
+                        <span className="plate__role">{act.role}</span>
+                        <span className="plate__time">{act.time}</span>
                       </div>
                     </div>
                   </article>
@@ -165,7 +185,13 @@ export default function Page() {
             {SCHEDULE.map((entry) => (
               <li key={entry.time}>
                 <span className="schedule-list__time">{entry.time}</span>
-                <span className="schedule-list__act">{entry.act}</span>
+                <span className="schedule-list__act">
+                  <i
+                    className={`schedule-list__mark schedule-list__mark--${entry.mark}`}
+                    aria-hidden="true"
+                  />
+                  {entry.act}
+                </span>
                 <span className="schedule-list__where">{entry.where}</span>
               </li>
             ))}
@@ -184,8 +210,18 @@ export default function Page() {
       </section>
 
       <footer className="site-footer shell">
-        <span>FREQUENCY · Maasvlakte, Rotterdam</span>
-        <span>19 July 2026 · 18:00 — 04:00</span>
+        <div className="site-footer__brand">
+          <span>FREQUENCY · Maasvlakte, Rotterdam</span>
+          <span>19 July 2026 · 18:00 — 04:00</span>
+        </div>
+        <div className="site-footer__credit">
+          <span>Original art and code · Built with Higgsfield Motion.</span>
+          <nav className="site-footer__links" aria-label="Project links">
+            <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+            <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+          </nav>
+        </div>
       </footer>
     </main>
   );
