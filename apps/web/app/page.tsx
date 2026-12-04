@@ -90,6 +90,7 @@ const showcases = [
   { number: "47", name: "Chocolate maker", technique: "Temper scrub, making chapters, bar plates" },
   { number: "48", name: "Ice cream brand", technique: "Scoop stack pin, tub-label reveals" },
   { number: "49", name: "Hot sauce maker", technique: "Heat scrub, ferment chapters, label plates" },
+  { number: "50", name: "Camera maker", technique: "Aperture scrub, body chapters, sensor plates" },
 ];
 
 export default function Home() {
