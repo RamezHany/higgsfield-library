@@ -1,0 +1,17 @@
+{
+  "name": "higgsfield-library",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @higgsfield/web",
+    "build": "npm run build -w @higgsfield/motion && npm run build -w @higgsfield/web",
+    "typecheck": "npm run typecheck -w @higgsfield/motion && npm run typecheck -w @higgsfield/web",
+    "test": "npm run test -w @higgsfield/motion"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
