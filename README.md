@@ -113,6 +113,23 @@ The current index previews eight directions: marketing studio, pen brand, clothi
 
 Each showcase can be its own repo. Target feel: the GSAP site, scroll-driven cinematic motion, polished and not generic.
 
+## Running the showcases
+
+The first version keeps every showcase as a Next.js app in this workspace so each one imports the library directly. They can be split into separate repos under RamezHany later without changing their code.
+
+| App | Brand | Run |
+| --- | --- | --- |
+| `@higgsfield/showcase-marketing` | FIELDWORK | `npm run dev -w @higgsfield/showcase-marketing` |
+| `@higgsfield/showcase-pen` | NIB / 01 | `npm run dev -w @higgsfield/showcase-pen` |
+| `@higgsfield/showcase-clothing` | FORM & SEAM | `npm run dev -w @higgsfield/showcase-clothing` |
+| `@higgsfield/showcase-stickers` | PACK OF TEN | `npm run dev -w @higgsfield/showcase-stickers` |
+| `@higgsfield/showcase-architecture` | AXIS | `npm run dev -w @higgsfield/showcase-architecture` |
+| `@higgsfield/showcase-coffee` | SLOW BURN | `npm run dev -w @higgsfield/showcase-coffee` |
+| `@higgsfield/showcase-sneaker` | GROUNDWORK | `npm run dev -w @higgsfield/showcase-sneaker` |
+| `@higgsfield/showcase-festival` | FREQUENCY | `npm run dev -w @higgsfield/showcase-festival` |
+
+Use `npm run dev:all` to start every app, or `npm run build` to build all workspaces. Every showcase uses CSS-only visuals; no external images, fonts, or video assets.
+
 Do not use the restricted brand name anywhere in the library, docs, showcases, repo description, or UI.
 
 ## Workflow
