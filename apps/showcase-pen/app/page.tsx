@@ -1,5 +1,6 @@
 import { Reveal } from "@higgsfield/motion";
 import { Hero } from "./components/hero";
+import { PenMark } from "./components/drawings";
 import { Phases } from "./components/phases";
 import { Plates } from "./components/plates";
 
@@ -19,19 +20,35 @@ export default function Page() {
 
       <section className="spec" id="spec">
         <div className="spec__head">
-          <p className="eyebrow">04 / Specification</p>
-          <Reveal variant="clip">
-            <h2>
-              SERIES 01.
-              <br />
-              NUMBERED 001–400.
-            </h2>
-          </Reveal>
+          <div className="spec__title-row">
+            <div>
+              <p className="eyebrow">04 / Specification</p>
+              <Reveal variant="clip">
+                <h2>
+                  SERIES 01.
+                  <br />
+                  NUMBERED 001–400.
+                </h2>
+              </Reveal>
+            </div>
+            <PenMark />
+          </div>
           <p className="spec__intro">
             Each pen is assembled, written with, and numbered by hand. The nib
             is ground to a fine point and the feed is adjusted before the cap
             is fitted.
           </p>
+          <div className="spec__materials" aria-label="Materials and finish palette">
+            <span>
+              <i className="swatch swatch--ink" aria-hidden="true" /> Ink / acrylic
+            </span>
+            <span>
+              <i className="swatch swatch--brass" aria-hidden="true" /> Brass / threads
+            </span>
+            <span>
+              <i className="swatch swatch--red" aria-hidden="true" /> Deep red / band
+            </span>
+          </div>
         </div>
 
         <div className="spec__grid">
@@ -76,7 +93,14 @@ export default function Page() {
 
         <footer className="foot">
           <span>NIB / 01 — Series 01</span>
-          <span>Nib geometry, ink flow, balance.</span>
+          <span className="foot__credit">
+            Original vector drawings —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index
+            </a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
         </footer>
       </section>
     </main>
