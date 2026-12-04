@@ -86,6 +86,7 @@ const showcases = [
   { number: "43", name: "Baby brand", technique: "Growth stages pin, layette reveals, size system" },
   { number: "44", name: "Candle studio", technique: "Burn scrub, wax layers, batch plates" },
   { number: "45", name: "Ceramics studio", technique: "Throwing stages pin, vessel reveals" },
+  { number: "46", name: "Plant shop", technique: "Leaf assembly pin, pot plates, care cards" },
 ];
 
 export default function Home() {
