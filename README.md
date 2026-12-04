@@ -1,2 +1,22 @@
-# higgsfield-library
-Syncode motion library and Next.js showcases, built from collected Higgsfield site techniques
+# Higgsfield-inspired motion library
+
+Our own animation library and showcase sites, built from techniques in the sites we collected. Do not copy other people's code or assets wholesale.
+
+## Source catalog
+
+- `references/higgsfield-library-review.csv` — 43 repos of sites and games built with or using Higgsfield.
+- `references/higgsfield-kits-and-clones.csv` — 12 kits, skills, and alternatives.
+- `references/higgsfield-worthy-repos.csv` — same 43 repos without the library-pick column.
+
+The library-pick column in the review file is empty. Nothing was marked yet.
+
+## Planned showcases (Next.js, Vercel)
+
+1. Marketing company
+2. Pen brand
+3. Clothing brand
+4. Stickers brand
+5. One more brand site
+6. One more brand site
+
+Each showcase can be its own repo. Target feel: the GSAP site, scroll-driven cinematic motion, polished and not generic.
