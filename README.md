@@ -123,38 +123,62 @@ Every showcase is a Next.js app in this workspace so each one imports the librar
 
 | App | Brand | Run |
 | --- | --- | --- |
-| `@higgsfield/showcase-marketing` | FIELDWORK | `npm run dev -w @higgsfield/showcase-marketing` |
-| `@higgsfield/showcase-pen` | NIB / 01 | `npm run dev -w @higgsfield/showcase-pen` |
-| `@higgsfield/showcase-clothing` | FORM & SEAM | `npm run dev -w @higgsfield/showcase-clothing` |
-| `@higgsfield/showcase-stickers` | PACK OF TEN | `npm run dev -w @higgsfield/showcase-stickers` |
-| `@higgsfield/showcase-architecture` | AXIS | `npm run dev -w @higgsfield/showcase-architecture` |
-| `@higgsfield/showcase-coffee` | SLOW BURN | `npm run dev -w @higgsfield/showcase-coffee` |
-| `@higgsfield/showcase-sneaker` | GROUNDWORK | `npm run dev -w @higgsfield/showcase-sneaker` |
-| `@higgsfield/showcase-festival` | FREQUENCY | `npm run dev -w @higgsfield/showcase-festival` |
-| `@higgsfield/showcase-perfume` | NOIR / 07 | `npm run dev -w @higgsfield/showcase-perfume` |
-| `@higgsfield/showcase-skincare` | SKIN / 04 | `npm run dev -w @higgsfield/showcase-skincare` |
-| `@higgsfield/showcase-watch` | MERIDIAN | `npm run dev -w @higgsfield/showcase-watch` |
-| `@higgsfield/showcase-car` | VOLT / 01 | `npm run dev -w @higgsfield/showcase-car` |
-| `@higgsfield/showcase-fintech` | LEDGER | `npm run dev -w @higgsfield/showcase-fintech` |
-| `@higgsfield/showcase-travel` | NORTH / SOUTH | `npm run dev -w @higgsfield/showcase-travel` |
-| `@higgsfield/showcase-realestate` | PLAN / 01 | `npm run dev -w @higgsfield/showcase-realestate` |
-| `@higgsfield/showcase-restaurant` | TABLE / NINE | `npm run dev -w @higgsfield/showcase-restaurant` |
-| `@higgsfield/showcase-bakery` | CRUMB / 06 | `npm run dev -w @higgsfield/showcase-bakery` |
-| `@higgsfield/showcase-jewelry` | AUREL | `npm run dev -w @higgsfield/showcase-jewelry` |
-| `@higgsfield/showcase-furniture` | JOIN / 03 | `npm run dev -w @higgsfield/showcase-furniture` |
-| `@higgsfield/showcase-skate` | CURB | `npm run dev -w @higgsfield/showcase-skate` |
-| `@higgsfield/showcase-gaming` | PIXEL / FORGE | `npm run dev -w @higgsfield/showcase-gaming` |
-| `@higgsfield/showcase-photography` | STILL / HERE | `npm run dev -w @higgsfield/showcase-photography` |
-| `@higgsfield/showcase-record` | SIDE A | `npm run dev -w @higgsfield/showcase-record` |
-| `@higgsfield/showcase-fitness` | REP / 01 | `npm run dev -w @higgsfield/showcase-fitness` |
-| `@higgsfield/showcase-tea` | STEEP / 12 | `npm run dev -w @higgsfield/showcase-tea` |
-| `@higgsfield/showcase-bookstore` | MARGIN | `npm run dev -w @higgsfield/showcase-bookstore` |
-| `@higgsfield/showcase-eyewear` | FRAME / 02 | `npm run dev -w @higgsfield/showcase-eyewear` |
-| `@higgsfield/showcase-headphones` | AURAL / 9 | `npm run dev -w @higgsfield/showcase-headphones` |
-| `@higgsfield/showcase-florist` | STEM / 05 | `npm run dev -w @higgsfield/showcase-florist` |
-| `@higgsfield/showcase-juice` | PULP / 3 | `npm run dev -w @higgsfield/showcase-juice` |
-| `@higgsfield/showcase-designstudio` | GRID / 08 | `npm run dev -w @higgsfield/showcase-designstudio` |
-| `@higgsfield/showcase-magazine` | SECTION | `npm run dev -w @higgsfield/showcase-magazine` |
+| `@higgsfield/showcase-marketing` | Marketing studio | `npm run dev -w @higgsfield/showcase-marketing` |
+| `@higgsfield/showcase-pen` | Pen brand | `npm run dev -w @higgsfield/showcase-pen` |
+| `@higgsfield/showcase-clothing` | Clothing brand | `npm run dev -w @higgsfield/showcase-clothing` |
+| `@higgsfield/showcase-stickers` | Sticker brand | `npm run dev -w @higgsfield/showcase-stickers` |
+| `@higgsfield/showcase-architecture` | Architecture studio | `npm run dev -w @higgsfield/showcase-architecture` |
+| `@higgsfield/showcase-coffee` | Coffee roaster | `npm run dev -w @higgsfield/showcase-coffee` |
+| `@higgsfield/showcase-sneaker` | Sneaker label | `npm run dev -w @higgsfield/showcase-sneaker` |
+| `@higgsfield/showcase-festival` | Music festival | `npm run dev -w @higgsfield/showcase-festival` |
+| `@higgsfield/showcase-realestate` | Real estate studio | `npm run dev -w @higgsfield/showcase-realestate` |
+| `@higgsfield/showcase-restaurant` | Restaurant | `npm run dev -w @higgsfield/showcase-restaurant` |
+| `@higgsfield/showcase-perfume` | Perfume house | `npm run dev -w @higgsfield/showcase-perfume` |
+| `@higgsfield/showcase-skincare` | Skincare lab | `npm run dev -w @higgsfield/showcase-skincare` |
+| `@higgsfield/showcase-fintech` | Fintech app | `npm run dev -w @higgsfield/showcase-fintech` |
+| `@higgsfield/showcase-travel` | Travel agency | `npm run dev -w @higgsfield/showcase-travel` |
+| `@higgsfield/showcase-eyewear` | Eyewear maker | `npm run dev -w @higgsfield/showcase-eyewear` |
+| `@higgsfield/showcase-headphones` | Headphones | `npm run dev -w @higgsfield/showcase-headphones` |
+| `@higgsfield/showcase-furniture` | Furniture maker | `npm run dev -w @higgsfield/showcase-furniture` |
+| `@higgsfield/showcase-skate` | Skate brand | `npm run dev -w @higgsfield/showcase-skate` |
+| `@higgsfield/showcase-watch` | Watch brand | `npm run dev -w @higgsfield/showcase-watch` |
+| `@higgsfield/showcase-car` | Electric car | `npm run dev -w @higgsfield/showcase-car` |
+| `@higgsfield/showcase-bakery` | Bakery | `npm run dev -w @higgsfield/showcase-bakery` |
+| `@higgsfield/showcase-jewelry` | Jewelry studio | `npm run dev -w @higgsfield/showcase-jewelry` |
+| `@higgsfield/showcase-gaming` | Gaming studio | `npm run dev -w @higgsfield/showcase-gaming` |
+| `@higgsfield/showcase-photography` | Photography portfolio | `npm run dev -w @higgsfield/showcase-photography` |
+| `@higgsfield/showcase-record` | Record label | `npm run dev -w @higgsfield/showcase-record` |
+| `@higgsfield/showcase-fitness` | Fitness gym | `npm run dev -w @higgsfield/showcase-fitness` |
+| `@higgsfield/showcase-designstudio` | Design studio | `npm run dev -w @higgsfield/showcase-designstudio` |
+| `@higgsfield/showcase-magazine` | Architecture magazine | `npm run dev -w @higgsfield/showcase-magazine` |
+| `@higgsfield/showcase-florist` | Florist | `npm run dev -w @higgsfield/showcase-florist` |
+| `@higgsfield/showcase-juice` | Juice brand | `npm run dev -w @higgsfield/showcase-juice` |
+| `@higgsfield/showcase-tea` | Tea house | `npm run dev -w @higgsfield/showcase-tea` |
+| `@higgsfield/showcase-bookstore` | Bookstore | `npm run dev -w @higgsfield/showcase-bookstore` |
+| `@higgsfield/showcase-brewery` | Craft brewery | `npm run dev -w @higgsfield/showcase-brewery` |
+| `@higgsfield/showcase-spirits` | Distillery | `npm run dev -w @higgsfield/showcase-spirits` |
+| `@higgsfield/showcase-backpack` | Backpack maker | `npm run dev -w @higgsfield/showcase-backpack` |
+| `@higgsfield/showcase-running` | Running club | `npm run dev -w @higgsfield/showcase-running` |
+| `@higgsfield/showcase-interior` | Interior studio | `npm run dev -w @higgsfield/showcase-interior` |
+| `@higgsfield/showcase-logistics` | Security company | `npm run dev -w @higgsfield/showcase-logistics` |
+| `@higgsfield/showcase-cybersecurity` | Film studio | `npm run dev -w @higgsfield/showcase-cybersecurity` |
+| `@higgsfield/showcase-film` | Makeup brand | `npm run dev -w @higgsfield/showcase-film` |
+| `@higgsfield/showcase-makeup` | Hair salon | `npm run dev -w @higgsfield/showcase-makeup` |
+| `@higgsfield/showcase-salon` | Pet brand | `npm run dev -w @higgsfield/showcase-salon` |
+| `@higgsfield/showcase-pet` | Baby brand | `npm run dev -w @higgsfield/showcase-pet` |
+| `@higgsfield/showcase-baby` | Candle studio | `npm run dev -w @higgsfield/showcase-baby` |
+| `@higgsfield/showcase-candle` | Ceramics studio | `npm run dev -w @higgsfield/showcase-candle` |
+| `@higgsfield/showcase-ceramics` | Plant shop | `npm run dev -w @higgsfield/showcase-ceramics` |
+| `@higgsfield/showcase-plant` | Chocolate maker | `npm run dev -w @higgsfield/showcase-plant` |
+| `@higgsfield/showcase-chocolate` | Ice cream brand | `npm run dev -w @higgsfield/showcase-chocolate` |
+| `@higgsfield/showcase-icecream` | Hot sauce maker | `npm run dev -w @higgsfield/showcase-icecream` |
+| `@higgsfield/showcase-hotsauce` | Camera maker | `npm run dev -w @higgsfield/showcase-hotsauce` |
+| `@higgsfield/showcase-camera` | Smart home | `npm run dev -w @higgsfield/showcase-camera` |
+| `@higgsfield/showcase-smarthome` | Design museum | `npm run dev -w @higgsfield/showcase-smarthome` |
+| `@higgsfield/showcase-museum` | Design school | `npm run dev -w @higgsfield/showcase-museum` |
+| `@higgsfield/showcase-university` | Bicycle brand | `npm run dev -w @higgsfield/showcase-university` |
+| `@higgsfield/showcase-bicycle` | Outdoor gear | `npm run dev -w @higgsfield/showcase-bicycle` |
+| `@higgsfield/showcase-outdoor` | Logistics company | `npm run dev -w @higgsfield/showcase-outdoor` |
 
 Use `npm run dev:all` to start every app, or `npm run build` to build all workspaces. Every showcase uses CSS-only visuals; no external images, fonts, or video assets.
 
