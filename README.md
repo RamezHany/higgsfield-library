@@ -113,7 +113,7 @@ The current index previews eight directions: marketing studio, pen brand, clothi
 
 Each showcase can be its own repo. Target feel: the GSAP site, scroll-driven cinematic motion, polished and not generic.
 
-Do not use the name Syncode anywhere.
+Do not use the restricted brand name anywhere in the library, docs, showcases, repo description, or UI.
 
 ## Workflow
 
