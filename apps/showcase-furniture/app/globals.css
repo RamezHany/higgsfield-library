@@ -1,0 +1,1003 @@
+:root {
+  color-scheme: light;
+  --canvas: #f2efe7;
+  --plate: #e8e2d6;
+  --ink: #17130f;
+  --muted: #6b6154;
+  --rule: #c9c0ae;
+  --walnut: #7a4a22;
+  --pad: clamp(1.25rem, 4vw, 4.5rem);
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd,
+ol {
+  margin: 0;
+}
+
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--walnut);
+  color: var(--canvas);
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.brand {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.brand__slash {
+  margin: 0 0.18em;
+  font-style: normal;
+  color: var(--walnut);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  align-self: flex-start;
+  margin-top: 2.5rem;
+  padding: 1.1rem 1.5rem;
+  background: var(--walnut);
+  color: var(--canvas);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  background: var(--ink);
+}
+
+/* 01 — Hero */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: var(--pad);
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.hero__bar,
+.hero__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero__bar {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero__foot {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.hero__body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4rem 0 5rem;
+}
+
+.hero__title {
+  max-width: 15ch;
+  margin: 1.4rem 0 2.2rem;
+  font-family: var(--serif);
+  font-size: clamp(3.4rem, 10.5vw, 10rem);
+  font-weight: 400;
+  line-height: 0.87;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+}
+
+.hero__sub {
+  max-width: 40rem;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.hero__stage {
+  position: absolute;
+  top: 12%;
+  right: var(--pad);
+  bottom: 8%;
+  width: min(38vw, 30rem);
+  pointer-events: none;
+}
+
+.hero__ghost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: clamp(12rem, 26vw, 24rem);
+  line-height: 0.8;
+  letter-spacing: -0.09em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--rule);
+}
+
+.hero-chair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220px;
+  height: 300px;
+  transform: translate(-50%, -50%);
+}
+
+.hero-chair__back,
+.hero-chair__seat,
+.hero-chair__leg,
+.hero-chair__stretcher,
+.hero-chair__pin {
+  position: absolute;
+  display: block;
+  background: var(--ink);
+}
+
+.hero-chair__back {
+  left: 56px;
+  top: 14px;
+  width: 14px;
+  height: 150px;
+}
+
+.hero-chair__seat {
+  left: 30px;
+  top: 160px;
+  width: 160px;
+  height: 16px;
+}
+
+.hero-chair__leg {
+  top: 176px;
+  width: 12px;
+  height: 112px;
+}
+
+.hero-chair__leg--front {
+  left: 38px;
+}
+
+.hero-chair__leg--rear {
+  left: 166px;
+}
+
+.hero-chair__stretcher {
+  left: 38px;
+  top: 248px;
+  width: 140px;
+  height: 8px;
+}
+
+.hero-chair__pin {
+  left: 62px;
+  top: 166px;
+  width: 16px;
+  height: 10px;
+  background: var(--walnut);
+}
+
+.hero__dim {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  color: var(--walnut);
+}
+
+/* 02 — Pinned room */
+
+.room {
+  border-bottom: 1px solid var(--rule);
+}
+
+.room__stage {
+  background: var(--canvas);
+}
+
+.room__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--pad);
+}
+
+.room__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.room__count {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--walnut);
+}
+
+.room__scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: clamp(1.5rem, 4vh, 3rem) 0;
+  border: 1px solid var(--rule);
+  background: var(--plate);
+  overflow: hidden;
+}
+
+.room__plane {
+  position: absolute;
+  border: 1px solid var(--rule);
+}
+
+.room__plane--back {
+  top: 8%;
+  right: 16%;
+  bottom: 20%;
+  left: 8%;
+  background: var(--canvas);
+  transform: translate3d(calc(var(--p) * -48px), 0, 0);
+}
+
+.room__plane--side {
+  top: 8%;
+  right: 6%;
+  bottom: 20%;
+  width: 14%;
+  background: var(--plate);
+  transform: translate3d(calc(var(--p) * 44px), 0, 0);
+}
+
+.room__plane--floor {
+  right: 6%;
+  bottom: 7%;
+  left: 8%;
+  height: 15%;
+  background: var(--canvas);
+  transform: translateY(calc(var(--p) * 26px));
+}
+
+.room__gridline {
+  position: absolute;
+  background: var(--rule);
+}
+
+.room__gridline--a {
+  top: 0;
+  bottom: 0;
+  left: 25%;
+  width: 1px;
+}
+
+.room__gridline--b {
+  top: 0;
+  bottom: 0;
+  left: 62%;
+  width: 1px;
+}
+
+.room__gridline--c {
+  right: 0;
+  left: 0;
+  top: 48%;
+  height: 1px;
+}
+
+.room__object {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  transform: translate(-50%, -50%);
+}
+
+.room__mortise,
+.room__part {
+  position: absolute;
+  display: block;
+}
+
+.room__part {
+  background: var(--ink);
+}
+
+.room__part--backrest {
+  left: 74px;
+  top: 12px;
+  width: 18px;
+  height: 118px;
+}
+
+.room__part--seat {
+  left: 30px;
+  top: 126px;
+  width: 200px;
+  height: 20px;
+}
+
+.room__part--leg {
+  top: 146px;
+  width: 16px;
+  height: 104px;
+}
+
+.room__part--leg-a {
+  left: 42px;
+}
+
+.room__part--leg-b {
+  left: 202px;
+}
+
+.room__mortise {
+  left: 62px;
+  top: 130px;
+  width: 10px;
+  height: 16px;
+  background: var(--plate);
+  border: 1px solid var(--ink);
+}
+
+.room__part--pin {
+  left: 92px;
+  top: 132px;
+  width: 24px;
+  height: 12px;
+  background: var(--walnut);
+}
+
+.room__rail {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule);
+}
+
+.room__phase {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.2rem 0.9rem;
+  padding: 1.1rem 1rem 1.1rem 0;
+  border-right: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.room__phase:last-child {
+  border-right: 0;
+}
+
+.room__phase.is-active {
+  color: var(--ink);
+}
+
+.room__phase-num {
+  grid-row: span 2;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--rule);
+}
+
+.room__phase.is-active .room__phase-num {
+  color: var(--walnut);
+}
+
+.room__phase-label {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+  letter-spacing: -0.03em;
+}
+
+.room__phase-note {
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.room__foot {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.room__progress {
+  flex: 1;
+  height: 2px;
+  background: var(--rule);
+}
+
+.room__progress i {
+  display: block;
+  height: 100%;
+  background: var(--walnut);
+}
+
+/* 03 — Joinery plates */
+
+.craft {
+  position: relative;
+  padding: clamp(6rem, 12vw, 12rem) var(--pad) clamp(5rem, 9vw, 9rem);
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.craft__ghost {
+  position: absolute;
+  top: 20%;
+  right: -2%;
+  pointer-events: none;
+}
+
+.craft__ghost span {
+  font-family: var(--serif);
+  font-size: clamp(16rem, 40vw, 34rem);
+  line-height: 0.8;
+  letter-spacing: -0.09em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--rule);
+}
+
+.craft__head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem 2rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.craft__head .eyebrow {
+  grid-column: 1;
+}
+
+.craft__head h2 {
+  grid-column: 2;
+  max-width: 18ch;
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+.craft__intro {
+  grid-column: 2;
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.craft__dim {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.craft__dim--h {
+  top: 42%;
+  left: 6%;
+  width: 52%;
+}
+
+.craft__dim--h > span {
+  position: relative;
+  display: block;
+  border-top: 1px solid var(--walnut);
+}
+
+.craft__dim--h i {
+  position: absolute;
+  top: -1.6rem;
+  left: 0;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  color: var(--walnut);
+}
+
+.craft__dim--v {
+  right: 8%;
+  bottom: 16%;
+  height: 30%;
+}
+
+.craft__dim--v > span {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-left: 1px solid var(--walnut);
+}
+
+.craft__dim--v i {
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  color: var(--walnut);
+}
+
+.plates {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 3rem;
+  border: 1px solid var(--rule);
+  background: var(--rule);
+}
+
+.plate {
+  background: var(--canvas);
+}
+
+.plate__reveal {
+  display: block;
+}
+
+.plate__art {
+  height: clamp(18rem, 30vw, 26rem);
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--plate);
+}
+
+.plate figcaption {
+  padding: 1rem 1.1rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.plate figcaption b {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--mono);
+  font-weight: 400;
+  color: var(--walnut);
+}
+
+.craft__note {
+  position: relative;
+  z-index: 1;
+  margin-top: 2rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Section drawing — through tenon. */
+
+.tenon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.tenon__block {
+  position: relative;
+  width: 52%;
+  height: 46%;
+  border: 1px solid var(--ink);
+  background: var(--canvas);
+}
+
+.tenon__slot {
+  position: absolute;
+  top: 28%;
+  left: 0;
+  width: 38%;
+  height: 44%;
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: var(--plate);
+}
+
+.tenon__grain {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+.tenon__grain--a {
+  top: 18%;
+}
+
+.tenon__grain--b {
+  bottom: 16%;
+}
+
+.tenon__tongue {
+  position: absolute;
+  top: 38%;
+  left: 34%;
+  width: 44%;
+  height: 24%;
+  background: var(--walnut);
+}
+
+.tenon__pin {
+  position: absolute;
+  top: -6px;
+  left: 52%;
+  width: 8px;
+  height: calc(100% + 12px);
+  background: var(--canvas);
+}
+
+.tenon__measure {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--walnut);
+}
+
+/* Section drawing — grain. */
+
+.grain {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.grain__board {
+  position: relative;
+  width: 100%;
+  height: 56%;
+  border: 1px solid var(--ink);
+  background: var(--canvas);
+}
+
+.grain__line {
+  position: absolute;
+  right: 4%;
+  left: 4%;
+  height: 1px;
+  background: var(--rule);
+}
+
+.grain__label {
+  position: absolute;
+  bottom: 10%;
+  left: 0;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--walnut);
+}
+
+/* Section drawing — drawbore pin. */
+
+.wedge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.wedge__body {
+  position: relative;
+  width: 60%;
+  height: 48%;
+  border: 1px solid var(--ink);
+  background: var(--canvas);
+}
+
+.wedge__kerf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--ink);
+}
+
+.wedge__peg {
+  position: absolute;
+  top: -8%;
+  left: 50%;
+  width: 16%;
+  height: 116%;
+  transform: translateX(-50%) rotate(4deg);
+  background: var(--walnut);
+}
+
+.wedge__label {
+  position: absolute;
+  bottom: 10%;
+  left: 0;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--walnut);
+}
+
+/* 04 — Specification */
+
+.spec {
+  padding: clamp(6rem, 12vw, 12rem) var(--pad) 2rem;
+}
+
+.spec__head {
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.spec h2 {
+  margin-top: 1.5rem;
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.spec__intro {
+  max-width: 42rem;
+  margin-top: 2rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.spec__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(2rem, 8vw, 8rem);
+  padding: 3rem 0;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.spec-table th {
+  width: 32%;
+  padding-right: 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spec__notes h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.spec__notes p {
+  max-width: 34rem;
+  margin-top: 1rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.spec__facts {
+  margin-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.spec__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.spec__facts dt {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spec__facts dd {
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.cta--end {
+  margin: 2rem 0 6rem;
+  font-size: 0.85rem;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .hero__stage {
+    width: 32vw;
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 900px) {
+  .craft__head {
+    grid-template-columns: 1fr;
+  }
+
+  .craft__head .eyebrow,
+  .craft__head h2,
+  .craft__intro {
+    grid-column: 1;
+  }
+
+  .plates {
+    grid-template-columns: 1fr;
+  }
+
+  .spec__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero__stage,
+  .hero__meta:last-child,
+  .craft__dim {
+    display: none;
+  }
+
+  .room__rail {
+    grid-template-columns: 1fr;
+  }
+
+  .room__phase {
+    grid-template-columns: 2.5rem 1fr;
+    padding: 0.7rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .room__phase:last-child {
+    border-bottom: 0;
+  }
+
+  .room__phase-note {
+    display: none;
+  }
+
+  .room__foot span:first-child {
+    display: none;
+  }
+
+  .foot {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hf-pin[data-reduced="true"] .room__inner {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .hf-pin[data-reduced="true"] .room__scene {
+    min-height: 320px;
+  }
+}
