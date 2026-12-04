@@ -95,6 +95,7 @@ const showcases = [
   { number: "52", name: "Design museum", technique: "Hall walk pin, artefact plates, visit ledger" },
   { number: "53", name: "Design school", technique: "Curriculum pin, term scrub, work sheets" },
   { number: "54", name: "Bicycle brand", technique: "Wheel scrub, frame chapters, trail plates" },
+  { number: "55", name: "Outdoor gear", technique: "Terrain pin, pack plates, layer art" },
 ];
 
 export default function Home() {
