@@ -54,6 +54,7 @@ const showcases = [
   { number: "11", name: "Perfume house", technique: "Scent pyramid, pinned tiers, flacon reveals" },
   { number: "12", name: "Skincare lab", technique: "Formula dial, routine reveals, scroll scrub" },
   { number: "13", name: "Fintech app", technique: "Ledger scrub, close sequence, editorial charts" },
+  { number: "14", name: "Travel agency", technique: "Pinned route, postcard reveals, departures" },
 ];
 
 export default function Home() {

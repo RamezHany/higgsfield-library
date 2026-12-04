@@ -1,0 +1,897 @@
+:root {
+  --cream: #f2ece0;
+  --paper: #faf7f0;
+  --ink: #171b20;
+  --muted: #6d685e;
+  --rule: #c9c0af;
+  --accent: #1747cf;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.eyebrow,
+.hero__meta,
+.hero__cue,
+.route__legend,
+.route__dates,
+.route__coords,
+.route__foot,
+.postcard__stamp,
+.postcard__name,
+.postcard-card__index,
+.departures__head,
+.departure__date,
+.departure__days,
+.departure__seats,
+.departure__guide,
+.departures__foot,
+.fact__number,
+.fact__name,
+.footer {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+/* 01 — Hero */
+
+.hero {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  padding: 3vh 5vw 2.4vh;
+}
+
+.hero__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.mark__glyph {
+  width: 20px;
+  height: 11px;
+  background: var(--ink);
+  border-right: 9px solid var(--accent);
+}
+
+.hero__meta {
+  color: var(--muted);
+}
+
+.hero__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8vh 0 5vh;
+}
+
+.hero__title {
+  font-size: clamp(4rem, 14vw, 14rem);
+  font-weight: 800;
+  letter-spacing: -0.085em;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero__line--accent {
+  color: var(--accent);
+}
+
+.hero__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2.5rem;
+  margin-top: 7vh;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.hero__lead {
+  max-width: 50ch;
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  line-height: 1.55;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.95rem 1.25rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.button--solid {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.button--solid:hover {
+  background: var(--paper);
+  color: var(--accent);
+}
+
+.hero__cue {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  color: var(--muted);
+}
+
+.hero__cue-rule {
+  width: 72px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* 02 — Intro */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 4vw;
+  padding: 14vh 5vw;
+  border-top: 1px solid var(--ink);
+}
+
+.intro .eyebrow,
+.route-section__head .eyebrow,
+.postcards__head .eyebrow,
+.facts__head .eyebrow {
+  color: var(--accent);
+}
+
+.intro h2,
+.facts__head h2,
+.endcap h2 {
+  font-size: clamp(2.6rem, 6.4vw, 6.6rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.intro p {
+  max-width: 46ch;
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* 03 — Pinned itinerary */
+
+.route-section {
+  padding-top: 12vh;
+  border-top: 1px solid var(--rule);
+}
+
+.route-section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 4vw;
+  align-items: start;
+  padding: 0 5vw 10vh;
+}
+
+.route-section__head p {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.route__stage {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: var(--cream);
+}
+
+.route__inner {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2vh;
+  padding: 3vh 5vw;
+}
+
+.route__head,
+.route__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.route__legend {
+  color: var(--muted);
+}
+
+.route__title {
+  font-size: clamp(2.6rem, 6.5vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+
+.route__map {
+  position: relative;
+  height: 2px;
+  margin: 2vh 0 1vh;
+}
+
+.route__base,
+.route__spine {
+  position: absolute;
+  inset: 0;
+}
+
+.route__base {
+  background: var(--rule);
+}
+
+.route__spine {
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+.route__dot {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+  transform: translate(-50%, -50%);
+}
+
+.route__dot.is-on {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.route__branch {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: 52px;
+  background: var(--ink);
+  transform-origin: bottom center;
+}
+
+.route__stops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.route__stop {
+  opacity: 0.3;
+  transition: opacity 350ms ease;
+}
+
+.route__stop.is-active,
+.route__stop.is-done {
+  opacity: 1;
+}
+
+.route__stop-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.route__roman {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.route__dates {
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.route__stop h3 {
+  margin: 0.7rem 0 0.3rem;
+  font-size: clamp(1.6rem, 3vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.route__coords {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+}
+
+.route__stop p {
+  max-width: 34ch;
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.route__stop::after {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: 1rem;
+  background: var(--accent);
+  transform: scaleX(var(--hf-local, 0));
+  transform-origin: left center;
+}
+
+.route__foot {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.route__foot span:last-child {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 04 — Postcard plates */
+
+.postcards-section {
+  padding: 12vh 5vw 14vh;
+  border-top: 1px solid var(--ink);
+}
+
+.postcards__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 4vw;
+  align-items: start;
+  padding-bottom: 8vh;
+}
+
+.postcards__head h2 {
+  font-size: clamp(2.6rem, 6.4vw, 6.6rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.postcards__head p {
+  max-width: 44ch;
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.postcards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.postcard-card {
+  padding: 1.5rem 1.5rem 1.8rem;
+  border-right: 1px solid var(--rule);
+}
+
+.postcard-card:last-child {
+  border-right: 0;
+}
+
+.postcard-card__frame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.postcard-card__frame .hf-image__inner {
+  height: 100%;
+}
+
+.postcard-card__move {
+  height: 100%;
+}
+
+.postcard-card__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1.1rem;
+}
+
+.postcard-card__index {
+  color: var(--accent);
+}
+
+.postcard-card__caption strong {
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.postcard-card__caption span:last-child {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.postcard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.postcard__stamp,
+.postcard__name {
+  position: absolute;
+  z-index: 5;
+}
+
+.postcard__stamp {
+  top: 6%;
+  left: 6%;
+  color: var(--accent);
+}
+
+.postcard__name {
+  bottom: 6%;
+  left: 6%;
+  color: var(--ink);
+}
+
+/* Postcard I — ice and open water */
+
+.postcard__sky,
+.postcard__sun,
+.postcard__ridge,
+.postcard__water {
+  position: absolute;
+}
+
+.postcard__sky {
+  inset: 0 0 40% 0;
+  background: var(--accent);
+}
+
+.postcard__sun {
+  top: 12%;
+  right: 14%;
+  width: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.postcard__ridge {
+  top: 34%;
+  right: 0;
+  left: 0;
+  height: 34%;
+  background: var(--ink);
+  clip-path: polygon(0 100%, 0 62%, 16% 28%, 30% 56%, 51% 6%, 69% 50%, 85% 20%, 100% 60%, 100% 100%);
+}
+
+.postcard__water {
+  inset: 68% 0 0;
+  border-top: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.postcard--ice .postcard__stamp {
+  color: var(--paper);
+}
+
+/* Postcard II — façade and tiled band */
+
+.postcard__facade {
+  position: absolute;
+  top: 10%;
+  right: 12%;
+  bottom: 32%;
+  left: 12%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 9% 12%;
+}
+
+.postcard__window {
+  display: block;
+  background: var(--ink);
+}
+
+.postcard__window:nth-child(3n + 2) {
+  background: var(--accent);
+}
+
+.postcard__tiles {
+  position: absolute;
+  top: 68%;
+  right: 0;
+  left: 0;
+  height: 18%;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background: var(--accent);
+}
+
+.postcard__tram {
+  position: absolute;
+  right: 14%;
+  bottom: 3%;
+  left: 14%;
+  height: 9%;
+  background: var(--ink);
+}
+
+/* Postcard III — gate and moon */
+
+.postcard__moon,
+.postcard__gate-top,
+.postcard__gate-left,
+.postcard__gate-right,
+.postcard__ground {
+  position: absolute;
+}
+
+.postcard__moon {
+  top: 12%;
+  left: 12%;
+  width: 15%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.postcard__gate-top {
+  top: 32%;
+  right: 14%;
+  left: 14%;
+  height: 5%;
+  background: var(--ink);
+}
+
+.postcard__gate-left {
+  top: 32%;
+  bottom: 16%;
+  left: 22%;
+  width: 5%;
+  background: var(--ink);
+}
+
+.postcard__gate-right {
+  top: 32%;
+  right: 22%;
+  bottom: 16%;
+  width: 5%;
+  background: var(--ink);
+}
+
+.postcard__ground {
+  inset: 84% 0 0;
+  background: var(--ink);
+}
+
+.postcard--kyoto .postcard__name {
+  color: var(--paper);
+}
+
+/* 05 — Departure board */
+
+.departures {
+  border-top: 1px solid var(--ink);
+}
+
+.departures__scrub {
+  height: 170vh;
+}
+
+.departures__stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3vh;
+  padding: 4vh 5vw;
+  background: var(--cream);
+}
+
+.departures__head,
+.departures__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.departures__count {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.departures__list {
+  border-top: 1px solid var(--ink);
+}
+
+.departure {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--rule);
+  will-change: opacity, transform;
+}
+
+.departure__number {
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+}
+
+.departure__city {
+  font-size: clamp(1.5rem, 3vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.departure__date,
+.departure__days,
+.departure__seats,
+.departure__guide {
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.departure__seats {
+  color: var(--accent);
+}
+
+.departures__foot {
+  color: var(--muted);
+  font-size: 0.6rem;
+}
+
+/* 06 — Particulars and close */
+
+.facts {
+  padding: 12vh 5vw;
+  border-top: 1px solid var(--ink);
+}
+
+.facts__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 4vw;
+  align-items: start;
+  padding-bottom: 7vh;
+}
+
+.facts__list {
+  border-top: 1px solid var(--ink);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1.1fr) minmax(0, 2fr);
+  gap: 2rem;
+  align-items: baseline;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.fact__number {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.fact__detail {
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.endcap {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 12vh 5vw;
+  border-top: 1px solid var(--rule);
+}
+
+.endcap h2 {
+  max-width: 20ch;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.4rem 5vw 2rem;
+  border-top: 1px solid var(--ink);
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .hero__bar {
+    flex-wrap: wrap;
+  }
+
+  .hero__foot,
+  .intro,
+  .route-section__head,
+  .postcards__head,
+  .facts__head,
+  .endcap,
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__foot,
+  .endcap,
+  .footer,
+  .departures__head,
+  .departures__foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__title {
+    font-size: clamp(3.4rem, 17vw, 8rem);
+  }
+
+  .route__inner {
+    gap: 1.5vh;
+  }
+
+  .route__stops,
+  .postcards {
+    grid-template-columns: 1fr;
+  }
+
+  .route__stops {
+    gap: 1rem;
+  }
+
+  .route__stop p {
+    display: none;
+  }
+
+  .route__branch {
+    display: none;
+  }
+
+  .postcard-card {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .postcard-card:last-child {
+    border-bottom: 0;
+  }
+
+  .departure {
+    grid-template-columns: 2.4rem 1fr;
+    gap: 0.4rem 1rem;
+  }
+
+  .departure__city {
+    grid-column: 2;
+  }
+
+  .departure__date,
+  .departure__days,
+  .departure__seats,
+  .departure__guide {
+    grid-column: 2;
+  }
+
+  .fact {
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.5rem 1rem;
+  }
+
+  .fact__detail {
+    grid-column: 2;
+  }
+}
