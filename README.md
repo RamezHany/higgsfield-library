@@ -1,3 +1,7 @@
+![Higgsfield Motion library banner](.github/assets/banner.svg)
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-ff4b1f?style=flat-square)](https://opensource.org/licenses/MIT) [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square)](https://nextjs.org/) [![Live demo](https://img.shields.io/badge/live-demo-ff4b1f?style=flat-square)](https://ramezhany.github.io/higgsfield-library/) [![Sponsor](https://img.shields.io/badge/sponsor-support-ff4b1f?style=flat-square)](https://github.com/sponsors/RamezHany)
+
 # Motion library
 
 Our own animation library and showcase sites, built from techniques in the sites we collected. No code, images, or assets are copied wholesale.
