@@ -41,38 +41,38 @@ const tools = [
 ];
 
 const showcases = [
-  { number: "01", name: "Marketing studio", technique: "Scroll-led brand film, pinned chapters" },
-  { number: "02", name: "Pen brand", technique: "Macro product reveal, clip-wipe detail" },
-  { number: "03", name: "Clothing brand", technique: "Lookbook pin sequence, staged type" },
-  { number: "04", name: "Sticker brand", technique: "Tactile parallax pack, color burst" },
-  { number: "05", name: "Architecture studio", technique: "Fly-through landing, frame scrub" },
-  { number: "06", name: "Coffee roaster", technique: "Brew story, scroll-scrub video" },
-  { number: "07", name: "Sneaker label", technique: "Orbit turntable, hotspot tour" },
-  { number: "08", name: "Music festival", technique: "Kinetic lineup typography" },
-  { number: "09", name: "Real estate studio", technique: "Plan reveals, pinned tour, survey plates" },
-  { number: "10", name: "Restaurant", technique: "Service chapters, menu reveals, progress rail" },
-  { number: "11", name: "Perfume house", technique: "Scent pyramid, pinned tiers, flacon reveals" },
-  { number: "12", name: "Skincare lab", technique: "Formula dial, routine reveals, scroll scrub" },
-  { number: "13", name: "Fintech app", technique: "Ledger scrub, close sequence, editorial charts" },
-  { number: "14", name: "Travel agency", technique: "Pinned route, postcard reveals, departures" },
-  { number: "15", name: "Eyewear maker", technique: "Frame rotation, material chapters, plate reveals" },
-  { number: "16", name: "Headphones", technique: "Spectrum scrub, chamber layers, driver reveals" },
-  { number: "17", name: "Furniture maker", technique: "Room planes, joinery reveals, pinned assembly" },
-  { number: "18", name: "Skate brand", technique: "Kickflip scrub, spot chapters, ply plates" },
-  { number: "19", name: "Watch brand", technique: "Movement layers, pinned assembly, dial reveals" },
-  { number: "20", name: "Electric car", technique: "Drive scrub, scene chapters, silhouette reveals" },
-  { number: "21", name: "Bakery", technique: "Dough fold scrub, bake chapters, loaf reveals" },
-  { number: "22", name: "Jewelry studio", technique: "Ring assembly pin, stone reveals, detail plates" },
-  { number: "23", name: "Gaming studio", technique: "World chapters, level-map scrub, field plates" },
-  { number: "24", name: "Photography portfolio", technique: "Series walk, gallery rail, print reveals" },
-  { number: "25", name: "Record label", technique: "Vinyl pin, track timeline, sleeve reveals" },
-  { number: "26", name: "Fitness gym", technique: "Rep counter, set sequence, floor plates" },
-  { number: "27", name: "Design studio", technique: "Specimen scrub, process pin, case plates" },
-  { number: "28", name: "Architecture magazine", technique: "Issue spread, cover plates, section pin" },
-  { number: "29", name: "Florist", technique: "Stem assembly pin, bouquet reveals, placement ledger" },
-  { number: "30", name: "Juice brand", technique: "Press cycle scrub, blend chapters, bottle plates" },
-  { number: "31", name: "Tea house", technique: "Steep timer, leaf chapters, tin reveals" },
-  { number: "32", name: "Bookstore", technique: "Shelf walk, cover reveals, type plates" },
+  { number: "01", name: "Marketing studio", technique: "Scroll-led brand film, pinned chapters", href: "/showcase/marketing" },
+  { number: "02", name: "Pen brand", technique: "Macro product reveal, clip-wipe detail", href: "/showcase/pen" },
+  { number: "03", name: "Clothing brand", technique: "Lookbook pin sequence, staged type", href: "/showcase/clothing" },
+  { number: "04", name: "Sticker brand", technique: "Tactile parallax pack, color burst", href: "/showcase/stickers" },
+  { number: "05", name: "Architecture studio", technique: "Fly-through landing, frame scrub", href: "/showcase/architecture" },
+  { number: "06", name: "Coffee roaster", technique: "Brew story, scroll-scrub video", href: "/showcase/coffee" },
+  { number: "07", name: "Sneaker label", technique: "Orbit turntable, hotspot tour", href: "/showcase/sneaker" },
+  { number: "08", name: "Music festival", technique: "Kinetic lineup typography", href: "/showcase/festival" },
+  { number: "09", name: "Real estate studio", technique: "Plan reveals, pinned tour, survey plates", href: "/showcase/realestate" },
+  { number: "10", name: "Restaurant", technique: "Service chapters, menu reveals, progress rail", href: "/showcase/restaurant" },
+  { number: "11", name: "Perfume house", technique: "Scent pyramid, pinned tiers, flacon reveals", href: "/showcase/perfume" },
+  { number: "12", name: "Skincare lab", technique: "Formula dial, routine reveals, scroll scrub", href: "/showcase/skincare" },
+  { number: "13", name: "Fintech app", technique: "Ledger scrub, close sequence, editorial charts", href: "/showcase/fintech" },
+  { number: "14", name: "Travel agency", technique: "Pinned route, postcard reveals, departures", href: "/showcase/travel" },
+  { number: "15", name: "Eyewear maker", technique: "Frame rotation, material chapters, plate reveals", href: "/showcase/eyewear" },
+  { number: "16", name: "Headphones", technique: "Spectrum scrub, chamber layers, driver reveals", href: "/showcase/headphones" },
+  { number: "17", name: "Furniture maker", technique: "Room planes, joinery reveals, pinned assembly", href: "/showcase/furniture" },
+  { number: "18", name: "Skate brand", technique: "Kickflip scrub, spot chapters, ply plates", href: "/showcase/skate" },
+  { number: "19", name: "Watch brand", technique: "Movement layers, pinned assembly, dial reveals", href: "/showcase/watch" },
+  { number: "20", name: "Electric car", technique: "Drive scrub, scene chapters, silhouette reveals", href: "/showcase/car" },
+  { number: "21", name: "Bakery", technique: "Dough fold scrub, bake chapters, loaf reveals", href: "/showcase/bakery" },
+  { number: "22", name: "Jewelry studio", technique: "Ring assembly pin, stone reveals, detail plates", href: "/showcase/jewelry" },
+  { number: "23", name: "Gaming studio", technique: "World chapters, level-map scrub, field plates", href: "/showcase/gaming" },
+  { number: "24", name: "Photography portfolio", technique: "Series walk, gallery rail, print reveals", href: "/showcase/photography" },
+  { number: "25", name: "Record label", technique: "Vinyl pin, track timeline, sleeve reveals", href: "/showcase/record" },
+  { number: "26", name: "Fitness gym", technique: "Rep counter, set sequence, floor plates", href: "/showcase/fitness" },
+  { number: "27", name: "Design studio", technique: "Specimen scrub, process pin, case plates", href: "/showcase/designstudio" },
+  { number: "28", name: "Architecture magazine", technique: "Issue spread, cover plates, section pin", href: "/showcase/magazine" },
+  { number: "29", name: "Florist", technique: "Stem assembly pin, bouquet reveals, placement ledger", href: "/showcase/florist" },
+  { number: "30", name: "Juice brand", technique: "Press cycle scrub, blend chapters, bottle plates", href: "/showcase/juice" },
+  { number: "31", name: "Tea house", technique: "Steep timer, leaf chapters, tin reveals", href: "/showcase/tea" },
+  { number: "32", name: "Bookstore", technique: "Shelf walk, cover reveals, type plates", href: "/showcase/bookstore" },
 ];
 
 export default function Home() {
@@ -169,7 +169,7 @@ export default function Home() {
 
         <div className="showcase-grid">
           {showcases.map((showcase) => (
-            <div className="showcase" key={showcase.number}>
+            <Link className="showcase" href={showcase.href} key={showcase.number}>
               <div className="showcase__top">
                 <span className="showcase__number">{showcase.number}</span>
                 <span className="showcase__status">Live</span>
@@ -181,7 +181,7 @@ export default function Home() {
                 <span />
                 <span />
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
