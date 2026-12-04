@@ -83,18 +83,13 @@ export default function Page() {
       <section className="story" id="bottles">
         <header className="story__head">
           <span className="eyebrow">04 / The bottles</span>
-          <TextReveal
-            as="h2"
-            className="story__title"
-            text="LABELS THAT SAY WHAT IS IN THEM."
-            mode="scroll"
-            split="words"
-            stagger={70}
-          />
+          <Reveal as="h2" variant="up" className="story__title">
+            LABELS THAT SAY WHAT IS IN THEM.
+          </Reveal>
           <p>
-            The number is the lab result from the finished bottle, not a guess made at
-            the chopping board. Four of the eight labels are shown here: the quiet one,
-            the one most people order, and the two that come with a warning.
+            Eight blends, numbered 01 to 08. Every label carries the lab result from
+            the finished bottle, not a guess made at the chopping board. Read the
+            number, then read the ingredients.
           </p>
         </header>
 
@@ -144,8 +139,18 @@ export default function Page() {
         </div>
 
         <footer className="footer">
-          <span>HEAT / 8 · HOT SAUCE</span>
-          <span>8 BLENDS · 14-DAY FERMENT · NO EXTRACTS</span>
+          <div className="footer__brand">
+            <span>HEAT / 8 · HOT SAUCE</span>
+            <span>8 BLENDS · 14-DAY FERMENT · NO EXTRACTS</span>
+          </div>
+          <div className="footer__credit">
+            <span>Original art and code · Built with Higgsfield Motion.</span>
+            <nav className="footer__links" aria-label="Project links">
+              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+            </nav>
+          </div>
         </footer>
       </section>
     </main>
