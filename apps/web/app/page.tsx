@@ -81,6 +81,7 @@ const showcases = [
   { number: "38", name: "Security company", technique: "Shield layers, threat scrub, response rail" },
   { number: "39", name: "Film studio", technique: "Shot sequence pin, timecode, frame plates" },
   { number: "40", name: "Makeup brand", technique: "Shade scrub, colour chapters, compact plates" },
+  { number: "41", name: "Hair salon", technique: "Cut chapters pin, style plates, finish rail" },
 ];
 
 export default function Home() {
