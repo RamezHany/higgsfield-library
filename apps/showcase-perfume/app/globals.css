@@ -720,7 +720,8 @@ dt {
 .story {
   position: relative;
   z-index: 2;
-  padding: 14vh 5vw;
+  /* Follow the pyramid pin directly — Made to be held enters as a block. */
+  padding: clamp(4.5rem, 10vh, 8rem) 5vw 14vh;
   background: var(--canvas);
   isolation: isolate;
 }
@@ -740,6 +741,7 @@ dt {
 
 .plate {
   position: relative;
+  height: auto;
   min-width: 0;
   overflow: hidden;
 }
@@ -771,17 +773,22 @@ dt {
   overflow: hidden;
 }
 
-/* #180: clip lives on inner shell — keep both shells filling the plate. */
+.plate__reveal.hf-image {
+  position: relative;
+}
+
+/* #180: clip lives on inner shell — outer .hf-image stays relative. */
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .plate__card {
   display: flex;
-  min-height: clamp(380px, 44vw, 560px);
+  height: auto;
+  min-height: 0;
   flex-direction: column;
   padding: 1rem;
   border: 1px solid var(--rule);
@@ -800,10 +807,11 @@ dt {
 .plate__art {
   position: relative;
   display: flex;
-  flex: 1;
-  align-items: stretch;
+  align-items: center;
   justify-content: center;
-  min-height: 280px;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  min-height: 0;
   padding: 0.5rem 0;
 }
 
@@ -981,8 +989,9 @@ dt {
   }
 
   .pyramid__flacon {
-    width: min(100%, 160px);
-    padding: 0.45rem;
+    /* Whole bottle readable on 390 — not a cropped thumbnail. */
+    width: min(100%, 220px);
+    padding: 0.65rem;
   }
 
   /* One scent row at a time — no stacked TOP/HEART/BASE overlap at 390. */
