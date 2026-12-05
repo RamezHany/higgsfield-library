@@ -322,11 +322,22 @@ ul {
   text-align: right;
 }
 
-/* 03 — Rep count */
+/* 03 — Rep count (pinned so the board counts while on screen) */
 
 .counter {
-  padding-block: 12vh;
   border-bottom: 1px solid var(--rule);
+}
+
+.counter__stage {
+  display: flex;
+  align-items: center;
+  overflow-x: clip;
+}
+
+.counter__inner {
+  width: 100%;
+  max-width: 100%;
+  padding-block: 4vh;
 }
 
 .counter__head {
@@ -433,7 +444,7 @@ ul {
 .counter__bar {
   position: relative;
   width: 100%;
-  height: 88px;
+  height: 112px;
   margin-bottom: 0.4rem;
   overflow: hidden;
   border: 1px solid var(--rule);
@@ -459,9 +470,12 @@ ul {
   pointer-events: none;
 }
 
-.counter__icon svg {
-  width: 84%;
-  height: 84%;
+.counter__icon .station-icon {
+  display: block;
+  width: 92%;
+  height: 92%;
+  max-width: 72px;
+  max-height: 72px;
 }
 
 .counter__no {
@@ -604,10 +618,26 @@ ul {
 }
 
 .sets__detail {
-  animation: phase-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  min-width: 0;
 }
 
-.sets__detail h2 {
+.sets__copy-stack {
+  position: relative;
+  min-height: 14rem;
+}
+
+.sets__copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.sets__copy:not(:first-child) {
+  position: absolute;
+  inset: 0;
+}
+
+.sets__detail h2,
+.sets__copy h2 {
   max-width: 22ch;
   margin-top: 1rem;
   font-family: var(--font-display), Impact, sans-serif;
@@ -618,7 +648,8 @@ ul {
   text-transform: uppercase;
 }
 
-.sets__detail p {
+.sets__detail p,
+.sets__copy p {
   max-width: 52ch;
   margin-top: 1rem;
   font-size: 1.05rem;
@@ -708,7 +739,7 @@ ul {
 
 .floor {
   overflow: hidden;
-  padding-block: 12vh;
+  padding-block: 8vh;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -740,6 +771,7 @@ ul {
 /* Kept far behind the plates and never clickable. */
 .floor__ghost {
   position: absolute;
+  z-index: 0;
   top: 2%;
   right: -2%;
   pointer-events: none;
@@ -752,6 +784,7 @@ ul {
 
 .floor__grid {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
@@ -770,6 +803,7 @@ ul {
   overflow: hidden;
   padding: 1.2rem;
   border: 1px solid var(--rule);
+  background: #121211;
 }
 
 .floor-plate__cat {
@@ -1057,7 +1091,16 @@ ul {
   }
 
   .counter__bar {
-    height: 72px;
+    height: 96px;
+  }
+
+  .counter__icon .station-icon {
+    max-width: 64px;
+    max-height: 64px;
+  }
+
+  .sets__copy-stack {
+    min-height: 16rem;
   }
 
   .counter__name {
