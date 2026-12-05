@@ -1,6 +1,7 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
 import { HallWalk } from "./components/hall-walk";
 import { ArtefactPlates } from "./components/artefact-plates";
+import { FloorPlanArt, StatGlyph } from "./components/illustrations";
 
 export default function Page() {
   return (
@@ -50,18 +51,22 @@ export default function Page() {
 
         <div className="facts" aria-label="Museum at a glance">
           <div className="facts__item">
+            <StatGlyph kind="rooms" className="facts__glyph" />
             <span className="facts__number">04</span>
             <span className="label">Galleries</span>
           </div>
           <div className="facts__item">
+            <StatGlyph kind="objects" className="facts__glyph" />
             <span className="facts__number">220</span>
             <span className="label">Objects on display</span>
           </div>
           <div className="facts__item">
+            <StatGlyph kind="rotation" className="facts__glyph" />
             <span className="facts__number">06</span>
             <span className="label">Week rotation</span>
           </div>
           <div className="facts__item">
+            <StatGlyph kind="hours" className="facts__glyph" />
             <span className="facts__number">W—S</span>
             <span className="label">Open Wednesday–Sunday</span>
           </div>
@@ -77,6 +82,10 @@ export default function Page() {
             reset every six weeks so the same object never sits in the same
             light twice.
           </p>
+          <figure className="intro__plan">
+            <FloorPlanArt />
+            <figcaption className="label">Plan / three rooms, one floor</figcaption>
+          </figure>
         </section>
       </div>
 
@@ -146,6 +155,12 @@ export default function Page() {
           <span className="footer__brand">ARCHIVE</span>
           <span className="label">Museum of design · Rotterdam</span>
           <span className="label">© 2026 ARCHIVE</span>
+          <span className="footer__credit label">
+            Original vector drawings —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+            <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
         </footer>
       </div>
     </main>
