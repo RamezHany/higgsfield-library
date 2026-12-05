@@ -1,21 +1,7 @@
 "use client";
 
 import { clamp, easeOutCubic, ScrollScrub } from "@higgsfield/motion";
-
-const DEVICES = [
-  { label: "BRIDGE", room: "STUDY" },
-  { label: "LAMP", room: "KITCHEN" },
-  { label: "LAMP", room: "LIVING" },
-  { label: "LAMP", room: "HALL" },
-  { label: "LAMP", room: "BEDROOM" },
-  { label: "SENSOR", room: "ENTRY" },
-  { label: "SENSOR", room: "LIVING" },
-  { label: "SENSOR", room: "BEDROOM" },
-  { label: "LOCK", room: "FRONT" },
-  { label: "LOCK", room: "BACK" },
-  { label: "STAT", room: "HALL" },
-  { label: "PLUG", room: "STUDY" },
-];
+import { MESH_DEVICES, MeshMap } from "./art";
 
 export function Signal() {
   return (
@@ -23,8 +9,11 @@ export function Signal() {
       <ScrollScrub className="signal__scrub" start="top" end="bottom">
         {(progress) => {
           const p = clamp(progress);
-          const linked = Math.min(DEVICES.length, Math.floor(p * (DEVICES.length + 1)));
-          const percent = Math.round((linked / DEVICES.length) * 100);
+          const linked = Math.min(
+            MESH_DEVICES.length,
+            Math.floor(p * (MESH_DEVICES.length + 1)),
+          );
+          const percent = Math.round((linked / MESH_DEVICES.length) * 100);
 
           return (
             <div className="signal__stage">
@@ -34,18 +23,24 @@ export function Signal() {
               </div>
 
               <div className="signal__body">
-                <div className="signal__mesh" aria-hidden="true">
-                  {DEVICES.map((device, index) => (
-                    <div
-                      key={`${device.label}-${device.room}`}
-                      className={index < linked ? "signal__node is-linked" : "signal__node"}
-                      style={{ opacity: 0.35 + easeOutCubic(clamp(p * 14 - index)) * 0.65 }}
-                    >
-                      <i />
-                      <span>{device.label}</span>
-                      <small>{device.room}</small>
-                    </div>
-                  ))}
+                <div className="signal__left">
+                  <MeshMap linked={linked} />
+                  <div className="signal__mesh" aria-hidden="true">
+                    {MESH_DEVICES.map((device, index) => (
+                      <div
+                        key={`${device.label}-${device.room}`}
+                        className={index < linked ? "signal__node is-linked" : "signal__node"}
+                        style={{
+                          opacity:
+                            0.55 + easeOutCubic(clamp(p * 14 - index)) * 0.45,
+                        }}
+                      >
+                        <i />
+                        <span>{device.label}</span>
+                        <small>{device.room}</small>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="signal__readout">
@@ -54,7 +49,7 @@ export function Signal() {
                     <small> / 12</small>
                   </span>
                   <span className="signal__state">
-                    {linked === DEVICES.length ? "MESH COMPLETE" : "JOINING MESH"}
+                    {linked === MESH_DEVICES.length ? "MESH COMPLETE" : "JOINING MESH"}
                   </span>
                   <dl className="signal__facts">
                     <div>

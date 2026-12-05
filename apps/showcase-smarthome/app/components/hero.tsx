@@ -1,8 +1,7 @@
 "use client";
 
 import { Reveal, TextReveal } from "@higgsfield/motion";
-
-const ROOMS = ["KITCHEN", "LIVING", "HALL"];
+import { HouseElevation } from "./art";
 
 export function Hero() {
   return (
@@ -64,31 +63,11 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <div className="hero__graphic" aria-hidden="true">
-          <div className="house">
-            <span className="house__roof" />
-            <span className="house__roof-inner" />
-            <div className="house__body">
-              {ROOMS.map((room, index) => (
-                <div className="house__room" key={room}>
-                  <span className="house__window">
-                    <span className="house__pane" />
-                  </span>
-                  <span
-                    className={
-                      index === 1 ? "house__node is-live" : "house__node"
-                    }
-                  />
-                  <span className="house__room-name">{room}</span>
-                </div>
-              ))}
-            </div>
-            <div className="house__ground">
-              <span className="house__line" />
-              <span className="house__gateway">THREAD / 01</span>
-            </div>
-          </div>
-          <span className="hero__caption">Fig. 01 — Elevation, three rooms, one mesh</span>
+        <div className="hero__graphic">
+          <HouseElevation />
+          <span className="hero__caption">
+            Fig. 01 — Three rooms, one mesh, twelve devices
+          </span>
         </div>
       </div>
 

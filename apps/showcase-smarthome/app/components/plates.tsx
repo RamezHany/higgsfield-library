@@ -1,6 +1,37 @@
 "use client";
 
 import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { DeviceArt, type DeviceKind } from "./art";
+
+const PLATES: {
+  kind: DeviceKind;
+  label: string;
+  caption: string;
+  title: string;
+  detail: string;
+}[] = [
+  {
+    kind: "stat",
+    label: "Plate 01 / Thermostat",
+    caption: "DEV 01 / HALL / 21°C",
+    title: "01 — Holds its schedule without the hub",
+    detail: "Dial marked 01–12. A local copy of the evening scene lives behind the face.",
+  },
+  {
+    kind: "lamp",
+    label: "Plate 02 / Lamp",
+    caption: "DEV 02–05 / FOUR ROOMS",
+    title: "02 — Four lamps, one dimming curve each",
+    detail: "Shade, stem and dimmer drawn to scale. The beam widens as the scene advances.",
+  },
+  {
+    kind: "lock",
+    label: "Plate 03 / Lock",
+    caption: "DEV 10–11 / FRONT & BACK",
+    title: "03 — Two locks, key kept on the device",
+    detail: "Keypad, status lamp and bolt. Entry is local, even when the bridge is asleep.",
+  },
+];
 
 export function Plates() {
   return (
@@ -19,79 +50,28 @@ export function Plates() {
       </div>
 
       <div className="plates__grid">
-        <figure className="plate">
-          <ImageReveal className="plate__reveal" direction="left" duration={900}>
-            <div className="plate__canvas">
-              <span className="plate__label">Plate 01 / Thermostat</span>
-              <div className="device device--stat" aria-hidden="true">
-                <span className="stat__face">
-                  <span className="stat__dial" />
-                  <span className="stat__value">21°</span>
-                  <span className="stat__ticks">
-                    {Array.from({ length: 12 }, (_, tick) => (
-                      <i
-                        key={tick}
-                        style={{
-                          transform: `translate(-50%, 0) rotate(${tick * 30}deg)`,
-                        }}
-                      />
-                    ))}
-                  </span>
-                </span>
+        {PLATES.map((plate, index) => (
+          <figure className="plate" key={plate.kind}>
+            <ImageReveal
+              className="plate__reveal"
+              direction={index === 0 ? "left" : index === 1 ? "up" : "right"}
+              duration={900}
+              delay={index * 120}
+            >
+              <div className="plate__canvas">
+                <span className="plate__label">{plate.label}</span>
+                <div className={`device device--${plate.kind}`} aria-hidden="false">
+                  <DeviceArt kind={plate.kind} />
+                </div>
+                <span className="plate__caption">{plate.caption}</span>
               </div>
-              <span className="plate__caption">DEV 01 / HALL / 21°C</span>
-            </div>
-          </ImageReveal>
-          <figcaption>01 — Holds its schedule without the hub</figcaption>
-        </figure>
-
-        <figure className="plate">
-          <ImageReveal
-            className="plate__reveal"
-            direction="up"
-            duration={900}
-            delay={120}
-          >
-            <div className="plate__canvas">
-              <span className="plate__label">Plate 02 / Lamp</span>
-              <div className="device device--lamp" aria-hidden="true">
-                <span className="lamp__shade" />
-                <span className="lamp__stem" />
-                <span className="lamp__base" />
-                <span className="lamp__beam lamp__beam--one" />
-                <span className="lamp__beam lamp__beam--two" />
-              </div>
-              <span className="plate__caption">DEV 02–05 / FOUR ROOMS</span>
-            </div>
-          </ImageReveal>
-          <figcaption>02 — Four lamps, one dimming curve each</figcaption>
-        </figure>
-
-        <figure className="plate">
-          <ImageReveal
-            className="plate__reveal"
-            direction="right"
-            duration={900}
-            delay={240}
-          >
-            <div className="plate__canvas">
-              <span className="plate__label">Plate 03 / Lock</span>
-              <div className="device device--lock" aria-hidden="true">
-                <span className="lock__face">
-                  <span className="lock__keypad">
-                    {Array.from({ length: 9 }, (_, key) => (
-                      <i key={key} />
-                    ))}
-                  </span>
-                  <span className="lock__status" />
-                </span>
-                <span className="lock__edge" />
-              </div>
-              <span className="plate__caption">DEV 10–11 / FRONT &amp; BACK</span>
-            </div>
-          </ImageReveal>
-          <figcaption>03 — Two locks, key kept on the device</figcaption>
-        </figure>
+            </ImageReveal>
+            <figcaption>
+              <strong>{plate.title}</strong>
+              <span>{plate.detail}</span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );
