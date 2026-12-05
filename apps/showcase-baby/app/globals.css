@@ -468,8 +468,8 @@ ul {
 }
 
 .grow-art {
-  width: min(100%, 42vh);
-  max-height: 42vh;
+  width: min(100%, 58vh);
+  max-height: 58vh;
   transform-origin: center center;
   will-change: transform;
 }
@@ -478,7 +478,13 @@ ul {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 40vh;
+  max-height: 52vh;
+}
+
+.grow-art.ill-onesie,
+.grow-art .ill-onesie {
+  width: min(100%, 62vh);
+  max-height: 58vh;
 }
 
 .growth__measure {
@@ -547,30 +553,43 @@ ul {
 }
 
 .layette__cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
   min-width: 0;
+  overflow: hidden;
 }
 
 .plate {
+  position: relative !important;
+  inset: auto;
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
+  overflow: hidden;
 }
 
-/* #180 ImageReveal shell: clip/inner must fill the aspect-ratio parent. */
-.plate.hf-image,
+.plate.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
 .plate .hf-image__clip,
 .plate .hf-image__inner {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
+  position: absolute;
+  inset: 0;
 }
 
 .plate__inner {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 100%;
   margin: 0;
 }
 
@@ -580,17 +599,17 @@ ul {
   place-items: center;
   width: 100%;
   height: 100%;
-  min-height: 100%;
-  padding: clamp(28px, 4.5vw, 44px);
+  padding: clamp(16px, 3vw, 28px);
   background: var(--soft);
   border: 1px solid var(--ink);
   overflow: hidden;
 }
 
 .plate__art .ill {
-  width: 78%;
-  max-height: 82%;
+  width: 92%;
+  max-height: 94%;
   object-fit: contain;
+  object-position: center top;
 }
 
 .plate__index {
