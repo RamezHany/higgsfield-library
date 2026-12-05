@@ -35,7 +35,7 @@ export function HallWalk() {
   return (
     <section className="walk" id="galleries" aria-label="The three galleries">
       <PinnedSection
-        length="150vh"
+        length="130vh"
         className="walk__pin"
         stageClassName="walk__stage"
       >
