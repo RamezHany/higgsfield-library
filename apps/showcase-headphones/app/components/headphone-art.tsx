@@ -118,7 +118,7 @@ export function ChamberLayerArt({ layer }: { layer: 0 | 1 | 2 }) {
         <circle className="layer-svg__driver-dot" cx="140" cy="90" r="18" />
         <circle className="layer-svg__driver-core" cx="140" cy="90" r="7" />
         <text className="layer-svg__label" x="20" y="36">SEALED REAR</text>
-        <text className="layer-svg__label" x="148" y="158">DECAY 14 ms @ 1 kHz</text>
+        <text className="layer-svg__label" x="140" y="158" textAnchor="middle">DECAY 14 ms @ 1 kHz</text>
       </svg>
     );
   }
