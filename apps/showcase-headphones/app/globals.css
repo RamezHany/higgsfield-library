@@ -780,6 +780,10 @@ a {
 }
 
 .art {
+  /* Light drawing surface: all plate linework must be dark ink, not the
+     near-white page ink used on the black canvas. */
+  --ink: #171614;
+  --rule: #8a8379;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -856,7 +860,7 @@ a {
 .art-svg__cup-side {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 3;
 }
 
 .art-svg__anno {
