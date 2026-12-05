@@ -58,13 +58,13 @@ export function SteepChapters() {
           <div className="steeps__inner">
             <div className="steeps__head">
               <span className="eyebrow">STEEP / 12 — THE METHOD</span>
-              <span className="steeps__counter">{chapter.number} / 03</span>
+              <span className="steeps__counter">
+                {chapter.number} / 03 · <em>{chapter.name}</em>
+              </span>
             </div>
 
             <div className="steeps__body">
               <div className="steeps__art" aria-hidden="true">
-                <span className="steeps__ghost">{chapter.name}</span>
-
                 <div className="art" key={chapter.name}>
                   {active === 0 && <LeafArt />}
                   {active === 1 && <WaterArt />}
