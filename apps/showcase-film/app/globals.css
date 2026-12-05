@@ -417,9 +417,7 @@ ul {
   min-width: 0;
 }
 
-.shots__copy-layer[data-active="true"] {
-  animation: shot-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+/* Opacity is driven by scroll (textOpacity) so titles never overlap. */
 
 .shots__eyebrow {
   color: var(--red);
@@ -947,19 +945,33 @@ ul {
 
 .formats__plates {
   position: relative;
+  overflow: clip;
+}
+
+.formats__plates .plate-grid {
+  position: relative;
+  z-index: 1;
 }
 
 .formats__ghost {
   position: absolute;
-  top: -12%;
-  right: -2%;
+  top: 8%;
+  right: 4%;
+  z-index: 0;
+  max-width: 42%;
+  overflow: hidden;
   font-family: var(--display);
-  font-size: clamp(180px, 28vw, 420px);
+  font-size: clamp(120px, 18vw, 280px);
   line-height: 0.8;
   letter-spacing: -0.08em;
   color: transparent;
   -webkit-text-stroke: 1px var(--faint);
   pointer-events: none;
+}
+
+.formats__ghost span {
+  display: block;
+  transform: translateX(8%);
 }
 
 .plate-grid {
@@ -1327,6 +1339,10 @@ ul {
 
   .band__cell:nth-child(-n + 2) {
     border-bottom: 1px solid var(--rule);
+  }
+
+  .formats__ghost {
+    display: none;
   }
 
   .plate-grid {
