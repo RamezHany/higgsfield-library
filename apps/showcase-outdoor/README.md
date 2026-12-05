@@ -1,22 +1,26 @@
 # FIELD / 12
 
-A Next.js 16 App Router showcase for an outdoor gear brand, built on `@higgsfield/motion`.
+A Next.js App Router showcase for a fictional outdoor kit brand. Warm paper canvas, forest-green accent and condensed display type. Every visual is an original SVG or CSS drawing — ridgelines, pack / shelter / repair plates, and kit glyphs. No stock images or borrowed assets.
 
-All code, copy, and art direction in this app are original. The layout, type system, wording, and CSS-only visuals were written for this showcase. No components, images, fonts, or design ideas were borrowed from anywhere, so no source links are needed.
+## Type
 
-## What is here
+Display: Oswald. Text: Source Sans 3. Labels and readouts: IBM Plex Mono. All three are self-hosted through `next/font/google` in `app/layout.tsx` and exposed as `--font-display`, `--font-text` and `--font-mono`. Body copy is 16px or larger; labels are at least 11px.
 
-- An oversized character-split hero statement with `TextReveal` above a CSS-only ridgeline scene.
-- A pinned terrain crossing where `PinnedSection` passes progress to a render function that moves four flat CSS planes at different speeds, with a live kilometre readout.
-- Product plates for the pack, shelter, and repair roll drawn entirely from CSS solids and clip paths, uncovered with `ImageReveal` behind a `Parallax` ghost wordmark.
-- The full twelve-piece kit list with real weights, plus a specification table covering the 40 L pack, 3-season rating, and repair programme.
+## Motion
 
-No external images, fonts, video, or assets are used. Every visual is built from flat CSS solids, rules, and shapes.
+- `TextReveal` splits the hero statement; `Reveal` brings in the lead and CTA.
+- `PinnedSection` drives the twelve-kilometre traverse: four filled SVG planes move at different rates with a live kilometre readout.
+- `ImageReveal` uncovers the three gear plates; `Parallax` drifts the FIELD outline behind them.
+- Kit list rows carry small filled SVG icons by group (Carry, Shelter, Sleep, Camp, Care).
+
+## Originality
+
+All code, copy, illustrations and art direction are original. The footer carries a back-link to the Higgsfield Motion index plus GitHub and sponsor links.
 
 ## Run
+
+From the repository root:
 
 ```bash
 npm run dev -w @higgsfield/showcase-outdoor
 ```
-
-Other scripts: `build`, `start`, `typecheck`.

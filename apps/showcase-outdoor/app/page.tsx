@@ -2,8 +2,14 @@ import { Reveal } from "@higgsfield/motion";
 import { Hero } from "./components/hero";
 import { TerrainPin } from "./components/terrain-pin";
 import { Plates } from "./components/plates";
+import { KitIcon, type KitGroup } from "./components/gear-art";
 
-const KIT = [
+const KIT: ReadonlyArray<{
+  id: string;
+  piece: string;
+  group: KitGroup;
+  mass: string;
+}> = [
   { id: "01", piece: "40 L pack", group: "Carry", mass: "1,280 g" },
   { id: "02", piece: "Rain cover", group: "Carry", mass: "180 g" },
   { id: "03", piece: "Shelter, two-person", group: "Shelter", mass: "1,420 g" },
@@ -16,7 +22,7 @@ const KIT = [
   { id: "10", piece: "Dry bag, 8 L", group: "Carry", mass: "65 g" },
   { id: "11", piece: "Repair roll", group: "Care", mass: "84 g" },
   { id: "12", piece: "Stuff sacks ×3", group: "Carry", mass: "72 g" },
-] as const;
+];
 
 const SPECIFICATION = [
   { label: "Pack", value: "40 L · 1,280 g · framed back, load transferred to the hips" },
@@ -55,6 +61,7 @@ export default function Page() {
           {KIT.map((item) => (
             <li key={item.id}>
               <span className="kit__num">{item.id}</span>
+              <KitIcon group={item.group} className="kit__icon" />
               <span className="kit__piece">{item.piece}</span>
               <span className="kit__group">{item.group}</span>
               <span className="kit__mass">{item.mass}</span>
@@ -125,7 +132,12 @@ export default function Page() {
         <footer className="foot">
           <span>FIELD / 12 — Edition 01</span>
           <span>12 pieces · 40 L · 3-season · repairable</span>
-          <span>Built to stay in use</span>
+          <span className="foot__credit">
+            Original vector artwork —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
         </footer>
       </section>
     </main>
