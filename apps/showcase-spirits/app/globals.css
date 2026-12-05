@@ -893,23 +893,30 @@ dt {
   padding: 12vh 5vw;
 }
 
+.story__head {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
 .story__ghost {
   position: absolute;
-  top: 4%;
-  right: 4%;
+  top: 0;
+  right: 0;
   z-index: 0;
+  max-width: 42%;
+  overflow: hidden;
   font-family: var(--display);
-  font-size: clamp(8rem, 22vw, 22rem);
+  font-size: clamp(5rem, 14vw, 11rem);
   font-weight: 600;
-  line-height: 1;
+  line-height: 0.85;
   letter-spacing: -0.08em;
   color: transparent;
   -webkit-text-stroke: 2px var(--brass);
-  opacity: 0.28;
+  opacity: 0.16;
   pointer-events: none;
 }
 
-.story__head,
 .bottles {
   position: relative;
   z-index: 1;
@@ -1233,19 +1240,20 @@ dt {
   width: 100%;
   height: 100%;
 }
-.story__ghost {
-  z-index: 0;
-  opacity: 0.14;
-  max-width: 40%;
-  overflow: hidden;
-  pointer-events: none;
-}
 @media (max-width: 700px) {
   .abv { height: 170vh; }
   .abv__body { grid-template-columns: 1fr; }
   .abv__value strong { font-size: clamp(3.5rem, 18vw, 6.5rem); }
   .button, a.cta { min-height: 44px; }
   .eyebrow, .abv__label { font-size: max(0.6875rem, 11px); }
+  .story__ghost {
+    font-size: clamp(3.5rem, 22vw, 6rem);
+    max-width: 48%;
+  }
+  .rig__scene--phase-2 .column--wash,
+  .rig__scene--phase-2 .column--spirit {
+    opacity: 0.22;
+  }
 }
 
 /* r2-spirits-ir2 */
@@ -1265,5 +1273,55 @@ dt {
   min-height: 240px;
   display: grid;
   place-items: center;
+}
+
+/* r3-spirits: CASK stage layers cleanly — columns recede, cask owns the floor */
+.column,
+.rig__condenser,
+.rig__cask {
+  transition: opacity 220ms ease, transform 220ms ease, filter 220ms ease;
+}
+
+.rig__scene--phase-2 .column--wash,
+.rig__scene--phase-2 .column--spirit,
+.rig__scene--phase-2 .rig__condenser,
+.rig__scene--phase-2 .rig__transfer {
+  opacity: 0.28;
+  filter: grayscale(0.35);
+  pointer-events: none;
+}
+
+.rig__scene--phase-2 .column--wash {
+  transform: translate3d(-4%, 2%, 0) scale(0.92);
+}
+
+.rig__scene--phase-2 .column--spirit {
+  transform: translate3d(-2%, 4%, 0) scale(0.9);
+}
+
+.rig__cask {
+  z-index: 5;
+}
+
+.rig__scene--phase-2 .rig__cask {
+  z-index: 6;
+  width: 44%;
+  right: 4%;
+  bottom: 4%;
+  transform: translate3d(0, 0, 0) scale(1.08);
+}
+
+.rig__scene--phase-0 .rig__cask,
+.rig__scene--phase-1 .rig__cask {
+  opacity: 0.45;
+  transform: scale(0.92);
+}
+
+.rig__notes {
+  z-index: 2;
+}
+
+.rig__scene--phase-2 .rig__notes {
+  z-index: 3;
 }
 

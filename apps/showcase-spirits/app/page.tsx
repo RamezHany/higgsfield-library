@@ -111,8 +111,8 @@ export default function Page() {
       </section>
 
       <section className="story" id="bottles">
-        <span className="story__ghost" aria-hidden="true">03</span>
         <header className="story__head">
+          <span className="story__ghost" aria-hidden="true">03</span>
           <span className="eyebrow">03 / Expressions</span>
           <div>
             <h2>03 bottles. One room.</h2>

@@ -70,7 +70,7 @@ export function Distillation() {
               <span className="rig__phase">PHASE {phase.code} / {phase.name}</span>
             </div>
 
-            <div className="rig__scene">
+            <div className={`rig__scene rig__scene--phase-${active}`}>
               <div className="rig" aria-hidden="true">
                 <div className={active === 0 ? "column column--wash is-active" : "column column--wash"}>
                   <span className="column__name">WASH / 40%</span>
