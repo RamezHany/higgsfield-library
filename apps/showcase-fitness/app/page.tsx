@@ -3,6 +3,28 @@ import { RepCounter } from "./components/rep-counter";
 import { SetSequence } from "./components/set-sequence";
 import { FloorPlates } from "./components/floor-plates";
 
+/** The session as a drawn 45-minute strip: three phases, five-minute ticks. */
+function SessionStrip() {
+  return (
+    <svg className="floor-svg hero__session" viewBox="0 0 1200 76" preserveAspectRatio="none" aria-label="Session timeline: ten minute warm-up, twenty-five minute work, ten minute conditioning" role="img">
+      <g fill="none" stroke="currentColor" strokeWidth="1">
+        <path d="M0 48h1200" />
+        {Array.from({ length: 10 }, (_, index) => (
+          <path key={index} d={`M${index * (1200 / 9)} 48v${index % 2 === 0 ? -14 : -8}`} className={index === 0 || index === 9 ? "hot-line" : ""} />
+        ))}
+        <path d="M0 62h266M267 62h667M935 62h265" className="hot-line" strokeWidth="2" />
+      </g>
+      <g fill="currentColor" fontFamily="var(--font-mono), monospace" fontSize="13" letterSpacing="1.2">
+        <text x="0" y="16">07:00 / START</text>
+        <text x="133" y="42" textAnchor="middle">00—10 WARM-UP</text>
+        <text x="600" y="42" textAnchor="middle">10—35 WORK / 8 STATIONS</text>
+        <text x="1067" y="42" textAnchor="middle">35—45 CONDITIONING</text>
+        <text x="1200" y="16" textAnchor="end">07:45 / HARD STOP</text>
+      </g>
+    </svg>
+  );
+}
+
 export default function Page() {
   return (
     <main className="site">
@@ -52,6 +74,8 @@ export default function Page() {
             </a>
           </div>
         </div>
+
+        <SessionStrip />
 
         <div className="hero__cue">
           <span>Scroll / count the work</span>
@@ -126,6 +150,14 @@ export default function Page() {
       <footer className="site-footer shell">
         <span>REP / 01 · Brooklyn, NY</span>
         <span>Do the work.</span>
+        <div className="footer__credit">
+          <span>Original art and code · Built with Higgsfield Motion.</span>
+          <nav className="footer__links" aria-label="Project links">
+            <a href="/higgsfield-library/">Back to index</a>
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
+          </nav>
+        </div>
       </footer>
     </main>
   );
