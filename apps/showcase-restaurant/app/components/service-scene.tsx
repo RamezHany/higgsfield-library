@@ -1,150 +1,154 @@
 "use client";
 
 import { PinnedSection, clamp, lerp } from "@higgsfield/motion";
+import { ClockArt, CourseArt } from "./art";
 
-const chapters = [
+const courses = [
   {
-    label: "COCKTAIL",
-    courses: "00",
-    note: "Before the room is seated",
+    id: "01",
+    kind: "oyster",
+    label: "OYSTER",
+    note: "Cold / first",
     copy:
-      "Rye, poached pear, a pinch of smoked salt. Served standing at the counter with the first oyster while the kitchen is still quiet.",
-    kind: "cocktail",
+      "Oyster and green apple. Bright, cold, and quick — the first plate after the room is seated.",
   },
   {
-    label: "FIRST",
-    courses: "01—03",
-    note: "Three cold courses",
+    id: "02",
+    kind: "beet",
+    label: "BEET",
+    note: "Cold / second",
     copy:
-      "Oyster and green apple. Beetroot with horseradish. Seaweed butter on sourdough. Bright, cold, and quick — the first third of the service.",
-    kind: "first",
+      "Beetroot with horseradish and a thin sheet of cultured cream. Earth and heat without the fire.",
   },
   {
-    label: "MAIN",
-    courses: "04—08",
-    note: "Five hot courses",
+    id: "03",
+    kind: "bread",
+    label: "BREAD",
+    note: "Cold / third",
     copy:
-      "Aged duck with turnip and black garlic. Turbot in brown butter. Then aged cheese and quince. The pass sends each plate out in silence.",
-    kind: "main",
+      "Seaweed butter on sourdough. The last cold course before the pass turns to the fire.",
   },
   {
-    label: "DESSERT",
-    courses: "09",
+    id: "04",
+    kind: "duck",
+    label: "DUCK",
+    note: "Heat / first",
+    copy:
+      "Aged duck with turnip and black garlic. The first plate from the fire arrives without announcement.",
+  },
+  {
+    id: "05",
+    kind: "fish",
+    label: "TURBOT",
+    note: "Heat / second",
+    copy:
+      "Turbot in brown butter. Bone-out at the pass, finished with lemon pith and fried capers.",
+  },
+  {
+    id: "06",
+    kind: "celeriac",
+    label: "CELERIAC",
+    note: "Heat / third",
+    copy:
+      "Celeriac roasted in hay, finished with brown butter and cracked hazelnut. The quiet middle of service.",
+  },
+  {
+    id: "07",
+    kind: "leek",
+    label: "LEEK",
+    note: "Heat / fourth",
+    copy:
+      "Charred leek, smoked butter, and pickled mustard seed. A bridge between the fire and the cheese.",
+  },
+  {
+    id: "08",
+    kind: "cheese",
+    label: "CHEESE",
+    note: "Heat / fifth",
+    copy:
+      "Aged cheese and quince. One cut per table, left to temper while the dessert is plated.",
+  },
+  {
+    id: "09",
+    kind: "cherry",
+    label: "CHERRY",
     note: "The last course",
     copy:
-      "Buckwheat, cultured cream, sour cherry. Nothing follows it but the door and the night air. The whole service takes about one hundred and ten minutes.",
-    kind: "dessert",
+      "Buckwheat, cultured cream, sour cherry. Nothing follows it but the door and the night air.",
   },
 ];
 
-function phase(progress: number, start: number, end: number) {
-  return clamp((progress - start) / (end - start), 0, 1);
-}
+const TOTAL = courses.length;
 
-function Dish({ kind }: { kind: string }) {
-  if (kind === "cocktail") {
-    return (
-      <div className="dish__art dish__art--cocktail" aria-hidden="true">
-        <span className="dish__rim" />
-        <span className="dish__glass" />
-        <span className="dish__stem" />
-        <span className="dish__foot" />
-        <span className="dish__fruit" />
-      </div>
-    );
-  }
-
-  if (kind === "first") {
-    return (
-      <div className="dish__art dish__art--first" aria-hidden="true">
-        <span className="dish__dot dish__dot--a" />
-        <span className="dish__dot dish__dot--b" />
-        <span className="dish__dot dish__dot--c" />
-        <span className="dish__line dish__line--a" />
-        <span className="dish__line dish__line--b" />
-      </div>
-    );
-  }
-
-  if (kind === "main") {
-    return (
-      <div className="dish__art dish__art--main" aria-hidden="true">
-        <span className="dish__cut" />
-        <span className="dish__line dish__line--a" />
-        <span className="dish__line dish__line--b" />
-        <span className="dish__dot dish__dot--a" />
-      </div>
-    );
-  }
-
-  return (
-    <div className="dish__art dish__art--dessert" aria-hidden="true">
-      <span className="dish__mound" />
-      <span className="dish__dot dish__dot--a" />
-      <span className="dish__dot dish__dot--b" />
-      <span className="dish__dot dish__dot--c" />
-      <span className="dish__line dish__line--a" />
-    </div>
-  );
-}
-
-/** One service, held in place while four courses replace one another on the plate. */
+/** One service, held in place while nine course plates replace one another. */
 export function ServiceScene() {
   return (
-    <PinnedSection className="service" stageClassName="service__stage" length="240vh">
+    <PinnedSection className="service" stageClassName="service__stage" length="360vh">
       {(progress) => {
         const p = clamp(progress);
-        const active = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
-        const chapter = chapters[active];
-        const within = phase(p, active * 0.25, (active + 1) * 0.25);
-        const reveal = `inset(0 ${(1 - within) * 100}% 0 0)`;
+        const active = Math.min(TOTAL - 1, Math.floor(p * TOTAL));
+        const course = courses[active];
+        const local = p * TOTAL - active;
+        // Hard handoff: outgoing note reaches 0 before the next fades in.
+        const noteOpacity =
+          local < 0.12 ? local / 0.12 : local > 0.88 ? (1 - local) / 0.12 : 1;
 
         return (
           <div className="service__frame">
             <div className="service__top">
               <span className="eyebrow">TABLE / NINE — SERVICE 19:00</span>
-              <span className="service__counter">{String(Math.round(p * 100)).padStart(3, "0")}</span>
+              <span className="service__counter">
+                {String(Math.round(p * 100)).padStart(3, "0")}
+              </span>
             </div>
 
             <div className="service__board">
-              <div className="dish" style={{ clipPath: reveal }} key={chapter.kind}>
-                <div className="dish__plate" aria-hidden="true">
-                  <span className="dish__inner" />
-                  <Dish kind={chapter.kind} />
+              {courses.map((item, index) => (
+                <div
+                  key={item.id}
+                  className="dish"
+                  data-active={index === active ? "true" : "false"}
+                  aria-hidden={index !== active}
+                >
+                  <CourseArt kind={item.kind} className="dish__svg" />
                 </div>
-              </div>
+              ))}
 
               <div className="service__clock" aria-hidden="true">
-                <span className="service__ring" />
-                <span
-                  className="service__hand"
-                  style={{ transform: `rotate(${lerp(-125, 235, p)}deg)` }}
-                />
-                <span className="service__clock-label">COURSE {chapter.courses} / 09</span>
+                <ClockArt progress={p} className="service__clock-svg" />
+                <span className="service__clock-label">
+                  COURSE {course.id} / 09
+                </span>
               </div>
 
               <span className="service__stamp">SEASONAL / WRITTEN TUESDAY</span>
             </div>
 
             <div className="service__bottom">
-              <div className="service__note" key={chapter.note}>
+              <div
+                className="service__note"
+                key={course.id}
+                style={{ opacity: noteOpacity }}
+              >
                 <span className="eyebrow">
-                  {chapter.courses} / {chapter.note}
+                  {course.id} / {course.note}
                 </span>
-                <p>{chapter.copy}</p>
+                <p>{course.copy}</p>
               </div>
-              <div className="service__chapters">
-                {chapters.map((item, index) => (
+              <div className="service__chapters" aria-label="Course progress">
+                {courses.map((item, index) => (
                   <span
-                    key={item.label}
-                    className={index === active ? "service__chapter is-active" : "service__chapter"}
+                    key={item.id}
+                    className={
+                      index === active ? "service__chapter is-active" : "service__chapter"
+                    }
                   >
-                    0{index + 1} {item.label}
+                    {item.id} {item.label}
                   </span>
                 ))}
               </div>
               <div className="service__progress" aria-hidden="true">
-                <span style={{ width: `${p * 100}%` }} />
+                <span style={{ width: `${lerp(0, 100, p)}%` }} />
               </div>
             </div>
           </div>

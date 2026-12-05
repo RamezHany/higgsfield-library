@@ -1,6 +1,6 @@
 # TABLE / NINE
 
-A Next.js App Router showcase for a nine-course tasting room. The page follows one service: an opening statement, a pinned sequence through cocktail, first, main, and dessert, four menu cards, and a short service ledger.
+A Next.js App Router showcase for a nine-course tasting room. The page follows one service: an overhead table hero, a pinned sequence through nine course plates, four menu movements, and a short service ledger.
 
 ## Run
 
@@ -14,7 +14,7 @@ npm run typecheck -w @higgsfield/showcase-restaurant
 
 ## Motion
 
-Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the opening, `PinnedSection` for the four-part service, `ImageReveal` for the menu cards, `Parallax` for the card numbers, and `useScrollProgress` for the service rail. Every plate is drawn in CSS. No images, fonts, video, or external assets are loaded.
+Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the opening, `PinnedSection` for the nine-course service, `ImageReveal` for the menu cards, `Parallax` for the card numbers, and `useScrollProgress` for the service rail. Typography loads via `next/font` (Cormorant Garamond + Outfit + IBM Plex Mono). Every plate is original SVG in `app/components/art.tsx`.
 
 ## Originality
 
