@@ -373,6 +373,25 @@ ul {
 
 .route__scroll {
   height: 155vh;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* On mobile the route sizes to its content instead of overflowing the lane. */
+@media (max-width: 600px) {
+  .route__scroll {
+    height: auto;
+  }
+
+  .route__inner {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .route-diagram {
+    max-width: 100%;
+  }
 }
 
 .route__inner {
@@ -962,6 +981,7 @@ ul {
 }
 
 .weeks__board {
+  min-height: 240px;
   margin-top: 3rem;
   padding: clamp(1rem, 3vw, 2rem);
   border: 1px solid var(--rule);
