@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal, TextReveal } from "@higgsfield/motion";
+import { HeadphoneHeroArt } from "./headphone-art";
 
 export function Hero() {
   return (
@@ -43,16 +44,8 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <div className="hero__graphic" aria-hidden="true">
-          <div className="hp">
-            <span className="hp__band" />
-            <span className="hp__cup hp__cup--left" />
-            <span className="hp__cup hp__cup--right" />
-            <span className="hp__pad hp__pad--left" />
-            <span className="hp__pad hp__pad--right" />
-            <span className="hp__marker" />
-          </div>
-          <span className="hero__graphic-label">Fig. 09 — Closed-back assembly</span>
+        <div className="hero__graphic">
+          <HeadphoneHeroArt />
         </div>
       </div>
 

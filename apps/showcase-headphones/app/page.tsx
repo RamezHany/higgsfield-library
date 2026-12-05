@@ -79,8 +79,15 @@ export default function Page() {
         </a>
 
         <footer className="foot">
-          <span>AURAL / 9 — Series 09</span>
-          <span>Driver, chamber, pad.</span>
+          <div className="foot__brand">
+            <span>AURAL / 9 — Series 09</span>
+            <span>Original art and code · Built with Higgsfield Motion.</span>
+          </div>
+          <nav className="foot__links" aria-label="Project links">
+            <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+            <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+          </nav>
         </footer>
       </section>
     </main>
