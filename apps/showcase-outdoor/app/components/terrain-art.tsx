@@ -152,7 +152,7 @@ export function TerrainArt({
       className={["terrain", className].filter(Boolean).join(" ")}
       aria-hidden="true"
     >
-      <svg className="terrain__svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+      <svg className="terrain__svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet">
         <rect width="800" height="420" fill={SURFACE} />
 
         <circle
