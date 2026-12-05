@@ -32,7 +32,8 @@ export function BottleArt({ number, name, subtitle, kind, tone }: BottleArtProps
   return (
     <svg
       className={`bottle-art bottle-art--${tone}`}
-      viewBox="0 0 300 400"
+      viewBox="0 0 300 410"
+      preserveAspectRatio="xMidYMid meet"
       xmlns="http://www.w3.org/2000/svg"
       role="presentation"
     >

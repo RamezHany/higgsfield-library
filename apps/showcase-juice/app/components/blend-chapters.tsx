@@ -45,9 +45,10 @@ export function BlendChapters() {
       >
         {(rawProgress) => {
           const progress = Math.min(1, Math.max(0, rawProgress));
+          /* First blend is live on entry — no empty plate before the diagram. */
           const active = Math.min(
             blends.length - 1,
-            Math.floor(progress * blends.length + 0.5),
+            Math.max(0, Math.floor(progress * blends.length)),
           );
 
           return (
@@ -74,7 +75,7 @@ export function BlendChapters() {
                     opacity: isActive ? 1 : 0,
                     visibility: isActive ? "visible" : "hidden",
                     pointerEvents: isActive ? "auto" : "none",
-                    transform: `translate3d(0, ${isActive ? 0 : 18}px, 0)`,
+                    transform: "none",
                   } as CSSProperties;
 
                   return (

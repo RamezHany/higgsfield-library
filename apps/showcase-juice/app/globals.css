@@ -453,18 +453,9 @@ ul {
 }
 
 .chapter__panel.is-active {
-  animation: chapter-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes chapter-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .chapter__copy {
@@ -527,8 +518,14 @@ ul {
 
 .chapter__produce {
   position: relative;
-  width: min(70%, 20rem);
-  max-height: 70%;
+  width: min(88%, 24rem);
+  max-height: 85%;
+}
+
+.chapter__produce .produce__svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .chapter__caption {
@@ -550,7 +547,7 @@ ul {
 /* --- Story and bottle plates --- */
 
 .story {
-  padding: clamp(3.5rem, 8vh, 7.5rem) var(--pad) clamp(3rem, 7vh, 6.5rem);
+  padding: clamp(3.5rem, 8vh, 7.5rem) var(--pad) clamp(4.5rem, 10vh, 8.5rem);
   overflow-x: clip;
 }
 
@@ -620,38 +617,60 @@ ul {
   gap: clamp(1rem, 2.5vw, 2.6rem);
 }
 
+/* Contain ImageReveal — never let absolute shells escape to the page. */
 .bottle-plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  height: auto;
+  overflow: hidden;
 }
 
 .bottle-plate__window {
   position: relative;
+  display: block;
+  width: 100%;
   aspect-ratio: 3 / 4;
   border: 2px solid var(--ink);
   background: var(--paper);
   overflow: hidden;
 }
 
-/* #180: clip lives on inner shell — both shells fill the plate. */
-.bottle-plate__window.hf-image,
+/*
+  #180 / #408: keep the observed .hf-image shell in normal flow with aspect-ratio.
+  Only the inner clip layers are absolutely filled — never the outer shell.
+*/
+.bottle-plate__window.hf-image {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
 .bottle-plate__window .hf-image__clip,
 .bottle-plate__window .hf-image__inner {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: inherit;
 }
 
 .bottle-plate__scene {
   position: relative;
+  width: 100%;
   height: 100%;
   background: var(--paper);
+  overflow: hidden;
 }
 
 .bottle-art {
   display: block;
   width: 100%;
   height: 100%;
+  max-height: 100%;
+  object-fit: contain;
   color: var(--ink);
 }
 
