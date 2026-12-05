@@ -1,10 +1,17 @@
+/* LEDGER — paper, navy ink, vermillion. Ruled ticks as the signature. */
 :root {
-  --paper: #ffffff;
-  --ink: #0b0b0b;
-  --muted: #707070;
-  --rule: #d7d7d7;
-  --wash: #f2f2f0;
+  --paper: #faf9f6;
+  --ink: #0a1628;
+  --muted: #5a6472;
+  --rule: #d2d0c8;
+  --wash: #efece4;
+  --tick: #c4c0b4;
   --accent: #e8481f;
+  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-text: var(--font-source), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+  --label: 0.72rem;
+  --body: 1.05rem;
 }
 
 *,
@@ -17,11 +24,19 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-text);
+  font-size: var(--body);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -69,10 +84,11 @@ ul {
 .fact__number,
 .fact__name,
 .footer {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  line-height: 1.35;
+  font-family: var(--font-mono);
+  font-size: var(--label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
@@ -96,11 +112,13 @@ ul {
 
 .mark {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 0.65rem;
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .mark__glyph {
@@ -122,11 +140,19 @@ ul {
 }
 
 .hero__title {
-  font-size: clamp(4.2rem, 15vw, 15rem);
-  font-weight: 800;
-  letter-spacing: -0.09em;
-  line-height: 0.78;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 14vw, 13.5rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
   text-transform: uppercase;
+}
+
+.ledger-rule {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 1.2rem 0 0.8rem;
 }
 
 .hero__line {
@@ -155,14 +181,16 @@ ul {
 
 .button {
   display: inline-flex;
+  min-height: 48px;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
   padding: 0.95rem 1.25rem;
-  border: 1px solid var(--accent);
+  border: 1.5px solid var(--accent);
   color: var(--accent);
-  font-size: 0.7rem;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: var(--label);
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -220,10 +248,11 @@ ul {
 .plates__head h2,
 .facts__head h2,
 .endcap h2 {
-  font-size: clamp(2.6rem, 6.4vw, 6.6rem);
-  font-weight: 800;
-  letter-spacing: -0.07em;
-  line-height: 0.88;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.8vw, 5.8rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
   text-transform: uppercase;
 }
 
@@ -281,10 +310,11 @@ ul {
 
 .close__title {
   color: var(--ink);
-  font-size: clamp(2.8rem, 7vw, 7rem);
-  font-weight: 800;
-  letter-spacing: -0.075em;
-  line-height: 0.82;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6.5vw, 6.2rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
   text-transform: uppercase;
 }
 
@@ -297,12 +327,15 @@ ul {
 }
 
 .close__step {
-  opacity: 0.32;
+  opacity: 0.62;
   transition: opacity 350ms ease;
 }
 
-.close__step.is-active,
 .close__step.is-done {
+  opacity: 0.88;
+}
+
+.close__step.is-active {
   opacity: 1;
 }
 
@@ -313,16 +346,17 @@ ul {
 
 .close__step h3 {
   margin: 0.7rem 0 0.6rem;
-  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
 .close__step p {
   max-width: 34ch;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -414,11 +448,12 @@ ul {
 .ledger__figure strong {
   display: block;
   margin: 1.2rem 0 0.8rem;
-  font-size: clamp(4rem, 13vw, 12rem);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 12vw, 11rem);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.095em;
-  line-height: 0.78;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
 }
 
 .ledger__caption {
@@ -462,11 +497,13 @@ ul {
   display: block;
   width: 100%;
   min-height: 2px;
-  background: var(--rule);
+  background: var(--ink);
+  opacity: 0.78;
 }
 
 .ledger__fill.is-live {
   background: var(--accent);
+  opacity: 1;
 }
 
 .ledger__date {
@@ -543,22 +580,24 @@ ul {
 }
 
 .plate__title {
+  font-family: var(--font-display);
   font-size: clamp(1.3rem, 2.2vw, 1.9rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
 .plate__text {
   max-width: 34ch;
   color: var(--muted);
-  font-size: 0.84rem;
-  line-height: 1.45;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .sheet,
 .export-card,
 .rates {
+  position: relative;
   display: flex;
   width: 100%;
   height: 100%;
@@ -567,7 +606,26 @@ ul {
 }
 
 .sheet {
+  padding: 0;
+  overflow: hidden;
   background: var(--paper);
+}
+
+.sheet__ruling {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sheet__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 1.2rem;
 }
 
 .sheet__head,
@@ -584,9 +642,9 @@ ul {
   grid-template-columns: 3.2rem minmax(0, 1fr) auto;
   gap: 0.6rem;
   padding: 0.62rem 0;
-  border-bottom: 1px solid var(--rule);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.62rem;
+  border-bottom: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -598,24 +656,44 @@ ul {
 
 .sheet__total {
   margin-top: 0.9rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .sheet__stamp {
   align-self: flex-start;
   margin-top: auto;
-  padding: 0.35rem 0.55rem;
+  padding: 0.4rem 0.6rem;
   border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
   color: var(--accent);
 }
 
 .export-card {
   background: var(--ink);
   color: var(--paper);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.export-card__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 56px;
+  margin-top: 1rem;
+}
+
+.export-card__bars span {
+  flex: 1;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.export-card__bars span:nth-child(even) {
+  background: var(--paper);
+  opacity: 0.35;
 }
 
 .export-card__head {
@@ -662,6 +740,14 @@ ul {
   background: var(--paper);
 }
 
+.rates__globe {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.8rem;
+  border: 1px solid var(--ink);
+}
+
 .rates__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -675,15 +761,15 @@ ul {
   gap: 0.5rem;
   padding-bottom: 0.3rem;
   border-bottom: 1px solid var(--rule);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
 }
 
 .rates__foot {
   margin-top: auto;
   color: var(--muted);
-  font-size: 0.56rem;
+  font-size: 0.68rem;
 }
 
 /* 06 — Particulars and close */
@@ -741,14 +827,46 @@ ul {
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 1.4rem 5vw 2rem;
+  gap: 1.25rem 2rem;
+  padding: 1.6rem 5vw 2.4rem;
   border-top: 1px solid var(--ink);
   color: var(--muted);
 }
 
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.footer__links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+
+.footer__links a:hover {
+  text-decoration-color: var(--accent);
+}
+
 @media (max-width: 900px) {
+  .button {
+    width: 100%;
+  }
+
   .hero__bar {
     flex-wrap: wrap;
   }
