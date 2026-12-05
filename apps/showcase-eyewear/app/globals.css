@@ -357,7 +357,7 @@ a {
 }
 
 .angles__scrub {
-  height: 280vh;
+  height: 200vh;
 }
 
 .angles__stage {
@@ -675,15 +675,16 @@ a {
 .temples {
   position: relative;
   overflow: hidden;
-  padding: clamp(5rem, 11vw, 11rem) var(--pad);
+  padding: clamp(3.5rem, 7vw, 7rem) var(--pad);
   border-bottom: 1px solid var(--rule);
 }
 
 .temples__ghost {
   position: absolute;
-  top: 32%;
+  top: 58%;
   left: 0;
   right: 0;
+  z-index: 0;
   display: flex;
   justify-content: center;
   pointer-events: none;
@@ -691,11 +692,12 @@ a {
 
 .temples__ghost span {
   font-family: var(--display);
-  font-size: clamp(8rem, 28vw, 24rem);
+  font-size: clamp(6rem, 18vw, 14rem);
   line-height: 0.8;
   letter-spacing: -0.06em;
   color: transparent;
   -webkit-text-stroke: 1px var(--rule);
+  opacity: 0.55;
 }
 
 .temples__head {
@@ -748,8 +750,15 @@ a {
 }
 
 .plate__canvas {
-  height: clamp(16rem, 28vw, 24rem);
+  height: clamp(15rem, 26vw, 22rem);
   border-bottom: 1px solid var(--rule);
+}
+
+.plate__reveal,
+.plate__reveal .hf-image,
+.plate__reveal .hf-image__clip {
+  display: block;
+  width: 100%;
 }
 
 .plate figcaption {
@@ -795,11 +804,11 @@ a {
 /* ------------------------------------------------------------------ */
 
 .spec {
-  padding: clamp(5rem, 11vw, 11rem) var(--pad) 2rem;
+  padding: clamp(3.5rem, 7vw, 7rem) var(--pad) 2rem;
 }
 
 .spec__head {
-  padding-bottom: 2.5rem;
+  padding-bottom: 1.75rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -825,7 +834,7 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 6rem);
-  padding: 2.5rem 0;
+  padding: 1.75rem 0;
 }
 
 .spec-table {
@@ -890,7 +899,7 @@ a {
 }
 
 .cta--end {
-  margin: 1.5rem 0 5rem;
+  margin: 1.25rem 0 3rem;
 }
 
 .foot {
