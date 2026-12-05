@@ -7,13 +7,6 @@ export function WorkPlates() {
   return (
     <section className="work" id="work" aria-label="Work from the terms">
       <div className="work__head">
-        <Parallax
-          distance={48}
-          className="work__ghost"
-          style={{ position: "absolute" }}
-        >
-          <span aria-hidden="true">2026</span>
-        </Parallax>
         <div>
           <span className="label">03 / Work</span>
           <Reveal as="h2" className="section-title">
@@ -24,6 +17,13 @@ export function WorkPlates() {
           A grid sheet, a live brief and a thesis cover. Each is a record of a
           decision made in public — the same work the mentors argued about.
         </Reveal>
+        <Parallax
+          distance={36}
+          className="work__ghost"
+          style={{ position: "absolute" }}
+        >
+          <span aria-hidden="true">2026</span>
+        </Parallax>
       </div>
 
       <div className="work__grid">

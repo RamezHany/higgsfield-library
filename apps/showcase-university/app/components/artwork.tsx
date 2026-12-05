@@ -119,13 +119,13 @@ export function YearTimeline({ className }: ArtProps) {
       })}
       <path d="M20 54 H293 M307 54 H580 M594 54 H880" className="u-line" />
       <text x="156" y="44" textAnchor="middle" className="u-label">
-        FOUNDATIONS / 12
+        W01—12
       </text>
       <text x="444" y="44" textAnchor="middle" className="u-label">
-        STUDIO / 12
+        W13—24
       </text>
       <text x="737" y="44" textAnchor="middle" className="u-label">
-        THESIS / 12
+        W25—36
       </text>
       <text x="20" y="130" className="u-label">
         W01
