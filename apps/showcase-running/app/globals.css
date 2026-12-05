@@ -773,9 +773,11 @@ ul {
   gap: 4px;
   width: 34%;
   border-bottom: 2px solid var(--accent);
+  padding-bottom: 1.1rem;
 }
 
 .miles__elevation span {
+  position: relative;
   flex: 1;
   min-width: 3px;
   background: #c4beb4;
@@ -785,6 +787,19 @@ ul {
 .miles__elevation span[data-on="true"] {
   background: var(--accent);
   border-top-color: var(--ink);
+}
+
+.miles__elevation small {
+  position: absolute;
+  bottom: -1.05rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: max(0.625rem, 10px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--soft);
+  white-space: nowrap;
 }
 
 .miles__readout {
@@ -919,7 +934,7 @@ ul {
 /* 04 — Twelve-week board */
 
 .weeks {
-  padding-block: clamp(3rem, 7vh, 6rem);
+  padding-block: clamp(4.5rem, 10vh, 7.5rem) clamp(3rem, 7vh, 6rem);
   border-top: 1px solid var(--ink);
   background: var(--surface);
   overflow-x: clip;
@@ -1545,6 +1560,20 @@ ul {
   .miles__badge {
     width: 76px;
     height: 76px;
+  }
+
+  .miles__elevation {
+    width: 48%;
+    gap: 3px;
+    padding-bottom: 1.25rem;
+  }
+
+  .miles__elevation small {
+    font-size: max(0.625rem, 10px);
+  }
+
+  .miles__map {
+    padding-bottom: 0.5rem;
   }
 
   .details__table th {
