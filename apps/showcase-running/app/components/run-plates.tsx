@@ -70,7 +70,7 @@ export function RunPlates() {
       <div className="shell">
         <div className="plates__head">
           <span className="eyebrow">05 / What you bring</span>
-          <Reveal as="h2" className="section-title" variant="up">
+          <Reveal as="h2" className="section-title" variant="up" threshold={0.08}>
             Bring shoes.
           </Reveal>
           <p>

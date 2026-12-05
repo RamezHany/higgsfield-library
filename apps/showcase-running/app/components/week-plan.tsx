@@ -14,7 +14,7 @@ export function WeekPlan() {
       <div className="shell">
         <div className="weeks__head">
           <span className="eyebrow">04 / The plan on the wall</span>
-          <Reveal as="h2" className="section-title" variant="up">
+          <Reveal as="h2" className="section-title" variant="up" threshold={0.08}>
             Twelve weeks, four blocks.
           </Reveal>
           <p>
@@ -23,7 +23,7 @@ export function WeekPlan() {
           </p>
         </div>
 
-        <Reveal as="div" className="weeks__board" variant="up" delay={120}>
+        <Reveal as="div" className="weeks__board" variant="up" delay={120} threshold={0.08}>
           <div className="weeks__rail" aria-hidden="true">
             {Array.from({ length: 13 }, (_, i) => (
               <span key={i}>

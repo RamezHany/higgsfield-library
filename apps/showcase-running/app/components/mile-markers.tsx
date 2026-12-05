@@ -47,7 +47,7 @@ export function MileMarkers() {
       <PinnedSection
         className="miles__pin"
         stageClassName="miles__stage"
-        length="220vh"
+        length="150vh"
         start="top"
         end="bottom"
       >
