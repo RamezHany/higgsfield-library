@@ -44,7 +44,7 @@ export function SleevePlates() {
       <div className="shell">
         <div className="plates__head">
           <span className="eyebrow">04 / Sleeves</span>
-          <Reveal as="h2" className="section-title" variant="up">
+          <Reveal as="h2" className="section-title" variant="up" threshold={0.08}>
             Marks for the crate.
           </Reveal>
           <p>

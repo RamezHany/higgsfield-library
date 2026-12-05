@@ -468,7 +468,7 @@ figure {
 /* 04 — Track timeline */
 
 .tracks {
-  padding-block: 14vh;
+  padding-block: 8vh;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -596,7 +596,7 @@ figure {
 /* 05 — Sleeve plates */
 
 .plates {
-  padding-block: 14vh;
+  padding-block: 8vh;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -627,16 +627,20 @@ figure {
 
 .plates__ghost {
   position: absolute;
-  top: 4%;
-  right: 0;
+  top: auto;
+  bottom: -4%;
+  right: -2%;
+  max-width: 40%;
+  overflow: hidden;
   pointer-events: none;
+  user-select: none;
   font-family: var(--display);
-  font-size: clamp(8rem, 22vw, 22rem);
+  font-size: clamp(5rem, 14vw, 14rem);
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 0.8;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 77, 23, 0.28);
+  -webkit-text-stroke: 1.5px rgba(255, 77, 23, 0.16);
 }
 
 .plates__grid {
@@ -648,7 +652,18 @@ figure {
 }
 
 .plates__wrap {
+  display: block;
+  position: relative;
   min-width: 0;
+  overflow: hidden;
+}
+
+/* #180: clip lives on inner shell — keep both shells filling the plate. */
+.plates__wrap .hf-image__clip,
+.plates__wrap .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .plate {
@@ -971,8 +986,19 @@ figure {
   }
 
   .plates__ghost {
-    font-size: clamp(5rem, 32vw, 9rem);
-    -webkit-text-stroke: 1.25px rgba(255, 77, 23, 0.35);
+    font-size: clamp(4rem, 28vw, 7rem);
+    -webkit-text-stroke: 1.25px rgba(255, 77, 23, 0.18);
+    bottom: -2%;
+  }
+
+  .plates__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .button,
+  a.button {
+    min-height: 44px;
   }
 
   .ledger__table th,

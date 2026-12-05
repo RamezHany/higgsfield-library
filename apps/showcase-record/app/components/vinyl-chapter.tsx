@@ -28,7 +28,7 @@ export function VinylChapter() {
       <PinnedSection
         className="grooves__pin"
         stageClassName="grooves__stage"
-        length="220vh"
+        length="155vh"
         start="top"
         end="bottom"
       >
@@ -124,18 +124,34 @@ export function VinylChapter() {
                   </p>
 
                   <div className="grooves__sides">
-                    {sides.map((entry, index) => (
-                      <div
-                        key={entry.key}
-                        className="grooves__side"
-                        data-active={index === sideIndex}
-                        data-key={entry.key}
-                      >
-                        <span className="grooves__side-key">SIDE {entry.key}</span>
-                        <span className="grooves__side-track">{entry.title}</span>
-                        <span className="grooves__side-note">{entry.note}</span>
-                      </div>
-                    ))}
+                    {sides.map((entry, index) => {
+                      const on = index === sideIndex;
+                      return (
+                        <div
+                          key={entry.key}
+                          className="grooves__side"
+                          data-active={on}
+                          data-key={entry.key}
+                          aria-hidden={!on}
+                          style={{
+                            opacity: on ? 1 : 0.28,
+                          }}
+                        >
+                          <span className="grooves__side-key">SIDE {entry.key}</span>
+                          <span className="grooves__side-track">{entry.title}</span>
+                          <span
+                            className="grooves__side-note"
+                            style={{
+                              opacity: on ? 1 : 0,
+                              maxHeight: on ? "4rem" : 0,
+                              overflow: "hidden",
+                            }}
+                          >
+                            {entry.note}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
 
                   <p className="grooves__line" key={side.key}>
