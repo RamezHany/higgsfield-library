@@ -54,10 +54,6 @@ export function RoutinePlates() {
               {product.index}
             </span>
 
-            <Parallax className="plate__drift" distance={60} reverse={index === 1}>
-              <PlateRuler label={product.batch} />
-            </Parallax>
-
             <ImageReveal
               className="plate__reveal"
               direction={direction}
@@ -86,6 +82,10 @@ export function RoutinePlates() {
 
             <h3 className="plate__title">{product.title}</h3>
             <p className="plate__copy">{product.copy}</p>
+
+            <Parallax className="plate__drift" distance={60} reverse={index === 1}>
+              <PlateRuler label={product.batch} />
+            </Parallax>
           </article>
         );
       })}

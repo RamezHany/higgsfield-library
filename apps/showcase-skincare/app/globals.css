@@ -1178,6 +1178,15 @@ ul {
   z-index: 1;
 }
 @media (max-width: 700px) {
+  /* The batch ruler sits below the card copy, never across it. */
+  .plate__drift {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 1;
+    margin-top: 1rem;
+  }
+
   .balance { height: 115vh; }
   .balance__index { font-size: clamp(2.75rem, 18vw, 4.5rem); }
   .balance__readout { padding-bottom: 0.75rem; }
