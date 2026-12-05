@@ -79,8 +79,15 @@ export default function Page() {
 
         <footer className="foot">
           <span>MERIDIAN — Series 01</span>
+          <span className="foot__credit">
+            Original technical drawings —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index
+            </a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
           <span>39 mm · 72 h · 28,800 vph · 100 m</span>
-          <span>Genève · Assembled by hand</span>
         </footer>
       </section>
     </main>

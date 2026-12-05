@@ -1,12 +1,12 @@
 "use client";
 
 import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
-import { CaseProfile, Dial } from "./dial";
+import { CaseProfile, DialBack, DialFront } from "./watch-illustrations";
 
 export function Plates() {
   return (
     <section className="story" id="story">
-      <Parallax distance={180} className="story__ghost">
+      <Parallax distance={80} className="story__ghost">
         <span aria-hidden="true">MERIDIAN</span>
       </Parallax>
 
@@ -30,7 +30,7 @@ export function Plates() {
         <figure className="plate">
           <ImageReveal direction="up" className="plate__reveal" duration={1000}>
             <div className="plate__canvas">
-              <Dial />
+              <DialFront />
             </div>
           </ImageReveal>
           <figcaption>
@@ -54,7 +54,7 @@ export function Plates() {
         <figure className="plate">
           <ImageReveal direction="up" className="plate__reveal" duration={1000} delay={240}>
             <div className="plate__canvas">
-              <Dial variant="back" />
+              <DialBack />
             </div>
           </ImageReveal>
           <figcaption>

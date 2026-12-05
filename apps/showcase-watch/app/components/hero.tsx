@@ -1,7 +1,7 @@
 "use client";
 
 import { Reveal, TextReveal } from "@higgsfield/motion";
-import { Dial } from "./dial";
+import { DialFront } from "./watch-illustrations";
 
 export function Hero() {
   return (
@@ -39,7 +39,7 @@ export function Hero() {
         </div>
 
         <div className="hero__art">
-          <Dial />
+          <DialFront />
           <span className="hero__art-caption">Fig. 01 — Dial, matte steel grey</span>
         </div>
       </div>

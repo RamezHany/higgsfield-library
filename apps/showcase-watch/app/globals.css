@@ -9,8 +9,9 @@
   --rule: #25292b;
   --accent: #d9902b;
   --pad: clamp(1.25rem, 4vw, 4rem);
-  --sans: Arial, Helvetica, "Helvetica Neue", sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
+  --sans: var(--font-archivo), "Archivo", sans-serif;
+  --serif: var(--font-source-serif), "Source Serif 4", serif;
+  --mono: var(--font-plex), "IBM Plex Mono", monospace;
 }
 
 * {
@@ -19,10 +20,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--canvas);
   color: var(--ink);
   font-family: var(--sans);
@@ -46,6 +49,7 @@ a {
 }
 
 .eyebrow {
+  font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -65,12 +69,14 @@ a {
   justify-content: space-between;
   gap: 3rem;
   align-self: flex-start;
+  min-height: 44px;
   margin-top: 2.5rem;
   padding: 1.05rem 1.35rem;
   background: var(--accent);
   color: var(--canvas);
+  font-family: var(--mono);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -96,6 +102,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
+  font-family: var(--mono);
   font-size: 0.66rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -143,319 +150,126 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  width: 100%;
+  max-width: min(100%, 28rem);
+  overflow: hidden;
 }
 
 .hero__art-caption {
+  font-family: var(--mono);
   font-size: 0.62rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* 02 — CSS dial */
+/* Technical illustration strokes — fine light lines on dark */
 
-.dial {
-  position: relative;
-  width: min(100%, 30rem);
-  aspect-ratio: 1;
-  border: 1px solid #2b3032;
-  border-radius: 50%;
-  background: var(--plate);
-}
-
-.dial__outer,
-.dial__inner {
-  position: absolute;
-  border: 1px solid #34393c;
-  border-radius: 50%;
-}
-
-.dial__outer {
-  inset: 4%;
-}
-
-.dial__inner {
-  inset: 19%;
-  border-color: #222629;
-}
-
-.dial__indices {
-  position: absolute;
-  inset: 0;
-}
-
-.dial__index-wrap {
-  position: absolute;
-  inset: 0;
-}
-
-.dial__index {
-  position: absolute;
-  left: 50%;
-  top: 7%;
+.ill {
   display: block;
-  width: 2px;
-  height: 6%;
-  background: #737a7e;
-  transform: translateX(-50%);
+  width: min(100%, 28rem);
+  max-width: 100%;
+  height: auto;
+  overflow: hidden;
 }
 
-.dial__index--major {
-  height: 9%;
-  width: 3px;
-  background: #c2c7ca;
-}
-
-.dial__signature,
-.dial__date,
-.dial__engraving {
-  position: absolute;
-  font-size: 0.55rem;
-  letter-spacing: 0.3em;
-  color: #888f93;
-}
-
-.dial__signature {
-  top: 29%;
-  left: 0;
-  right: 0;
-  text-align: center;
-}
-
-.dial__date {
-  top: 47%;
-  right: 10%;
-  padding: 3px 5px;
-  border: 1px solid #3b4144;
-  background: var(--canvas);
-  letter-spacing: 0;
-}
-
-.dial__hand {
-  position: absolute;
-  left: 50%;
-  bottom: 50%;
-  transform-origin: 50% 100%;
-}
-
-.dial__hand--hour {
-  width: 4px;
-  height: 22%;
-  background: #b7bdc0;
-  transform: translateX(-50%) rotate(-42deg);
-}
-
-.dial__hand--minute {
-  width: 2px;
-  height: 31%;
-  background: #9aa1a5;
-  transform: translateX(-50%) rotate(58deg);
-}
-
-.dial__hand--second {
-  width: 1px;
-  height: 35%;
-  background: var(--accent);
-  transform: translateX(-50%) rotate(142deg);
-}
-
-.dial__pinion {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translate(-50%, -50%);
-}
-
-/* Caseback: the same dial, opened. */
-
-.dial--back {
-  background: #0b0c0d;
-}
-
-.dial__bridge {
-  position: absolute;
-  border: 1px solid #33393c;
-  background: #171a1c;
-}
-
-.dial__bridge--top {
-  top: 13%;
-  left: 16%;
-  width: 66%;
-  height: 17%;
-  transform: rotate(-18deg);
-  clip-path: polygon(0 0, 100% 0, 92% 100%, 12% 100%);
-}
-
-.dial__bridge--low {
-  bottom: 15%;
-  left: 19%;
-  width: 60%;
-  height: 15%;
-  transform: rotate(14deg);
-  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
-}
-
-.dial__barrel {
-  position: absolute;
-  top: 26%;
-  left: 18%;
-  width: 43%;
+.ill--dial,
+.ill--movement {
   aspect-ratio: 1;
-  border: 1px solid #4a5154;
-  border-radius: 50%;
-  background: #131618;
 }
 
-.dial__barrel-ring {
-  position: absolute;
-  inset: 15%;
-  border: 1px solid #2e3437;
-  border-radius: 50%;
-}
-
-.dial__arbor {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 13%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #3f4548;
-  transform: translate(-50%, -50%);
-}
-
-.dial__spoke {
-  position: absolute;
-  left: 50%;
-  top: 6%;
-  width: 1px;
-  height: 44%;
-  background: #303639;
-  transform-origin: 50% 100%;
-}
-
-.dial__balance {
-  position: absolute;
-  right: 12%;
-  bottom: 18%;
-  width: 31%;
-  aspect-ratio: 1;
-  border: 2px solid #858c90;
-  border-radius: 50%;
-}
-
-.dial__balance-cross,
-.dial__balance-cross--alt {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: 2px;
-  background: #5b6266;
-  transform: translate(-50%, -50%);
-}
-
-.dial__balance-cross--alt {
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-
-.dial__jewel {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translate(-50%, -50%);
-}
-
-.dial__engraving {
-  bottom: 5%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-size: 0.47rem;
-}
-
-/* Case, side elevation. */
-
-.case-profile {
-  position: relative;
+.ill--case {
   width: min(100%, 30rem);
-  height: 100%;
-  min-height: 12rem;
 }
 
-.case-profile__band {
-  position: absolute;
-  top: 42%;
-  left: 12%;
-  right: 12%;
-  height: 16%;
-  background: #6f767a;
+.ill--counter {
+  width: 5.5rem;
 }
 
-.case-profile__bezel {
-  position: absolute;
-  top: 38%;
-  left: 14%;
-  right: 14%;
-  height: 5%;
-  background: #c3c9cc;
+.ill-line,
+.ill-line-strong,
+.ill-fine,
+.ill-fine-invert,
+.ill-accent-line,
+.ill-accent-fine,
+.ill-dim {
+  fill: none;
+  vector-effect: non-scaling-stroke;
 }
 
-.case-profile__crown {
-  position: absolute;
-  top: 44%;
-  right: 8%;
-  width: 5%;
-  height: 9%;
-  background: var(--accent);
+.ill-line {
+  stroke: #9aa1a6;
+  stroke-width: 1.15;
 }
 
-.case-profile__line {
-  position: absolute;
-  top: 58%;
-  left: 12%;
-  right: 12%;
-  height: 1px;
-  background: #24282a;
+.ill-line-strong {
+  stroke: #d0d5d8;
+  stroke-width: 1.45;
 }
 
-.case-profile__lug {
-  position: absolute;
-  width: 8%;
-  height: 11%;
-  background: #6f767a;
+.ill-fine {
+  stroke: #6a7176;
+  stroke-width: 0.7;
 }
 
-.case-profile__lug--tl {
-  top: 32%;
-  left: 15%;
+.ill-fine-invert {
+  stroke: #4a5156;
+  stroke-width: 0.6;
 }
 
-.case-profile__lug--bl {
-  top: 57%;
-  left: 15%;
+.ill-dim {
+  stroke: #3a4044;
+  stroke-width: 0.8;
 }
 
-.case-profile__lug--tr {
-  top: 32%;
-  right: 15%;
+.ill-accent-line {
+  stroke: var(--accent);
+  stroke-width: 1.15;
 }
 
-.case-profile__lug--br {
-  top: 57%;
-  right: 15%;
+.ill-accent-fine {
+  stroke: var(--accent);
+  stroke-width: 0.55;
+  opacity: 0.75;
 }
 
-/* 03 — Pinned movement chapter */
+.ill-solid-dim {
+  fill: #121518;
+  stroke: none;
+}
+
+.ill-solid {
+  fill: #181c1f;
+  stroke: none;
+}
+
+.ill-solid-bright {
+  fill: #c2c8cc;
+  stroke: none;
+}
+
+.ill-accent-solid {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.ill-type,
+.ill-type-small {
+  fill: #8a9196;
+  font-family: var(--mono);
+  letter-spacing: 0.18em;
+}
+
+.ill-type {
+  font-size: 9px;
+}
+
+.ill-type-small {
+  font-size: 7px;
+  letter-spacing: 0.14em;
+}
+
+/* 02 — Pinned movement chapter */
 
 .movement {
   border-bottom: 1px solid var(--rule);
@@ -463,6 +277,7 @@ a {
 
 .movement__stage {
   background: var(--canvas);
+  overflow: hidden;
 }
 
 .movement__inner {
@@ -470,6 +285,7 @@ a {
   display: flex;
   flex-direction: column;
   padding: var(--pad);
+  overflow: hidden;
 }
 
 .movement__head {
@@ -480,6 +296,7 @@ a {
 }
 
 .movement__index {
+  font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.15em;
   color: var(--accent);
@@ -491,12 +308,13 @@ a {
   grid-template-columns: minmax(15rem, 0.85fr) 1.15fr;
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
-  padding: 2rem 0;
+  padding: 1.5rem 0;
+  min-height: 0;
 }
 
 .movement__count {
   display: block;
-  font-size: clamp(5rem, 15vw, 13rem);
+  font-size: clamp(4.5rem, 12vw, 11rem);
   font-weight: 900;
   line-height: 0.78;
   letter-spacing: -0.09em;
@@ -507,6 +325,7 @@ a {
 .movement__count-unit {
   display: block;
   margin-top: 0.75rem;
+  font-family: var(--mono);
   font-size: 0.66rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -515,7 +334,7 @@ a {
 
 .movement__list {
   list-style: none;
-  margin: 2.5rem 0 0;
+  margin: 2rem 0 0;
   padding: 0;
   border-top: 1px solid var(--rule);
 }
@@ -526,9 +345,20 @@ a {
   gap: 0.25rem 0.75rem;
   padding: 0.9rem 0;
   border-bottom: 1px solid var(--rule);
+  /* Stacked absolutely for exclusive hard-hide hand-offs */
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.movement__list {
+  position: relative;
+  min-height: 5.5rem;
 }
 
 .movement__num {
+  font-family: var(--mono);
   font-size: 0.62rem;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -551,6 +381,7 @@ a {
 
 .movement__spec {
   grid-column: 2;
+  font-family: var(--mono);
   font-size: 0.62rem;
   letter-spacing: 0.05em;
   color: var(--muted);
@@ -572,7 +403,8 @@ a {
 
 .movement__scene {
   position: relative;
-  height: min(62vh, 34rem);
+  height: min(58vh, 30rem);
+  overflow: hidden;
 }
 
 .movement__layer {
@@ -580,13 +412,19 @@ a {
   inset: 0;
   display: grid;
   place-items: center;
+  overflow: hidden;
   will-change: transform, opacity;
+}
+
+.movement__layer .ill {
+  width: min(92%, 26rem);
 }
 
 .movement__layer-label {
   position: absolute;
   bottom: 0;
   left: 0;
+  font-family: var(--mono);
   font-size: 0.64rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -598,6 +436,7 @@ a {
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
+  min-height: 4.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
 }
@@ -612,224 +451,35 @@ a {
 
 .movement__foot-meta {
   flex: none;
+  font-family: var(--mono);
   font-size: 0.62rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* Escapement study */
-
-.escape {
-  position: relative;
-  width: min(78%, 24rem);
-  aspect-ratio: 1;
-}
-
-.escape__wheel,
-.escape__wheel-inner,
-.escape__balance {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.escape__wheel {
-  inset: 6%;
-  border: 1px dashed #5a6165;
-}
-
-.escape__wheel-inner {
-  inset: 24%;
-  border: 1px solid #41474a;
-}
-
-.escape__balance {
-  right: 4%;
-  bottom: 6%;
-  width: 46%;
-  aspect-ratio: 1;
-  border: 2px solid #8b9296;
-}
-
-.escape__balance-bar {
-  position: absolute;
-  right: 4%;
-  bottom: calc(6% + 23%);
-  width: 46%;
-  height: 2px;
-  background: #5b6266;
-  transform: translateY(50%);
-}
-
-.escape__fork {
-  position: absolute;
-  top: 30%;
-  left: 42%;
-  width: 22%;
-  height: 34%;
-  background: #7d8488;
-  clip-path: polygon(0 0, 38% 0, 50% 62%, 100% 42%, 100% 62%, 56% 84%, 56% 100%, 44% 100%, 44% 84%, 0 62%);
-}
-
-.escape__jewel {
-  position: absolute;
-  top: calc(50% - 5px);
-  left: calc(50% - 5px);
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-/* Barrel study */
-
-.barrel {
-  position: relative;
-  width: min(72%, 22rem);
-  aspect-ratio: 1;
-  border: 2px solid #4a5154;
-  border-radius: 50%;
-  background: #101213;
-}
-
-.barrel__ring {
-  position: absolute;
-  inset: 10%;
-  border: 1px solid #3a4043;
-  border-radius: 50%;
-}
-
-.barrel__coil {
-  position: absolute;
-  inset: 21%;
-  border: 1px solid #5c6367;
-  border-radius: 50%;
-}
-
-.barrel__coil--mid {
-  inset: 32%;
-  border-color: #444a4d;
-}
-
-.barrel__arbor {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 12%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #9aa0a4;
-  transform: translate(-50%, -50%);
-}
-
-.barrel__tooth {
-  position: absolute;
-  width: 7%;
-  height: 3%;
-  background: var(--accent);
-}
-
-.barrel__tooth--a {
-  top: 15%;
-  left: 46%;
-}
-
-.barrel__tooth--b {
-  bottom: 15%;
-  left: 46%;
-}
-
-/* Case study */
-
-.case-art {
-  position: relative;
-  width: min(76%, 24rem);
-  aspect-ratio: 1;
-}
-
-.case-art__body,
-.case-art__bezel,
-.case-art__dial {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.case-art__body {
-  inset: 10%;
-  border: 2px solid #8b9296;
-  background: #101213;
-}
-
-.case-art__bezel {
-  inset: 14%;
-  border: 1px solid #5c6367;
-}
-
-.case-art__dial {
-  inset: 20%;
-  background: var(--plate);
-}
-
-.case-art__lug {
-  position: absolute;
-  width: 13%;
-  height: 8%;
-  background: #6f767a;
-}
-
-.case-art__lug--a {
-  top: 9%;
-  left: 21%;
-  transform: rotate(-32deg);
-}
-
-.case-art__lug--b {
-  bottom: 9%;
-  right: 21%;
-  transform: rotate(-32deg);
-}
-
-.case-art__crown {
-  position: absolute;
-  top: 47%;
-  right: 5%;
-  width: 6%;
-  height: 7%;
-  background: var(--accent);
-}
-
-.case-art__hand {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 2px;
-  height: 26%;
-  background: var(--accent);
-  transform-origin: 50% 0;
-  transform: translate(-50%, 0) rotate(38deg);
-}
-
-/* 04 — Product story plates */
+/* 03 — Product story plates */
 
 .story {
   position: relative;
   overflow: hidden;
-  padding: clamp(6rem, 12vw, 12rem) var(--pad);
+  padding: clamp(3.5rem, 7vw, 6.5rem) var(--pad);
   border-bottom: 1px solid var(--rule);
 }
 
 .story__ghost {
   position: absolute;
-  top: 22%;
+  top: 18%;
   left: 0;
   right: 0;
   display: flex;
   justify-content: center;
   pointer-events: none;
+  z-index: 0;
 }
 
 .story__ghost span {
-  font-size: clamp(7rem, 26vw, 24rem);
+  font-size: clamp(5rem, 18vw, 16rem);
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.09em;
@@ -839,17 +489,18 @@ a {
 
 .story__head {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 1rem 2rem;
-  padding-bottom: 3rem;
+  padding-bottom: 2rem;
   border-bottom: 1px solid var(--rule);
 }
 
 .story__head h2 {
   grid-column: 2;
-  margin-top: 1.5rem;
-  font-size: clamp(2.6rem, 6.5vw, 6.5rem);
+  margin-top: 1.25rem;
+  font-size: clamp(2.4rem, 5.5vw, 5.5rem);
   font-weight: 900;
   line-height: 0.9;
   letter-spacing: -0.07em;
@@ -859,35 +510,43 @@ a {
 .story__intro {
   grid-column: 2;
   max-width: 40rem;
-  margin-top: 1.8rem;
+  margin-top: 1.4rem;
   line-height: 1.55;
 }
 
 .plates {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  margin-top: 3rem;
+  margin-top: 2rem;
   border: 1px solid var(--rule);
   background: var(--rule);
 }
 
 .plate {
   background: var(--canvas);
+  overflow: hidden;
 }
 
 .plate__reveal {
   display: block;
+  overflow: hidden;
 }
 
 .plate__canvas {
   display: grid;
   place-items: center;
-  height: clamp(17rem, 29vw, 26rem);
-  padding: 1.5rem;
+  height: clamp(15rem, 26vw, 24rem);
+  padding: 1.25rem;
   background: var(--surface);
   border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.plate__canvas .ill {
+  width: min(100%, 18rem);
 }
 
 .plate figcaption {
@@ -895,20 +554,21 @@ a {
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.1rem;
+  font-family: var(--mono);
   font-size: 0.62rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* 05 — Specification */
+/* 04 — Specification */
 
 .spec {
-  padding: clamp(6rem, 12vw, 12rem) var(--pad) 2rem;
+  padding: clamp(3.5rem, 7vw, 6.5rem) var(--pad) 2rem;
 }
 
 .spec__head {
-  padding-bottom: 3rem;
+  padding-bottom: 2.5rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -931,7 +591,7 @@ a {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: clamp(2rem, 8vw, 8rem);
-  padding: 3rem 0;
+  padding: 2.5rem 0;
 }
 
 .spec-table {
@@ -952,6 +612,7 @@ a {
 .spec-table th {
   width: 30%;
   padding-right: 1rem;
+  font-family: var(--mono);
   font-size: 0.66rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -990,6 +651,7 @@ a {
 }
 
 .spec__facts dt {
+  font-family: var(--mono);
   font-size: 0.64rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1003,7 +665,7 @@ a {
 }
 
 .cta--end {
-  margin: 2rem 0 6rem;
+  margin: 2rem 0 4rem;
   font-size: 0.8rem;
 }
 
@@ -1013,10 +675,30 @@ a {
   gap: 1rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
+  font-family: var(--mono);
   font-size: 0.62rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.foot a {
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.foot a:hover,
+.foot a:focus-visible {
+  color: var(--accent);
+}
+
+.foot__credit {
+  text-align: center;
+  max-width: 28rem;
 }
 
 @media (max-width: 900px) {
@@ -1026,6 +708,7 @@ a {
 
   .hero__art {
     align-items: flex-start;
+    max-width: min(100%, 20rem);
   }
 
   .story__head {
@@ -1043,11 +726,12 @@ a {
 
   .movement__body {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .movement__scene {
-    height: 34vh;
-    min-height: 16rem;
+    height: 36vh;
+    min-height: 14rem;
   }
 
   .spec__grid {
@@ -1060,22 +744,38 @@ a {
     display: none;
   }
 
+  .hero__title {
+    font-size: clamp(2.6rem, 14vw, 4.2rem);
+  }
+
   .movement__count {
-    font-size: clamp(4rem, 22vw, 8rem);
+    font-size: clamp(3.5rem, 18vw, 6.5rem);
   }
 
   .movement__foot {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.75rem;
+    min-height: 0;
   }
 
   .plate figcaption {
     flex-direction: column;
     gap: 0.35rem;
+    font-size: 0.7rem;
   }
 
   .foot {
     flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .foot__credit {
+    text-align: left;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: space-between;
   }
 }
