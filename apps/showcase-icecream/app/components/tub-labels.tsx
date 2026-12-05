@@ -60,21 +60,25 @@ const labelType: CSSProperties = {
   letterSpacing: "0.1em",
 };
 
-/** Five clean pint illustrations with legible on-label type — solid SVG, no black clip plates. */
+/** Five pint illustrations — label type ≥12px at rendered size; accent tub zoomed. */
 export function TubLabels() {
   return (
-    <div className="tubs__grid">
-      {tubs.map((tub, index) => (
-        <Reveal
-          as="article"
-          key={tub.number}
-          className="tubs__cell"
-          variant="up"
-          delay={index * 70}
-        >
-          <PintArt tub={tub} />
-        </Reveal>
-      ))}
+    <div className="tubs" aria-label="Five flavour tubs">
+      <div className="tubs__grid">
+        {tubs.map((tub, index) => (
+          <Reveal
+            as="article"
+            key={tub.number}
+            className={["tubs__cell", tub.accent ? "tubs__cell--featured" : ""]
+              .filter(Boolean)
+              .join(" ")}
+            variant="up"
+            delay={index * 70}
+          >
+            <PintArt tub={tub} />
+          </Reveal>
+        ))}
+      </div>
     </div>
   );
 }
@@ -97,10 +101,10 @@ function wrapWords(text: string, maxChars: number): string[] {
 }
 
 function PintArt({ tub }: { tub: Tub }) {
-  const nameLines = wrapWords(tub.name, 11);
-  const detailLines = wrapWords(tub.detail, 18);
-  const titleSize = nameLines.some((line) => line.length > 10) ? 14 : 17;
-  const nameStart = 158 - ((nameLines.length - 1) * (titleSize + 2)) / 2;
+  const nameLines = wrapWords(tub.name, 10);
+  const detailLines = wrapWords(tub.detail, 16);
+  const titleSize = nameLines.some((line) => line.length > 9) ? 16 : 19;
+  const nameStart = 156 - ((nameLines.length - 1) * (titleSize + 3)) / 2;
 
   return (
     <svg
@@ -119,20 +123,20 @@ function PintArt({ tub }: { tub: Tub }) {
         strokeLinejoin="round"
       />
       <rect
-        x="54"
-        y="68"
-        width="92"
-        height="200"
+        x="50"
+        y="64"
+        width="100"
+        height="210"
         fill={tub.fill}
         stroke={tub.accent ? "var(--accent)" : "var(--ink)"}
-        strokeWidth={tub.accent ? 2 : 1.5}
+        strokeWidth={tub.accent ? 2.5 : 1.5}
       />
       <text
         x="100"
-        y="92"
+        y="90"
         textAnchor="middle"
         fill={tub.ink}
-        style={{ ...labelType, fontSize: 11 }}
+        style={{ ...labelType, fontSize: 13 }}
       >
         COLD / 5
       </text>
@@ -141,25 +145,25 @@ function PintArt({ tub }: { tub: Tub }) {
         y="110"
         textAnchor="middle"
         fill={tub.ink}
-        opacity={0.7}
-        style={{ ...labelType, fontSize: 10 }}
+        opacity={0.75}
+        style={{ ...labelType, fontSize: 12 }}
       >
         {tub.number} / 05
       </text>
       <line
-        x1="68"
+        x1="66"
         y1="124"
-        x2="132"
+        x2="134"
         y2="124"
         stroke={tub.ink}
-        strokeWidth="1"
+        strokeWidth="1.25"
         opacity="0.45"
       />
       {nameLines.map((line, i) => (
         <text
           key={line}
           x="100"
-          y={nameStart + i * (titleSize + 2)}
+          y={nameStart + i * (titleSize + 3)}
           textAnchor="middle"
           fill={tub.ink}
           style={{
@@ -176,13 +180,13 @@ function PintArt({ tub }: { tub: Tub }) {
         <text
           key={line}
           x="100"
-          y={214 + i * 14}
+          y={214 + i * 16}
           textAnchor="middle"
           fill={tub.ink}
           opacity={0.92}
           style={{
             fontFamily: "var(--font-text), Arial, sans-serif",
-            fontSize: 11,
+            fontSize: 13,
           }}
         >
           {line}
@@ -190,19 +194,19 @@ function PintArt({ tub }: { tub: Tub }) {
       ))}
       <text
         x="100"
-        y="250"
+        y="252"
         textAnchor="middle"
         fill={tub.ink}
-        style={{ ...labelType, fontSize: 10 }}
+        style={{ ...labelType, fontSize: 12 }}
       >
         4% BUTTERFAT
       </text>
       <text
         x="100"
-        y="266"
+        y="270"
         textAnchor="middle"
         fill={tub.ink}
-        style={{ ...labelType, fontSize: 10 }}
+        style={{ ...labelType, fontSize: 12 }}
       >
         CHURN {tub.churn}
       </text>

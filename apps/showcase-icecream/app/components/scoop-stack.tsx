@@ -56,15 +56,15 @@ export function ScoopStack() {
       <PinnedSection
         className="stack__pin"
         stageClassName="stack__stage"
-        length="260vh"
+        length="200vh"
       >
         {(progress) => {
           const fill = Math.min(4, progress * 4);
           const active = Math.min(4, Math.round(fill));
           const current = flavours[active];
-          /* Hide outgoing flavour copy until the next scoop is decisively active. */
+          /* Hard hide outgoing flavour copy before the next scoop activates. */
           const cross = Math.abs(fill - active);
-          const readoutOpacity = cross > 0.42 ? 0 : 1 - cross / 0.42;
+          const readoutOpacity = cross > 0.28 ? 0 : 1 - cross / 0.28;
 
           return (
             <div className="stack__grid">
