@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { BrewStages } from "./components/brew-stages";
 import { CanLabels } from "./components/can-labels";
 
@@ -158,10 +158,10 @@ export default function Page() {
             <span>4 beers · 18h ferment · 24 tanks · Taproom 16:00</span>
           </div>
           <div className="footer__credit">
-            <span>Original art and code · Built with Higgsfield Motion.</span>
+            <span>Original art and code · Built with Motion Commons.</span>
             <nav className="footer__links" aria-label="Project links">
-              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+              <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
               <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
             </nav>
           </div>

@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { BurnStudy } from "./components/burn-study";
 import { WaxLayers } from "./components/wax-layers";
 import { PourPlates } from "./components/pour-plates";
@@ -189,10 +189,10 @@ export default function Page() {
             Motion.
           </span>
           <nav aria-label="Project links">
-            <a href="https://ramezhany.github.io/higgsfield-library/">
-              Higgsfield Motion index ↗
+            <a href="https://ramezhany.github.io/motion-commons/">
+              Motion Commons index ↗
             </a>
-            <a href="https://github.com/ramezhany/higgsfield-library">GitHub ↗</a>
+            <a href="https://github.com/ramezhany/motion-commons">GitHub ↗</a>
             <a href="https://github.com/sponsors/ramezhany">Sponsor ↗</a>
           </nav>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub, clamp } from "@higgsfield/motion";
+import { ScrollScrub, clamp } from "@motion-commons/motion";
 
 const bars = Array.from({ length: 40 }, (_, index) =>
   Math.round(12 + 74 * Math.pow(index / 39, 0.72)),

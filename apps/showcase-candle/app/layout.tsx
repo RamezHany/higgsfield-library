@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, IBM_Plex_Mono, Libre_Baskerville } from "next/font/google";
 import type { ReactNode } from "react";
-import "@higgsfield/motion/styles.css";
+import "@motion-commons/motion/styles.css";
 import "./globals.css";
 
 const display = Libre_Baskerville({

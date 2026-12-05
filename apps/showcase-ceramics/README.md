@@ -21,5 +21,5 @@ All code, copy and art direction are original. No borrowed components or ideas a
 From the repository root:
 
 ```bash
-npm run dev -w @higgsfield/showcase-ceramics
+npm run dev -w @motion-commons/showcase-ceramics
 ```

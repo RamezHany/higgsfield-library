@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Chakra_Petch, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
-import "@higgsfield/motion/styles.css";
+import "@motion-commons/motion/styles.css";
 import "./globals.css";
 
 const display = Chakra_Petch({

@@ -1,9 +1,9 @@
 # CACAO / 70
 
-A Next.js 16 App Router showcase for a single-origin chocolate maker built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for a single-origin chocolate maker built on `@motion-commons/motion`.
 
 ```bash
-npm run dev -w @higgsfield/showcase-chocolate
+npm run dev -w @motion-commons/showcase-chocolate
 ```
 
 The page opens on a character-led statement, scrubs a CSS temper curve with a live
@@ -21,4 +21,4 @@ visual is drawn from scratch with inline SVG and flat CSS solids — the wrapped
 scored plate, the conche, the wrap, and the roast/grind/mould scenes all use original vector
 geometry, rules, scores, dimension lines and registration marks. There are no external
 images, icons, video, or assets, and no fonts beyond `next/font/google`. The footer carries
-a back-link to the Higgsfield Motion index plus GitHub and sponsor links.
+a back-link to the Motion Commons index plus GitHub and sponsor links.

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Manrope, Space_Grotesk } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
-import "@higgsfield/motion/styles.css";
+import "@motion-commons/motion/styles.css";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -24,7 +24,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Higgsfield Motion",
+  title: "Motion Commons",
   description: "Scroll-native motion primitives for the modern web.",
 };
 
@@ -39,16 +39,16 @@ export default function RootLayout({
         <footer className="site-footer">
           <div className="site-footer__inner">
             <div className="site-footer__identity">
-              <span className="site-footer__mark">Higgsfield Motion / v0.1.0</span>
-              <a href="https://ramezhany.github.io/higgsfield-library/" target="_blank" rel="noreferrer">
+              <span className="site-footer__mark">Motion Commons / v0.1.0</span>
+              <a href="https://ramezhany.github.io/motion-commons/" target="_blank" rel="noreferrer">
                 BACK TO THE MOTION INDEX ↗
               </a>
             </div>
             <nav className="site-footer__links" aria-label="Credits and source">
-              <a href="https://github.com/RamezHany/higgsfield-library" target="_blank" rel="noreferrer">GITHUB ↗</a>
+              <a href="https://github.com/RamezHany/motion-commons" target="_blank" rel="noreferrer">GITHUB ↗</a>
               <a href="https://github.com/sponsors/RamezHany" target="_blank" rel="noreferrer">SPONSOR ↗</a>
               <a href="https://github.com/RamezHany" target="_blank" rel="noreferrer">AUTHOR ↗</a>
-              <a href="https://github.com/RamezHany/higgsfield-library#readme" target="_blank" rel="noreferrer" title="All code and vector art here are original; no third-party attribution is required.">
+              <a href="https://github.com/RamezHany/motion-commons#readme" target="_blank" rel="noreferrer" title="All code and vector art here are original; no third-party attribution is required.">
                 ATTRIBUTION ↗
               </a>
             </nav>

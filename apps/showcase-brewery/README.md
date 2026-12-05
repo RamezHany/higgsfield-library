@@ -21,5 +21,5 @@ All code, copy, and art direction in this app are original and were written for 
 From the repository root:
 
 ```bash
-npm run dev -w @higgsfield/showcase-brewery
+npm run dev -w @motion-commons/showcase-brewery
 ```

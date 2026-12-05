@@ -57,11 +57,11 @@ npm install
 npm run dev
 
 # Another Next.js site, after publication:
-npm install @higgsfield/motion`}
+npm install @motion-commons/motion`}
             />
             <CodeBlock
               label="app/layout.tsx"
-              code={`import "@higgsfield/motion/styles.css";
+              code={`import "@motion-commons/motion/styles.css";
 
 export default function RootLayout({ children }) {
   return (
@@ -99,7 +99,7 @@ export default function RootLayout({ children }) {
             <CodeBlock
               label="Track.tsx"
               code={`"use client";
-import { useScrollProgress } from "@higgsfield/motion";
+import { useScrollProgress } from "@motion-commons/motion";
 
 export function Track() {
   const { ref, progress } = useScrollProgress<HTMLDivElement>();
@@ -134,7 +134,7 @@ export function Track() {
             <CodeBlock
               label="Appear.tsx"
               code={`"use client";
-import { useInView } from "@higgsfield/motion";
+import { useInView } from "@motion-commons/motion";
 
 export function Appear() {
   const { ref, inView } = useInView<HTMLDivElement>();
@@ -154,7 +154,7 @@ export function Appear() {
             <CodeBlock
               label="Choice.tsx"
               code={`"use client";
-import { useReducedMotion } from "@higgsfield/motion";
+import { useReducedMotion } from "@motion-commons/motion";
 
 export function Choice() {
   const reduced = useReducedMotion();
@@ -182,7 +182,7 @@ export function Choice() {
             <CodeBlock
               label="Meter.tsx"
               code={`"use client";
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub } from "@motion-commons/motion";
 
 export function Meter() {
   return (
@@ -219,7 +219,7 @@ export function Meter() {
             </dl>
             <CodeBlock
               label="Hero.tsx"
-              code={`import { Reveal } from "@higgsfield/motion";
+              code={`import { Reveal } from "@motion-commons/motion";
 
 <Reveal as="h1" variant="up" duration={900}>
   Built to move
@@ -251,7 +251,7 @@ export function Meter() {
             </dl>
             <CodeBlock
               label="Layer.tsx"
-              code={`import { Parallax } from "@higgsfield/motion";
+              code={`import { Parallax } from "@motion-commons/motion";
 
 <Parallax distance={220} axis="y">
   <img src="/texture.webp" alt="" />
@@ -284,7 +284,7 @@ export function Meter() {
             <CodeBlock
               label="Scene.tsx"
               code={`"use client";
-import { PinnedSection } from "@higgsfield/motion";
+import { PinnedSection } from "@motion-commons/motion";
 
 <PinnedSection length="200vh">
   {(progress) => (
@@ -320,7 +320,7 @@ import { PinnedSection } from "@higgsfield/motion";
             </dl>
             <CodeBlock
               label="Statement.tsx"
-              code={`import { TextReveal } from "@higgsfield/motion";
+              code={`import { TextReveal } from "@motion-commons/motion";
 
 <TextReveal
   as="h2"
@@ -351,7 +351,7 @@ import { PinnedSection } from "@higgsfield/motion";
             <CodeBlock
               label="Plate.tsx"
               code={`import Image from "next/image";
-import { ImageReveal } from "@higgsfield/motion";
+import { ImageReveal } from "@motion-commons/motion";
 
 {/* Default mode is inView — reveals when the plate enters. */}
 <ImageReveal direction="right">
@@ -381,7 +381,7 @@ import { ImageReveal } from "@higgsfield/motion";
             </dl>
             <CodeBlock
               label="Film.tsx"
-              code={`import { VideoScrub } from "@higgsfield/motion";
+              code={`import { VideoScrub } from "@motion-commons/motion";
 
 <VideoScrub
   src="/walkthrough.mp4"
@@ -416,7 +416,7 @@ import { ImageReveal } from "@higgsfield/motion";
             </dl>
             <CodeBlock
               label="Sequence.tsx"
-              code={`import { FrameSequence } from "@higgsfield/motion";
+              code={`import { FrameSequence } from "@motion-commons/motion";
 
 const frames = Array.from(
   { length: 180 },

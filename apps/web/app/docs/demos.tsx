@@ -9,7 +9,7 @@ import {
   Reveal,
   ScrollScrub,
   TextReveal,
-} from "@higgsfield/motion";
+} from "@motion-commons/motion";
 import { CopyButton } from "@/components/code-block";
 
 function DemoFrame({

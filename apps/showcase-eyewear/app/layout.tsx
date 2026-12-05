@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DM_Serif_Display, Manrope, Space_Mono } from "next/font/google";
-import "@higgsfield/motion/styles.css";
+import "@motion-commons/motion/styles.css";
 import "./globals.css";
 
 /* Optical atelier: serif display, quiet sans body, measured mono labels. */

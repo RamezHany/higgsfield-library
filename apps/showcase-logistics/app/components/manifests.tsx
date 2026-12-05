@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Parallax, Reveal } from "@motion-commons/motion";
 
 const BARS = [2, 1, 3, 1, 2, 4, 1, 1, 3, 2, 1, 4, 2, 1, 3, 1, 2, 2, 1, 3, 4, 1, 2, 1, 3, 2];
 const SCANS = [

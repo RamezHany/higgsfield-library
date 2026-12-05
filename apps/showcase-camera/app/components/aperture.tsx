@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, easeOutCubic, ScrollScrub } from "@higgsfield/motion";
+import { clamp, easeOutCubic, ScrollScrub } from "@motion-commons/motion";
 import { IrisArt } from "./camera-art";
 
 const STOPS = [

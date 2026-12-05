@@ -1,4 +1,4 @@
-import { ImageReveal, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@motion-commons/motion";
 
 /** Ballistic weave plate — 8×8 draft with warp/weft callouts. */
 function WeaveArt() {

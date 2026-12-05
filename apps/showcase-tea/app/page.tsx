@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { SteepChapters } from "./components/steep-chapters";
 import { SteepTimer } from "./components/steep-timer";
 import { TinPlates } from "./components/tin-plates";
@@ -169,10 +169,10 @@ export default function Page() {
           <span>Edinburgh · Twelve blends · One cup at a time</span>
           <span className="footer__credit">
             Original vector artwork —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">
-              Higgsfield Motion index
+            <a href="https://ramezhany.github.io/motion-commons/">
+              Motion Commons index
             </a>{" "}
-            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+            · <a href="https://github.com/ramezhany/motion-commons">GitHub</a> ·{" "}
             <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
         </footer>

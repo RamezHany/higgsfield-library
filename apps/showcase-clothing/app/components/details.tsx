@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, ScrollScrub } from "@higgsfield/motion";
+import { Reveal, ScrollScrub } from "@motion-commons/motion";
 
 const fabrics = [
   { name: "Dry canvas", mill: "Portugal", weight: "12.5 oz" },
@@ -87,13 +87,13 @@ export function Details() {
         <div className="footer__brand">
           <span>FORM &amp; SEAM / Cut in Bristol</span>
           <span className="footer__credit">
-            Built with Higgsfield Motion ·{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Back to index</a>
+            Built with Motion Commons ·{" "}
+            <a href="https://ramezhany.github.io/motion-commons/">Back to index</a>
           </span>
         </div>
         <nav className="footer__links" aria-label="Project links">
-          <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion</a>
-          <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+          <a href="https://ramezhany.github.io/motion-commons/">Motion Commons</a>
+          <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
         </nav>
       </footer>
     </section>

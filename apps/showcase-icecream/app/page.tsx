@@ -1,4 +1,4 @@
-import { Parallax, Reveal, TextReveal } from "@higgsfield/motion";
+import { Parallax, Reveal, TextReveal } from "@motion-commons/motion";
 import { HeroCone } from "./components/hero-cone";
 import { ScoopStack } from "./components/scoop-stack";
 import { TubLabels } from "./components/tub-labels";
@@ -140,10 +140,10 @@ export default function Page() {
             <span>5 FLAVOURS · 4% BUTTERFAT · 03 NEIGHBOURHOOD SHOPS</span>
           </div>
           <div className="footer__credit">
-            <span>Original drawings and code · Built with Higgsfield Motion.</span>
+            <span>Original drawings and code · Built with Motion Commons.</span>
             <nav className="footer__links" aria-label="Project links">
-              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+              <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
               <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
             </nav>
           </div>

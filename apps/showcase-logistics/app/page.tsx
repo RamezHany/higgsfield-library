@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { Hero } from "./components/hero";
 import { RouteMap } from "./components/route-map";
 import { Handoff } from "./components/handoff";
@@ -105,10 +105,10 @@ export default function Page() {
           <span>01 network · 14 hubs · 98% on-time · 24h tracking</span>
         </div>
         <div className="footer__credit">
-          <span>Original drawings and code · Built with Higgsfield Motion.</span>
+          <span>Original drawings and code · Built with Motion Commons.</span>
           <nav className="footer__links" aria-label="Project links">
-            <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+            <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
             <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
           </nav>
         </div>

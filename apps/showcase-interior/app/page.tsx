@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { Hero } from "./components/hero";
 import { RoomAssembly } from "./components/room";
 import { MaterialPlates } from "./components/plates";
@@ -115,10 +115,10 @@ export default function Page() {
         <span>ROOM / 07 — Interior studio, Copenhagen</span>
         <span className="footer__credit">
           Original plane studies —{" "}
-          <a href="https://ramezhany.github.io/higgsfield-library/">
-            Higgsfield Motion index
+          <a href="https://ramezhany.github.io/motion-commons/">
+            Motion Commons index
           </a>{" "}
-          · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+          · <a href="https://github.com/ramezhany/motion-commons">GitHub</a>{" "}
           · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
         </span>
       </footer>

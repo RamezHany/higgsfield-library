@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub, clamp } from "@higgsfield/motion";
+import { ScrollScrub, clamp } from "@motion-commons/motion";
 import type { CSSProperties } from "react";
 
 const ticks = Array.from({ length: 36 }, (_, index) => index);

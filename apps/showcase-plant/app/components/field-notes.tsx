@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 
 const notes = [
   { day: "THU", title: "Trays arrive", detail: "Four nurseries, thirty miles out." },

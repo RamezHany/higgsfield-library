@@ -19,6 +19,6 @@ The palette is aged paper, ink type, deep postal blue, and a stamp-red cancellat
 
 From the workspace root:
 
-- `npm run dev -w @higgsfield/showcase-travel`
-- `npm run build -w @higgsfield/showcase-travel`
-- `npm run typecheck -w @higgsfield/showcase-travel`
+- `npm run dev -w @motion-commons/showcase-travel`
+- `npm run build -w @motion-commons/showcase-travel`
+- `npm run typecheck -w @motion-commons/showcase-travel`

@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { BikeSide } from "./bike-art";
 
 export function Hero() {

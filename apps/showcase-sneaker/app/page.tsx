@@ -3,7 +3,7 @@ import {
   Parallax,
   Reveal,
   TextReveal,
-} from "@higgsfield/motion";
+} from "@motion-commons/motion";
 import { Turntable } from "./components/turntable";
 import {
   ConstructionGrid,
@@ -306,10 +306,10 @@ export default function Page() {
         <span>GROUNDWORK · Portland, OR</span>
         <span className="site-footer__credit">
           Original vector drawings —{" "}
-          <a href="https://ramezhany.github.io/higgsfield-library/">
-            Higgsfield Motion index
+          <a href="https://ramezhany.github.io/motion-commons/">
+            Motion Commons index
           </a>{" "}
-          · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+          · <a href="https://github.com/ramezhany/motion-commons">GitHub</a>{" "}
           · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
         </span>
       </footer>

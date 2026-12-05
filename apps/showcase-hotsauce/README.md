@@ -1,9 +1,9 @@
 # HEAT / 8
 
-A Next.js 16 App Router showcase for a hot sauce maker built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for a hot sauce maker built on `@motion-commons/motion`.
 
 ```bash
-npm run dev -w @higgsfield/showcase-hotsauce
+npm run dev -w @motion-commons/showcase-hotsauce
 ```
 
 The page opens with a character-revealed statement, scrubs a nine-stop heat scale

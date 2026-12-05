@@ -18,6 +18,6 @@ The palette is a white canvas, black type, and one signal-orange accent. There a
 
 From the workspace root:
 
-- `npm run dev -w @higgsfield/showcase-fintech`
-- `npm run build -w @higgsfield/showcase-fintech`
-- `npm run typecheck -w @higgsfield/showcase-fintech`
+- `npm run dev -w @motion-commons/showcase-fintech`
+- `npm run build -w @motion-commons/showcase-fintech`
+- `npm run typecheck -w @motion-commons/showcase-fintech`

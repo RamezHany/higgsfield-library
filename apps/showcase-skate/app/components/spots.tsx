@@ -1,6 +1,6 @@
 "use client";
 
-import { PinnedSection } from "@higgsfield/motion";
+import { PinnedSection } from "@motion-commons/motion";
 import { BowlDrawing, LedgeDrawing, StairDrawing } from "./skate-art";
 
 const SPOTS = [

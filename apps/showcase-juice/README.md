@@ -1,10 +1,10 @@
 # PULP / 3
 
 A Next.js 16 App Router showcase for a cold-press juice brand built on
-`@higgsfield/motion`.
+`@motion-commons/motion`.
 
 ```bash
-npm run dev -w @higgsfield/showcase-juice
+npm run dev -w @motion-commons/showcase-juice
 ```
 
 The page opens with a character-by-character statement, scrubs a CSS press cycle with a

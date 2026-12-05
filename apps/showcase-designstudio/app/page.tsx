@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { CasePlates } from "./components/case-plates";
 import { ProcessPin } from "./components/process-pin";
 import { SpecimenScrub } from "./components/specimen-scrub";
@@ -174,11 +174,11 @@ export default function Page() {
       <footer className="footer">
         <div className="footer__brand">
           <span>GRID / 08 — INDEPENDENT DESIGN STUDIO</span>
-          <span>Original art and code · Built with Higgsfield Motion.</span>
+          <span>Original art and code · Built with Motion Commons.</span>
         </div>
         <nav className="footer__links" aria-label="Project links">
-          <a href="/higgsfield-library/">Back to index</a>
-          <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+          <a href="/motion-commons/">Back to index</a>
+          <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
           <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
         </nav>
       </footer>

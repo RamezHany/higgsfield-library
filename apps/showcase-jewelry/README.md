@@ -1,6 +1,6 @@
 # AUREL
 
-A Next.js 16 App Router showcase for `@higgsfield/motion`. One page, four movements:
+A Next.js 16 App Router showcase for `@motion-commons/motion`. One page, four movements:
 
 1. An oversized staggered statement in the hero.
 2. A pinned setting study that assembles a CSS-only ring layer by layer: band, prongs, gallery, stone.
@@ -12,5 +12,5 @@ All code, copy, and art direction in this app are original. No components, layou
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-jewelry
+npm run dev -w @motion-commons/showcase-jewelry
 ```

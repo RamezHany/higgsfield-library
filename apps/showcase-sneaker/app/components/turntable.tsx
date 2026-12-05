@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub } from "@motion-commons/motion";
 import { ShoeDrawing } from "./shoe-art";
 
 function viewFor(angle: number) {

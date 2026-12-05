@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { FieldNotes, FieldNotesStack } from "./artwork";
 
 export function Notes() {

@@ -1,5 +1,5 @@
 {
-  "name": "@higgsfield/motion",
+  "name": "@motion-commons/motion",
   "version": "0.1.2",
   "description": "Scroll-native motion primitives for Next.js",
   "type": "module",
@@ -29,5 +29,6 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "typescript": "5.9.3"
-  }
+  },
+  "license": "MIT"
 }

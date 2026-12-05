@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { PinnedSection, useReducedMotion } from "@higgsfield/motion";
+import { PinnedSection, useReducedMotion } from "@motion-commons/motion";
 import { OnesieArt } from "./baby-illustrations";
 
 const STAGES = [

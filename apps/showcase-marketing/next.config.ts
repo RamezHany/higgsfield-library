@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/higgsfield-library/showcase/marketing",
+  basePath: "/motion-commons/showcase/marketing",
   images: { unoptimized: true },
 };
 

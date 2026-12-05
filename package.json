@@ -1,18 +1,19 @@
 {
-  "name": "higgsfield-library",
+  "name": "motion-commons",
   "private": true,
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @higgsfield/web",
+    "dev": "npm run dev -w @motion-commons/web",
     "dev:all": "npm run dev --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test -w @higgsfield/motion"
+    "test": "npm run test -w @motion-commons/motion"
   },
   "engines": {
     "node": ">=20.9.0"
-  }
+  },
+  "license": "MIT"
 }

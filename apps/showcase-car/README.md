@@ -1,6 +1,6 @@
 # VOLT / 01
 
-A Next.js 16 App Router showcase for an electric car company, built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for an electric car company, built on `@motion-commons/motion`.
 
 All code and art direction in this app are original. The layout, copy, type system, and every illustration were written and drawn for this showcase. No components, images, icons, fonts, or design ideas were borrowed from anywhere, so no source links are needed. Type is self-hosted through `next/font/google` (Syne, Sora, IBM Plex Mono).
 
@@ -17,7 +17,7 @@ No external images, fonts, video, or assets are used. Every visual is original S
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-car
+npm run dev -w @motion-commons/showcase-car
 ```
 
 Other scripts: `build`, `start`, `typecheck`.

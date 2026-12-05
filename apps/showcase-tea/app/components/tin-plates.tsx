@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal } from "@higgsfield/motion";
+import { ImageReveal } from "@motion-commons/motion";
 
 /** A tiny engraved garden scene, repeated with a different field for every lot. */
 function TinGarden({ variant }: { variant: number }) {

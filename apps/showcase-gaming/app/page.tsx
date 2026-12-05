@@ -2,7 +2,7 @@ import {
   ImageReveal,
   Reveal,
   TextReveal,
-} from "@higgsfield/motion";
+} from "@motion-commons/motion";
 import { Worlds } from "./components/worlds";
 import { LevelMap } from "./components/level-map";
 import { PlatePixelField, StudioRosterArt } from "./components/pixel-art";
@@ -210,11 +210,11 @@ export default function Page() {
       <footer className="site-footer shell">
         <div className="site-footer__brand">
           <span>PIXEL / FORGE · Montréal, QC</span>
-          <span>Original art and code · Built with Higgsfield Motion.</span>
+          <span>Original art and code · Built with Motion Commons.</span>
         </div>
         <nav className="site-footer__links" aria-label="Project links">
-          <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-          <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+          <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+          <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
           <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
         </nav>
       </footer>

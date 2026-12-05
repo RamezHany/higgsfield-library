@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { BoardDrawing, GridTexture } from "./skate-art";
 
 export function Hero() {

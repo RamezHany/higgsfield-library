@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub } from "@motion-commons/motion";
 
 type Cell = {
   col: number;

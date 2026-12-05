@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal, Parallax } from "@motion-commons/motion";
 import { CampaignArt, IdentityGridArt, MotionArt } from "./plate-art";
 
 const PLATES = [

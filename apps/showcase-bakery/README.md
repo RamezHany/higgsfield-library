@@ -1,6 +1,6 @@
 # CRUMB / 06
 
-A Next.js 16 App Router showcase for `@higgsfield/motion`. One page, four movements:
+A Next.js 16 App Router showcase for `@motion-commons/motion`. One page, four movements:
 
 1. An oversized staggered statement in the hero.
 2. A scroll-scrubbed dough study with scored SVG crust art and hydration counted to 78%.
@@ -12,5 +12,5 @@ All code, copy, and art direction in this app are original. No components, layou
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-bakery
+npm run dev -w @motion-commons/showcase-bakery
 ```

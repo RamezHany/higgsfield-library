@@ -11,14 +11,14 @@ Everything visible is drawn from scratch in inline SVG or CSS: eight distinct ex
 From the workspace root:
 
 ```sh
-npm run dev -w @higgsfield/showcase-fitness
-npm run build -w @higgsfield/showcase-fitness
-npm run typecheck -w @higgsfield/showcase-fitness
+npm run dev -w @motion-commons/showcase-fitness
+npm run build -w @motion-commons/showcase-fitness
+npm run typecheck -w @motion-commons/showcase-fitness
 ```
 
 ## Motion
 
-Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the typed opening and headings, `ScrollScrub` for the rep count, `PinnedSection` for the three-phase set sequence (one phase mounted at a time), `ImageReveal` for the floor plates, and `Parallax` for the oversized floor number. All effects honor `prefers-reduced-motion`.
+Built with `@motion-commons/motion`: `TextReveal` and `Reveal` for the typed opening and headings, `ScrollScrub` for the rep count, `PinnedSection` for the three-phase set sequence (one phase mounted at a time), `ImageReveal` for the floor plates, and `Parallax` for the oversized floor number. All effects honor `prefers-reduced-motion`.
 
 ## Originality
 

@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { Hero } from "./components/hero";
 import { PenMark } from "./components/drawings";
 import { Phases } from "./components/phases";
@@ -95,10 +95,10 @@ export default function Page() {
           <span>NIB / 01 — Series 01</span>
           <span className="foot__credit">
             Original vector drawings —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">
-              Higgsfield Motion index
+            <a href="https://ramezhany.github.io/motion-commons/">
+              Motion Commons index
             </a>{" "}
-            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/ramezhany/motion-commons">GitHub</a>{" "}
             · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
         </footer>

@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { Hero } from "./components/hero";
 import { Drive } from "./components/drive";
 import { Chapters } from "./components/chapters";
@@ -82,10 +82,10 @@ export default function Page() {
           <span>VOLT / 01 — Series 01</span>
           <span className="foot__credit">
             Original vector drawings —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">
-              Higgsfield Motion index
+            <a href="https://ramezhany.github.io/motion-commons/">
+              Motion Commons index
             </a>{" "}
-            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/ramezhany/motion-commons">GitHub</a>{" "}
             · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
           <span>One configuration, built to order</span>

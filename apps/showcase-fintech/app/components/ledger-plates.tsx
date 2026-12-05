@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal, Parallax } from "@motion-commons/motion";
 
 const statementLines = [
   ["02 Feb", "Card settlement", "1,840.00"],

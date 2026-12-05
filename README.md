@@ -1,10 +1,10 @@
-![Higgsfield Motion library banner](.github/assets/banner.svg)
+![Motion Commons library banner](.github/assets/banner.svg)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-ff4b1f?style=flat-square)](https://opensource.org/licenses/MIT) [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square)](https://nextjs.org/) [![Live demo](https://img.shields.io/badge/live-demo-ff4b1f?style=flat-square)](https://ramezhany.github.io/higgsfield-library/) [![Sponsor](https://img.shields.io/badge/sponsor-support-ff4b1f?style=flat-square)](https://github.com/sponsors/RamezHany)
+[![License: MIT](https://img.shields.io/badge/license-MIT-ff4b1f?style=flat-square)](https://opensource.org/licenses/MIT) [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square)](https://nextjs.org/) [![Live demo](https://img.shields.io/badge/live-demo-ff4b1f?style=flat-square)](https://ramezhany.github.io/motion-commons/) [![Sponsor](https://img.shields.io/badge/sponsor-support-ff4b1f?style=flat-square)](https://github.com/sponsors/RamezHany)
 
-# Motion library
+# Motion Commons
 
-Our own animation library and showcase sites, built from techniques in the sites we collected. No code, images, or assets are copied wholesale.
+Our own animation library and showcase sites, built from techniques observed on community sites such as Higgsfield and other work we studied. No code, images, or assets are copied wholesale.
 
 ## Attribution
 
@@ -14,7 +14,7 @@ Version 0.1 contains only original implementations. No component, image, or asse
 
 ## Source catalog
 
-- `references/higgsfield-library-review.csv` — 43 repos of sites and games built with or using Higgsfield.
+- `references/motion-commons-review.csv` — 43 repos of sites and games built with or using Higgsfield.
 - `references/higgsfield-kits-and-clones.csv` — 12 kits, skills, and alternatives.
 - `references/higgsfield-worthy-repos.csv` — same 43 repos without the library-pick column.
 
@@ -24,7 +24,7 @@ The review file and the worthy file contain the same repo data. The library-pick
 
 | Path | What it is |
 | --- | --- |
-| `packages/higgsfield-motion` | `@higgsfield/motion` — reusable hooks, effects, and stylesheet |
+| `packages/motion` | `@motion-commons/motion` — reusable hooks, effects, and stylesheet |
 | `apps/web` | Live docs at `/docs` and the showcase index at `/` |
 
 ## Quick start
@@ -44,17 +44,17 @@ The library is linked into the web app through npm workspaces. It is not publish
 After the package is published:
 
 ```bash
-npm install @higgsfield/motion
+npm install @motion-commons/motion
 ```
 
 ```tsx
 // app/layout.tsx
-import "@higgsfield/motion/styles.css";
+import "@motion-commons/motion/styles.css";
 ```
 
 ```tsx
 // app/page.tsx
-import { Reveal, TextReveal, PinnedSection } from "@higgsfield/motion";
+import { Reveal, TextReveal, PinnedSection } from "@motion-commons/motion";
 
 <Reveal as="h1" variant="up">Built to move</Reveal>
 <TextReveal text="Every frame earns its place" split="chars" stagger={30} />
@@ -123,62 +123,62 @@ Every showcase is a Next.js app in this workspace so each one imports the librar
 
 | App | Brand | Run |
 | --- | --- | --- |
-| `@higgsfield/showcase-marketing` | Marketing studio | `npm run dev -w @higgsfield/showcase-marketing` |
-| `@higgsfield/showcase-pen` | Pen brand | `npm run dev -w @higgsfield/showcase-pen` |
-| `@higgsfield/showcase-clothing` | Clothing brand | `npm run dev -w @higgsfield/showcase-clothing` |
-| `@higgsfield/showcase-stickers` | Sticker brand | `npm run dev -w @higgsfield/showcase-stickers` |
-| `@higgsfield/showcase-architecture` | Architecture studio | `npm run dev -w @higgsfield/showcase-architecture` |
-| `@higgsfield/showcase-coffee` | Coffee roaster | `npm run dev -w @higgsfield/showcase-coffee` |
-| `@higgsfield/showcase-sneaker` | Sneaker label | `npm run dev -w @higgsfield/showcase-sneaker` |
-| `@higgsfield/showcase-festival` | Music festival | `npm run dev -w @higgsfield/showcase-festival` |
-| `@higgsfield/showcase-realestate` | Real estate studio | `npm run dev -w @higgsfield/showcase-realestate` |
-| `@higgsfield/showcase-restaurant` | Restaurant | `npm run dev -w @higgsfield/showcase-restaurant` |
-| `@higgsfield/showcase-perfume` | Perfume house | `npm run dev -w @higgsfield/showcase-perfume` |
-| `@higgsfield/showcase-skincare` | Skincare lab | `npm run dev -w @higgsfield/showcase-skincare` |
-| `@higgsfield/showcase-fintech` | Fintech app | `npm run dev -w @higgsfield/showcase-fintech` |
-| `@higgsfield/showcase-travel` | Travel agency | `npm run dev -w @higgsfield/showcase-travel` |
-| `@higgsfield/showcase-eyewear` | Eyewear maker | `npm run dev -w @higgsfield/showcase-eyewear` |
-| `@higgsfield/showcase-headphones` | Headphones | `npm run dev -w @higgsfield/showcase-headphones` |
-| `@higgsfield/showcase-furniture` | Furniture maker | `npm run dev -w @higgsfield/showcase-furniture` |
-| `@higgsfield/showcase-skate` | Skate brand | `npm run dev -w @higgsfield/showcase-skate` |
-| `@higgsfield/showcase-watch` | Watch brand | `npm run dev -w @higgsfield/showcase-watch` |
-| `@higgsfield/showcase-car` | Electric car | `npm run dev -w @higgsfield/showcase-car` |
-| `@higgsfield/showcase-bakery` | Bakery | `npm run dev -w @higgsfield/showcase-bakery` |
-| `@higgsfield/showcase-jewelry` | Jewelry studio | `npm run dev -w @higgsfield/showcase-jewelry` |
-| `@higgsfield/showcase-gaming` | Gaming studio | `npm run dev -w @higgsfield/showcase-gaming` |
-| `@higgsfield/showcase-photography` | Photography portfolio | `npm run dev -w @higgsfield/showcase-photography` |
-| `@higgsfield/showcase-record` | Record label | `npm run dev -w @higgsfield/showcase-record` |
-| `@higgsfield/showcase-fitness` | Fitness gym | `npm run dev -w @higgsfield/showcase-fitness` |
-| `@higgsfield/showcase-designstudio` | Design studio | `npm run dev -w @higgsfield/showcase-designstudio` |
-| `@higgsfield/showcase-magazine` | Architecture magazine | `npm run dev -w @higgsfield/showcase-magazine` |
-| `@higgsfield/showcase-florist` | Florist | `npm run dev -w @higgsfield/showcase-florist` |
-| `@higgsfield/showcase-juice` | Juice brand | `npm run dev -w @higgsfield/showcase-juice` |
-| `@higgsfield/showcase-tea` | Tea house | `npm run dev -w @higgsfield/showcase-tea` |
-| `@higgsfield/showcase-bookstore` | Bookstore | `npm run dev -w @higgsfield/showcase-bookstore` |
-| `@higgsfield/showcase-brewery` | Craft brewery | `npm run dev -w @higgsfield/showcase-brewery` |
-| `@higgsfield/showcase-spirits` | Distillery | `npm run dev -w @higgsfield/showcase-spirits` |
-| `@higgsfield/showcase-backpack` | Backpack maker | `npm run dev -w @higgsfield/showcase-backpack` |
-| `@higgsfield/showcase-running` | Running club | `npm run dev -w @higgsfield/showcase-running` |
-| `@higgsfield/showcase-interior` | Interior studio | `npm run dev -w @higgsfield/showcase-interior` |
-| `@higgsfield/showcase-cybersecurity` | Security company | `npm run dev -w @higgsfield/showcase-cybersecurity` |
-| `@higgsfield/showcase-film` | Film studio | `npm run dev -w @higgsfield/showcase-film` |
-| `@higgsfield/showcase-makeup` | Makeup brand | `npm run dev -w @higgsfield/showcase-makeup` |
-| `@higgsfield/showcase-salon` | Hair salon | `npm run dev -w @higgsfield/showcase-salon` |
-| `@higgsfield/showcase-pet` | Pet brand | `npm run dev -w @higgsfield/showcase-pet` |
-| `@higgsfield/showcase-baby` | Baby brand | `npm run dev -w @higgsfield/showcase-baby` |
-| `@higgsfield/showcase-candle` | Candle studio | `npm run dev -w @higgsfield/showcase-candle` |
-| `@higgsfield/showcase-ceramics` | Ceramics studio | `npm run dev -w @higgsfield/showcase-ceramics` |
-| `@higgsfield/showcase-plant` | Plant shop | `npm run dev -w @higgsfield/showcase-plant` |
-| `@higgsfield/showcase-chocolate` | Chocolate maker | `npm run dev -w @higgsfield/showcase-chocolate` |
-| `@higgsfield/showcase-icecream` | Ice cream brand | `npm run dev -w @higgsfield/showcase-icecream` |
-| `@higgsfield/showcase-hotsauce` | Hot sauce maker | `npm run dev -w @higgsfield/showcase-hotsauce` |
-| `@higgsfield/showcase-camera` | Camera maker | `npm run dev -w @higgsfield/showcase-camera` |
-| `@higgsfield/showcase-smarthome` | Smart home | `npm run dev -w @higgsfield/showcase-smarthome` |
-| `@higgsfield/showcase-museum` | Design museum | `npm run dev -w @higgsfield/showcase-museum` |
-| `@higgsfield/showcase-university` | Design school | `npm run dev -w @higgsfield/showcase-university` |
-| `@higgsfield/showcase-bicycle` | Bicycle brand | `npm run dev -w @higgsfield/showcase-bicycle` |
-| `@higgsfield/showcase-outdoor` | Outdoor gear | `npm run dev -w @higgsfield/showcase-outdoor` |
-| `@higgsfield/showcase-logistics` | Logistics company | `npm run dev -w @higgsfield/showcase-logistics` |
+| `@motion-commons/showcase-marketing` | Marketing studio | `npm run dev -w @motion-commons/showcase-marketing` |
+| `@motion-commons/showcase-pen` | Pen brand | `npm run dev -w @motion-commons/showcase-pen` |
+| `@motion-commons/showcase-clothing` | Clothing brand | `npm run dev -w @motion-commons/showcase-clothing` |
+| `@motion-commons/showcase-stickers` | Sticker brand | `npm run dev -w @motion-commons/showcase-stickers` |
+| `@motion-commons/showcase-architecture` | Architecture studio | `npm run dev -w @motion-commons/showcase-architecture` |
+| `@motion-commons/showcase-coffee` | Coffee roaster | `npm run dev -w @motion-commons/showcase-coffee` |
+| `@motion-commons/showcase-sneaker` | Sneaker label | `npm run dev -w @motion-commons/showcase-sneaker` |
+| `@motion-commons/showcase-festival` | Music festival | `npm run dev -w @motion-commons/showcase-festival` |
+| `@motion-commons/showcase-realestate` | Real estate studio | `npm run dev -w @motion-commons/showcase-realestate` |
+| `@motion-commons/showcase-restaurant` | Restaurant | `npm run dev -w @motion-commons/showcase-restaurant` |
+| `@motion-commons/showcase-perfume` | Perfume house | `npm run dev -w @motion-commons/showcase-perfume` |
+| `@motion-commons/showcase-skincare` | Skincare lab | `npm run dev -w @motion-commons/showcase-skincare` |
+| `@motion-commons/showcase-fintech` | Fintech app | `npm run dev -w @motion-commons/showcase-fintech` |
+| `@motion-commons/showcase-travel` | Travel agency | `npm run dev -w @motion-commons/showcase-travel` |
+| `@motion-commons/showcase-eyewear` | Eyewear maker | `npm run dev -w @motion-commons/showcase-eyewear` |
+| `@motion-commons/showcase-headphones` | Headphones | `npm run dev -w @motion-commons/showcase-headphones` |
+| `@motion-commons/showcase-furniture` | Furniture maker | `npm run dev -w @motion-commons/showcase-furniture` |
+| `@motion-commons/showcase-skate` | Skate brand | `npm run dev -w @motion-commons/showcase-skate` |
+| `@motion-commons/showcase-watch` | Watch brand | `npm run dev -w @motion-commons/showcase-watch` |
+| `@motion-commons/showcase-car` | Electric car | `npm run dev -w @motion-commons/showcase-car` |
+| `@motion-commons/showcase-bakery` | Bakery | `npm run dev -w @motion-commons/showcase-bakery` |
+| `@motion-commons/showcase-jewelry` | Jewelry studio | `npm run dev -w @motion-commons/showcase-jewelry` |
+| `@motion-commons/showcase-gaming` | Gaming studio | `npm run dev -w @motion-commons/showcase-gaming` |
+| `@motion-commons/showcase-photography` | Photography portfolio | `npm run dev -w @motion-commons/showcase-photography` |
+| `@motion-commons/showcase-record` | Record label | `npm run dev -w @motion-commons/showcase-record` |
+| `@motion-commons/showcase-fitness` | Fitness gym | `npm run dev -w @motion-commons/showcase-fitness` |
+| `@motion-commons/showcase-designstudio` | Design studio | `npm run dev -w @motion-commons/showcase-designstudio` |
+| `@motion-commons/showcase-magazine` | Architecture magazine | `npm run dev -w @motion-commons/showcase-magazine` |
+| `@motion-commons/showcase-florist` | Florist | `npm run dev -w @motion-commons/showcase-florist` |
+| `@motion-commons/showcase-juice` | Juice brand | `npm run dev -w @motion-commons/showcase-juice` |
+| `@motion-commons/showcase-tea` | Tea house | `npm run dev -w @motion-commons/showcase-tea` |
+| `@motion-commons/showcase-bookstore` | Bookstore | `npm run dev -w @motion-commons/showcase-bookstore` |
+| `@motion-commons/showcase-brewery` | Craft brewery | `npm run dev -w @motion-commons/showcase-brewery` |
+| `@motion-commons/showcase-spirits` | Distillery | `npm run dev -w @motion-commons/showcase-spirits` |
+| `@motion-commons/showcase-backpack` | Backpack maker | `npm run dev -w @motion-commons/showcase-backpack` |
+| `@motion-commons/showcase-running` | Running club | `npm run dev -w @motion-commons/showcase-running` |
+| `@motion-commons/showcase-interior` | Interior studio | `npm run dev -w @motion-commons/showcase-interior` |
+| `@motion-commons/showcase-cybersecurity` | Security company | `npm run dev -w @motion-commons/showcase-cybersecurity` |
+| `@motion-commons/showcase-film` | Film studio | `npm run dev -w @motion-commons/showcase-film` |
+| `@motion-commons/showcase-makeup` | Makeup brand | `npm run dev -w @motion-commons/showcase-makeup` |
+| `@motion-commons/showcase-salon` | Hair salon | `npm run dev -w @motion-commons/showcase-salon` |
+| `@motion-commons/showcase-pet` | Pet brand | `npm run dev -w @motion-commons/showcase-pet` |
+| `@motion-commons/showcase-baby` | Baby brand | `npm run dev -w @motion-commons/showcase-baby` |
+| `@motion-commons/showcase-candle` | Candle studio | `npm run dev -w @motion-commons/showcase-candle` |
+| `@motion-commons/showcase-ceramics` | Ceramics studio | `npm run dev -w @motion-commons/showcase-ceramics` |
+| `@motion-commons/showcase-plant` | Plant shop | `npm run dev -w @motion-commons/showcase-plant` |
+| `@motion-commons/showcase-chocolate` | Chocolate maker | `npm run dev -w @motion-commons/showcase-chocolate` |
+| `@motion-commons/showcase-icecream` | Ice cream brand | `npm run dev -w @motion-commons/showcase-icecream` |
+| `@motion-commons/showcase-hotsauce` | Hot sauce maker | `npm run dev -w @motion-commons/showcase-hotsauce` |
+| `@motion-commons/showcase-camera` | Camera maker | `npm run dev -w @motion-commons/showcase-camera` |
+| `@motion-commons/showcase-smarthome` | Smart home | `npm run dev -w @motion-commons/showcase-smarthome` |
+| `@motion-commons/showcase-museum` | Design museum | `npm run dev -w @motion-commons/showcase-museum` |
+| `@motion-commons/showcase-university` | Design school | `npm run dev -w @motion-commons/showcase-university` |
+| `@motion-commons/showcase-bicycle` | Bicycle brand | `npm run dev -w @motion-commons/showcase-bicycle` |
+| `@motion-commons/showcase-outdoor` | Outdoor gear | `npm run dev -w @motion-commons/showcase-outdoor` |
+| `@motion-commons/showcase-logistics` | Logistics company | `npm run dev -w @motion-commons/showcase-logistics` |
 
 Use `npm run dev:all` to start every app, or `npm run build` to build all workspaces. Every showcase uses CSS-only visuals; no external images, fonts, or video assets.
 
@@ -187,3 +187,11 @@ Do not use the restricted brand name anywhere in the library, docs, showcases, r
 ## Workflow
 
 Work in small pull requests, one concern per pull request. Merge each when it is ready so the branch stays clean. Do not publish or deploy without saying so in the session.
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for prerequisites, scripts, repo layout, showcase quality bar, and pull request workflow.
+
+## License
+
+MIT. See [LICENSE](./LICENSE).

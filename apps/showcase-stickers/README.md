@@ -19,5 +19,5 @@ All code, copy, art direction and illustration are original and were written and
 From the workspace root:
 
 ```sh
-npm run dev -w @higgsfield/showcase-stickers
+npm run dev -w @motion-commons/showcase-stickers
 ```

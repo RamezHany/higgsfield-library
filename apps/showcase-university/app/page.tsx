@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { FactGlyph, ProspectusStamp, StudioPlate } from "./components/artwork";
 import { CurriculumPin } from "./components/curriculum-pin";
 import { TermCounter } from "./components/term-counter";
@@ -179,11 +179,11 @@ export default function Page() {
           </span>
           <span className="footer__credit label">
             © 2026 INSTITUTE · Built with{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">
-              Higgsfield Motion index
+            <a href="https://ramezhany.github.io/motion-commons/">
+              Motion Commons index
             </a>
             {" · "}
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
             {" · "}
             <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
           </span>

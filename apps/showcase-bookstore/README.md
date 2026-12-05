@@ -18,5 +18,5 @@ All code and art direction are original. No borrowed components or ideas are use
 From the repository root:
 
 ```bash
-npm run dev -w @higgsfield/showcase-bookstore
+npm run dev -w @motion-commons/showcase-bookstore
 ```

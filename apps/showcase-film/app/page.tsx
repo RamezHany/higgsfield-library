@@ -1,4 +1,4 @@
-import { ImageReveal, Parallax, Reveal, TextReveal } from "@higgsfield/motion";
+import { ImageReveal, Parallax, Reveal, TextReveal } from "@motion-commons/motion";
 import { FilmStrip, Sprockets } from "./components/film-strip";
 import { FormatStoryboard } from "./components/format-storyboards";
 import { ShotSequence } from "./components/shot-sequence";
@@ -288,10 +288,10 @@ export default function Page() {
           <span>24 fps · 03 formats · 2026 slate</span>
         </div>
         <div className="site-footer__credit">
-          <span>Original drawings and code · Built with Higgsfield Motion.</span>
+          <span>Original drawings and code · Built with Motion Commons.</span>
           <nav className="footer__links" aria-label="Project links">
-            <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+            <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
             <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
           </nav>
         </div>

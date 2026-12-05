@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub } from "@motion-commons/motion";
 import { PressMachine } from "./press-machine";
 
 function between(value: number, start: number, end: number) {

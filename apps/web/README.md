@@ -1,6 +1,6 @@
-# Higgsfield Motion — web app
+# Motion Commons — web app
 
-The documentation site and showcase index for `@higgsfield/motion`.
+The documentation site and showcase index for `@motion-commons/motion`.
 
 ## Art and attribution
 
@@ -12,10 +12,10 @@ were copied from another source, so there is no third-party attribution to make.
 
 Type is self-hosted at build time with `next/font/google`: Space Grotesk (display),
 Inter (text) and IBM Plex Mono (labels and code). The site is a static export and keeps
-the `/higgsfield-library` base path used by GitHub Pages.
+the `/motion-commons` base path used by GitHub Pages.
 
 ## Commands
 
-- `npm run dev -w @higgsfield/web`
-- `npm run typecheck -w @higgsfield/web`
-- `npm run build -w @higgsfield/web`
+- `npm run dev -w @motion-commons/web`
+- `npm run typecheck -w @motion-commons/web`
+- `npm run build -w @motion-commons/web`

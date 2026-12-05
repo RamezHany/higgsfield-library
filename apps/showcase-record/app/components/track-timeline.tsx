@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub } from "@motion-commons/motion";
 
 const tracks = [
   { no: "A1", title: "Half Light", duration: "4:12", seconds: 252 },

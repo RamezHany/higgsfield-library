@@ -1,6 +1,6 @@
 # FRAME / 02
 
-A Next.js 16 App Router showcase for an eyewear maker, built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for an eyewear maker, built on `@motion-commons/motion`.
 
 All code and art direction in this app are original. Every illustration — front elevation, three-quarter and profile views, acetate / lens / fit studies, and the three temple plates — is drawn from scratch in SVG with dimension lines, hatching, hinges and leader labels. Nothing was borrowed from another source; there are no external images, icons or assets. Type is self-hosted through `next/font/google` (DM Serif Display, Manrope, Space Mono).
 
@@ -15,7 +15,7 @@ All code and art direction in this app are original. Every illustration — fron
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-eyewear
+npm run dev -w @motion-commons/showcase-eyewear
 ```
 
 Other scripts: `build`, `start`, `typecheck`.

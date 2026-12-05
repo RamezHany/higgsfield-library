@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo_Black, Barlow, Space_Mono } from "next/font/google";
 import type { ReactNode } from "react";
-import "@higgsfield/motion/styles.css";
+import "@motion-commons/motion/styles.css";
 import "./globals.css";
 
 const display = Archivo_Black({

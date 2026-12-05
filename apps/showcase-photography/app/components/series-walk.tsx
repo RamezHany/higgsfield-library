@@ -1,6 +1,6 @@
 "use client";
 
-import { PinnedSection } from "@higgsfield/motion";
+import { PinnedSection } from "@motion-commons/motion";
 import { SceneArt, type SceneKind } from "./scene-art";
 
 const series: Array<{

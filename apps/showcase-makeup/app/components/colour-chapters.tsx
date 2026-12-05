@@ -1,6 +1,6 @@
 "use client";
 
-import { PinnedSection, clamp } from "@higgsfield/motion";
+import { PinnedSection, clamp } from "@motion-commons/motion";
 import type { CSSProperties } from "react";
 import { BrushPanArt, FinishArt, PansArt } from "./illustrations";
 

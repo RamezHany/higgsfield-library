@@ -4,19 +4,19 @@
  * the fold may remain data-state=hidden. Run against a static site root
  * (default: ./_site) that already includes the Pages artifact layout.
  *
- * Showcase/docs assets are built with basePath `/higgsfield-library/...`.
+ * Showcase/docs assets are built with basePath `/motion-commons/...`.
  * The smoke server maps that prefix onto SITE_ROOT so hydration JS resolves.
  *
  * Usage:
  *   SITE_ROOT=_site node scripts/image-reveal-smoke.mjs
- *   SITE_ROOT=_site SMOKE_PATHS=/higgsfield-library/showcase/pen/ node scripts/image-reveal-smoke.mjs
+ *   SITE_ROOT=_site SMOKE_PATHS=/motion-commons/showcase/pen/ node scripts/image-reveal-smoke.mjs
  */
 import { createServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 
 const siteRoot = process.env.SITE_ROOT || "_site";
-const basePath = (process.env.PAGES_BASE_PATH || "/higgsfield-library").replace(
+const basePath = (process.env.PAGES_BASE_PATH || "/motion-commons").replace(
   /\/$/,
   "",
 );
@@ -49,7 +49,7 @@ function resolveFile(urlPath) {
   if (clean.startsWith("/")) clean = clean.slice(1);
 
   // Map GitHub Pages basePath onto the assembled _site root.
-  // e.g. higgsfield-library/showcase/watch/_next/... → showcase/watch/_next/...
+  // e.g. motion-commons/showcase/watch/_next/... → showcase/watch/_next/...
   const prefix = basePath.replace(/^\//, "");
   if (clean === prefix) clean = "";
   else if (clean.startsWith(`${prefix}/`)) {

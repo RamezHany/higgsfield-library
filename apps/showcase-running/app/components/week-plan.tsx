@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 
 const blocks = [
   { name: "BASE", weeks: "01 — 03", note: "Build the habit. Same clock, same gate." },

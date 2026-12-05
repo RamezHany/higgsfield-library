@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub } from "@motion-commons/motion";
 
 const TOTAL_KM = 1990;
 const TOTAL_HOURS = 27.5;

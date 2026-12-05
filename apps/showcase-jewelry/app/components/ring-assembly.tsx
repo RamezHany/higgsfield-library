@@ -1,6 +1,6 @@
 "use client";
 
-import { PinnedSection, useReducedMotion } from "@higgsfield/motion";
+import { PinnedSection, useReducedMotion } from "@motion-commons/motion";
 import { RingStudy } from "./drawings";
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));

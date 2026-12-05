@@ -1,6 +1,6 @@
 "use client";
 
-import { PinnedSection, clamp, lerp } from "@higgsfield/motion";
+import { PinnedSection, clamp, lerp } from "@motion-commons/motion";
 
 const chapters = [
   {

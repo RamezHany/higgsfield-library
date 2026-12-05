@@ -7,8 +7,8 @@ All code and art direction in this app are original. No components, images, idea
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-skate
-npm run typecheck -w @higgsfield/showcase-skate
+npm run dev -w @motion-commons/showcase-skate
+npm run typecheck -w @motion-commons/showcase-skate
 ```
 
-The page composes `Reveal`, `TextReveal`, `ScrollScrub`, `PinnedSection`, `ImageReveal`, and `Parallax` from `@higgsfield/motion`. Effects honor `prefers-reduced-motion`.
+The page composes `Reveal`, `TextReveal`, `ScrollScrub`, `PinnedSection`, `ImageReveal`, and `Parallax` from `@motion-commons/motion`. Effects honor `prefers-reduced-motion`.

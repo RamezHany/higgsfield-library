@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, easeOutCubic, PinnedSection } from "@higgsfield/motion";
+import { clamp, easeOutCubic, PinnedSection } from "@motion-commons/motion";
 import type { CSSProperties } from "react";
 import { AcetateStudy, FitStudy, LensStudy } from "./frame-art";
 import { activeLayer, hardOpacity, layerOpacity } from "./swap";

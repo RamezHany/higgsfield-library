@@ -15,6 +15,6 @@ All code, copy and art direction in this app are original. Every illustration â€
 
 From the repository root:
 
-- `npm run dev -w @higgsfield/showcase-pen`
-- `npm run typecheck -w @higgsfield/showcase-pen`
-- `npm run build -w @higgsfield/showcase-pen`
+- `npm run dev -w @motion-commons/showcase-pen`
+- `npm run typecheck -w @motion-commons/showcase-pen`
+- `npm run build -w @motion-commons/showcase-pen`

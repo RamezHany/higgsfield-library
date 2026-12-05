@@ -1,4 +1,4 @@
-import { Parallax, Reveal, TextReveal } from "@higgsfield/motion";
+import { Parallax, Reveal, TextReveal } from "@motion-commons/motion";
 import { CareCards } from "./components/care-cards";
 import { FieldNotes } from "./components/field-notes";
 import { Leaf } from "./components/leaf";
@@ -142,9 +142,9 @@ export default function Page() {
           <span>LEAF / 02 · HOUSEPLANTS, BRISTOL</span>
           <span className="footer__credit">
             Original vector drawings —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
+            <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a>
             {" · "}
-            <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>
+            <a href="https://github.com/ramezhany/motion-commons">GitHub</a>
             {" · "}
             <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>

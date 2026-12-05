@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, clamp, useScrollProgress } from "@higgsfield/motion";
+import { Reveal, clamp, useScrollProgress } from "@motion-commons/motion";
 
 const stats = [
   { value: "14", name: "Addresses" },

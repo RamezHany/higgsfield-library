@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub, clamp } from "@higgsfield/motion";
+import { ScrollScrub, clamp } from "@motion-commons/motion";
 
 /** A scroll-scrubbed measuring scale: the readout travels from 0.0 to 46.0% ABV. */
 export function AbvReadout() {

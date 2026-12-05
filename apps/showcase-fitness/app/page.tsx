@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { RepCounter } from "./components/rep-counter";
 import { SetSequence } from "./components/set-sequence";
 import { FloorPlates } from "./components/floor-plates";
@@ -151,10 +151,10 @@ export default function Page() {
         <span>REP / 01 · Brooklyn, NY</span>
         <span>Do the work.</span>
         <div className="footer__credit">
-          <span>Original art and code · Built with Higgsfield Motion.</span>
+          <span>Original art and code · Built with Motion Commons.</span>
           <nav className="footer__links" aria-label="Project links">
-            <a href="/higgsfield-library/">Back to index</a>
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="/motion-commons/">Back to index</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
             <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
           </nav>
         </div>

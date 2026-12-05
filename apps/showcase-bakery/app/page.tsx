@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { FoldStudy } from "./components/fold-study";
 import { ProcessChapters } from "./components/process-chapters";
 import { LoafPlates } from "./components/loaf-plates";
@@ -114,13 +114,13 @@ export default function Home() {
         <div className="footer__brand">
           <span>CRUMB / 06 — One bake a day</span>
           <span className="footer__credit">
-            Built with Higgsfield Motion ·{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Back to index</a>
+            Built with Motion Commons ·{" "}
+            <a href="https://ramezhany.github.io/motion-commons/">Back to index</a>
           </span>
         </div>
         <nav className="footer__links" aria-label="Project links">
-          <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion</a>
-          <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+          <a href="https://ramezhany.github.io/motion-commons/">Motion Commons</a>
+          <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
         </nav>
       </footer>
     </main>

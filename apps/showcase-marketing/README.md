@@ -1,10 +1,10 @@
 # FIELDWORK
 
 A Next.js 16 App Router showcase for a brand practice, built on
-`@higgsfield/motion`.
+`@motion-commons/motion`.
 
 ```bash
-npm run dev -w @higgsfield/showcase-marketing
+npm run dev -w @motion-commons/showcase-marketing
 ```
 
 The page pairs a kinetic identity-system hero plate with a pinned sequence of three

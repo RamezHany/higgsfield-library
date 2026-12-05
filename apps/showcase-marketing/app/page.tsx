@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { Engagements } from "./components/engagements";
 import { Hero } from "./components/hero";
 import { Plates } from "./components/plates";
@@ -84,10 +84,10 @@ export default function Page() {
         <footer className="foot">
           <span>FIELDWORK / 2026 — Brand systems, campaigns, motion.</span>
           <span className="foot__credit">
-            Original drawings &amp; code · Built with Higgsfield Motion ·{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Index</a>
+            Original drawings &amp; code · Built with Motion Commons ·{" "}
+            <a href="https://ramezhany.github.io/motion-commons/">Index</a>
             {" · "}
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
             {" · "}
             <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
           </span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, easeOutCubic, PinnedSection } from "@higgsfield/motion";
+import { clamp, easeOutCubic, PinnedSection } from "@motion-commons/motion";
 import { MESH_DEVICES, MeshMap } from "./art";
 
 /** Mesh join counter is driven by pin progress so it counts while on screen. */

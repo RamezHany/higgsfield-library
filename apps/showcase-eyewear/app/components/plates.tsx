@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal, Parallax } from "@motion-commons/motion";
 import { TempleInside, TempleOuter, TempleTip } from "./frame-art";
 
 const PLATES = [

@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, easeOutCubic, ScrollScrub } from "@higgsfield/motion";
+import { clamp, easeOutCubic, ScrollScrub } from "@motion-commons/motion";
 
 const BANDS = [
   { label: "31", level: 42 },

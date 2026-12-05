@@ -1,4 +1,4 @@
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Parallax, Reveal } from "@motion-commons/motion";
 import { SleeveArt, type SleeveKind } from "./sleeve-art";
 
 const sleeves: Array<{

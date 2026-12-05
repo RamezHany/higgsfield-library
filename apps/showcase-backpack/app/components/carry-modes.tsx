@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 
 const modes = [
   { no: "01", name: "Backpack", note: "Two straps, load split across the back." },

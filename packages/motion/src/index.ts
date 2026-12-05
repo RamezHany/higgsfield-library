@@ -1,4 +1,4 @@
-/** Public entry point for @higgsfield/motion. */
+/** Public entry point for @motion-commons/motion. */
 
 export { clamp, easeOutCubic, lerp, mapRange, progressBetween } from "./lib/math.js";
 export {

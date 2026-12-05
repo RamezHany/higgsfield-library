@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, lerp, ScrollScrub } from "@higgsfield/motion";
+import { clamp, lerp, ScrollScrub } from "@motion-commons/motion";
 import type { CSSProperties } from "react";
 import { FrameFront, FrameProfile, FrameThreeQuarter } from "./frame-art";
 import { activeLayer, crossfadeOpacity } from "./swap";

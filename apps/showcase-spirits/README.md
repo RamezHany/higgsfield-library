@@ -21,7 +21,7 @@ Display: Cormorant Garamond. Text: IBM Plex Sans. Figures and labels: IBM Plex M
 
 ## Copy
 
-03 expressions. An 8-year cask. 46% ABV, bottled at the cut. A 120L still run twice a week. The footer credits the Higgsfield Motion index, the GitHub repository and the sponsor page.
+03 expressions. An 8-year cask. 46% ABV, bottled at the cut. A 120L still run twice a week. The footer credits the Motion Commons index, the GitHub repository and the sponsor page.
 
 ## Originality
 
@@ -32,5 +32,5 @@ All code, copy, and art direction in this app are original and were written for 
 From the repository root:
 
 ```bash
-npm run dev -w @higgsfield/showcase-spirits
+npm run dev -w @motion-commons/showcase-spirits
 ```

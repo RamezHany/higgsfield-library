@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal, Parallax } from "@motion-commons/motion";
 import { FeedDrawing, NibDrawing, SideDrawing } from "./drawings";
 
 export function Plates() {

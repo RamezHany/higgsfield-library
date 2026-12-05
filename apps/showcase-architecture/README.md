@@ -18,5 +18,5 @@ All code, copy, art direction and illustration are original. Every drawing — t
 From the repository root:
 
 ```bash
-npm run dev -w @higgsfield/showcase-architecture
+npm run dev -w @motion-commons/showcase-architecture
 ```

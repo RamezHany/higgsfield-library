@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub } from "@motion-commons/motion";
 
 const volumes = [38, 52, 44, 61, 55, 72, 66, 81, 74, 92, 88, 104, 96, 118];
 const days = ["01", "03", "05", "07", "09", "11", "13", "15", "17", "19", "21", "23", "25", "28"];

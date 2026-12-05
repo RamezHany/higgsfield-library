@@ -1,9 +1,9 @@
 # LEAF / 02
 
-A Next.js 16 App Router showcase for a Bristol houseplant shop built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for a Bristol houseplant shop built on `@motion-commons/motion`.
 
 ```bash
-npm run dev -w @higgsfield/showcase-plant
+npm run dev -w @motion-commons/showcase-plant
 ```
 
 The page opens on a character-led statement and pins a scroll-driven assembly in which

@@ -1,4 +1,4 @@
-import { Parallax, Reveal, TextReveal } from "@higgsfield/motion";
+import { Parallax, Reveal, TextReveal } from "@motion-commons/motion";
 import { BarPlates } from "./components/bar-plates";
 import { HeroBar } from "./components/hero-bar";
 import { MakingChapters } from "./components/making-chapters";
@@ -136,10 +136,10 @@ export default function Page() {
             <span>9-DAY CONCHE · 12 BARS / BATCH</span>
           </div>
           <div className="footer__credit">
-            <span>Original drawings and code · Built with Higgsfield Motion.</span>
+            <span>Original drawings and code · Built with Motion Commons.</span>
             <nav className="footer__links" aria-label="Project links">
-              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+              <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
               <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
             </nav>
           </div>

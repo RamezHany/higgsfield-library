@@ -26,14 +26,14 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build motion library
-        run: npm run build -w @higgsfield/motion
+        run: npm run build -w @motion-commons/motion
       - name: Build docs site and showcase index
-        run: npm run build -w @higgsfield/web
+        run: npm run build -w @motion-commons/web
       - name: Build all showcase apps
         run: |
           for app in apps/showcase-*; do
             name=$(basename "$app")
-            npm run build -w "@higgsfield/$name"
+            npm run build -w "@motion-commons/$name"
           done
       - name: Assemble Pages artifact
         run: |
@@ -52,7 +52,7 @@ jobs:
       - name: Smoke ImageReveal / Reveal visibility
         env:
           SITE_ROOT: _site
-          SMOKE_PATHS: /higgsfield-library/showcase/pen/,/higgsfield-library/showcase/watch/,/higgsfield-library/showcase/car/,/higgsfield-library/showcase/eyewear/,/higgsfield-library/showcase/hotsauce/,/higgsfield-library/docs
+          SMOKE_PATHS: /motion-commons/showcase/pen/,/motion-commons/showcase/watch/,/motion-commons/showcase/car/,/motion-commons/showcase/eyewear/,/motion-commons/showcase/hotsauce/,/motion-commons/docs
           PLAYWRIGHT_VERSION: 1.65.2
         run: node scripts/image-reveal-smoke.mjs
       - uses: actions/upload-pages-artifact@v3

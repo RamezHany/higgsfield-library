@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@motion-commons/motion";
 
 /** Original detail drawings: a TIG joint, a cockpit and a tyre/route profile. */
 function JointPlate() {

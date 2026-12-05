@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Parallax, Reveal, ScrollScrub } from "@higgsfield/motion";
+import { Parallax, Reveal, ScrollScrub } from "@motion-commons/motion";
 
 const tools = [
   {

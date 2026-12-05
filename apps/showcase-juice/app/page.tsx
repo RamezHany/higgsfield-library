@@ -1,4 +1,4 @@
-import { Parallax, Reveal, TextReveal } from "@higgsfield/motion";
+import { Parallax, Reveal, TextReveal } from "@motion-commons/motion";
 import { BlendChapters } from "./components/blend-chapters";
 import { BottlePlates } from "./components/bottle-plates";
 import { PressCycle } from "./components/press-cycle";
@@ -158,10 +158,10 @@ export default function Page() {
             <span>3 BLENDS · 100% FRUIT · 48H SHELF LIFE</span>
           </div>
           <div className="footer__credit">
-            <span>Original art and code · Built with Higgsfield Motion.</span>
+            <span>Original art and code · Built with Motion Commons.</span>
             <nav className="footer__links" aria-label="Project links">
-              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+              <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
               <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
             </nav>
           </div>

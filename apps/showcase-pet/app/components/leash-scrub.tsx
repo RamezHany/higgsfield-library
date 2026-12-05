@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub } from "@motion-commons/motion";
 import { RouteMapArt } from "./artwork";
 
 const ROUTE_METRES = 1840;

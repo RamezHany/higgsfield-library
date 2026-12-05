@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { Hero } from "./components/hero";
 import { TerrainPin } from "./components/terrain-pin";
 import { Plates } from "./components/plates";
@@ -134,8 +134,8 @@ export default function Page() {
           <span>12 pieces · 40 L · 3-season · repairable</span>
           <span className="foot__credit">
             Original vector artwork —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>{" "}
-            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a>{" "}
+            · <a href="https://github.com/ramezhany/motion-commons">GitHub</a>{" "}
             · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
         </footer>

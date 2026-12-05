@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub } from "@motion-commons/motion";
 
 const checkpoints = [
   { label: "PARK GATE", x: 14, y: 28, at: 0, align: "start" as const },

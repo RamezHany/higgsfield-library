@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { HeroFlacon } from "./components/drawings";
 import { ScentPyramid } from "./components/scent-pyramid";
 import { FlaconPlates } from "./components/flacon-plates";
@@ -148,8 +148,8 @@ export default function Page() {
           <span>NOIR / 07 — PERFUME HOUSE</span>
           <span className="footer__credit">
             Original vector drawings —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a> ·{" "}
-            <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+            <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a> ·{" "}
+            <a href="https://github.com/ramezhany/motion-commons">GitHub</a> ·{" "}
             <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
           <span>BERGAMOT · IRIS · CEDAR / 22% / 50 ML</span>

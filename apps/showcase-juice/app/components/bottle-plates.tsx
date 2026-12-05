@@ -1,4 +1,4 @@
-import { ImageReveal, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@motion-commons/motion";
 import { BottleArt } from "./bottle-art";
 
 type Tone = "orange" | "paper" | "ink";

@@ -1,6 +1,6 @@
 # MERIDIAN / 01
 
-A Next.js 16 App Router showcase for a mechanical watch brand, built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for a mechanical watch brand, built on `@motion-commons/motion`.
 
 All code and art direction in this app are original. The layout, copy, type system, and CSS-only visuals were written for this showcase. No components, images, fonts, or design ideas were borrowed from anywhere, so no source links are needed.
 
@@ -16,7 +16,7 @@ No external images, fonts, video, or assets are used. Every visual is built from
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-watch
+npm run dev -w @motion-commons/showcase-watch
 ```
 
 Other scripts: `build`, `start`, `typecheck`.

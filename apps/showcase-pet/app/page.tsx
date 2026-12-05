@@ -25,8 +25,8 @@ export default function Page() {
           <span>© 2026 PAW Supply Co.</span>
           <p className="footer__credit">
             Original SVG artwork —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a> ·{" "}
-            <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+            <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a> ·{" "}
+            <a href="https://github.com/ramezhany/motion-commons">GitHub</a> ·{" "}
             <a href="https://github.com/sponsors/ramezhany">Sponsor</a> ·{" "}
             <a href="#top">Back to top ↑</a>
           </p>
