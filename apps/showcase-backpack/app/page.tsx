@@ -1,6 +1,8 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
 import { CompartmentStudy } from "./components/compartment-study";
 import { MaterialPlates } from "./components/material-plates";
+import { PackBlueprint } from "./components/pack-blueprint";
+import { CarryModes } from "./components/carry-modes";
 
 export default function Page() {
   return (
@@ -53,20 +55,9 @@ export default function Page() {
             </div>
           </div>
 
-          <div className="pack-figure" aria-hidden="true">
+          <div className="pack-figure">
             <div className="pack-figure__frame">
-              <div className="pack-figure__handle" />
-              <div className="pack-figure__body">
-                <span className="pack-figure__strap pack-figure__strap--left" />
-                <span className="pack-figure__strap pack-figure__strap--right" />
-                <div className="pack-figure__lid" />
-                <span className="pack-figure__zip" />
-                <div className="pack-figure__pocket" />
-                <span className="pack-figure__tab" />
-              </div>
-            </div>
-            <div className="pack-figure__caption">
-              Elevation / 04 · 46 × 30 × 16 cm
+              <PackBlueprint />
             </div>
           </div>
         </div>
@@ -85,12 +76,13 @@ export default function Page() {
       </div>
 
       <CompartmentStudy />
+      <CarryModes />
       <MaterialPlates />
 
       <section className="details shell" id="details">
         <div className="details__head">
           <div>
-            <span className="eyebrow">04 / Particulars</span>
+            <span className="eyebrow">05 / Particulars</span>
             <Reveal as="h2" className="section-title" variant="up">
               Built once. Built right.
             </Reveal>
@@ -144,6 +136,14 @@ export default function Page() {
       <footer className="site-footer shell">
         <span>CARRY / 04 · Pack workshop</span>
         <span>Carry less. Find it faster.</span>
+        <span className="footer__credit">
+          Original vector drawings —{" "}
+          <a href="https://ramezhany.github.io/higgsfield-library/">
+            Higgsfield Motion index
+          </a>{" "}
+          · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+          <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+        </span>
       </footer>
     </main>
   );

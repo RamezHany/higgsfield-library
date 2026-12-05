@@ -1,6 +1,7 @@
 "use client";
 
 import { PinnedSection } from "@higgsfield/motion";
+import { BayDiagram } from "./bay-diagram";
 
 const bays = [
   {
@@ -84,26 +85,7 @@ export function CompartmentStudy() {
                             transform: `translate3d(0, ${(1 - opens[index]) * 14}px, 0)`,
                           }}
                         >
-                          {index === 0 && (
-                            <div className="bay__layers">
-                              <span />
-                              <span />
-                              <span className="bay__bundle" />
-                            </div>
-                          )}
-                          {index === 1 && (
-                            <div className="bay__slab">
-                              <span className="bay__slab-line" />
-                              <span className="bay__slab-tab" />
-                            </div>
-                          )}
-                          {index === 2 && (
-                            <div className="bay__cells">
-                              {Array.from({ length: 6 }, (_, slot) => (
-                                <span key={slot} />
-                              ))}
-                            </div>
-                          )}
+                          <BayDiagram kind={index} />
                         </div>
 
                         <div
@@ -131,7 +113,7 @@ export function CompartmentStudy() {
                   </div>
                 </div>
 
-                <div className="bays__readout">
+                <div className="bays__readout" key={bay.no}>
                   <span className="bays__step">
                     {bay.no} / 03 · {bay.key}
                   </span>

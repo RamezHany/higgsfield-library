@@ -1,6 +1,28 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { Bebas_Neue, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "@higgsfield/motion/styles.css";
 import "./globals.css";
+
+const display = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const text = IBM_Plex_Sans({
+  subsets: ["latin"],
+  variable: "--font-text",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "CARRY / 04 — Everything, in its place",
@@ -8,11 +30,9 @@ export const metadata: Metadata = {
     "CARRY / 04 is a 22-litre backpack in 1680D ballistic weave with an 18-litre laptop sleeve and four carry modes. Built for the long way, down to the last seam.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

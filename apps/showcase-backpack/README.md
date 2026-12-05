@@ -1,8 +1,20 @@
 # CARRY / 04
 
-A Next.js App Router showcase for a small backpack workshop. The page is a product manual in scroll form: an oversized opening statement, a pinned section that opens the main, laptop, and pocket compartments in sequence, three material plates drawn entirely in CSS, and a particulars table.
+A Next.js App Router showcase for a small backpack workshop. The page is a product manual in scroll form: an oversized opening statement, a pinned section that opens the main, laptop and pocket compartments in sequence, four carry-mode figures, three material plates and a particulars table.
 
-No images, fonts, video, or external assets are loaded. The pack elevation, weave, ripstop grid, buckle, and compartment diagrams are CSS and markup.
+All drawings are original inline SVG — the blueprint elevation, the three section studies, the carry-mode figures and the material swatches — using flat fills, rules, dashes, hatching and dimension lines. No images, video or external assets are loaded.
+
+## Motion
+
+Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the typed statement and headings, `PinnedSection` with a progress render prop for the three-compartment opening study, `ImageReveal` for the material plates, and `Parallax` for the oversized edition number. All effects honor `prefers-reduced-motion`.
+
+## Type and colour
+
+Type is self-hosted through `next/font/google`: Bebas Neue for display, IBM Plex Sans for text and IBM Plex Mono for labels and specifications. Body copy is never below 16px and labels are never below 11px. The palette is black, blueprint blue and chalk.
+
+## Originality
+
+All code, copy, art direction and illustration in this app are original and were written and drawn for this showcase. Nothing was borrowed from another source, so no attribution links are needed; there are no external images, icons or font files beyond `next/font/google`.
 
 ## Run
 
@@ -10,14 +22,4 @@ From the workspace root:
 
 ```sh
 npm run dev -w @higgsfield/showcase-backpack
-npm run build -w @higgsfield/showcase-backpack
-npm run typecheck -w @higgsfield/showcase-backpack
 ```
-
-## Motion
-
-Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the typed statement and headings, `PinnedSection` with a progress render prop for the three-compartment opening study, `ImageReveal` for the material plates, and `Parallax` for the oversized edition number. All effects honor `prefers-reduced-motion`.
-
-## Originality
-
-All code, copy, and art direction in this app are original and were written for this showcase. No borrowed components or ideas are used, so no source links or attributions are needed.
