@@ -1,8 +1,8 @@
 const checkpoints = [
-  { label: "PARK GATE", x: 52, y: 292 },
-  { label: "CANAL TURN", x: 168, y: 292 },
-  { label: "FOOTBRIDGE", x: 168, y: 158 },
-  { label: "EAST GATE", x: 404, y: 158 },
+  { label: "PARK GATE", x: 64, y: 292, anchor: "start" as const, labelX: 28 },
+  { label: "CANAL TURN", x: 168, y: 292, anchor: "middle" as const, labelX: 168 },
+  { label: "FOOTBRIDGE", x: 168, y: 158, anchor: "middle" as const, labelX: 168 },
+  { label: "EAST GATE", x: 392, y: 158, anchor: "end" as const, labelX: 452 },
 ] as const;
 
 /** A measured route plate: grid, three lanes, four checkpoints and a scale bar. */
@@ -31,14 +31,19 @@ export function RouteDiagram() {
         ))}
       </g>
 
-      <path className="rd-route" d="M52 292 H168 V158 H404" />
-      <path className="rd-route-ghost" d="M52 238 H300 V104 H412" />
+      <path className="rd-route" d="M64 292 H168 V158 H392" />
+      <path className="rd-route-ghost" d="M64 238 H300 V104 H400" />
 
       {checkpoints.map((point, index) => (
         <g key={point.label}>
           <circle className="rd-stop" cx={point.x} cy={point.y} r="7" />
           <circle className="rd-stop-core" cx={point.x} cy={point.y} r="2.5" />
-          <text className="rd-label" x={point.x} y={point.y - 18} textAnchor="middle">
+          <text
+            className="rd-label"
+            x={point.labelX}
+            y={point.y - 18}
+            textAnchor={point.anchor}
+          >
             {point.label}
           </text>
           <text className="rd-km" x={point.x} y={point.y + 26} textAnchor="middle">
@@ -53,11 +58,11 @@ export function RouteDiagram() {
         <text x="36" y="134">03 / LONG 14 KM</text>
       </g>
 
-      <path className="rd-start" d="M40 274 V310 M40 274 L54 282 L40 290" />
-      <path className="rd-finish" d="M416 140 V176 M416 140 H430 V176 H416" />
+      <path className="rd-start" d="M52 274 V310 M52 274 L66 282 L52 290" />
+      <path className="rd-finish" d="M404 140 V176 M404 140 H418 V176 H404" />
 
-      <path className="rd-dimension" d="M52 348 H404 M52 344 V352 M404 344 V352" />
-      <text className="rd-dimension-text" x="228" y="358" textAnchor="middle">
+      <path className="rd-dimension" d="M64 348 H392 M64 344 V352 M392 344 V352" />
+      <text className="rd-dimension-text" x="228" y="356" textAnchor="middle">
         10 KM / EAST GATE 06:30
       </text>
     </svg>

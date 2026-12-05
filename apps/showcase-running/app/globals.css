@@ -255,8 +255,10 @@ ul {
   display: block;
   width: 100%;
   height: auto;
+  max-width: 100%;
   border: 1px solid var(--rule);
   background: var(--surface);
+  overflow: hidden;
 }
 
 .rd-frame {
@@ -377,21 +379,8 @@ ul {
   overflow-x: clip;
 }
 
-/* On mobile the route sizes to its content instead of overflowing the lane. */
-@media (max-width: 600px) {
-  .route__scroll {
-    height: auto;
-  }
-
-  .route__inner {
-    position: relative;
-    height: auto;
-    min-height: 100svh;
-  }
-
-  .route-diagram {
-    max-width: 100%;
-  }
+.route {
+  overflow-x: clip;
 }
 
 .route__inner {
@@ -455,30 +444,30 @@ ul {
 }
 
 .route__grid span:nth-child(1) {
-  top: 30%;
-  left: 6%;
-  width: 88%;
+  top: 28%;
+  left: 14%;
+  width: 72%;
   border-top: 1px solid var(--rule);
 }
 
 .route__grid span:nth-child(2) {
-  top: 30%;
+  top: 28%;
   left: 50%;
   height: 42%;
   border-left: 1px solid var(--rule);
 }
 
 .route__grid span:nth-child(3) {
-  top: 72%;
+  top: 70%;
   left: 50%;
-  width: 42%;
+  width: 36%;
   border-top: 1px solid var(--rule);
 }
 
 .route__grid span:nth-child(4) {
   top: 12%;
-  left: 6%;
-  width: 88%;
+  left: 14%;
+  width: 72%;
   border-top: 1px dashed var(--rule);
 }
 
@@ -489,15 +478,15 @@ ul {
 }
 
 .route__leg--one {
-  top: 30%;
-  left: 6%;
-  width: 44%;
+  top: 28%;
+  left: 14%;
+  width: 36%;
   border-top: 4px solid var(--accent);
   transform-origin: left center;
 }
 
 .route__leg--two {
-  top: 30%;
+  top: 28%;
   left: 50%;
   height: 42%;
   border-left: 4px solid var(--accent);
@@ -505,9 +494,9 @@ ul {
 }
 
 .route__leg--three {
-  top: 72%;
+  top: 70%;
   left: 50%;
-  width: 42%;
+  width: 36%;
   border-top: 4px solid var(--accent);
   transform-origin: left center;
 }
@@ -532,15 +521,26 @@ ul {
 
 .route__place {
   position: absolute;
-  top: 18px;
+  top: 16px;
   left: 50%;
   transform: translateX(-50%);
   color: var(--soft);
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(0.6875rem, 11px);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   white-space: nowrap;
+}
+
+.route__checkpoint[data-align="start"] .route__place {
+  left: 0;
+  transform: none;
+}
+
+.route__checkpoint[data-align="end"] .route__place {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 
 .route__runner {
@@ -720,8 +720,10 @@ ul {
   flex: 1;
   min-height: 0;
   margin-block: 1rem;
+  padding: 0.75rem 0.75rem 1.6rem;
   border: 1px solid var(--rule);
   background: var(--surface);
+  overflow: clip;
 }
 
 .miles__spine {
@@ -784,15 +786,15 @@ ul {
 
 .miles__elevation {
   position: absolute;
-  top: 6%;
-  bottom: 6%;
+  top: 8%;
+  bottom: 1.75rem;
   right: 6%;
   display: flex;
   align-items: flex-end;
-  gap: 4px;
+  gap: 5px;
   width: 34%;
   border-bottom: 2px solid var(--accent);
-  padding-bottom: 1.1rem;
+  padding-bottom: 1.15rem;
 }
 
 .miles__elevation span {
@@ -819,6 +821,14 @@ ul {
   letter-spacing: 0.04em;
   color: var(--soft);
   white-space: nowrap;
+}
+
+.miles__scene-foot {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  background: var(--canvas);
 }
 
 .miles__readout {
@@ -1503,6 +1513,8 @@ ul {
 
   .route__scroll {
     height: 175vh;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   .route__head,
@@ -1523,11 +1535,27 @@ ul {
   }
 
   .route__map {
-    min-height: 46vh;
+    min-height: 42vh;
+    overflow: clip;
+    padding: 0.85rem 0.85rem 1.5rem;
   }
 
   .miles__map {
     min-height: 38vh;
+  }
+
+  .miles__tick {
+    left: 28%;
+  }
+
+  .miles__spine,
+  .miles__flag {
+    left: 28%;
+  }
+
+  .miles__elevation {
+    width: 48%;
+    gap: 4px;
   }
 
   .weeks__blocks {
@@ -1592,23 +1620,61 @@ ul {
     font-size: 0.6875rem;
   }
 
+  /* Size the route scrub to its content — kill the 239px overflow. */
+  .route__scroll {
+    height: auto;
+    min-height: 0;
+  }
+
+  .route__inner {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding-block: 1.25rem 1.5rem;
+  }
+
+  .route__body {
+    flex: none;
+    overflow: visible;
+  }
+
+  .route__map {
+    min-height: 15.5rem;
+    aspect-ratio: 4 / 3;
+  }
+
+  .route-diagram {
+    max-width: 100%;
+  }
+
   .miles__badge {
     width: 76px;
     height: 76px;
   }
 
-  .miles__elevation {
-    width: 48%;
-    gap: 3px;
-    padding-bottom: 1.25rem;
+  .miles__map {
+    min-height: 16rem;
+    padding: 0.65rem 0.65rem 1.85rem;
   }
 
+  .miles__elevation {
+    width: 52%;
+    gap: 6px;
+    padding-bottom: 1.2rem;
+  }
+
+  /* Thin week labels so 01–12 do not run together at 390. */
   .miles__elevation small {
     font-size: max(0.625rem, 10px);
+    letter-spacing: 0;
   }
 
-  .miles__map {
-    padding-bottom: 0.5rem;
+  .miles__elevation span:nth-child(even) small {
+    visibility: hidden;
+  }
+
+  .miles__scene-foot {
+    margin-top: 0.55rem;
   }
 
   .details__table th {

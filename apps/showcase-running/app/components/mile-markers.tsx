@@ -81,7 +81,7 @@ export function MileMarkers() {
                         key={entry.mile}
                         className="miles__tick"
                         data-on={progress >= index * 0.34}
-                        style={{ top: `${5 + index * 45}%` }}
+                        style={{ top: `${8 + index * 34}%` }}
                       >
                         <span>{entry.mile}</span>
                       </div>
@@ -89,7 +89,7 @@ export function MileMarkers() {
 
                     <div
                       className="miles__flag"
-                      style={{ top: `${4 + progress * 92}%` }}
+                      style={{ top: `${8 + progress * 68}%` }}
                     >
                       <span />
                     </div>
@@ -102,7 +102,9 @@ export function MileMarkers() {
                           style={{ height: `${height}%` }}
                           title={`KM ${String(index + 1).padStart(2, "0")}`}
                         >
-                          <small>{String(index + 1).padStart(2, "0")}</small>
+                          <small data-km={String(index + 1).padStart(2, "0")}>
+                            {String(index + 1).padStart(2, "0")}
+                          </small>
                         </span>
                       ))}
                     </div>
