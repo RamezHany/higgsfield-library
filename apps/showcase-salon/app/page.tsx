@@ -1,5 +1,6 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
 import { CutChapters } from "./components/cut-chapters";
+import { ChairPlate, ToolPlate } from "./components/shop-art";
 import { StylePlates } from "./components/style-plates";
 
 const facts = [
@@ -67,6 +68,9 @@ export default function Page() {
               We cut hair, not personalities. One fixed price, one forty-five minute chair,
               and a shape you can still wear six weeks later.
             </p>
+            <div className="hero__tools" aria-hidden="true">
+              <ToolPlate />
+            </div>
             <a className="button button--accent" href="#details">
               Book a chair <span aria-hidden="true">↗</span>
             </a>
@@ -101,9 +105,17 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="interlude" aria-label="The chair at Unit 11">
+        <div className="interlude__head">
+          <span className="eyebrow">02 / The room</span>
+          <p>Eleven chairs, one mirror wall, and a forty-five minute clock on the shelf.</p>
+        </div>
+        <ChairPlate />
+      </section>
+
       <section className="cut" id="cut">
         <header className="section-head">
-          <span className="eyebrow">02 / The cut</span>
+          <span className="eyebrow">03 / The cut</span>
           <div>
             <h2>
               Fringe, layers,
@@ -121,7 +133,7 @@ export default function Page() {
 
       <section className="work" id="work">
         <header className="section-head">
-          <span className="eyebrow">03 / The work</span>
+          <span className="eyebrow">04 / The work</span>
           <div>
             <h2>
               Three shapes.
@@ -139,7 +151,7 @@ export default function Page() {
 
       <section className="details" id="details">
         <header className="details__head">
-          <span className="eyebrow">04 / The chair</span>
+          <span className="eyebrow">05 / The chair</span>
           <h2>
             The numbers,
             <br />
@@ -222,6 +234,14 @@ export default function Page() {
 
         <footer className="footer">
           <span>CUT / 11 — Hair / London E2</span>
+          <span className="footer__credit">
+            Original vector drawings —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
+            {" · "}
+            <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>
+            {" · "}
+            <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
           <span>11 stylists · 45min cut · 06 days · walk-in Saturdays</span>
         </footer>
       </section>

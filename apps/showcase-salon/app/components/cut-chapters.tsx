@@ -2,6 +2,7 @@
 
 import { PinnedSection, clamp } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { FinishArt, FringeArt, LayersArt } from "./cut-art";
 
 const chapters = [
   {
@@ -30,6 +31,8 @@ const chapters = [
   },
 ] as const;
 
+const scenes = [FringeArt, LayersArt, FinishArt];
+
 /** Pinned walk through the three decisions of a forty-five minute cut. */
 export function CutChapters() {
   return (
@@ -43,9 +46,6 @@ export function CutChapters() {
         const scaled = p * chapters.length;
         const active = Math.min(chapters.length - 1, Math.floor(scaled));
         const chapter = chapters[active];
-
-        const visibility = (index: number) =>
-          Math.max(0, 1 - Math.abs(scaled - (index + 0.5)) * 1.5);
         const local = (index: number) => clamp(scaled - index);
 
         return (
@@ -59,11 +59,7 @@ export function CutChapters() {
               <div className="cut__text">
                 <ol className="cut__list">
                   {chapters.map((item, index) => (
-                    <li
-                      className={index === active ? "is-active" : undefined}
-                      key={item.id}
-                      style={{ opacity: Math.max(0.4, 1 - Math.abs(scaled - index) * 0.55) }}
-                    >
+                    <li className={index === active ? "is-active" : undefined} key={item.id}>
                       <span className="cut__num">{item.id}</span>
                       <span>{item.name}</span>
                     </li>
@@ -78,62 +74,20 @@ export function CutChapters() {
               </div>
 
               <div className="cut__scene" aria-hidden="true">
-                <div className="cut__art" style={{ opacity: visibility(0) }}>
-                  <span className="fringe-art__head" />
-                  <span
-                    className="fringe-art__blade"
-                    style={{ transform: `translateY(${(local(0) - 0.5) * 62}px) rotate(-4deg)` }}
-                  />
-                  {[0, 1, 2, 3, 4, 5].map((strand) => (
-                    <i
-                      className="fringe-art__strand"
-                      key={strand}
-                      style={{
-                        left: `${18 + strand * 12}%`,
-                        height: `${34 + strand * 7 - local(0) * 22}px`,
-                      }}
-                    />
-                  ))}
-                  <span className="cut-art__label">FRINGE / DRY CUT</span>
-                </div>
-
-                <div className="cut__art" style={{ opacity: visibility(1) }}>
-                  <div className="layers-art__stack">
-                    {[0, 1, 2, 3, 4].map((layer) => (
-                      <span
-                        className="layers-art__layer"
-                        key={layer}
-                        style={{
-                          width: `${88 - layer * 11}%`,
-                          transform: `translateX(${local(1) * (layer - 2) * 14}px) skewX(-10deg)`,
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <span
-                    className="layers-art__blade"
-                    style={{ transform: `translateY(${(local(1) - 0.5) * 120}px)` }}
-                  />
-                  <span className="cut-art__label">LAYERS / WEIGHT REMOVED</span>
-                </div>
-
-                <div className="cut__art" style={{ opacity: visibility(2) }}>
-                  <div className="finish-art__mirror">
-                    <span
-                      className="finish-art__reflection"
-                      style={{ transform: `translateX(${(local(2) - 0.5) * 120}px)` }}
-                    />
-                    <span className="finish-art__edge" />
-                  </div>
-                  <div className="finish-art__views">
-                    {["FRONT", "SIDE", "BACK"].map((view, index) => (
-                      <span className={index <= Math.floor(local(2) * 3) ? "is-on" : undefined} key={view}>
-                        {view}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="cut-art__label">FINISH / MIRROR CHECK</span>
-                </div>
+                {chapters.map((item, index) => {
+                  const Scene = scenes[index];
+                  // Hard swap: the outgoing drawing is fully hidden before the next is shown.
+                  const visible = index === active;
+                  return (
+                    <div
+                      className="cut__art"
+                      key={item.id}
+                      style={{ opacity: visible ? 1 : 0, pointerEvents: "none" }}
+                    >
+                      <Scene local={local(index)} />
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
