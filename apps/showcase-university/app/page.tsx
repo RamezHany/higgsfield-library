@@ -184,6 +184,8 @@ export default function Page() {
             </a>
             {" · "}
             <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            {" · "}
+            <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
           </span>
         </footer>
       </div>
