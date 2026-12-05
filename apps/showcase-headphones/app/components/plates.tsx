@@ -83,13 +83,13 @@ export function Plates() {
                   <rect
                     className="art-svg__shell"
                     x="52"
-                    y="58"
+                    y="54"
                     width="100"
-                    height="48"
+                    height="42"
                     fill="none"
                   />
-                  <circle className="art-svg__rim-inner" cx="102" cy="82" r="16" />
-                  <circle className="art-svg__dome" cx="102" cy="82" r="6" />
+                  <circle className="art-svg__rim-inner" cx="102" cy="75" r="14" />
+                  <circle className="art-svg__dome" cx="102" cy="75" r="5" />
                   {/* Pad section */}
                   <path
                     className="art-svg__shell"
@@ -101,20 +101,21 @@ export function Plates() {
                     d="M 60 146 H 144 M 60 154 H 144"
                     fill="none"
                   />
-                  {/* Dimension ticks */}
-                  <line className="art-svg__spoke" x1="180" y1="22" x2="180" y2="178" />
-                  <line className="art-svg__spoke" x1="176" y1="22" x2="184" y2="22" />
-                  <line className="art-svg__spoke" x1="176" y1="178" x2="184" y2="178" />
-                  <text className="art-svg__anno" x="56" y="52">
+                  {/* Dimension ticks — wall line inset so 1.2 MM sits clear */}
+                  <line className="art-svg__spoke" x1="186" y1="22" x2="186" y2="178" />
+                  <line className="art-svg__spoke" x1="182" y1="22" x2="190" y2="22" />
+                  <line className="art-svg__spoke" x1="182" y1="178" x2="190" y2="178" />
+                  <text className="art-svg__anno" x="56" y="48">
                     SHELL
                   </text>
-                  <text className="art-svg__anno" x="56" y="112">
+                  {/* DAMPER below the chamber stroke — not struck by the box bottom. */}
+                  <text className="art-svg__anno" x="56" y="118">
                     DAMPER
                   </text>
-                  <text className="art-svg__anno" x="56" y="134">
+                  <text className="art-svg__anno" x="56" y="132">
                     PAD
                   </text>
-                  <text className="art-svg__anno" x="164" y="104" transform="rotate(90 164 104)">
+                  <text className="art-svg__anno" x="172" y="104" transform="rotate(90 172 104)">
                     1.2 MM
                   </text>
                 </svg>
@@ -154,9 +155,9 @@ export function Plates() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {/* Pivot */}
-                  <circle className="art-svg__rim" cx="128" cy="112" r="14" fill="none" />
-                  <circle className="art-svg__rim-inner" cx="128" cy="112" r="5" fill="none" />
+                  {/* Pivot — thin ring (not plate-01 rim stroke) so labels stay clear */}
+                  <circle className="art-svg__pivot" cx="128" cy="112" r="12" />
+                  <circle className="art-svg__rim-inner" cx="128" cy="112" r="4" fill="none" />
                   {/* Cup body outline */}
                   <path
                     className="art-svg__shell"
@@ -185,7 +186,9 @@ export function Plates() {
                   <text className="art-svg__anno" x="40" y="74">
                     YOKE
                   </text>
-                  <text className="art-svg__anno" x="142" y="108">
+                  {/* Leader + label clear of the pivot disc */}
+                  <line className="art-svg__spoke" x1="140" y1="108" x2="152" y2="98" />
+                  <text className="art-svg__anno" x="154" y="96">
                     PIVOT
                   </text>
                   <text className="art-svg__anno" x="112" y="196">

@@ -883,6 +883,13 @@ a {
   stroke-width: 2.5;
 }
 
+/* Plate 03 pivot must stay a thin ring — never inherit the thick plate-01 rim. */
+.plates .art-svg__pivot {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.25;
+}
+
 .drivers__note {
   position: relative;
   z-index: 1;
