@@ -50,7 +50,7 @@ export function ThrowingStages() {
     <PinnedSection
       className="throwing"
       stageClassName="throwing__stage"
-      length="140vh"
+      length="120vh"
       start="top"
       end="bottom"
     >
@@ -61,11 +61,11 @@ export function ThrowingStages() {
         const pull = clamp(p / 0.62);
         const trim = clamp((p - 0.62) / 0.38);
 
-        /* Start as a substantial centred lump so pin entry is never a blank viewport. */
-        const height = Math.round(88 + pull * 108 - trim * 14);
-        const opening = Math.round(54 + pull * 44 + trim * 10);
-        const belly = Math.round(78 + pull * 54 - trim * 12);
-        const foot = Math.round(70 + pull * 8 - trim * 8);
+        /* Clay already on the wheel at pin entry — never a blank plumb line. */
+        const height = Math.round(148 + pull * 72 - trim * 18);
+        const opening = Math.round(72 + pull * 36 + trim * 8);
+        const belly = Math.round(110 + pull * 42 - trim * 14);
+        const foot = Math.round(96 + pull * 6 - trim * 10);
 
         const openHalf = opening / 4;
         const bellyHalf = belly / 4;
