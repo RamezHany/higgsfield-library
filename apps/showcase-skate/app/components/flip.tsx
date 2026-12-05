@@ -24,7 +24,7 @@ export function Flip() {
               <div className="flip__stage">
                 <div
                   className="deck"
-                  style={{ transform: `rotateY(${degrees}deg) rotateZ(-8deg)` }}
+                  style={{ transform: `rotateY(${degrees}deg) rotateZ(-4deg) scale(0.92)` }}
                 >
                   <div className="deck__face deck__face--top">
                     <BoardDrawing variant="grip" />

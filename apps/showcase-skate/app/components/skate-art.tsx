@@ -107,10 +107,10 @@ export function BoardDrawing({
   );
 }
 
-/** A ledge with coping, grinding board, stipple texture and dimension lines. */
+/** A ledge with coping, grinding board, skater path, stipple and dimensions. */
 export function LedgeDrawing() {
   return (
-    <svg className="sk-art" viewBox="0 0 600 400" role="img" aria-label="Drawing of a four metre ledge with 18 centimetre coping and a board sliding along it">
+    <svg className="sk-art" viewBox="0 0 600 400" role="img" aria-label="Drawing of a four metre ledge with 18 centimetre coping, a boardslide path and skater line">
       <line x1="40" y1="330" x2="560" y2="330" className="sk-line" />
       {Array.from({ length: 26 }, (_, i) => (
         <line key={i} x1={44 + i * 20} y1={334} x2={30 + i * 20} y2={348} className="sk-fine" />
@@ -122,10 +122,26 @@ export function LedgeDrawing() {
       ))}
       <rect x="112" y="140" width="376" height="12" className="sk-accent-fill" />
       <line x1="112" y1="152" x2="488" y2="152" className="sk-accent-line" />
-      <path d="M232 128 L360 128 L344 140 L248 140 Z" className="sk-line" />
+
+      {/* Approach + boardslide path */}
+      <path d="M48 280 Q96 210 150 146" className="sk-accent-line" />
+      <path d="M150 146 L450 146" className="sk-accent-line" />
+      <path d="M450 146 Q500 170 540 250" className="sk-fine" />
+      {[150, 230, 310, 390, 450].map((x) => (
+        <circle key={x} cx={x} cy="146" r="3.5" className="sk-accent-fill" />
+      ))}
+
+      {/* Skater silhouette mid-slide */}
+      <g transform="translate(292 78)">
+        <circle cx="0" cy="0" r="10" className="sk-line" />
+        <path d="M0 10 L-6 38 L8 38 Z" className="sk-line" />
+        <path d="M-6 20 L-22 8 M8 20 L24 4" className="sk-fine" />
+        <path d="M-4 38 L-14 58 M6 38 L16 56" className="sk-fine" />
+      </g>
+      <path d="M248 124 L360 124 L344 140 L248 140 Z" className="sk-line" />
       <circle cx="256" cy="133" r="4" className="sk-accent-fill" />
       <circle cx="336" cy="133" r="4" className="sk-accent-fill" />
-      <path d="M248 124 Q296 96 352 120" className="sk-fine" />
+
       <line x1="500" y1="140" x2="500" y2="330" className="sk-fine" />
       <path d="M496 147 L500 138 L504 147 M496 323 L500 332 L504 323" className="sk-fine" />
       <text x="508" y="244" className="sk-label-accent" transform="rotate(-90 508 244)">
@@ -134,16 +150,16 @@ export function LedgeDrawing() {
       <line x1="120" y1="356" x2="480" y2="356" className="sk-fine" />
       <path d="M127 352 L120 356 L127 360 M473 352 L480 356 L473 360" className="sk-fine" />
       <text x="300" y="372" textAnchor="middle" className="sk-label">
-        4 M OF COPING
+        4 M OF COPING · BOARDSLIDE LINE
       </text>
     </svg>
   );
 }
 
-/** Six descending steps with a handrail, landing ticks and a drop dimension. */
+/** Six descending steps with handrail, skater flight path and drop dimension. */
 export function StairDrawing() {
   return (
-    <svg className="sk-art" viewBox="0 0 600 400" role="img" aria-label="Drawing of a six step stair set with handrail and 1.2 metre drop">
+    <svg className="sk-art" viewBox="0 0 600 400" role="img" aria-label="Drawing of a six step stair set with handrail, ollie flight path and 1.2 metre drop">
       {Array.from({ length: 6 }, (_, i) => {
         const x = 70 + i * 78;
         const y = 110 + i * 34;
@@ -160,13 +176,32 @@ export function StairDrawing() {
         <line key={i} x1={104 + i * 78} y1={99 + i * 34} x2={104 + i * 78} y2={110 + i * 34} className="sk-line" />
       ))}
       <path d="M540 296 L568 296 L568 306 L540 306 Z" className="sk-accent-fill" />
+
+      {/* Ollie flight path over the set */}
+      <path d="M54 118 Q180 40 320 70 Q440 100 520 280" className="sk-accent-line" />
+      <path d="M54 118 Q180 56 320 88 Q440 118 520 280" className="sk-fine" />
+      {[0.15, 0.35, 0.55, 0.75].map((t, i) => {
+        const x = 54 + t * 466;
+        const y = 118 - Math.sin(t * Math.PI) * 70 + t * 120;
+        return <circle key={i} cx={x} cy={y} r="3.5" className="sk-accent-fill" />;
+      })}
+
+      {/* Skater in flight */}
+      <g transform="translate(300 58)">
+        <circle cx="0" cy="0" r="9" className="sk-line" />
+        <path d="M0 9 L-8 34 L10 34 Z" className="sk-line" />
+        <path d="M-8 18 L-28 6 M10 18 L30 2" className="sk-fine" />
+        <path d="M-4 34 L-18 52 M8 34 L22 50" className="sk-fine" />
+        <path d="M-16 56 L24 48" className="sk-accent-line" />
+      </g>
+
       <line x1="40" y1="110" x2="40" y2="330" className="sk-fine" />
       <path d="M36 117 L40 108 L44 117 M36 323 L40 332 L44 323" className="sk-fine" />
       <text x="40" y="230" textAnchor="middle" className="sk-label-accent" transform="rotate(-90 40 230)">
         1.2 M DROP
       </text>
       <text x="300" y="370" textAnchor="middle" className="sk-label">
-        06 STEPS / 78 CM TREAD
+        06 STEPS / 78 CM TREAD · FLIGHT PATH
       </text>
     </svg>
   );
