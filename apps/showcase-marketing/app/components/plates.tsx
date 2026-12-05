@@ -21,7 +21,7 @@ const PLATES = [
 export function Plates() {
   return (
     <section className="work" id="work">
-      <Parallax className="work__ghost" distance={160} axis="y">
+      <Parallax className="work__ghost" distance={48} axis="y">
         <span aria-hidden="true">FIELDWORK</span>
       </Parallax>
 

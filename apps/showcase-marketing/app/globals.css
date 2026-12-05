@@ -156,8 +156,8 @@ a {
 .hero__body {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(1.5rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+  gap: clamp(1.75rem, 5vw, 4rem);
   align-items: center;
   padding: clamp(1.75rem, 4vw, 3.5rem) 0;
   min-width: 0;
@@ -165,22 +165,27 @@ a {
 
 .hero__copy {
   min-width: 0;
+  max-width: 100%;
+  overflow: clip;
 }
 
 .hero__title {
   display: flex;
   flex-direction: column;
   margin: 1.25rem 0 1.5rem;
+  max-width: 100%;
   font-family: var(--display);
-  font-size: clamp(2.8rem, 9vw, 7.5rem);
+  font-size: clamp(2.6rem, 7.2vw, 6.25rem);
   font-weight: 800;
-  line-height: 0.86;
-  letter-spacing: -0.07em;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
   text-transform: uppercase;
 }
 
 .hero__line {
   display: block;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .hero__line--accent {
@@ -195,7 +200,10 @@ a {
 }
 
 .hero__plate {
+  position: relative;
+  z-index: 1;
   min-width: 0;
+  max-width: 100%;
 }
 
 .hero__plate figure {
@@ -328,7 +336,7 @@ a {
 .chapter__num,
 .chapter__type {
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -423,30 +431,32 @@ a {
 .work {
   position: relative;
   overflow: hidden;
-  padding: clamp(4.5rem, 10vw, 10rem) var(--pad);
+  padding: clamp(3.25rem, 7vw, 6.5rem) var(--pad);
   border-bottom: 1px solid var(--rule-strong);
   background: #ebe5da;
 }
 
 .work__ghost {
   position: absolute;
-  top: 38%;
+  top: 12%;
   left: 0;
   right: 0;
   display: flex;
   justify-content: center;
   pointer-events: none;
+  z-index: 0;
 }
 
 .work__ghost span {
   font-family: var(--display);
-  font-size: clamp(4rem, 16vw, 14rem);
+  font-size: clamp(3rem, 12vw, 10rem);
   font-weight: 800;
   letter-spacing: -0.08em;
   line-height: 1;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px var(--rule-strong);
+  -webkit-text-stroke: 1px var(--rule);
+  opacity: 0.55;
 }
 
 .work__head {
@@ -496,10 +506,20 @@ a {
 
 .plate__reveal {
   display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+/* #180: clip lives on inner shell — both shells fill the plate. */
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .plate__canvas {
-  min-height: clamp(16rem, 28vw, 24rem);
+  min-height: clamp(14rem, 24vw, 22rem);
   border-bottom: 1px solid var(--rule);
   background: var(--paper);
 }
@@ -524,7 +544,7 @@ a {
 /* 04 — Closing */
 
 .close {
-  padding: clamp(4.5rem, 10vw, 10rem) var(--pad) 2rem;
+  padding: clamp(3.25rem, 7vw, 7rem) var(--pad) 2rem;
   background: var(--canvas);
 }
 
@@ -704,7 +724,15 @@ a {
   }
 
   .chapter__detail-stack {
-    min-height: 6.5rem;
+    min-height: 5.25rem;
+  }
+
+  .work {
+    padding-block: 3rem;
+  }
+
+  .plates {
+    margin-top: 1.5rem;
   }
 
   .chapter__detail p {
