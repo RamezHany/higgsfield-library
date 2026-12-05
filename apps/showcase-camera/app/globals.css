@@ -372,7 +372,7 @@ svg {
 }
 
 .aperture__scrub {
-  height: 270vh;
+  height: 180vh;
 }
 
 .aperture__stage {
@@ -793,29 +793,30 @@ svg {
 
 .plates {
   position: relative;
-  padding: clamp(5rem, 10vw, 9rem) var(--pad);
+  padding: clamp(3.5rem, 7vw, 6.5rem) var(--pad);
   border-bottom: 1px solid var(--rule);
   overflow: clip;
 }
 
 .plates__ghost {
   position: absolute;
-  top: 0;
+  top: auto;
+  bottom: 4%;
   right: 3%;
   z-index: 0;
-  opacity: 0.14;
+  opacity: 0.1;
   pointer-events: none;
 }
 
 .plates__ghost span {
   display: block;
   font-family: var(--display);
-  font-size: clamp(10rem, 30vw, 30rem);
+  font-size: clamp(6rem, 18vw, 16rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.08em;
   color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
+  -webkit-text-stroke: 1.5px var(--ink);
 }
 
 .plates__head {
@@ -850,6 +851,19 @@ svg {
 
 .plate {
   min-width: 0;
+}
+
+.plate__reveal {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .plate__canvas {
@@ -1172,7 +1186,7 @@ svg {
   }
 
   .aperture__scrub {
-    height: 320vh;
+    height: 200vh;
   }
 
   .aperture__stage {
