@@ -33,14 +33,12 @@ function stageVisibility(scaled: number, index: number) {
   if (index !== active) {
     return { opacity: 0, visibility: "hidden" as const, local: 0 };
   }
-  const local = scaled - active;
-  const hold = local < 0.12 ? local / 0.12 : local > 0.88 ? (1 - local) / 0.12 : 1;
-  const clamped = Math.min(1, Math.max(0, hold));
-  const visible = clamped > 0.05;
+  const local = clamp(scaled - active);
+  // The active step label and drawing stay at full contrast for the whole slot.
   return {
-    opacity: visible ? clamped : 0,
-    visibility: visible ? ("visible" as const) : ("hidden" as const),
-    local: clamped,
+    opacity: 1,
+    visibility: "visible" as const,
+    local,
   };
 }
 
@@ -50,7 +48,7 @@ export function ThrowingStages() {
     <PinnedSection
       className="throwing"
       stageClassName="throwing__stage"
-      length="120vh"
+      length="45vh"
       start="top"
       end="bottom"
     >

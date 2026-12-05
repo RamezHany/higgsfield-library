@@ -354,16 +354,15 @@ a {
   width: 220px;
   margin-left: -110px;
   background:
-    linear-gradient(180deg, transparent 0 8%, rgba(166, 110, 72, 0.22) 8% 42%, transparent 42%),
+    linear-gradient(180deg, rgba(21, 19, 15, 0.18) 0 9%, transparent 9% 100%),
     repeating-linear-gradient(
       90deg,
-      transparent 0 46%,
-      rgba(21, 19, 15, 0.08) 46% 50%,
-      transparent 50% 100%
-    ),
-    transparent;
-  border-left: 1.5px solid var(--ink);
-  border-right: 1.5px solid var(--ink);
+      rgba(166, 110, 72, 0.72) 0 46%,
+      rgba(96, 58, 32, 0.78) 46% 50%,
+      rgba(166, 110, 72, 0.72) 50% 100%
+    );
+  border-left: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
   border-bottom: 2px solid var(--ink);
   box-shadow: none;
 }
@@ -372,9 +371,9 @@ a {
   content: "";
   position: absolute;
   inset: 10% 18% 22%;
-  border: 1px solid var(--terra);
+  border: 1.5px solid var(--ink);
   border-bottom: 0;
-  opacity: 0.7;
+  opacity: 1;
   pointer-events: none;
 }
 
