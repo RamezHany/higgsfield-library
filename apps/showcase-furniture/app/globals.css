@@ -280,6 +280,14 @@ a {
   flex-direction: column;
   height: 100%;
   padding: var(--pad);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.room__head,
+.room__rail,
+.room__foot {
+  flex-shrink: 0;
 }
 
 .room__head {
@@ -316,7 +324,7 @@ a {
 }
 
 .room-drawing__wall {
-  transform: translateX(calc(var(--p, 0) * -22px));
+  transform: none;
 }
 
 .room__rail {
@@ -521,11 +529,20 @@ a {
   background: var(--canvas);
 }
 
-.plate__reveal,
-.plate__reveal .hf-image,
-.plate__reveal .hf-image__clip {
+.plate__reveal {
   display: block;
   width: 100%;
+  height: clamp(14rem, 24vw, 20rem);
+}
+
+/* #180 ImageReveal height chain */
+.plate__reveal.hf-image,
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
 }
 
 .plate__art {
@@ -533,7 +550,8 @@ a {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: clamp(14rem, 24vw, 20rem);
+  height: 100%;
+  min-height: 100%;
   padding: 1rem;
   border-bottom: 1px solid var(--rule);
   background: var(--plate);
