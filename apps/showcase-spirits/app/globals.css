@@ -900,21 +900,7 @@ dt {
 }
 
 .story__ghost {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 0;
-  max-width: 42%;
-  overflow: hidden;
-  font-family: var(--display);
-  font-size: clamp(5rem, 14vw, 11rem);
-  font-weight: 600;
-  line-height: 0.85;
-  letter-spacing: -0.08em;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--brass);
-  opacity: 0.16;
-  pointer-events: none;
+  display: none;
 }
 
 .bottles {
@@ -930,17 +916,36 @@ dt {
 }
 
 .bottle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
   min-width: 0;
+  overflow: hidden;
 }
 
 .bottle__reveal {
-  position: relative;
+  position: relative !important;
+  inset: auto;
   z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.bottle__reveal .hf-image__clip,
+.bottle__reveal .hf-image__inner {
+  position: absolute;
+  inset: 0;
 }
 
 .bottle-label {
   position: relative;
   display: flex;
+  width: 100%;
+  height: 100%;
   min-height: clamp(400px, 44vw, 540px);
   flex-direction: column;
   border: 1px solid var(--ivory);
@@ -1227,76 +1232,37 @@ dt {
   }
 }
 
-/* r2-spirits */
-.plate__reveal, .plates .hf-image, .story .hf-image {
-  position: relative;
-  overflow: hidden;
-}
-.plates .hf-image__clip,
-.plates .hf-image__inner,
-.story .hf-image__clip,
-.story .hf-image__inner {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 @media (max-width: 700px) {
   .abv { height: 170vh; }
   .abv__body { grid-template-columns: 1fr; }
   .abv__value strong { font-size: clamp(3.5rem, 18vw, 6.5rem); }
   .button, a.cta { min-height: 44px; }
   .eyebrow, .abv__label { font-size: max(0.6875rem, 11px); }
-  .story__ghost {
-    font-size: clamp(3.5rem, 22vw, 6rem);
-    max-width: 48%;
-  }
   .rig__scene--phase-2 .column--wash,
-  .rig__scene--phase-2 .column--spirit {
-    opacity: 0.22;
+  .rig__scene--phase-2 .column--spirit,
+  .rig__scene--phase-2 .rig__condenser,
+  .rig__scene--phase-2 .rig__transfer {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
-/* r2-spirits-ir2 */
-.bottle__reveal {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  min-height: 320px;
-}
-.bottle__reveal .hf-image__clip,
-.bottle__reveal .hf-image__inner {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.bottle-label__art {
-  min-height: 240px;
-  display: grid;
-  place-items: center;
-}
-
-/* r3-spirits: CASK stage layers cleanly — columns recede, cask owns the floor */
+/* CASK owns the floor — previous columns leave completely before the still/cask fills the frame. */
 .column,
 .rig__condenser,
-.rig__cask {
-  transition: opacity 220ms ease, transform 220ms ease, filter 220ms ease;
+.rig__cask,
+.rig__transfer {
+  transition: opacity 180ms ease, transform 220ms ease, visibility 0s linear 0s;
 }
 
 .rig__scene--phase-2 .column--wash,
 .rig__scene--phase-2 .column--spirit,
 .rig__scene--phase-2 .rig__condenser,
 .rig__scene--phase-2 .rig__transfer {
-  opacity: 0.28;
-  filter: grayscale(0.35);
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-}
-
-.rig__scene--phase-2 .column--wash {
-  transform: translate3d(-4%, 2%, 0) scale(0.92);
-}
-
-.rig__scene--phase-2 .column--spirit {
-  transform: translate3d(-2%, 4%, 0) scale(0.9);
+  transition: opacity 160ms ease, visibility 0s linear 160ms, transform 220ms ease;
 }
 
 .rig__cask {
@@ -1305,16 +1271,20 @@ dt {
 
 .rig__scene--phase-2 .rig__cask {
   z-index: 6;
-  width: 44%;
-  right: 4%;
-  bottom: 4%;
-  transform: translate3d(0, 0, 0) scale(1.08);
+  width: min(52%, 420px);
+  right: 8%;
+  bottom: 6%;
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1.12);
 }
 
 .rig__scene--phase-0 .rig__cask,
 .rig__scene--phase-1 .rig__cask {
-  opacity: 0.45;
-  transform: scale(0.92);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.9);
 }
 
 .rig__notes {
