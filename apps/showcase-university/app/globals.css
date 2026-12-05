@@ -590,17 +590,7 @@ li {
 }
 
 .course__ghost {
-  position: absolute;
-  z-index: 3;
-  top: 3.5vh;
-  right: clamp(1rem, 5vw, 4rem);
-  font-family: var(--display);
-  font-size: clamp(1.75rem, 3.5vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 1;
-  color: color-mix(in srgb, var(--accent) 55%, transparent);
-  pointer-events: none;
+  display: none;
 }
 
 /* 05 — Scroll-scrubbed terms */
@@ -800,20 +790,7 @@ li {
 }
 
 .work__ghost {
-  top: auto;
-  right: 0;
-  bottom: -0.35em;
-  z-index: 0;
-  max-width: 38%;
-  overflow: hidden;
-  font-family: var(--display);
-  font-size: clamp(3.5rem, 10vw, 8rem);
-  font-weight: 700;
-  letter-spacing: -0.09em;
-  line-height: 0.85;
-  color: color-mix(in srgb, var(--ink) 5%, transparent);
-  pointer-events: none;
-  user-select: none;
+  display: none;
 }
 
 .work__intro {
@@ -1290,4 +1267,55 @@ li {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* r4 apply stamp lane */
+.apply__aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+.apply__stamp {
+  position: relative;
+  margin-top: 0.5rem;
+  justify-self: start;
+}
+.apply__note {
+  position: relative;
+  z-index: 1;
+}
+@media (min-width: 900px) {
+  .apply__head {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+  }
+  .apply__aside {
+    grid-template-columns: minmax(0, 1.2fr) minmax(12rem, 0.8fr);
+    align-items: start;
+  }
+  .apply__stamp {
+    margin-top: 0;
+  }
+}
+
+/* r4 university plates */
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  overflow: hidden;
+}
+.sheet__window.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.sheet__window .hf-image__clip,
+.sheet__window .hf-image__inner {
+  position: absolute;
+  inset: 0;
 }
