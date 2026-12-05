@@ -28,7 +28,6 @@ export function ThreatCounter() {
               </h2>
 
               <div className="counter__figure" aria-hidden="true">
-                <span className="counter__slash">/</span>
                 {counted.toLocaleString("en-US")}
               </div>
               <p className="hf-sr-only">
