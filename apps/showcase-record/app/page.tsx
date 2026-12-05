@@ -2,6 +2,7 @@ import { Reveal, TextReveal } from "@higgsfield/motion";
 import { VinylChapter } from "./components/vinyl-chapter";
 import { TrackTimeline } from "./components/track-timeline";
 import { SleevePlates } from "./components/sleeve-plates";
+import { MatrixBand } from "./components/matrix-band";
 
 export default function Page() {
   return (
@@ -61,6 +62,7 @@ export default function Page() {
       <VinylChapter />
       <TrackTimeline />
       <SleevePlates />
+      <MatrixBand />
 
       <section className="ledger shell" id="catalogue">
         <div className="ledger__head">
@@ -121,7 +123,14 @@ export default function Page() {
 
       <footer className="site-footer shell">
         <span>SIDE A · Chicago, IL</span>
-        <span>Turn it over.</span>
+        <span className="site-footer__credit">
+          Original vector artwork —{" "}
+          <a href="https://ramezhany.github.io/higgsfield-library/">
+            Higgsfield Motion index
+          </a>{" "}
+          · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+          · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+        </span>
       </footer>
     </main>
   );
