@@ -17,7 +17,7 @@ export function RingAssembly() {
   const reduced = useReducedMotion();
 
   return (
-    <PinnedSection className="assembly" stageClassName="assembly__stage" length="180vh">
+    <PinnedSection className="assembly" stageClassName="assembly__stage" length="155vh">
       {(progress) => {
         const p = reduced ? 1 : clamp01(progress);
         const active = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
