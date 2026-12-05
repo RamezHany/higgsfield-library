@@ -66,10 +66,10 @@ function ElevationDrawing() {
         <path d="M30 238V244M304 238V244M30 241H304" />
         <path d="M30 241l6 -3v6zM304 241l-6 -3v6z" fill="var(--concrete)" />
       </g>
-      <text x="167" y="238" textAnchor="middle" fill="var(--amber)" fontSize="9" fontFamily="var(--font-mono)">
+      <text x="167" y="238" textAnchor="middle" fill="var(--amber)" fontSize="11" fontFamily="var(--font-mono)">
         18.40 M / 1:200
       </text>
-      <text x="14" y="22" fill="var(--concrete)" fontSize="9" fontFamily="var(--font-mono)" opacity="0.9">
+      <text x="14" y="22" fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" opacity="0.9">
         EAST ELEVATION — SOUTH BAY
       </text>
     </svg>
@@ -102,7 +102,7 @@ function DaylightDrawing() {
         <path d="M170 60L85 108" />
         <path d="M170 60L255 108" />
       </g>
-      <text x="170" y="30" textAnchor="middle" fill="var(--amber)" fontSize="9" fontFamily="var(--font-mono)">
+      <text x="170" y="30" textAnchor="middle" fill="var(--amber)" fontSize="11" fontFamily="var(--font-mono)">
         12:40
       </text>
       <g>
@@ -120,13 +120,13 @@ function DaylightDrawing() {
         ))}
         <path d="M40 244H312" stroke="var(--concrete)" strokeWidth="1.1" />
       </g>
-      <g fill="var(--concrete)" fontSize="9" fontFamily="var(--font-mono)" opacity="0.9">
+      <g fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" opacity="0.9">
         <text x="14" y="22">SECTION BB — DAYLIGHT</text>
         <text x="40" y="256">09</text>
         <text x="166" y="256">13</text>
         <text x="294" y="256">17</text>
       </g>
-      <text x="248" y="30" fill="var(--amber)" fontSize="9" fontFamily="var(--font-mono)">
+      <text x="248" y="30" fill="var(--amber)" fontSize="11" fontFamily="var(--font-mono)">
         10:20—14:40
       </text>
     </svg>
@@ -163,7 +163,7 @@ function FabricDrawing() {
         <path d="M42 130H86V218H42Z" />
         <path d="M242 42H298V96H242Z" />
       </g>
-      <g fill="var(--concrete)" fontSize="9" fontFamily="var(--font-mono)" opacity="0.9">
+      <g fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" opacity="0.9">
         <text x="14" y="20">GROUND FLOOR / SURVEY</text>
         <text x="160" y="110" textAnchor="middle">
           A
@@ -183,14 +183,14 @@ function FabricDrawing() {
           y="-13"
           textAnchor="middle"
           fill="var(--concrete)"
-          fontSize="8"
+          fontSize="11"
           fontFamily="var(--font-mono)"
           stroke="none"
         >
           N
         </text>
       </g>
-      <g fill="var(--concrete)" fontSize="8.5" fontFamily="var(--font-mono)">
+      <g fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)">
         <rect x="28" y="226" width="10" height="8" fill="var(--amber)" />
         <text x="43" y="233" opacity="0.9">
           KEPT

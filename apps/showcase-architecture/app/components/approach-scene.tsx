@@ -1,9 +1,37 @@
 "use client";
 
-import { PinnedSection, clamp, lerp } from "@higgsfield/motion";
+import { PinnedSection, clamp } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
 
-const chapters = ["APPROACH", "THRESHOLD", "INTERIOR"];
+const chapters = [
+  {
+    id: "approach",
+    number: "01",
+    title: "APPROACH",
+    tag: "EXISTING WALL — 1912",
+    headline: "Survey the fabric that already stands.",
+    body: "Brick courses, pier centres and the roof line are measured before any intervention is drawn. What survives decides the rest.",
+    dim: "12.60 M WIDTH",
+  },
+  {
+    id: "threshold",
+    number: "02",
+    title: "THRESHOLD",
+    tag: "NEW THRESHOLD — 2025",
+    headline: "Cut one clear opening. Keep the rest.",
+    body: "The new threshold is a single amber lintel and a measured clearance. Circulation turns on that decision, not on demolition.",
+    dim: "2.40 M CLEAR",
+  },
+  {
+    id: "interior",
+    number: "03",
+    title: "INTERIOR",
+    tag: "INTERIOR GRID",
+    headline: "Then draw the life that fits inside.",
+    body: "Bay spacing, daylight and the floor slab follow the retained structure. The interior is fitted to the building, never the other way around.",
+    dim: "GRID B / 6.00 M",
+  },
+] as const;
 
 /* Crisp white line drawings with dimensions — measured on the sheet. */
 function ElevationPlane() {
@@ -35,10 +63,10 @@ function ElevationPlane() {
         <path d="M40 282V288M360 282V288M40 285H360" />
         <path d="M40 285l7 -3v6zM360 285l-7 -3v6z" fill="var(--concrete)" />
       </g>
-      <text x="200" y="281" textAnchor="middle" fill="var(--amber)" fontSize="10" fontFamily="var(--font-mono)">
+      <text x="200" y="278" textAnchor="middle" fill="var(--amber)" fontSize="12" fontFamily="var(--font-mono)">
         12.60 M
       </text>
-      <text x="48" y="28" fill="var(--concrete)" fontSize="9" fontFamily="var(--font-mono)" opacity="0.85">
+      <text x="48" y="30" fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" opacity="0.9">
         ELEVATION — EXISTING WALL
       </text>
     </svg>
@@ -48,45 +76,45 @@ function ElevationPlane() {
 function ThresholdPlane() {
   const hatch = Array.from({ length: 12 }, (_, i) => 56 + i * 14);
   return (
-    <svg viewBox="0 0 300 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <rect x="2" y="2" width="296" height="316" fill="var(--ink)" stroke="var(--concrete)" strokeWidth="1.4" />
-      <path d="M52 40H82V280H52Z" fill="var(--ink-2)" stroke="var(--concrete)" strokeWidth="1.6" />
-      <path d="M218 40H248V280H218Z" fill="var(--ink-2)" stroke="var(--concrete)" strokeWidth="1.6" />
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect x="2" y="2" width="396" height="296" fill="var(--ink)" stroke="var(--concrete)" strokeWidth="1.4" />
+      <path d="M72 36H108V264H72Z" fill="var(--ink-2)" stroke="var(--concrete)" strokeWidth="1.6" />
+      <path d="M292 36H328V264H292Z" fill="var(--ink-2)" stroke="var(--concrete)" strokeWidth="1.6" />
       <g stroke="var(--concrete)" strokeWidth="0.7" opacity="0.55">
         {hatch.map((y) => (
           <g key={y}>
-            <path d={`M52 ${y}H82`} />
-            <path d={`M218 ${y}H248`} />
+            <path d={`M72 ${y}H108`} />
+            <path d={`M292 ${y}H328`} />
           </g>
         ))}
       </g>
-      <path d="M44 40H256V56H44Z" fill="var(--ink-2)" stroke="var(--amber)" strokeWidth="1.6" />
-      <path d="M82 280L152 128" stroke="var(--concrete)" strokeWidth="2.2" />
-      <path d="M86 274L150 136" stroke="var(--concrete)" strokeWidth="1" opacity="0.65" />
-      <circle cx="152" cy="128" r="8" fill="none" stroke="var(--amber)" strokeWidth="1.6" />
-      <path d="M150 280H218V292H150Z" fill="var(--amber)" />
-      <path d="M40 280H260" stroke="var(--concrete)" strokeWidth="1.6" />
+      <path d="M60 36H340V54H60Z" fill="var(--ink-2)" stroke="var(--amber)" strokeWidth="1.6" />
+      <path d="M108 264L200 118" stroke="var(--concrete)" strokeWidth="2.2" />
+      <path d="M112 258L196 126" stroke="var(--concrete)" strokeWidth="1" opacity="0.65" />
+      <circle cx="200" cy="118" r="8" fill="none" stroke="var(--amber)" strokeWidth="1.6" />
+      <path d="M196 264H292V276H196Z" fill="var(--amber)" />
+      <path d="M56 264H344" stroke="var(--concrete)" strokeWidth="1.6" />
       <g stroke="var(--concrete)" strokeWidth="0.9" opacity="0.55">
-        {Array.from({ length: 16 }, (_, i) => (
-          <path key={i} d={`M${44 + i * 14} 280l-9 10`} />
+        {Array.from({ length: 18 }, (_, i) => (
+          <path key={i} d={`M${60 + i * 16} 264l-9 10`} />
         ))}
       </g>
       <g stroke="var(--concrete)" strokeWidth="1">
-        <path d="M28 56H38M28 280H38M33 56V280" />
-        <path d="M33 56l-3 7h6zM33 280l-3 -7h6z" fill="var(--concrete)" />
+        <path d="M44 54H54M44 264H54M49 54V264" />
+        <path d="M49 54l-3 7h6zM49 264l-3 -7h6z" fill="var(--concrete)" />
       </g>
       <text
-        x="24"
-        y="170"
+        x="36"
+        y="162"
         textAnchor="middle"
         fill="var(--amber)"
-        fontSize="10"
+        fontSize="12"
         fontFamily="var(--font-mono)"
-        transform="rotate(-90 24 170)"
+        transform="rotate(-90 36 162)"
       >
         2.40 M
       </text>
-      <text x="52" y="28" fill="var(--concrete)" fontSize="9" fontFamily="var(--font-mono)" opacity="0.85">
+      <text x="72" y="28" fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" opacity="0.9">
         THRESHOLD SECTION
       </text>
     </svg>
@@ -94,73 +122,69 @@ function ThresholdPlane() {
 }
 
 function InteriorPlane() {
-  const bays = [64, 128, 192];
+  const bays = [100, 200, 300];
   return (
-    <svg viewBox="0 0 240 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <rect x="2" y="2" width="236" height="396" fill="var(--ink)" stroke="var(--concrete)" strokeWidth="1.4" />
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect x="2" y="2" width="396" height="296" fill="var(--ink)" stroke="var(--concrete)" strokeWidth="1.4" />
       {bays.map((x) => (
         <g key={x}>
-          <path d={`M${x - 6} 96V352`} stroke="var(--concrete)" strokeWidth="1.6" />
-          <path d={`M${x + 6} 96V352`} stroke="var(--concrete)" strokeWidth="1.6" />
+          <path d={`M${x - 8} 72V248`} stroke="var(--concrete)" strokeWidth="1.6" />
+          <path d={`M${x + 8} 72V248`} stroke="var(--concrete)" strokeWidth="1.6" />
           <g stroke="var(--concrete)" strokeWidth="0.7" opacity="0.45">
-            {Array.from({ length: 16 }, (_, i) => (
-              <path key={i} d={`M${x - 6} ${104 + i * 15}H${x + 6}`} />
+            {Array.from({ length: 12 }, (_, i) => (
+              <path key={i} d={`M${x - 8} ${80 + i * 14}H${x + 8}`} />
             ))}
           </g>
         </g>
       ))}
-      {[96, 224, 352].map((y) => (
+      {[72, 160, 248].map((y) => (
         <path
           key={y}
-          d={`M28 ${y}H212V${y + 8}H28Z`}
+          d={`M40 ${y}H360V${y + 8}H40Z`}
           fill="var(--ink-2)"
           stroke="var(--concrete)"
           strokeWidth="1.3"
         />
       ))}
       <g stroke="var(--amber)" strokeWidth="1.3" fill="none">
-        <path d="M40 96L104 28M200 96L136 28" />
-        <path d="M104 28H136" />
-        <path d="M60 76H180" />
+        <path d="M56 72L140 24M344 72L260 24" />
+        <path d="M140 24H260" />
+        <path d="M80 56H320" />
       </g>
       <g stroke="var(--concrete)" strokeWidth="0.9" opacity="0.8">
-        <path d="M28 40H212M28 40V368" />
+        <path d="M40 28H360M40 28V260" />
         {bays.map((x) => (
-          <path key={`t${x}`} d={`M${x} 36V44`} />
+          <path key={`t${x}`} d={`M${x} 24V32`} />
         ))}
       </g>
-      <text x="120" y="34" textAnchor="middle" fill="var(--amber)" fontSize="10" fontFamily="var(--font-mono)">
+      <text x="200" y="22" textAnchor="middle" fill="var(--amber)" fontSize="12" fontFamily="var(--font-mono)">
         GRID B / 6.00 M
       </text>
-      <text x="28" y="388" fill="var(--concrete)" fontSize="9" fontFamily="var(--font-mono)" opacity="0.85">
+      <text x="40" y="284" fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" opacity="0.9">
         INTERIOR BAY
       </text>
     </svg>
   );
 }
 
+function PlaneArt({ id }: { id: (typeof chapters)[number]["id"] }) {
+  if (id === "approach") return <ElevationPlane />;
+  if (id === "threshold") return <ThresholdPlane />;
+  return <InteriorPlane />;
+}
+
 /**
- * Three travelling section drawings pinned to the scroll. The planes move at
- * different speeds; the chapter rail swaps a single active label, so no two
- * headlines ever compete for the same space.
+ * Three measured drawings on a clean pin. Only one plate is visible at a time —
+ * outgoing opacity hits zero before the next fades in. Labels stay ≥11px.
  */
 export function ApproachScene() {
   return (
-    <PinnedSection className="approach" stageClassName="approach__stage" length="100vh">
+    <PinnedSection className="approach" stageClassName="approach__stage" length="160vh">
       {(progress) => {
         const p = clamp(progress);
-        const active = p < 0.34 ? 0 : p < 0.7 ? 1 : 2;
-
-        const farStyle: CSSProperties = {
-          transform: `translate3d(${lerp(4, -6, p)}%, 0, 0) scale(${lerp(1, 1.04, p)})`,
-        };
-        const midStyle: CSSProperties = {
-          transform: `translate3d(${lerp(14, -16, p)}%, ${lerp(2, -3, p)}%, 0) scale(${lerp(1, 1.08, p)})`,
-        };
-        const nearStyle: CSSProperties = {
-          transform: `translate3d(${lerp(-8, 118, p)}%, 0, 0) scale(${lerp(1, 1.06, p)})`,
-          opacity: p > 0.82 ? Math.max(0, 1 - (p - 0.82) / 0.18) : 1,
-        };
+        const active = Math.min(chapters.length - 1, Math.floor(p * chapters.length));
+        const local = clamp(p * chapters.length - active);
+        const fade = 0.14;
 
         return (
           <div className="scene">
@@ -169,30 +193,68 @@ export function ApproachScene() {
               <span className="scene__counter">{String(Math.round(p * 100)).padStart(3, "0")}</span>
             </div>
 
-            <div className="scene__viewport" aria-hidden="true">
-              <div className="scene__plane scene__plane--far" style={farStyle}>
-                <ElevationPlane />
-                <span className="scene__plane-tag">01 / EXISTING WALL — 1912</span>
+            <div className="scene__grid">
+              <div className="scene__drawings" aria-hidden="true">
+                {chapters.map((chapter, index) => {
+                  const isActive = index === active;
+                  let opacity = 0;
+                  if (isActive) {
+                    if (active > 0 && local < fade) opacity = local / fade;
+                    else if (active < chapters.length - 1 && local > 1 - fade) opacity = (1 - local) / fade;
+                    else opacity = 1;
+                  }
+                  const style: CSSProperties = {
+                    opacity,
+                    visibility: isActive ? "visible" : "hidden",
+                    pointerEvents: isActive ? "auto" : "none",
+                  };
+                  return (
+                    <div className="scene__drawing" key={chapter.id} style={style}>
+                      <div className="scene__sheet">
+                        <PlaneArt id={chapter.id} />
+                      </div>
+                      <span className="scene__plane-tag">
+                        {chapter.number} / {chapter.tag}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
-              <div className="scene__plane scene__plane--mid" style={midStyle}>
-                <ThresholdPlane />
-                <span className="scene__plane-tag">02 / NEW THRESHOLD — 2025</span>
-              </div>
-              <div className="scene__plane scene__plane--near" style={nearStyle}>
-                <InteriorPlane />
-                <span className="scene__plane-tag">03 / INTERIOR GRID</span>
+
+              <div className="scene__copy" aria-live="polite">
+                {chapters.map((chapter, index) => {
+                  const isActive = index === active;
+                  const style: CSSProperties = {
+                    opacity: isActive ? 1 : 0,
+                    visibility: isActive ? "visible" : "hidden",
+                    pointerEvents: isActive ? "auto" : "none",
+                    transition: isActive
+                      ? "opacity 200ms ease 120ms"
+                      : "opacity 0ms, visibility 0ms",
+                  };
+                  return (
+                    <article className="scene__panel" key={chapter.id} style={style} aria-hidden={!isActive}>
+                      <span className="scene__panel-eyebrow">
+                        {chapter.number} / {chapter.title}
+                      </span>
+                      <h3>{chapter.headline}</h3>
+                      <p>{chapter.body}</p>
+                      <span className="scene__panel-dim">{chapter.dim}</span>
+                    </article>
+                  );
+                })}
               </div>
             </div>
 
             <div className="scene__bottom">
-              <div className="scene__chapters" aria-live="polite">
+              <div className="scene__chapters">
                 {chapters.map((chapter, index) => (
                   <span
-                    key={chapter}
+                    key={chapter.id}
                     className={index === active ? "scene__chapter is-active" : "scene__chapter"}
                     aria-current={index === active ? "true" : undefined}
                   >
-                    {`0${index + 1} / ${chapter}`}
+                    {`${chapter.number} / ${chapter.title}`}
                   </span>
                 ))}
               </div>
