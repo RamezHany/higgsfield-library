@@ -19,7 +19,8 @@ const sides = [
   },
 ] as const;
 
-const ringInsets = [78, 66, 54, 42, 30, 19];
+/** Dense groove rings for a filled platter, denser near the label. */
+const grooveRadii = Array.from({ length: 18 }, (_, i) => 18 + i * 3.6);
 
 export function VinylChapter() {
   return (
@@ -46,33 +47,55 @@ export function VinylChapter() {
 
               <div className="grooves__body">
                 <div className="deck">
-                  <div className="deck__platter">
-                    <div
-                      className="vinyl"
-                      style={{ transform: `rotate(${turns}deg)` }}
-                      role="img"
-                      aria-label={`Vinyl record, side ${side.key}: ${side.title} by ${side.artist}`}
+                  <div className="deck__platter" aria-hidden="true" />
+                  <div
+                    className="vinyl"
+                    style={{ transform: `rotate(${turns}deg)` }}
+                    role="img"
+                    aria-label={`Vinyl record, side ${side.key}: ${side.title} by ${side.artist}`}
+                  >
+                    <svg
+                      className="vinyl__grooves"
+                      viewBox="0 0 200 200"
+                      aria-hidden="true"
                     >
-                      {ringInsets.map((inset, index) => (
-                        <span
-                          key={inset}
-                          className="vinyl__ring"
-                          aria-hidden="true"
-                          style={{
-                            inset: `${inset}%`,
-                            transform: `rotate(${turns * (1 - index * 0.11)}deg)`,
-                          }}
+                      <circle cx="100" cy="100" r="98" fill="#0e0e0d" />
+                      {grooveRadii.map((r, index) => (
+                        <circle
+                          key={r}
+                          cx="100"
+                          cy="100"
+                          r={r}
+                          fill="none"
+                          stroke="var(--paper)"
+                          strokeOpacity={index % 3 === 0 ? 0.28 : 0.12}
+                          strokeWidth={index % 4 === 0 ? 1.1 : 0.6}
                         />
                       ))}
-                      <div
-                        className={`vinyl__label${
-                          side.key === "B" ? " vinyl__label--b" : ""
-                        }`}
-                      >
-                        <span className="vinyl__label-side">{side.key}</span>
-                        <span className="vinyl__label-cat">SA—018</span>
-                      </div>
-                      <span className="vinyl__spindle" aria-hidden="true" />
+                      <circle
+                        cx="100"
+                        cy="100"
+                        r="92"
+                        fill="none"
+                        stroke="var(--accent)"
+                        strokeOpacity="0.35"
+                        strokeWidth="1.4"
+                      />
+                      <circle
+                        cx="100"
+                        cy="100"
+                        r="34"
+                        fill={side.key === "B" ? "var(--accent)" : "var(--paper)"}
+                      />
+                      <circle cx="100" cy="100" r="4" fill="#0e0e0d" />
+                    </svg>
+                    <div
+                      className={`vinyl__label${
+                        side.key === "B" ? " vinyl__label--b" : ""
+                      }`}
+                    >
+                      <span className="vinyl__label-side">{side.key}</span>
+                      <span className="vinyl__label-cat">SA—018</span>
                     </div>
                   </div>
 
@@ -81,8 +104,13 @@ export function VinylChapter() {
                     style={{ transform: `rotate(${arm}deg)` }}
                     aria-hidden="true"
                   >
-                    <span className="deck__arm-line" />
-                    <span className="deck__arm-head" />
+                    <svg className="deck__arm-svg" viewBox="0 0 40 220" preserveAspectRatio="none">
+                      <rect x="17" y="8" width="6" height="168" fill="var(--paper)" />
+                      <rect x="15" y="8" width="10" height="14" fill="var(--paper)" />
+                      <rect x="12" y="168" width="16" height="28" fill="var(--accent)" />
+                      <rect x="14" y="192" width="12" height="8" fill="var(--paper)" />
+                      <circle cx="20" cy="12" r="8" fill="none" stroke="var(--paper)" strokeWidth="2" />
+                    </svg>
                   </div>
                   <span className="deck__pivot" aria-hidden="true" />
                 </div>
@@ -110,7 +138,9 @@ export function VinylChapter() {
                     ))}
                   </div>
 
-                  <p className="grooves__line">{side.line}</p>
+                  <p className="grooves__line" key={side.key}>
+                    {side.line}
+                  </p>
 
                   <div className="grooves__rail" aria-hidden="true">
                     <span style={{ width: `${progress * 100}%` }} />
