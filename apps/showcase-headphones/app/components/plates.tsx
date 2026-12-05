@@ -69,7 +69,7 @@ export function Plates() {
             <div className="plate__canvas">
               <div className="art">
                 <span className="art__label">Plate 02 / Cup, section</span>
-                <svg className="art-svg" viewBox="0 0 200 200" aria-hidden="true">
+                <svg className="art-svg" viewBox="20 26 160 148" aria-hidden="true">
                   <path className="art-svg__shell" d="M 30 36 H 170 V 164 H 30 Z" />
                   <path className="art-svg__shell-wall" d="M 30 36 H 170 V 52 H 46 V 148 H 170 V 164 H 30 Z" />
                   <rect className="art-svg__damper" x="52" y="70" width="96" height="36" />
@@ -96,7 +96,7 @@ export function Plates() {
             <div className="plate__canvas">
               <div className="art">
                 <span className="art__label">Plate 03 / Hinge, side view</span>
-                <svg className="art-svg" viewBox="0 0 200 200" aria-hidden="true">
+                <svg className="art-svg" viewBox="16 32 172 166" aria-hidden="true">
                   <path className="art-svg__band-line" d="M 24 48 H 176" fill="none" strokeWidth="10" strokeLinecap="round" />
                   <path className="art-svg__yoke-line" d="M 100 48 L 100 88 L 128 118" fill="none" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
                   <circle className="art-svg__pivot" cx="128" cy="118" r="12" />
