@@ -1,4 +1,5 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
+import { FacetLight, HeroRing } from "./components/drawings";
 import { RingAssembly } from "./components/ring-assembly";
 import { StonePlates } from "./components/stone-plates";
 
@@ -48,9 +49,8 @@ export default function Home() {
               duration={950}
             />
           </div>
-          <div className="hero__rail" aria-hidden="true">
-            <span>14 / DAYS</span>
-            <span>MADE TO ORDER</span>
+          <div className="hero__art" aria-hidden="false">
+            <HeroRing />
           </div>
         </div>
         <div className="hero__foot">
@@ -69,10 +69,14 @@ export default function Home() {
       <div className="lead-strip">
         <span className="lead-strip__index">01 / THE PRACTICE</span>
         <p>No stock sizes. No duplicates. One drawing, one stone, one maker.</p>
-        <span className="lead-strip__mark" aria-hidden="true">14</span>
+        <span className="lead-strip__mark" aria-hidden="true">
+          14
+        </span>
       </div>
 
-      <RingAssembly />
+      <div id="setting">
+        <RingAssembly />
+      </div>
 
       <section className="plates" id="stones" aria-labelledby="stones-title">
         <div className="section-head">
@@ -87,6 +91,15 @@ export default function Home() {
             </p>
           </Reveal>
         </div>
+
+        <div className="light-study">
+          <FacetLight />
+          <p className="light-study__caption">
+            Light enters the table, reflects inside the pavilion, and returns to the eye. The
+            angles below are the ones we ask every cutter to hold.
+          </p>
+        </div>
+
         <StonePlates />
       </section>
 
@@ -134,8 +147,18 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <span>AUREL</span>
-        <span>MADE TO ORDER / LONDON</span>
+        <div className="footer__brand">
+          <span>AUREL</span>
+          <span>Made to order / London</span>
+        </div>
+        <div className="footer__credit">
+          <span>Original drawings and code · Built with Higgsfield Motion.</span>
+          <nav className="footer__links" aria-label="Project links">
+            <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+            <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+          </nav>
+        </div>
         <span>© 2026</span>
       </footer>
     </main>

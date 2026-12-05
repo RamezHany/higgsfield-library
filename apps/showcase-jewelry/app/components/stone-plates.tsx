@@ -1,6 +1,7 @@
 "use client";
 
 import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { StoneDrawing } from "./drawings";
 
 const stones = [
   {
@@ -8,7 +9,7 @@ const stones = [
     name: "Brilliant",
     carat: "0.82 CT",
     grade: "G / VS1",
-    art: "brilliant",
+    art: "brilliant" as const,
     note: "The house setting. Fifty-seven facets, cut for a hard, clean flash.",
   },
   {
@@ -16,7 +17,7 @@ const stones = [
     name: "Emerald cut",
     carat: "1.10 CT",
     grade: "F / VVS2",
-    art: "emerald",
+    art: "emerald" as const,
     note: "Step-cut and long in the finger. Quiet from the side, deliberate head-on.",
   },
   {
@@ -24,12 +25,12 @@ const stones = [
     name: "Pear",
     carat: "0.74 CT",
     grade: "H / VS1",
-    art: "pear",
+    art: "pear" as const,
     note: "Set with the point toward the hand. One claw protects the tip.",
   },
 ] as const;
 
-/** Flat CSS stones, uncovered with a clip edge and offset on scroll. */
+/** Three measured stone cuts, uncovered with a clip edge and offset on scroll. */
 export function StonePlates() {
   return (
     <div className="plate-grid">
@@ -45,15 +46,8 @@ export function StonePlates() {
             duration={1100}
             delay={index * 140}
           >
-            <Parallax className="plate__drift" distance={index === 1 ? 44 : 64}>
-              <div className={`stone-art stone-art--${stone.art}`} aria-hidden="true">
-                <div className={`stone-shape stone-shape--${stone.art}`}>
-                  <span className="stone__facet stone__facet--a" />
-                  <span className="stone__facet stone__facet--b" />
-                  <span className="stone__facet stone__facet--c" />
-                  <span className="stone__table" />
-                </div>
-              </div>
+            <Parallax className="plate__drift" distance={index === 1 ? 28 : 42}>
+              <StoneDrawing cut={stone.art} carat={stone.carat} grade={stone.grade} />
             </Parallax>
           </ImageReveal>
           <div className="plate__caption">
