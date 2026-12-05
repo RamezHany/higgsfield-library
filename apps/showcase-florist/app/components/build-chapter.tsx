@@ -88,7 +88,7 @@ export function BuildChapter() {
       <PinnedSection
         className="build__pin"
         stageClassName="build__stage"
-        length="240vh"
+        length="160vh"
       >
         {(progress) => {
           const placed = stems.filter((_, index) => progress > 0.08 + index * 0.13).length;

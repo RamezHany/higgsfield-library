@@ -74,12 +74,12 @@ export default function Page() {
       <section className="intro" id="studio">
         <span className="eyebrow">01 / The studio</span>
         <div className="intro__body">
-          <Reveal as="h2" variant="up" className="intro__heading">
+          <Reveal as="h2" variant="up" className="intro__heading" threshold={0.08}>
             A small list of flowers,
             <br />
             used with intent.
           </Reveal>
-          <Reveal as="p" variant="up" delay={120} className="intro__copy">
+          <Reveal as="p" variant="up" delay={120} className="intro__copy" threshold={0.08}>
             There is no wholesale catalogue here. We take what the season gives us from
             Warm Hollow, Cedar Row, Little Acre, and the rest of our growers, then work
             within it. The result looks like where we live, not like a catalogue page.

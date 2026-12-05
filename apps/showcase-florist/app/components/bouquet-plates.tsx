@@ -106,7 +106,7 @@ export function BouquetPlates() {
           >
             <PlateScene plate={plate} />
           </ImageReveal>
-          <Reveal as="div" className="plate__caption" variant="up" delay={index * 80}>
+          <Reveal as="div" className="plate__caption" variant="up" delay={index * 80} threshold={0.08}>
             <span className="plate__caption-title">
               {plate.number} — {plate.title}
             </span>
