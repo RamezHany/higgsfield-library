@@ -427,6 +427,54 @@ ul {
   padding-top: 0.8rem;
 }
 
+.stack__cut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0.85rem;
+  margin: 1.1rem 0 1.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.stack__cut-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  --scoop-milk: #fff8ec;
+  --scoop-raspberry: #c12748;
+  --scoop-pistachio: #8fa56a;
+  --scoop-buttermilk: #efe3b8;
+  --scoop-chocolate: #3a2618;
+}
+
+.stack__ingredients {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack__ingredients li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.25rem;
+  font-family: var(--mono);
+  font-size: max(0.6875rem, 11px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stack__readout h3 {
+  color: var(--ink);
+  opacity: 1;
+}
+
 /* --- Tub plates --- */
 
 .story {
@@ -669,7 +717,7 @@ ul {
 
   .stack__grid {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(14rem, 1fr) auto;
+    grid-template-rows: auto minmax(12rem, 0.85fr) auto;
   }
 
   .stack__scene {
@@ -681,6 +729,19 @@ ul {
     grid-column: 1;
     grid-row: 3;
     padding-bottom: 0.75rem;
+  }
+
+  .stack__cut {
+    grid-template-columns: 1fr;
+  }
+
+  .stack__rail .is-active {
+    opacity: 1;
+    color: var(--accent);
+  }
+
+  .stack__rail span:not(.is-active) {
+    opacity: 0.35;
   }
 
   .stack__layer {

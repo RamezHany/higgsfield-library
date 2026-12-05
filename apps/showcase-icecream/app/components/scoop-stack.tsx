@@ -11,6 +11,8 @@ const flavours: {
   note: string;
   churn: string;
   flavour: ScoopFlavour;
+  ingredients: { label: string; pct: string }[];
+  cut: string;
 }[] = [
   {
     number: "01",
@@ -18,6 +20,13 @@ const flavours: {
     note: "Cream, sea salt, nothing else. The one we judge every batch against.",
     churn: "06:00",
     flavour: "milk",
+    ingredients: [
+      { label: "WHOLE MILK", pct: "62%" },
+      { label: "CREAM", pct: "28%" },
+      { label: "SUGAR", pct: "9%" },
+      { label: "SEA SALT", pct: "1%" },
+    ],
+    cut: "Fine crystal · no inclusions",
   },
   {
     number: "02",
@@ -25,6 +34,13 @@ const flavours: {
     note: "Sourdough-ripened fruit folded through the base at 18 per cent.",
     churn: "06:00",
     flavour: "raspberry",
+    ingredients: [
+      { label: "BASE", pct: "72%" },
+      { label: "RASPBERRY", pct: "18%" },
+      { label: "LEMON", pct: "6%" },
+      { label: "SUGAR", pct: "4%" },
+    ],
+    cut: "Whole fruit · ripened 48h",
   },
   {
     number: "03",
@@ -32,6 +48,13 @@ const flavours: {
     note: "Roasted in house, ground to a coarse paste, never a powder.",
     churn: "14:00",
     flavour: "pistachio",
+    ingredients: [
+      { label: "BASE", pct: "70%" },
+      { label: "PISTACHIO", pct: "22%" },
+      { label: "HONEY", pct: "5%" },
+      { label: "SALT", pct: "3%" },
+    ],
+    cut: "Coarse paste · visible nut",
   },
   {
     number: "04",
@@ -39,6 +62,13 @@ const flavours: {
     note: "Cultured for a sharp, clean finish that cuts the fat.",
     churn: "14:00",
     flavour: "buttermilk",
+    ingredients: [
+      { label: "BUTTERMILK", pct: "48%" },
+      { label: "CREAM", pct: "34%" },
+      { label: "SUGAR", pct: "14%" },
+      { label: "CULTURE", pct: "4%" },
+    ],
+    cut: "Cultured 18h · sharp finish",
   },
   {
     number: "05",
@@ -46,25 +76,32 @@ const flavours: {
     note: "Seventy-two per cent cacao, ground cold and worked in by hand.",
     churn: "14:00",
     flavour: "chocolate",
+    ingredients: [
+      { label: "BASE", pct: "58%" },
+      { label: "72% CACAO", pct: "32%" },
+      { label: "SUGAR", pct: "8%" },
+      { label: "SALT", pct: "2%" },
+    ],
+    cut: "Cold-ground · hand-worked",
   },
 ];
 
-/** Five filled scoops drop onto the waffle cone as the pinned section progresses. */
+/** Five filled scoops drop onto the waffle cone; each step shows a cross-section card. */
 export function ScoopStack() {
   return (
     <section className="stack" id="scoops" aria-labelledby="stack-title">
       <PinnedSection
         className="stack__pin"
         stageClassName="stack__stage"
-        length="200vh"
+        length="140vh"
       >
         {(progress) => {
           const fill = Math.min(4, progress * 4);
           const active = Math.min(4, Math.round(fill));
           const current = flavours[active];
-          /* Hard hide outgoing flavour copy before the next scoop activates. */
+          /* Hard cut: outgoing flavour copy is fully gone before the next arrives. */
           const cross = Math.abs(fill - active);
-          const readoutOpacity = cross > 0.28 ? 0 : 1 - cross / 0.28;
+          const showCopy = cross <= 0.18;
 
           return (
             <div className="stack__grid">
@@ -108,11 +145,37 @@ export function ScoopStack() {
               <div
                 className="stack__readout"
                 key={current.number}
-                style={{ opacity: readoutOpacity }}
+                style={{
+                  opacity: showCopy ? 1 : 0,
+                  visibility: showCopy ? "visible" : "hidden",
+                }}
               >
                 <span className="stack__count">{current.number} / 05</span>
                 <h3>{current.name}</h3>
                 <p>{current.note}</p>
+
+                <div className="stack__cut" aria-hidden="true">
+                  <svg className="stack__cut-svg" viewBox="0 0 160 100" role="presentation">
+                    <ellipse cx="80" cy="48" rx="54" ry="38" fill={`var(--scoop-${current.flavour}, #fff8ec)`} stroke="var(--ink)" strokeWidth="1.5" />
+                    <path d="M26 48 H134" stroke="var(--ink)" strokeWidth="1" strokeDasharray="3 3" opacity="0.55" />
+                    <path d="M80 10 V86" stroke="var(--ink)" strokeWidth="1" strokeDasharray="3 3" opacity="0.35" />
+                    <text x="8" y="16" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.08em", fill: "var(--ink)" }}>
+                      CROSS-SECTION
+                    </text>
+                    <text x="8" y="96" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.08em", fill: "var(--ink)" }}>
+                      {current.cut.toUpperCase()}
+                    </text>
+                  </svg>
+                  <ul className="stack__ingredients">
+                    {current.ingredients.map((item) => (
+                      <li key={item.label}>
+                        <span>{item.label}</span>
+                        <span>{item.pct}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
                 <span className="stack__spec">
                   4% BUTTERFAT · CHURNED {current.churn}
                 </span>
