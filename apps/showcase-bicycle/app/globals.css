@@ -573,15 +573,17 @@ svg {
   display: flex;
   height: 100%;
   flex-direction: column;
-  padding: var(--pad);
+  padding: clamp(1rem, 2.5vh, var(--pad)) var(--pad);
+  overflow: hidden;
 }
 
 .chapters__head {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 1rem;
+  padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--rule);
+  flex-shrink: 0;
 }
 
 .chapters__counter {
@@ -595,13 +597,13 @@ svg {
   min-height: 0;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
-  padding: 1.5rem 0;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 1rem 0;
 }
 
 .chapters__scene {
   position: relative;
-  height: min(62vh, 34rem);
+  height: min(52vh, 28rem);
   min-width: 0;
   border: 1px solid var(--rule);
   background: var(--surface);
@@ -643,11 +645,25 @@ svg {
 }
 
 .scene-svg__tube-fill {
-  fill: var(--ink);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
 }
 
 .scene-svg__tube-fill--fork {
-  fill: rgba(244, 244, 241, 0.88);
+  fill: none;
+  stroke: rgba(244, 244, 241, 0.9);
+  stroke-width: 1.8;
+}
+
+.scene-svg__tube-stroke {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.scene-svg__tube-stroke--fork {
+  stroke: rgba(244, 244, 241, 0.92);
+  stroke-width: 1.8;
 }
 
 .scene-svg__hub-front {
@@ -803,10 +819,12 @@ svg {
 
 .chapters__copy h2 {
   font-family: var(--display);
-  font-size: clamp(1.75rem, 3.6vw, 3.2rem);
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
   color: var(--ink);
+  overflow: visible;
+  padding-block: 0.05em;
 }
 
 .chapters__copy p {
@@ -836,27 +854,32 @@ svg {
 
 .story {
   position: relative;
-  padding: clamp(4rem, 9vw, 8rem) var(--pad);
+  padding: clamp(3rem, 7vw, 6rem) var(--pad);
   border-bottom: 1px solid var(--rule);
   overflow: clip;
+  /* Keep title + cockpit plates in one composed viewport. */
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .story__ghost {
   position: absolute;
   top: auto;
-  bottom: 2%;
-  right: 0;
-  left: 0;
+  bottom: 1%;
+  right: 2%;
+  left: auto;
   z-index: 0;
   display: flex;
-  justify-content: center;
-  opacity: 0.1;
+  justify-content: flex-end;
+  opacity: 0.06;
   pointer-events: none;
 }
 
 .story__ghost span {
   font-family: var(--display);
-  font-size: clamp(4rem, 14vw, 12rem);
+  font-size: clamp(3rem, 10vw, 8rem);
   line-height: 0.8;
   letter-spacing: -0.06em;
   color: transparent;
@@ -868,16 +891,16 @@ svg {
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 1rem 2rem;
-  padding-bottom: 3rem;
+  gap: 0.75rem 2rem;
+  padding-bottom: 1.75rem;
   border-bottom: 1px solid var(--rule);
 }
 
 .story__head h2 {
   grid-column: 2;
-  margin-top: 1.25rem;
+  margin-top: 0.5rem;
   font-family: var(--display);
-  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
   line-height: 0.92;
   letter-spacing: -0.045em;
 }
@@ -885,7 +908,7 @@ svg {
 .story__intro {
   grid-column: 2;
   max-width: 40rem;
-  margin-top: 1.5rem;
+  margin-top: 0.85rem;
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -896,9 +919,10 @@ svg {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
-  margin-top: 3rem;
+  margin-top: 1.75rem;
   border: 1px solid var(--rule);
   background: var(--rule);
+  flex: 0 0 auto;
 }
 
 .plate {
@@ -910,17 +934,23 @@ svg {
   display: block;
   position: relative;
   overflow: hidden;
+  aspect-ratio: 4 / 3;
+  min-height: 14rem;
 }
 
+.plate__reveal.hf-image,
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .plate__canvas {
-  height: clamp(16rem, 27vw, 24rem);
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
   padding: 0.5rem;
   background: var(--plate);
   border-bottom: 1px solid var(--rule);
@@ -1124,13 +1154,15 @@ svg {
 
 .geometry-sheet__tube {
   stroke: var(--ink);
-  stroke-width: 14;
+  stroke-width: 2.2;
   stroke-linecap: round;
+  fill: none;
 }
 
 .geometry-sheet__tube-thin {
-  stroke: rgba(244, 244, 241, 0.8);
-  stroke-width: 6;
+  stroke: rgba(244, 244, 241, 0.85);
+  stroke-width: 1.8;
+  fill: none;
 }
 
 .geometry-sheet__node {
