@@ -1,6 +1,7 @@
 "use client";
 
 import { ScrollScrub } from "@higgsfield/motion";
+import { RouteMapArt } from "./artwork";
 
 const ROUTE_METRES = 1840;
 
@@ -40,6 +41,10 @@ export function LeashScene() {
                 <span className="walk__number">{km}</span>
                 <span className="walk__unit">km</span>
                 <span className="walk__metres">{metres} m walked</span>
+              </div>
+
+              <div className="walk__map">
+                <RouteMapArt className="walk__map-svg" progress={p} />
               </div>
 
               <div className="leash" aria-hidden="true">
