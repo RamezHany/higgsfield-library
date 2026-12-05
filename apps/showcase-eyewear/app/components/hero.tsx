@@ -1,14 +1,15 @@
 "use client";
 
 import { Reveal, TextReveal } from "@higgsfield/motion";
+import { FrameFront } from "./frame-art";
 
 export function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero__top">
-        <span className="mark">
+        <a className="mark" href="#top" aria-label="FRAME / 02, home">
           FRAME <i className="mark__slash" aria-hidden="true">/</i> 02
-        </span>
+        </a>
         <span className="hero__meta">Eyewear — collection 02</span>
         <span className="hero__meta">Cut in runs of 600</span>
       </div>
@@ -22,7 +23,7 @@ export function Hero() {
           <TextReveal
             as="h1"
             className="hero__title"
-            text="BUILT AROUND THE EYE."
+            text="Built around the eye."
             split="words"
             stagger={90}
             duration={820}
@@ -42,13 +43,9 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <div className="hero__graphic" aria-hidden="true">
-          <div className="frame-face">
-            <span className="frame-face__lens frame-face__lens--left" />
-            <span className="frame-face__lens frame-face__lens--right" />
-            <span className="frame-face__bridge" />
-            <span className="frame-face__arm frame-face__arm--left" />
-            <span className="frame-face__arm frame-face__arm--right" />
+        <div className="hero__graphic">
+          <div className="hero__drawing">
+            <FrameFront />
           </div>
           <span className="hero__graphic-label">Fig. 01 — Front elevation</span>
         </div>
