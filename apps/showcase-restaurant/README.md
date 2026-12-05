@@ -7,14 +7,14 @@ A Next.js App Router showcase for a nine-course tasting room. The page follows o
 From the workspace root:
 
 ```sh
-npm run dev -w @higgsfield/showcase-restaurant
-npm run build -w @higgsfield/showcase-restaurant
-npm run typecheck -w @higgsfield/showcase-restaurant
+npm run dev -w @motion-commons/showcase-restaurant
+npm run build -w @motion-commons/showcase-restaurant
+npm run typecheck -w @motion-commons/showcase-restaurant
 ```
 
 ## Motion
 
-Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the opening, `PinnedSection` for the nine-course service, `ImageReveal` for the menu cards, `Parallax` for the card numbers, and `useScrollProgress` for the service rail. Typography loads via `next/font` (Cormorant Garamond + Outfit + IBM Plex Mono). Every plate is original SVG in `app/components/art.tsx`.
+Built with `@motion-commons/motion`: `TextReveal` and `Reveal` for the opening, `PinnedSection` for the nine-course service, `ImageReveal` for the menu cards, `Parallax` for the card numbers, and `useScrollProgress` for the service rail. Typography loads via `next/font` (Cormorant Garamond + Outfit + IBM Plex Mono). Every plate is original SVG in `app/components/art.tsx`.
 
 ## Originality
 

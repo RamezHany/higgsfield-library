@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DM_Sans, Fraunces, IBM_Plex_Mono } from "next/font/google";
-import "@higgsfield/motion/styles.css";
+import "@motion-commons/motion/styles.css";
 import "./globals.css";
 
 /* Workshop drawing style: soft serif display, quiet sans text, measured mono. */

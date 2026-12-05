@@ -1,6 +1,6 @@
 "use client";
 
-import { PinnedSection, clamp, lerp } from "@higgsfield/motion";
+import { PinnedSection, clamp, lerp } from "@motion-commons/motion";
 import { ClockArt, CourseArt } from "./art";
 
 const courses = [

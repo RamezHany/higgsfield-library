@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { clamp, easeOutCubic, PinnedSection } from "@higgsfield/motion";
+import { clamp, easeOutCubic, PinnedSection } from "@motion-commons/motion";
 import { RoomArt } from "./art";
 
 const SCENES = [

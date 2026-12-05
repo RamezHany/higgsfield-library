@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { Hero } from "./components/hero";
 import { Room } from "./components/room";
 import { Plates } from "./components/plates";
@@ -83,10 +83,10 @@ export default function Page() {
             <span>Solid ash. Mortise and tenon. Six weeks.</span>
           </div>
           <div className="foot__credit">
-            <span>Original art and code · Built with Higgsfield Motion.</span>
+            <span>Original art and code · Built with Motion Commons.</span>
             <nav className="foot__links" aria-label="Project links">
-              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+              <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
               <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
             </nav>
           </div>

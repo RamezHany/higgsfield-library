@@ -1,6 +1,6 @@
 # SMALL / 01
 
-A Next.js 16 App Router showcase for `@higgsfield/motion`. The page follows one garment through four beats:
+A Next.js 16 App Router showcase for `@motion-commons/motion`. The page follows one garment through four beats:
 
 1. An oversized staggered statement and a folded-cloth technical drawing in the hero.
 2. A short `PinnedSection` that walks the 01 size system through 0-3, 3-12, and 12-24 months, swapping exclusive stage copy and scaling a onesie flat with seams, snaps and rib detail.
@@ -12,5 +12,5 @@ Typography loads via `next/font` (Newsreader, Source Sans 3, IBM Plex Mono). All
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-baby
+npm run dev -w @motion-commons/showcase-baby
 ```

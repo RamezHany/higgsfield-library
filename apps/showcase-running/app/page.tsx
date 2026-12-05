@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { RouteScrub } from "./components/route-scrub";
 import { MileMarkers } from "./components/mile-markers";
 import { RouteDiagram } from "./components/route-diagram";
@@ -145,9 +145,9 @@ export default function Page() {
         <span>TEMPO · London running club</span>
         <span className="footer__credit">
           Original vector drawings —{" "}
-          <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
+          <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a>
           {" · "}
-          <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>
+          <a href="https://github.com/ramezhany/motion-commons">GitHub</a>
           {" · "}
           <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
         </span>

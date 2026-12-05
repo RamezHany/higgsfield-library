@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { CompassArt, FactIcon, HeroArt, StampArt } from "./components/art";
 import { DepartureBoard } from "./components/departure-board";
 import { Postcards } from "./components/postcards";
@@ -164,9 +164,9 @@ export default function Page() {
         <span>2026 dates · 8 seats maximum · Reykjavík / Lisbon / Kyoto</span>
         <span className="footer__credit">
           Original vector artwork —{" "}
-          <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
+          <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a>
           {" · "}
-          <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>
+          <a href="https://github.com/ramezhany/motion-commons">GitHub</a>
           {" · "}
           <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
         </span>

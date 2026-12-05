@@ -22,5 +22,5 @@ All code, copy, art direction and illustration are original and were written and
 From the repository root:
 
 ```bash
-npm run dev -w @higgsfield/showcase-tea
+npm run dev -w @motion-commons/showcase-tea
 ```

@@ -1,15 +1,15 @@
 # PIXEL / FORGE
 
-A showcase site for an independent game studio, built with Next.js 16 App Router and `@higgsfield/motion`.
+A showcase site for an independent game studio, built with Next.js 16 App Router and `@motion-commons/motion`.
 
 All code and art direction in this app are original. No components, layouts, images, fonts, or ideas were borrowed from another source, so no source links are needed. Every visual is drawn with CSS — flat solids, hard rules and oversized type. There are no external images, fonts, video, or other assets.
 
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-gaming
-npm run typecheck -w @higgsfield/showcase-gaming
-npm run build -w @higgsfield/showcase-gaming
+npm run dev -w @motion-commons/showcase-gaming
+npm run typecheck -w @motion-commons/showcase-gaming
+npm run build -w @motion-commons/showcase-gaming
 ```
 
 ## What is here

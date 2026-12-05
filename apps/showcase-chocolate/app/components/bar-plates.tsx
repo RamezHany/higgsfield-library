@@ -1,4 +1,4 @@
-import { ImageReveal, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@motion-commons/motion";
 import { Bar } from "./bar";
 
 type Art = "snap" | "conche" | "wrap";

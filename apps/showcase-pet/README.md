@@ -1,6 +1,6 @@
 # PAW / 03
 
-A Next.js 16 App Router showcase for `@higgsfield/motion`. The page moves through six beats:
+A Next.js 16 App Router showcase for `@motion-commons/motion`. The page moves through six beats:
 
 1. An oversized Baloo 2 statement and a measured paw drawing in the hero.
 2. A `ScrollScrub` field test that draws a one-pixel leash line and counts a 1.84 km walk in metres and kilometres.
@@ -16,5 +16,5 @@ All code, copy, and art direction in this app are original. No components, layou
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-pet
+npm run dev -w @motion-commons/showcase-pet
 ```

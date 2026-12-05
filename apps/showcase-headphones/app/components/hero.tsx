@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { HeadphoneHeroArt } from "./headphone-art";
 
 export function Hero() {

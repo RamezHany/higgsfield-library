@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Archivo_Black, Barlow_Condensed, Space_Mono } from "next/font/google";
-import "@higgsfield/motion/styles.css";
+import "@motion-commons/motion/styles.css";
 import "./globals.css";
 
 /* REP / 01 — Archivo Black for the shout, Barlow Condensed for reading, Space Mono for labels. */

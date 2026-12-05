@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { PinnedSection } from "@higgsfield/motion";
+import { PinnedSection } from "@motion-commons/motion";
 import { Sprockets } from "./film-strip";
 
 const SHOTS = [

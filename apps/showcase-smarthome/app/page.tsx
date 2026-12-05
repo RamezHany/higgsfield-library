@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { Hero } from "./components/hero";
 import { Rooms } from "./components/rooms";
 import { Plates } from "./components/plates";
@@ -86,10 +86,10 @@ export default function Page() {
           <span>HABITAT — System 01 · Morning. Evening. Away.</span>
           <span className="foot__credit">
             Original art and copy —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">
-              Higgsfield Motion index
+            <a href="https://ramezhany.github.io/motion-commons/">
+              Motion Commons index
             </a>{" "}
-            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/ramezhany/motion-commons">GitHub</a>{" "}
             · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
         </footer>

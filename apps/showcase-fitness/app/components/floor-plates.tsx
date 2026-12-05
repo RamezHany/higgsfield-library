@@ -1,4 +1,4 @@
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Parallax, Reveal } from "@motion-commons/motion";
 
 /** The floor as a working plan: eight bays, a clockwise route, doors and scale. */
 function FloorPlan() {

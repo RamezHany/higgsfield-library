@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { FacetLight, HeroRing } from "./components/drawings";
 import { RingAssembly } from "./components/ring-assembly";
 import { StonePlates } from "./components/stone-plates";
@@ -153,10 +153,10 @@ export default function Home() {
           <span>Made to order / London</span>
         </div>
         <div className="footer__credit">
-          <span>Original drawings and code · Built with Higgsfield Motion.</span>
+          <span>Original drawings and code · Built with Motion Commons.</span>
           <nav className="footer__links" aria-label="Project links">
-            <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+            <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
             <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
           </nav>
         </div>

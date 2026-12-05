@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub, clamp, easeOutCubic } from "@higgsfield/motion";
+import { ScrollScrub, clamp, easeOutCubic } from "@motion-commons/motion";
 
 /** Single source of truth for the year-end volume. */
 export const SIGNALS_REVIEWED = 12_480_663;

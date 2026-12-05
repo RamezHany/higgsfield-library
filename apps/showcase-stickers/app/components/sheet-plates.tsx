@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Parallax, Reveal } from "@motion-commons/motion";
 import { sheets } from "./data";
 import { Glyph } from "./glyph";
 

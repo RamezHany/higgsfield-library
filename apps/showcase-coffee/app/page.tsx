@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { RoastCurve } from "./components/roast-curve";
 import { LotPlates } from "./components/lot-plates";
 
@@ -231,8 +231,8 @@ export default function Page() {
           <span>SLOW BURN / Roast profiles · Brew guides · Dated by hand</span>
           <span className="footer__credit">
             Original vector artwork —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
-            {" · "}<a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>
+            <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a>
+            {" · "}<a href="https://github.com/ramezhany/motion-commons">GitHub</a>
             {" · "}<a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
         </footer>

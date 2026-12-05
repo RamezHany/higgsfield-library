@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@motion-commons/motion";
 
 type PlateDrawingProps = { variant: 0 | 1 | 2 };
 

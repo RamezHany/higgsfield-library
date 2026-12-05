@@ -1,6 +1,6 @@
 # SECTION
 
-An independent architecture magazine showcase built on `@higgsfield/motion`: six issues a year, 180 pages per issue, four correspondents, print and digital.
+An independent architecture magazine showcase built on `@motion-commons/motion`: six issues a year, 180 pages per issue, four correspondents, print and digital.
 
 All code, copy and art direction in this app are original. No components, layouts, copy or ideas were borrowed from another source, so no source links are needed. Every visual — the plan, elevation and section studies, the three typeset covers with their own line drawings, and the correspondents' route diagram — is drawn from scratch in SVG with flat geometry, rules, hatch texture and dimension lines. There are no external images or assets; type is self-hosted through `next/font/google` (Libre Baskerville, IBM Plex Sans, IBM Plex Mono).
 
@@ -14,6 +14,6 @@ All code, copy and art direction in this app are original. No components, layout
 
 From the repository root:
 
-- `npm run dev -w @higgsfield/showcase-magazine`
-- `npm run typecheck -w @higgsfield/showcase-magazine`
-- `npm run build -w @higgsfield/showcase-magazine`
+- `npm run dev -w @motion-commons/showcase-magazine`
+- `npm run typecheck -w @motion-commons/showcase-magazine`
+- `npm run build -w @motion-commons/showcase-magazine`

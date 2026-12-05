@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 
 type CareKind = "light" | "water" | "soil" | "repot";
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { HeroDemo } from "@/components/hero-demo";
 import { ShowcaseGallery } from "@/components/showcase-gallery";
 import { ToolGrid } from "@/components/tool-grid";
@@ -69,7 +69,7 @@ export default function Home() {
     <main className="home">
       <section className="hero">
         <div className="hero__meta">
-          <span className="eyebrow">Higgsfield Motion / v0.1.0</span>
+          <span className="eyebrow">Motion Commons / v0.1.0</span>
           <span className="eyebrow">Next.js · Scroll-native</span>
           <HeroMark />
         </div>

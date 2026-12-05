@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, easeOutCubic, PinnedSection } from "@higgsfield/motion";
+import { clamp, easeOutCubic, PinnedSection } from "@motion-commons/motion";
 import { ChamberLayerArt } from "./headphone-art";
 
 const LAYERS = [

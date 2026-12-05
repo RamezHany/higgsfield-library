@@ -17,5 +17,5 @@ The three containers are drawn from scratch as inline SVG: a 30 ml dropper bottl
 From the repository root:
 
 ```bash
-npm run dev -w @higgsfield/showcase-skincare
+npm run dev -w @motion-commons/showcase-skincare
 ```

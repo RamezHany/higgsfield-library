@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, ScrollScrub } from "@higgsfield/motion";
+import { Reveal, ScrollScrub } from "@motion-commons/motion";
 import { MailerArt } from "./mailer-art";
 
 export function Details() {
@@ -83,10 +83,10 @@ export function Details() {
         <span>Ten at a time / screened, not printed on demand</span>
         <span className="footer__credit">
           Original vector artwork —{" "}
-          <a href="https://ramezhany.github.io/higgsfield-library/">
-            Higgsfield Motion index
+          <a href="https://ramezhany.github.io/motion-commons/">
+            Motion Commons index
           </a>{" "}
-          · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+          · <a href="https://github.com/ramezhany/motion-commons">GitHub</a> ·{" "}
           <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
         </span>
       </footer>

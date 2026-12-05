@@ -14,12 +14,12 @@ Display: Libre Baskerville. Text: IBM Plex Sans. Labels and readouts: IBM Plex M
 
 ## Originality
 
-All code, copy, illustrations and art direction are original. The footer carries a back-link to the Higgsfield Motion index plus GitHub and sponsor links.
+All code, copy, illustrations and art direction are original. The footer carries a back-link to the Motion Commons index plus GitHub and sponsor links.
 
 ## Run
 
 From the workspace root:
 
 ```sh
-npm run dev -w @higgsfield/showcase-museum
+npm run dev -w @motion-commons/showcase-museum
 ```

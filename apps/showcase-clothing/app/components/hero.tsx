@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 
 function PatternPlate() {
   return (

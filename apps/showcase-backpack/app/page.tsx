@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { CompartmentStudy } from "./components/compartment-study";
 import { MaterialPlates } from "./components/material-plates";
 import { PackBlueprint } from "./components/pack-blueprint";
@@ -138,10 +138,10 @@ export default function Page() {
         <span>Carry less. Find it faster.</span>
         <span className="footer__credit">
           Original vector drawings —{" "}
-          <a href="https://ramezhany.github.io/higgsfield-library/">
-            Higgsfield Motion index
+          <a href="https://ramezhany.github.io/motion-commons/">
+            Motion Commons index
           </a>{" "}
-          · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+          · <a href="https://github.com/ramezhany/motion-commons">GitHub</a> ·{" "}
           <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
         </span>
       </footer>

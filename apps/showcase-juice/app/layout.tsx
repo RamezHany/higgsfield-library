@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Bebas_Neue, IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
-import "@higgsfield/motion/styles.css";
+import "@motion-commons/motion/styles.css";
 import "./globals.css";
 
 /* Press-room type: condensed display labels, warm sans body, measured mono. */

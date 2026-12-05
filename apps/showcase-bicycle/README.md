@@ -1,8 +1,8 @@
 # SPOKE
 
-A Next.js 16 App Router showcase for a bicycle brand, built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for a bicycle brand, built on `@motion-commons/motion`.
 
-All code, copy, and art direction in this app are original. The layout, type system, wording, and vector drawings were written for this showcase. No components, images, or design ideas were borrowed from anywhere. Type is self-hosted through `next/font/google` (Archivo Black, Barlow, Space Mono). Every bicycle drawing — side elevation, wheel, geometry sheet, chapter scenes and product plates — is hand-authored SVG with filled tubes, chainring, derailleur and dimension lines. A footer credit links back to the Higgsfield Motion index, the GitHub repository and the sponsor page.
+All code, copy, and art direction in this app are original. The layout, type system, wording, and vector drawings were written for this showcase. No components, images, or design ideas were borrowed from anywhere. Type is self-hosted through `next/font/google` (Archivo Black, Barlow, Space Mono). Every bicycle drawing — side elevation, wheel, geometry sheet, chapter scenes and product plates — is hand-authored SVG with filled tubes, chainring, derailleur and dimension lines. A footer credit links back to the Motion Commons index, the GitHub repository and the sponsor page.
 
 ## What is here
 
@@ -15,7 +15,7 @@ All code, copy, and art direction in this app are original. The layout, type sys
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-bicycle
+npm run dev -w @motion-commons/showcase-bicycle
 ```
 
 Other scripts: `build`, `start`, `typecheck`.

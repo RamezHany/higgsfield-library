@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { PlanScene } from "./components/plan-scene";
 import { PlanPlates } from "./components/plan-plates";
 import { ScrollLedger } from "./components/scroll-ledger";
@@ -105,10 +105,10 @@ export default function Page() {
         <footer className="footer">
           <span>PLAN / 01 — Real estate studio</span>
           <span className="footer__credit">
-            Original drawings &amp; code · Built with Higgsfield Motion ·{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Index</a>
+            Original drawings &amp; code · Built with Motion Commons ·{" "}
+            <a href="https://ramezhany.github.io/motion-commons/">Index</a>
             {" · "}
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
             {" · "}
             <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
           </span>

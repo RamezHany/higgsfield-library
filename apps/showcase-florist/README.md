@@ -1,9 +1,9 @@
 # STEM / 05
 
-A Next.js 16 App Router showcase for a Portland florist built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for a Portland florist built on `@motion-commons/motion`.
 
 ```bash
-npm run dev -w @higgsfield/showcase-florist
+npm run dev -w @motion-commons/showcase-florist
 ```
 
 The page opens on a character-by-character statement, pins a scroll-driven five-stem

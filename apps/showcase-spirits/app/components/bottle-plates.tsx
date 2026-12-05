@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal, Parallax } from "@motion-commons/motion";
 import { BottleArt, CutMark, type BottleVariant } from "./art";
 
 const expressions: {

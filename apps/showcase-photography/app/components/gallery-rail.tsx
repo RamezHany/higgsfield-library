@@ -1,6 +1,6 @@
 "use client";
 
-import { useScrollProgress } from "@higgsfield/motion";
+import { useScrollProgress } from "@motion-commons/motion";
 
 export function GalleryRail() {
   const { ref, progress } = useScrollProgress<HTMLDivElement>({

@@ -1,15 +1,15 @@
 # STILL / HERE
 
-A photography portfolio showcase built with Next.js 16 App Router and `@higgsfield/motion`.
+A photography portfolio showcase built with Next.js 16 App Router and `@motion-commons/motion`.
 
 All code and art direction in this app are original. No components, layouts, images, fonts, or ideas were borrowed from another source, so no source links are needed. The gallery plates are CSS-drawn frames made of type, rules and flat solids — they are not photographs or simulated images. There are no external images, fonts, video, or other assets.
 
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-photography
-npm run typecheck -w @higgsfield/showcase-photography
-npm run build -w @higgsfield/showcase-photography
+npm run dev -w @motion-commons/showcase-photography
+npm run typecheck -w @motion-commons/showcase-photography
+npm run build -w @motion-commons/showcase-photography
 ```
 
 ## What is here

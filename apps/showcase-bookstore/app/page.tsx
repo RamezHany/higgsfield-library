@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { ShelfWalk } from "./components/shelf-walk";
 import { CoverPlates } from "./components/cover-plates";
 import { RoomArt } from "./components/room-art";
@@ -156,11 +156,11 @@ export default function Page() {
         <footer className="footer">
           <div className="footer__brand">
             <span>MARGIN / Independent booksellers · Glasgow</span>
-            <span>Original illustrations · Built with Higgsfield Motion.</span>
+            <span>Original illustrations · Built with Motion Commons.</span>
           </div>
           <nav className="footer__links" aria-label="Project links">
-            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
             <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
           </nav>
         </footer>

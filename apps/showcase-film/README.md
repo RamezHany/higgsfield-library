@@ -1,10 +1,10 @@
 # FRAME / 24
 
 A Next.js 16 App Router showcase for a film studio built on
-`@higgsfield/motion`.
+`@motion-commons/motion`.
 
 ```bash
-npm run dev -w @higgsfield/showcase-film
+npm run dev -w @motion-commons/showcase-film
 ```
 
 The page opens with an oversized statement, then pins a CSS shot sequence that

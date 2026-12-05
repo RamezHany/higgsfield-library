@@ -1,4 +1,4 @@
-import { ImageReveal, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@motion-commons/motion";
 import { SauceBottle, type BottleVariant } from "./css-visuals";
 
 /** The eight shelf blends — each bottle colour and motif is unique. */

@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, easeOutCubic, PinnedSection } from "@higgsfield/motion";
+import { clamp, easeOutCubic, PinnedSection } from "@motion-commons/motion";
 import { BalanceDrawing, FeedDrawing, NibDrawing } from "./drawings";
 
 type Study = "nib" | "feed" | "balance";

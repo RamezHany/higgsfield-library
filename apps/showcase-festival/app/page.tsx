@@ -1,4 +1,4 @@
-import { ImageReveal, Reveal, TextReveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal, TextReveal } from "@motion-commons/motion";
 import { HeroEqualizer } from "./components/hero-equalizer";
 import { PosterArt } from "./components/poster-art";
 import { StageSequence } from "./components/stage-sequence";
@@ -221,10 +221,10 @@ export default function Page() {
           <span>19 July 2026 · 18:00 — 04:00</span>
         </div>
         <div className="site-footer__credit">
-          <span>Original art and code · Built with Higgsfield Motion.</span>
+          <span>Original art and code · Built with Motion Commons.</span>
           <nav className="site-footer__links" aria-label="Project links">
-            <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+            <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
             <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
           </nav>
         </div>

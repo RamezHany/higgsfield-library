@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { ShadeStrip } from "./components/shade-strip";
 import { ColourChapters } from "./components/colour-chapters";
 import { CompactPlates } from "./components/compact-plates";
@@ -242,8 +242,8 @@ export default function Page() {
           <span>24 shades · 6 formulas · 02 finishes · refillable compacts</span>
           <span className="footer__credit">
             Original vector artwork —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>{" "}
-            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+            <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a>{" "}
+            · <a href="https://github.com/ramezhany/motion-commons">GitHub</a> ·{" "}
             <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
         </footer>

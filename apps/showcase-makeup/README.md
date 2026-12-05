@@ -15,12 +15,12 @@ Display: DM Serif Display. Text: Manrope. Labels and readouts: Space Mono. All t
 
 ## Originality
 
-All code, copy, illustrations and art direction are original. Nothing is borrowed, so no attribution links to outside sources are required. The footer carries a back-link to the Higgsfield Motion index plus GitHub and sponsor links.
+All code, copy, illustrations and art direction are original. Nothing is borrowed, so no attribution links to outside sources are required. The footer carries a back-link to the Motion Commons index plus GitHub and sponsor links.
 
 ## Run
 
 From the repository root:
 
 ```bash
-npm run dev -w @higgsfield/showcase-makeup
+npm run dev -w @motion-commons/showcase-makeup
 ```

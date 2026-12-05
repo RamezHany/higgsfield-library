@@ -1,4 +1,4 @@
-import { Parallax, Reveal, TextReveal } from "@higgsfield/motion";
+import { Parallax, Reveal, TextReveal } from "@motion-commons/motion";
 import { BouquetPlates } from "./components/bouquet-plates";
 import { BuildChapter } from "./components/build-chapter";
 import { Flower } from "./components/flower";
@@ -153,10 +153,10 @@ export default function Page() {
             <span>PORTLAND, OREGON · DELIVERY BEFORE 11:00</span>
           </div>
           <div className="footer__credit">
-            <span>Original art and code · Built with Higgsfield Motion.</span>
+            <span>Original art and code · Built with Motion Commons.</span>
             <nav className="footer__links" aria-label="Project links">
-              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+              <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
               <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
             </nav>
           </div>

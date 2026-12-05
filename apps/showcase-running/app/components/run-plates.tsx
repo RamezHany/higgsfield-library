@@ -1,4 +1,4 @@
-import { ImageReveal, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@motion-commons/motion";
 
 const blockHeights = [42, 50, 46, 58, 66, 62, 78, 84, 80, 52, 44, 36];
 

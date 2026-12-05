@@ -1,6 +1,6 @@
 "use client";
 
-import { PinnedSection, Reveal, TextReveal } from "@higgsfield/motion";
+import { PinnedSection, Reveal, TextReveal } from "@motion-commons/motion";
 import { HeroPen } from "./drawings";
 
 export function Hero() {

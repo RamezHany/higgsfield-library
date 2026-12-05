@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal, Parallax } from "@motion-commons/motion";
 import { DestinationPostcard } from "./art";
 
 const cards = [

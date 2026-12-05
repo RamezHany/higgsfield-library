@@ -12,14 +12,14 @@ twelve-week board are original inline SVG, CSS and markup.
 From the workspace root:
 
 ```sh
-npm run dev -w @higgsfield/showcase-running
-npm run build -w @higgsfield/showcase-running
-npm run typecheck -w @higgsfield/showcase-running
+npm run dev -w @motion-commons/showcase-running
+npm run build -w @motion-commons/showcase-running
+npm run typecheck -w @motion-commons/showcase-running
 ```
 
 ## Motion
 
-Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the typed statement and headings, `ScrollScrub` with a progress render prop for the pace and route line, `PinnedSection` for the three mile markers, `ImageReveal` for the plates, and `Parallax` for the oversized week count. All effects honor `prefers-reduced-motion`.
+Built with `@motion-commons/motion`: `TextReveal` and `Reveal` for the typed statement and headings, `ScrollScrub` with a progress render prop for the pace and route line, `PinnedSection` for the three mile markers, `ImageReveal` for the plates, and `Parallax` for the oversized week count. All effects honor `prefers-reduced-motion`.
 
 ## Originality
 

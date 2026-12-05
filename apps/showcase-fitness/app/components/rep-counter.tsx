@@ -1,6 +1,6 @@
 "use client";
 
-import { PinnedSection } from "@higgsfield/motion";
+import { PinnedSection } from "@motion-commons/motion";
 
 const stations = [
   { no: "01", name: "Sled push", load: "12 m × 4", icon: "sled" },

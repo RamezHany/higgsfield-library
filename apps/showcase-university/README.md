@@ -9,14 +9,14 @@ Typography uses Space Grotesk (display) with IBM Plex Sans and Mono via `next/fo
 From the workspace root:
 
 ```sh
-npm run dev -w @higgsfield/showcase-university
-npm run build -w @higgsfield/showcase-university
-npm run typecheck -w @higgsfield/showcase-university
+npm run dev -w @motion-commons/showcase-university
+npm run build -w @motion-commons/showcase-university
+npm run typecheck -w @motion-commons/showcase-university
 ```
 
 ## Motion
 
-Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the statements, `PinnedSection` for the foundations / studio / thesis stages, `ScrollScrub` for the term and week counter, `ImageReveal` for the work sheets, and `Parallax` for the oversized year. Stage titles hard-swap so outgoing copy is fully hidden before the next appears. All effects honour `prefers-reduced-motion`.
+Built with `@motion-commons/motion`: `TextReveal` and `Reveal` for the statements, `PinnedSection` for the foundations / studio / thesis stages, `ScrollScrub` for the term and week counter, `ImageReveal` for the work sheets, and `Parallax` for the oversized year. Stage titles hard-swap so outgoing copy is fully hidden before the next appears. All effects honour `prefers-reduced-motion`.
 
 ## Originality
 

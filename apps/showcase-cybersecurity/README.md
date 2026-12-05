@@ -1,10 +1,10 @@
 # LOCK / 02
 
 A Next.js 16 App Router showcase for a security operations company built on
-`@higgsfield/motion`.
+`@motion-commons/motion`.
 
 ```bash
-npm run dev -w @higgsfield/showcase-cybersecurity
+npm run dev -w @motion-commons/showcase-cybersecurity
 ```
 
 The page opens with a word-by-word statement beside an original shield/radar

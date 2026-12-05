@@ -2,7 +2,7 @@ import {
   ImageReveal,
   Reveal,
   TextReveal,
-} from "@higgsfield/motion";
+} from "@motion-commons/motion";
 import { SeriesWalk } from "./components/series-walk";
 import { GalleryRail } from "./components/gallery-rail";
 import { SceneArt, type SceneKind } from "./components/scene-art";
@@ -256,10 +256,10 @@ export default function Page() {
       <footer className="site-footer shell">
         <span>STILL / HERE · Lisbon · Copenhagen</span>
         <span className="site-footer__credit">
-          Original vector artwork · Built with Higgsfield Motion ·{" "}
-          <a href="https://ramezhany.github.io/higgsfield-library/">Index</a>
+          Original vector artwork · Built with Motion Commons ·{" "}
+          <a href="https://ramezhany.github.io/motion-commons/">Index</a>
           {" · "}
-          <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+          <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
           {" · "}
           <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
         </span>

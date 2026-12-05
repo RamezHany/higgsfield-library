@@ -1,8 +1,8 @@
 # LENS / 35
 
-A Next.js 16 App Router showcase for a full-frame camera, built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for a full-frame camera, built on `@motion-commons/motion`.
 
-All code, copy, and art direction in this app are original. Type is self-hosted through `next/font/google` (Syne, IBM Plex Sans, IBM Plex Mono). The magnesium body, eight-blade iris, sensor stack, primes and casting plates are hand-authored SVG — no photographs or borrowed assets. A footer credit links back to the Higgsfield Motion index, the GitHub repository and the sponsor page.
+All code, copy, and art direction in this app are original. Type is self-hosted through `next/font/google` (Syne, IBM Plex Sans, IBM Plex Mono). The magnesium body, eight-blade iris, sensor stack, primes and casting plates are hand-authored SVG — no photographs or borrowed assets. A footer credit links back to the Motion Commons index, the GitHub repository and the sponsor page.
 
 ## What is here
 
@@ -15,7 +15,7 @@ All code, copy, and art direction in this app are original. Type is self-hosted 
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-camera
+npm run dev -w @motion-commons/showcase-camera
 ```
 
 Other scripts: `build`, `start`, `typecheck`.

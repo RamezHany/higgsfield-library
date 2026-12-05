@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub, useReducedMotion } from "@higgsfield/motion";
+import { ScrollScrub, useReducedMotion } from "@motion-commons/motion";
 import type { CSSProperties } from "react";
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));

@@ -1,6 +1,6 @@
 # AURAL / 9
 
-A Next.js 16 App Router showcase for a headphones company, built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for a headphones company, built on `@motion-commons/motion`.
 
 All code and art direction in this app are original. The layout, copy, type system, and CSS-only visuals were written for this showcase. No components, images, fonts, or design ideas were borrowed from anywhere, so no source links are needed.
 
@@ -17,7 +17,7 @@ No external images, fonts, video, or assets are used. Every visual is built from
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-headphones
+npm run dev -w @motion-commons/showcase-headphones
 ```
 
 Other scripts: `build`, `start`, `typecheck`.

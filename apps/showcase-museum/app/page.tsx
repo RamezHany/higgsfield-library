@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { HallWalk } from "./components/hall-walk";
 import { ArtefactPlates } from "./components/artefact-plates";
 import { FloorPlanArt, StatGlyph } from "./components/illustrations";
@@ -157,8 +157,8 @@ export default function Page() {
           <span className="label">© 2026 ARCHIVE</span>
           <span className="footer__credit label">
             Original vector drawings —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>{" "}
-            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+            <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a>{" "}
+            · <a href="https://github.com/ramezhany/motion-commons">GitHub</a> ·{" "}
             <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
         </footer>

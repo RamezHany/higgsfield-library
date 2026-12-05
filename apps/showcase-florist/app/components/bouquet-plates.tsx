@@ -1,4 +1,4 @@
-import { ImageReveal, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@motion-commons/motion";
 import type { CSSProperties } from "react";
 import { Flower, Stem } from "./flower";
 

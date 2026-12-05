@@ -15,6 +15,6 @@ All code and art direction in this app are original. No components, layouts, cop
 
 From the repository root:
 
-- `npm run dev -w @higgsfield/showcase-designstudio`
-- `npm run typecheck -w @higgsfield/showcase-designstudio`
-- `npm run build -w @higgsfield/showcase-designstudio`
+- `npm run dev -w @motion-commons/showcase-designstudio`
+- `npm run typecheck -w @motion-commons/showcase-designstudio`
+- `npm run build -w @motion-commons/showcase-designstudio`

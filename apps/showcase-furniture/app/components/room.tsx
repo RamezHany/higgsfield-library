@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { PinnedSection } from "@higgsfield/motion";
+import { PinnedSection } from "@motion-commons/motion";
 
 const PHASES = [
   { num: "01", label: "Select", note: "One board lot, matched grain" },

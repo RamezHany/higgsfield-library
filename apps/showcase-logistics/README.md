@@ -7,8 +7,8 @@ All code, copy, and art direction in this app are original. No components, image
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-logistics
-npm run typecheck -w @higgsfield/showcase-logistics
+npm run dev -w @motion-commons/showcase-logistics
+npm run typecheck -w @motion-commons/showcase-logistics
 ```
 
-The page composes `TextReveal`, `Reveal`, `ScrollScrub`, `PinnedSection`, `ImageReveal`, and `Parallax` from `@higgsfield/motion`. All effects honor `prefers-reduced-motion`.
+The page composes `TextReveal`, `Reveal`, `ScrollScrub`, `PinnedSection`, `ImageReveal`, and `Parallax` from `@motion-commons/motion`. All effects honor `prefers-reduced-motion`.

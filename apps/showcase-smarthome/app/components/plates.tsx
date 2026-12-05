@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal } from "@higgsfield/motion";
+import { ImageReveal } from "@motion-commons/motion";
 import { DeviceArt, type DeviceKind } from "./art";
 
 const PLATES: {

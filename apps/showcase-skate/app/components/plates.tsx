@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@motion-commons/motion";
 import { ConcaveDrawing, PlyDrawing, WheelDrawing } from "./skate-art";
 
 const plates = [

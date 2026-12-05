@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 
 /** Original measured elevation of the 03 chair: posts, seat, splayed legs,
  *  through-tenon, walnut pin, dimension lines and leader labels. */

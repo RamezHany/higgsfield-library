@@ -15,12 +15,12 @@ Display: Oswald. Text: Source Sans 3. Labels and readouts: IBM Plex Mono. All th
 
 ## Originality
 
-All code, copy, illustrations and art direction are original. The footer carries a back-link to the Higgsfield Motion index plus GitHub and sponsor links.
+All code, copy, illustrations and art direction are original. The footer carries a back-link to the Motion Commons index plus GitHub and sponsor links.
 
 ## Run
 
 From the repository root:
 
 ```bash
-npm run dev -w @higgsfield/showcase-outdoor
+npm run dev -w @motion-commons/showcase-outdoor
 ```

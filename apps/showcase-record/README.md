@@ -9,14 +9,14 @@ Everything visible is drawn in CSS and SVG — the platter, groove rings, tonear
 From the workspace root:
 
 ```sh
-npm run dev -w @higgsfield/showcase-record
-npm run build -w @higgsfield/showcase-record
-npm run typecheck -w @higgsfield/showcase-record
+npm run dev -w @motion-commons/showcase-record
+npm run build -w @motion-commons/showcase-record
+npm run typecheck -w @motion-commons/showcase-record
 ```
 
 ## Motion
 
-Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the typed opening and headings, `PinnedSection` for the turntable chapter, `ScrollScrub` for the track timeline, `ImageReveal` for the sleeve plates, and `Parallax` for the oversized catalogue numeral. All effects honor `prefers-reduced-motion`.
+Built with `@motion-commons/motion`: `TextReveal` and `Reveal` for the typed opening and headings, `PinnedSection` for the turntable chapter, `ScrollScrub` for the track timeline, `ImageReveal` for the sleeve plates, and `Parallax` for the oversized catalogue numeral. All effects honor `prefers-reduced-motion`.
 
 ## Originality
 

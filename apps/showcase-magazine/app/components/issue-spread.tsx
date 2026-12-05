@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { PinnedSection, clamp, lerp } from "@higgsfield/motion";
+import { PinnedSection, clamp, lerp } from "@motion-commons/motion";
 import { SpreadDrawing, type SpreadKind } from "./drawings";
 
 const views = [

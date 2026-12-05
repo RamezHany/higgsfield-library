@@ -7,8 +7,8 @@ All code and art direction in this app are original. Every illustration — the 
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-furniture
-npm run typecheck -w @higgsfield/showcase-furniture
+npm run dev -w @motion-commons/showcase-furniture
+npm run typecheck -w @motion-commons/showcase-furniture
 ```
 
-The page composes `Reveal`, `TextReveal`, `PinnedSection` and `ImageReveal` from `@higgsfield/motion`. Effects honor `prefers-reduced-motion`.
+The page composes `Reveal`, `TextReveal`, `PinnedSection` and `ImageReveal` from `@motion-commons/motion`. Effects honor `prefers-reduced-motion`.

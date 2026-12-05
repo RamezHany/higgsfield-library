@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { Hero } from "./components/hero";
 import { Flip } from "./components/flip";
 import { Spots } from "./components/spots";
@@ -98,10 +98,10 @@ export default function Page() {
           <span>CURB — Skateboards / Bristol, UK</span>
           <span className="foot__credit">
             Original vector drawings —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">
-              Higgsfield Motion index
+            <a href="https://ramezhany.github.io/motion-commons/">
+              Motion Commons index
             </a>{" "}
-            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/ramezhany/motion-commons">GitHub</a>{" "}
             · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
         </footer>

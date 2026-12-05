@@ -1,6 +1,6 @@
 # HABITAT
 
-A Next.js 16 App Router showcase for a smart home company, built on `@higgsfield/motion`.
+A Next.js 16 App Router showcase for a smart home company, built on `@motion-commons/motion`.
 
 All code, copy, and art direction in this app are original. The layout, type system, product names, device list, and vector drawings were written for this showcase. No components, images, fonts, or design ideas were borrowed from anywhere, so no source links are needed beyond the library credit in the page footer.
 
@@ -11,7 +11,7 @@ All code, copy, and art direction in this app are original. The layout, type sys
 - A device story: `ImageReveal` uncovers three SVG device plates (dial thermostat, lamp with light cone, keypad lock with bolt). Each plate carries its own caption and engineering notes.
 - A local-control scrub: `ScrollScrub` links twelve named devices on a drawn Thread topology map and counts the nodes as they join. The cobalt accent runs through the links, nodes, rules and readout.
 - A specification table with a drawn hub diagram (ports, LEDs, antenna, dimension line) and the real copy: 12 devices, 03 scenes, local control, 2.4 GHz Thread.
-- A footer credit with links to the Higgsfield Motion index, the GitHub repository and the sponsor page.
+- A footer credit with links to the Motion Commons index, the GitHub repository and the sponsor page.
 
 ## Type and colour
 
@@ -20,7 +20,7 @@ Display: Space Grotesk. Text: Inter. Labels and figures: IBM Plex Mono. All thre
 ## Run
 
 ```bash
-npm run dev -w @higgsfield/showcase-smarthome
+npm run dev -w @motion-commons/showcase-smarthome
 ```
 
 Other scripts: `build`, `start`, `typecheck`.

@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { FormulaBalance } from "./components/formula-balance";
 import { RoutinePlates } from "./components/routine-plates";
 import {
@@ -225,10 +225,10 @@ export default function Page() {
           <span>SKIN / 04 — Skincare lab</span>
           <span className="footer__credit">
             Original vector drawings —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">
-              Higgsfield Motion index
+            <a href="https://ramezhany.github.io/motion-commons/">
+              Motion Commons index
             </a>{" "}
-            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/ramezhany/motion-commons">GitHub</a>{" "}
             · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
         </footer>

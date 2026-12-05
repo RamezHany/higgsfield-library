@@ -6,7 +6,7 @@ All drawings are original inline SVG — the blueprint elevation, the three sect
 
 ## Motion
 
-Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the typed statement and headings, `PinnedSection` with a progress render prop for the three-compartment opening study, `ImageReveal` for the material plates, and `Parallax` for the oversized edition number. All effects honor `prefers-reduced-motion`.
+Built with `@motion-commons/motion`: `TextReveal` and `Reveal` for the typed statement and headings, `PinnedSection` with a progress render prop for the three-compartment opening study, `ImageReveal` for the material plates, and `Parallax` for the oversized edition number. All effects honor `prefers-reduced-motion`.
 
 ## Type and colour
 
@@ -21,5 +21,5 @@ All code, copy, art direction and illustration in this app are original and were
 From the workspace root:
 
 ```sh
-npm run dev -w @higgsfield/showcase-backpack
+npm run dev -w @motion-commons/showcase-backpack
 ```

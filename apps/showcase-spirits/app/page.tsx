@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { Distillation } from "./components/distillation";
 import { AbvReadout } from "./components/abv-readout";
 import { BottlePlates } from "./components/bottle-plates";
@@ -161,10 +161,10 @@ export default function Page() {
           <span>DISTIL / 03 — Distillery · 03 expressions · 8-year cask · 46% ABV</span>
           <span className="footer__credit">
             Original illustrations —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">
-              Higgsfield Motion index
+            <a href="https://ramezhany.github.io/motion-commons/">
+              Motion Commons index
             </a>{" "}
-            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/ramezhany/motion-commons">GitHub</a>{" "}
             · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>
         </footer>

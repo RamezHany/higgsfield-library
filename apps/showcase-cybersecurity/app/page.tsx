@@ -1,4 +1,4 @@
-import { ImageReveal, Parallax, Reveal, TextReveal } from "@higgsfield/motion";
+import { ImageReveal, Parallax, Reveal, TextReveal } from "@motion-commons/motion";
 import { ChainMark } from "./components/chain-marks";
 import { HeroMark } from "./components/hero-mark";
 import { PlateArt } from "./components/plate-art";
@@ -246,10 +246,10 @@ export default function Page() {
         <div className="site-footer__credit">
           <span>Original vector drawings</span>
           <nav className="site-footer__links" aria-label="Library links">
-            <a href="https://ramezhany.github.io/higgsfield-library/">
-              Higgsfield Motion index
+            <a href="https://ramezhany.github.io/motion-commons/">
+              Motion Commons index
             </a>
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
             <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </nav>
         </div>

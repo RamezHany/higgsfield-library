@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub } from "@motion-commons/motion";
 import { WeeksStrip } from "./artwork";
 import { useHardSwap } from "./hard-swap";
 

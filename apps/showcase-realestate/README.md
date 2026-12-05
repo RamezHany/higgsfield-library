@@ -7,14 +7,14 @@ A Next.js App Router showcase for a real estate studio. The page is a drawn argu
 From the workspace root:
 
 ```sh
-npm run dev -w @higgsfield/showcase-realestate
-npm run build -w @higgsfield/showcase-realestate
-npm run typecheck -w @higgsfield/showcase-realestate
+npm run dev -w @motion-commons/showcase-realestate
+npm run build -w @motion-commons/showcase-realestate
+npm run typecheck -w @motion-commons/showcase-realestate
 ```
 
 ## Motion
 
-Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the typed opening, `PinnedSection` for the drawing sequence, `ImageReveal` for the plates, `Parallax` for the sheet numbers, and `useScrollProgress` for the particulars rail. All visuals are CSS. No images, fonts, video, or external assets are loaded.
+Built with `@motion-commons/motion`: `TextReveal` and `Reveal` for the typed opening, `PinnedSection` for the drawing sequence, `ImageReveal` for the plates, `Parallax` for the sheet numbers, and `useScrollProgress` for the particulars rail. All visuals are CSS. No images, fonts, video, or external assets are loaded.
 
 ## Originality
 

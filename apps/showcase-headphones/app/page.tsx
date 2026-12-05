@@ -1,4 +1,4 @@
-import { Reveal } from "@higgsfield/motion";
+import { Reveal } from "@motion-commons/motion";
 import { Hero } from "./components/hero";
 import { Spectrum } from "./components/spectrum";
 import { Chamber } from "./components/chamber";
@@ -81,11 +81,11 @@ export default function Page() {
         <footer className="foot">
           <div className="foot__brand">
             <span>AURAL / 9 — Series 09</span>
-            <span>Original art and code · Built with Higgsfield Motion.</span>
+            <span>Original art and code · Built with Motion Commons.</span>
           </div>
           <nav className="foot__links" aria-label="Project links">
-            <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+            <a href="https://ramezhany.github.io/motion-commons/">Index ↗</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub ↗</a>
             <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
           </nav>
         </footer>

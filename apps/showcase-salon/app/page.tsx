@@ -1,4 +1,4 @@
-import { Reveal, TextReveal } from "@higgsfield/motion";
+import { Reveal, TextReveal } from "@motion-commons/motion";
 import { CutChapters } from "./components/cut-chapters";
 import { ChairPlate, HeroFigure } from "./components/shop-art";
 import { StylePlates } from "./components/style-plates";
@@ -242,9 +242,9 @@ export default function Page() {
           <span>CUT / 11 — Hair / London E2</span>
           <span className="footer__credit">
             Original vector drawings —{" "}
-            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
+            <a href="https://ramezhany.github.io/motion-commons/">Motion Commons index</a>
             {" · "}
-            <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>
+            <a href="https://github.com/ramezhany/motion-commons">GitHub</a>
             {" · "}
             <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
           </span>

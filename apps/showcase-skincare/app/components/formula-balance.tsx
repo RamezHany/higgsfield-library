@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub, clamp } from "@higgsfield/motion";
+import { ScrollScrub, clamp } from "@motion-commons/motion";
 import type { CSSProperties } from "react";
 
 const actives = [

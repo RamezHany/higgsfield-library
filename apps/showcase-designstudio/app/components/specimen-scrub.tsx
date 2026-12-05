@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub, clamp, easeOutCubic, lerp } from "@higgsfield/motion";
+import { ScrollScrub, clamp, easeOutCubic, lerp } from "@motion-commons/motion";
 
 const MAX_COLUMNS = 12;
 

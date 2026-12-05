@@ -17,8 +17,8 @@ export default function Page() {
           </span>
           <span>Layette · 0-24 months · © 2026 SMALL Studio</span>
           <nav className="footer__links" aria-label="Project links">
-            <a href="/higgsfield-library/">Back to index</a>
-            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="/motion-commons/">Back to index</a>
+            <a href="https://github.com/RamezHany/motion-commons">GitHub</a>
             <a href="#top">Back to top ↑</a>
           </nav>
         </div>
