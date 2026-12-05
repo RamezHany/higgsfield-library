@@ -114,9 +114,9 @@ export function ProcessChapters() {
                   else if (index === count - 1 || t <= 0.88) opacity = 1;
                   else opacity = 1 - (t - 0.88) / 0.12;
                 }
-                // Hard exclusivity: only the active slot can be interactive / above threshold.
+                // Hard exclusivity: only the active slot shows. First frame of MIX is full.
                 if (index !== active) opacity = 0;
-                else opacity = Math.max(opacity, 0.92);
+                else opacity = 1;
 
                 const style = {
                   opacity,

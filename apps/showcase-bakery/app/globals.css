@@ -241,7 +241,8 @@ a {
 /* ---------- scroll-scrubbed fold study ---------- */
 
 .fold__scroll {
-  height: 120vh;
+  /* Short scrub so the dark MIX pin arrives with copy already on screen. */
+  height: 90vh;
 }
 
 .fold__stage {
@@ -643,6 +644,16 @@ a {
   gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
+/* Contain ImageReveal — never let absolute shells escape to the page. */
+.plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
+}
+
 .plate__meta {
   display: flex;
   justify-content: space-between;
@@ -654,6 +665,8 @@ a {
 
 .plate__reveal {
   position: relative;
+  display: block;
+  width: 100%;
   aspect-ratio: 4 / 5;
   margin-top: 1rem;
   border: 1px solid var(--rule);
@@ -661,18 +674,30 @@ a {
   overflow: hidden;
 }
 
-/* #180: observe unclipped shell; clip + fill live on inner layers. */
-.plate__reveal.hf-image,
+/*
+  #180 / #408: keep the observed .hf-image shell in normal flow with aspect-ratio.
+  Only the inner clip layers are absolutely filled — never the outer shell.
+*/
+.plate__reveal.hf-image {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  min-height: inherit;
 }
 
 .plate__drift {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
 }
 
