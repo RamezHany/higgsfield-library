@@ -155,12 +155,118 @@ ul {
 }
 
 .hero__body {
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  padding: 7vh 0 5vh;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 5vh 0 3vh;
   min-width: 0;
+}
+
+.hero__copy {
+  min-width: 0;
+}
+
+.hero__figure {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.hero__figure figcaption {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: max(0.6875rem, 11px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(68vh, 36rem);
+}
+
+.hf-frame {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.hf-guide {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 1.5;
+}
+
+.hf-tile {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.hf-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  fill: var(--muted);
+}
+
+.hf-label--accent {
+  fill: var(--accent);
+}
+
+.hf-chair {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 2.5;
+}
+
+.hf-face {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 2;
+}
+
+.hf-hair,
+.hf-fringe {
+  fill: var(--panel);
+  stroke: var(--ivory);
+  stroke-width: 2;
+}
+
+.hf-strand {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 1.4;
+}
+
+.hf-steel {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 4;
+}
+
+.hf-ring {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 2.5;
+}
+
+.hf-pivot {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.hf-accent {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
 }
 
 .hero__kicker {
@@ -200,10 +306,9 @@ ul {
 .hero__foot {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 2rem;
-  margin-top: 5vh;
+  gap: 1.5rem 2rem;
+  margin-top: 4vh;
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
 }
@@ -213,12 +318,6 @@ ul {
   color: var(--muted);
   font-size: var(--fs-lead);
   line-height: 1.6;
-}
-
-.hero__tools {
-  width: clamp(180px, 22vw, 300px);
-  max-width: 100%;
-  flex: none;
 }
 
 .tool-plate {
@@ -683,9 +782,23 @@ ul {
 /* 04 — Style plates */
 
 .work {
-  padding: 8vh 5vw 10vh;
+  padding: 5vh 5vw 8vh;
   background: var(--panel);
   overflow-x: clip;
+}
+
+.work__compose {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.work__head {
+  margin: 0;
+}
+
+.work__head .section-head,
+.work .section-head {
+  margin-bottom: 0;
 }
 
 .plates {
@@ -1023,13 +1136,32 @@ ul {
     padding: 9vh 5vw 5vh;
   }
 
-  .hero__foot {
-    align-items: center;
+  .hero__body {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3vh 0 2vh;
   }
 
-  .hero__tools {
-    order: 3;
-    width: min(100%, 320px);
+  .hero__figure {
+    order: -1;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .hero__foot {
+    align-items: flex-start;
+  }
+
+  .hero-figure {
+    max-height: min(42vh, 22rem);
+  }
+
+  .work {
+    padding: 4vh 5vw 6vh;
+  }
+
+  .work .section-head {
+    padding: 0 0 0.5rem;
   }
 
   .cut__body {

@@ -37,7 +37,7 @@ const scenes = [FringeArt, LayersArt, FinishArt];
 export function CutChapters() {
   return (
     <PinnedSection
-      length="170vh"
+      length="130vh"
       className="cut__pin"
       stageClassName="cut__stage"
     >
