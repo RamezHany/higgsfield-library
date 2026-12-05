@@ -271,7 +271,7 @@ function BrilliantFacet() {
   const table = "136,104 184,104 208,128 208,148 184,172 136,172 112,148 112,128";
   return (
     <g>
-      <polygon points={girdle} fill="#ded8cc" stroke="var(--ivory)" strokeWidth="1.6" />
+      <polygon points={girdle} className="stone-fill" />
       <polygon points="160,80 202,80 236,110 236,154 202,184 160,184 118,184 84,154 84,110 118,80" fill="none" className="draw-contour" />
       {[
         [160, 72, 160, 104],
@@ -297,10 +297,10 @@ function BrilliantFacet() {
         [84, 154, 112, 148],
         [84, 110, 112, 128],
       ].map(([x1, y1, x2, y2], index) => (
-        <path key={index} d={`M${x1} ${y1}L${x2} ${y2}`} className="draw-facet" opacity="0.55" />
+        <path key={index} d={`M${x1} ${y1}L${x2} ${y2}`} className="draw-facet" opacity="0.7" />
       ))}
-      <polygon points={table} fill="#f2eee5" stroke="var(--ivory)" strokeWidth="1.2" />
-      <path d="M136 104h48 M136 172h48 M112 128v20 M208 128v20" className="draw-contour" opacity="0.6" />
+      <polygon points={table} className="stone-table" />
+      <path d="M136 104h48 M136 172h48 M112 128v20 M208 128v20" className="draw-contour" opacity="0.75" />
       <path d="M136 106l24 34 22 -34 M140 170l20 -30 22 30" className="draw-engrave" />
       <HMeasure x1={76} x2={244} y={218} label="Ø 6.50 MM" />
       <text className="draw-label" x="160" y="252" textAnchor="middle">57 FACETS / BRILLIANT</text>
@@ -312,7 +312,7 @@ function EmeraldFacet() {
   const outer = "110,66 210,66 236,92 236,170 210,196 110,196 84,170 84,92";
   return (
     <g>
-      <polygon points={outer} fill="#ded8cc" stroke="var(--ivory)" strokeWidth="1.6" />
+      <polygon points={outer} className="stone-fill" />
       {[0, 1, 2, 3].map((index) => {
         const inset = index * 9;
         return (
@@ -320,16 +320,16 @@ function EmeraldFacet() {
             key={index}
             points={`${110 + inset},${66 + inset} ${210 - inset},${66 + inset} ${236 - inset},${92 + inset} ${236 - inset},${170 - inset} ${210 - inset},${196 - inset} ${110 + inset},${196 - inset} ${84 + inset},${170 - inset} ${84 + inset},${92 + inset}`}
             fill="none"
-            className={index === 3 ? "draw-line" : "draw-contour"}
-            opacity={index === 3 ? 1 : 0.7}
+            className={index === 3 ? "draw-facet" : "draw-contour"}
+            opacity={index === 3 ? 1 : 0.85}
           />
         );
       })}
-      <polygon points="147,103 173,103 182,112 182,150 173,159 147,159 138,150 138,112" fill="#f2eee5" stroke="var(--ivory)" strokeWidth="1.2" />
+      <polygon points="147,103 173,103 182,112 182,150 173,159 147,159 138,150 138,112" className="stone-table" />
       {[118, 130, 142, 178, 190, 202].map((x) => (
         <path key={x} d={`M${x} 68v20 M${x} 174v20`} className="draw-hatch" />
       ))}
-      <path d="M86 130h18 M236 130h18" className="draw-facet" />
+      <path d="M86 130h18 M216 130h18" className="draw-facet" />
       <HMeasure x1={84} x2={236} y={218} label="9.20 × 6.40 MM" />
       <text className="draw-label" x="160" y="252" textAnchor="middle">STEP CUT / EMERALD</text>
     </g>
@@ -340,9 +340,9 @@ function PearFacet() {
   const outline = "M160 56 C184 78 208 108 222 140 C234 170 220 196 196 206 C180 214 166 216 160 216 C154 216 140 214 124 206 C100 196 86 170 98 140 C112 108 136 78 160 56Z";
   return (
     <g>
-      <path d={outline} fill="#ded8cc" stroke="var(--ivory)" strokeWidth="1.6" />
+      <path d={outline} className="stone-fill" />
       <path d="M160 72 C180 92 200 118 210 144 C220 168 208 188 190 196 C178 202 168 204 160 204 C152 204 142 202 130 196 C112 188 100 168 110 144 C120 118 140 92 160 72Z" className="draw-contour" />
-      <path d="M160 104 C174 120 188 140 194 158 C200 176 190 188 178 194 C172 198 166 200 160 200 C154 200 148 198 142 194 C130 188 120 176 126 158 C132 140 146 120 160 104Z" fill="#f2eee5" stroke="var(--ivory)" strokeWidth="1.2" />
+      <path d="M160 104 C174 120 188 140 194 158 C200 176 190 188 178 194 C172 198 166 200 160 200 C154 200 148 198 142 194 C130 188 120 176 126 158 C132 140 146 120 160 104Z" className="stone-table" />
       {[
         [160, 56, 160, 104],
         [136, 78, 142, 120],

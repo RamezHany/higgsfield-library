@@ -46,7 +46,7 @@ export function StonePlates() {
             duration={1100}
             delay={index * 140}
           >
-            <Parallax className="plate__drift" distance={index === 1 ? 28 : 42}>
+            <Parallax className="plate__drift" distance={index === 1 ? 12 : 18}>
               <StoneDrawing cut={stone.art} carat={stone.carat} grade={stone.grade} />
             </Parallax>
           </ImageReveal>

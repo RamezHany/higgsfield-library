@@ -99,6 +99,45 @@ a {
   stroke-width: 0.85;
 }
 
+/* Stone plates: gold line diagrams on dark plates (readable contrast). */
+.stone-study .draw-center {
+  stroke: rgba(196, 154, 82, 0.35);
+}
+
+.stone-study .draw-contour,
+.stone-study .draw-line,
+.stone-study .draw-hatch {
+  stroke: rgba(243, 238, 228, 0.72);
+}
+
+.stone-study .draw-facet,
+.stone-study .draw-engrave {
+  stroke: var(--brass);
+  stroke-width: 1.15;
+}
+
+.stone-study .draw-reg {
+  stroke: var(--brass);
+}
+
+.stone-study .draw-label,
+.stone-study .draw-measure text,
+.stone-study .draw-leader text {
+  fill: var(--ivory);
+}
+
+.stone-study .stone-fill {
+  fill: rgba(196, 154, 82, 0.08);
+  stroke: var(--brass);
+  stroke-width: 1.5;
+}
+
+.stone-study .stone-table {
+  fill: rgba(243, 238, 228, 0.06);
+  stroke: var(--ivory);
+  stroke-width: 1.2;
+}
+
 .draw-hatch {
   stroke: rgba(243, 238, 228, 0.35);
   stroke-width: 0.7;
@@ -234,13 +273,16 @@ a {
   grid-template-rows: 1fr auto;
   padding: clamp(2.5rem, 8vh, 6rem) var(--gutter) 1.75rem;
   border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .hero__main {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(14rem, 0.85fr);
   gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: end;
+  align-items: start;
+  padding-bottom: 1.25rem;
 }
 
 .hero__statement {
@@ -259,6 +301,9 @@ a {
 }
 
 .hero__art {
+  position: relative;
+  z-index: 1;
+  align-self: start;
   border: 1px solid var(--rule);
   background: var(--canvas-lift);
   padding: 0.75rem;
@@ -284,13 +329,16 @@ a {
 /* ---------- rule strip ---------- */
 
 .lead-strip {
+  /* Match hero columns so the ring lane and this strip never share a band. */
   position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1.15fr) minmax(14rem, 0.85fr);
   align-items: center;
-  gap: clamp(1.5rem, 5vw, 5rem);
+  gap: clamp(1.5rem, 4vw, 4rem);
   padding: 2rem var(--gutter);
   border-bottom: 1px solid var(--rule);
+  background: var(--canvas);
 }
 
 .lead-strip__index {
@@ -301,12 +349,14 @@ a {
 
 .lead-strip p {
   margin: 0;
+  max-width: 36ch;
   font-family: var(--display);
   font-size: clamp(1.25rem, 2.2vw, 1.9rem);
   line-height: 1.25;
 }
 
 .lead-strip__mark {
+  justify-self: end;
   font-family: var(--display);
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   line-height: 1;
@@ -528,14 +578,25 @@ a {
   overflow: hidden;
 }
 
+/* Keep clip shell sized — absolute inners alone collapse .hf-image__clip to 0. */
+.plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
-  position: absolute;
-  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .plate__drift {
+  display: grid;
   height: 100%;
+  place-items: center;
   padding: 0.75rem;
+}
+
+.plate__drift .stone-study {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
 }
 
 .plate__caption {
@@ -804,6 +865,12 @@ a {
   .lead-strip p {
     grid-column: 1 / -1;
     grid-row: 2;
+    max-width: none;
+  }
+
+  .hero__art {
+    align-self: stretch;
+    max-width: none;
   }
 
   .assembly__list {
