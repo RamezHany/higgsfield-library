@@ -3,6 +3,36 @@
 import Link from "next/link";
 import { Reveal, TextReveal } from "@higgsfield/motion";
 
+function PatternPlate() {
+  return (
+    <svg className="hero__plate-svg" viewBox="0 0 200 260" fill="none" aria-hidden="true">
+      <rect width="200" height="260" fill="#0c0c0a" stroke="rgba(239,236,225,0.26)" />
+      {/* graded jacket front with seam allowances */}
+      <path
+        d="M48 36h104l12 22v128l-20 40H56l-20-40V58l12-22Z"
+        fill="none"
+        stroke="#d9ff21"
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+        transform="rotate(-8 100 130)"
+      />
+      <path
+        d="M58 48h84l8 16v118l-14 28H64l-14-28V64l8-16Z"
+        fill="#efece1"
+        stroke="#efece1"
+        transform="rotate(-8 100 130)"
+      />
+      <path d="M100 48v162" stroke="#0c0c0a" strokeWidth="1" strokeDasharray="2 3" transform="rotate(-8 100 130)" />
+      <path d="M58 68h84" stroke="#0c0c0a" strokeWidth="1.1" transform="rotate(-8 100 130)" />
+      <path d="M58 100h-10M142 100h10" stroke="#d9ff21" strokeWidth="2" transform="rotate(-8 100 130)" />
+      <rect x="72" y="112" width="26" height="12" stroke="#0c0c0a" fill="none" transform="rotate(-8 100 130)" />
+      <text x="14" y="246" fill="rgba(239,236,225,0.55)" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.16em" }}>
+        01 / 05 · GRADED
+      </text>
+    </svg>
+  );
+}
+
 export function Hero() {
   return (
     <>
@@ -28,7 +58,7 @@ export function Hero() {
             </Reveal>
           </div>
           <div className="hero__plate" aria-hidden="true">
-            <span className="hero__plate-label">01 / 05</span>
+            <PatternPlate />
           </div>
         </div>
 

@@ -84,9 +84,17 @@ export function Details() {
       </div>
 
       <footer className="footer">
-        <span>FORM &amp; SEAM / Cut in Bristol</span>
-        <span>Patterns since 2019</span>
-        <span>Made in runs, not seasons</span>
+        <div className="footer__brand">
+          <span>FORM &amp; SEAM / Cut in Bristol</span>
+          <span className="footer__credit">
+            Built with Higgsfield Motion ·{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">Back to index</a>
+          </span>
+        </div>
+        <nav className="footer__links" aria-label="Project links">
+          <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion</a>
+          <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+        </nav>
       </footer>
     </section>
   );
