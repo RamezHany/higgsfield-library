@@ -922,12 +922,26 @@ ol {
 }
 
 .plate__window {
+  position: relative;
+  display: block;
+  overflow: hidden;
   border: 1px solid var(--cream);
   aspect-ratio: 3 / 4;
 }
 
+.plate__window .hf-image__clip,
 .plate__window .hf-image__inner {
+  display: block;
+  width: 100%;
   height: 100%;
+}
+
+.melanger {
+  display: block;
+  width: min(88%, 320px);
+  height: auto;
+  margin: 1.5rem auto 0;
+  color: var(--cream);
 }
 
 .plate__scene {
@@ -954,6 +968,13 @@ ol {
 
 .plate__stamp {
   bottom: 1rem;
+}
+
+.art-svg {
+  display: block;
+  width: min(100%, 200px);
+  height: auto;
+  margin: 0 auto;
 }
 
 .plate__art {
