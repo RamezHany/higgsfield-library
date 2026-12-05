@@ -4,7 +4,7 @@ export function BayDiagram({ kind }: { kind: number }) {
     <div className="bay-diagram" aria-hidden="true">
       {kind === 0 && (
         /* Main bay — clamshell exploded: organiser left, suspended sleeve right */
-        <svg viewBox="0 0 320 130" focusable="false">
+        <svg viewBox="0 0 320 150" focusable="false">
           <path className="bd-dash" d="M8 14h304M8 116h304" />
           <path className="bd-line" d="M24 20h272v88H24Z" />
           <path className="bd-dash" d="M160 20v88" />
@@ -20,7 +20,8 @@ export function BayDiagram({ kind }: { kind: number }) {
             />
           ))}
           <path className="bd-accent-line" d="M44 38v56M90 38v56" />
-          <text className="bd-text" x="90" y="28" textAnchor="middle">
+          <rect className="bd-label-bg" x="36" y="4" width="108" height="14" />
+          <text className="bd-text" x="90" y="15" textAnchor="middle">
             ORGANISER / 6 SLOTS
           </text>
 
@@ -33,7 +34,8 @@ export function BayDiagram({ kind }: { kind: number }) {
           {/* Suspension straps */}
           <path className="bd-accent-line" d="M186 34v-8M274 34v-8M186 26h88" />
           <path className="bd-accent-line" d="M176 102h108M176 96v12M284 96v12" />
-          <text className="bd-text bd-text--accent" x="230" y="28" textAnchor="middle">
+          <rect className="bd-label-bg" x="176" y="4" width="108" height="14" />
+          <text className="bd-text bd-text--accent" x="230" y="15" textAnchor="middle">
             LAPTOP SLEEVE
           </text>
           <text className="bd-text" x="230" y="90" textAnchor="middle">
@@ -41,7 +43,7 @@ export function BayDiagram({ kind }: { kind: number }) {
           </text>
 
           <path className="bd-dim" d="M24 122h272M24 116v12M296 116v12" />
-          <text className="bd-text" x="160" y="128" textAnchor="middle">
+          <text className="bd-text" x="160" y="142" textAnchor="middle">
             MAIN / 16 L / SLEEVE + ORGANISER
           </text>
         </svg>
@@ -49,7 +51,7 @@ export function BayDiagram({ kind }: { kind: number }) {
 
       {kind === 1 && (
         /* Laptop bay — full-bleed 1:1 scale strip (distinct composition) */
-        <svg className="bay-diagram--strip" viewBox="0 0 320 130" focusable="false">
+        <svg className="bay-diagram--strip" viewBox="0 0 320 150" focusable="false">
           <path className="bd-dash" d="M4 65h312" />
           {/* Side elevation of suspended sleeve — long horizontal strip */}
           <path className="bd-line" d="M16 28h288v74H16Z" />
@@ -64,10 +66,11 @@ export function BayDiagram({ kind }: { kind: number }) {
           {/* Suspension gap dimension */}
           <path className="bd-accent-line" d="M16 102h288M16 96v12M304 96v12" />
           <path className="bd-dim" d="M8 28v74M4 28h8M4 102h8" />
-          <text className="bd-text bd-text--accent" x="160" y="22" textAnchor="middle">
+          <rect className="bd-label-bg" x="36" y="4" width="248" height="14" />
+          <text className="bd-text bd-text--accent" x="160" y="15" textAnchor="middle">
             1:1 SLEEVE STRIP · 16-INCH · DUAL ZIP
           </text>
-          <text className="bd-text" x="160" y="118" textAnchor="middle">
+          <text className="bd-text" x="160" y="136" textAnchor="middle">
             18 MM SUSPENSION / LAPTOP NEVER TOUCHES BASE
           </text>
         </svg>
@@ -75,7 +78,7 @@ export function BayDiagram({ kind }: { kind: number }) {
 
       {kind === 2 && (
         /* Pocket — tool board with key loop, coin sleeve, pen slots */
-        <svg viewBox="0 0 320 130" focusable="false">
+        <svg viewBox="0 0 320 150" focusable="false">
           <path className="bd-dash" d="M8 16h304M8 114h304" />
           <path className="bd-line" d="M40 24h240v80H40Z" />
           <path className="bd-dash" d="M40 36h240" />
@@ -109,7 +112,8 @@ export function BayDiagram({ kind }: { kind: number }) {
             PEN
           </text>
 
-          <text className="bd-text" x="160" y="22" textAnchor="middle">
+          <rect className="bd-label-bg" x="40" y="4" width="240" height="14" />
+          <text className="bd-text" x="160" y="15" textAnchor="middle">
             POCKET / 2 L / TOOL BOARD
           </text>
         </svg>
