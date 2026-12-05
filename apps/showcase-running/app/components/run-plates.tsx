@@ -64,6 +64,33 @@ function PlanArt() {
   );
 }
 
+const plates = [
+  {
+    cat: "KIT / ONE BIB",
+    title: "A number, not a list.",
+    sub: "Singlet, shorts, shoes. The bib says 400.",
+    direction: "up" as const,
+    delay: 0,
+    art: <KitArt />,
+  },
+  {
+    cat: "MAP / TWO TURNS",
+    title: "Two turns and a straight.",
+    sub: "Park path, canal towpath, Hampton Wick straight.",
+    direction: "right" as const,
+    delay: 130,
+    art: <MapArt />,
+  },
+  {
+    cat: "PLAN / TWELVE WEEKS",
+    title: "Four blocks of three.",
+    sub: "Base, hills, threshold, taper. Then again.",
+    direction: "up" as const,
+    delay: 260,
+    art: <PlanArt />,
+  },
+];
+
 export function RunPlates() {
   return (
     <section className="plates" id="plan">
@@ -82,54 +109,23 @@ export function RunPlates() {
 
         <div className="plates__stage">
           <div className="plates__grid">
-            <ImageReveal className="plates__wrap" direction="up" duration={900}>
-              <article className="plate">
-                <span className="plate__cat">KIT / ONE BIB</span>
-                <KitArt />
+            {plates.map((plate) => (
+              <article className="plate" key={plate.cat}>
+                <span className="plate__cat">{plate.cat}</span>
+                <ImageReveal
+                  className="plates__wrap"
+                  direction={plate.direction}
+                  delay={plate.delay}
+                  duration={900}
+                >
+                  {plate.art}
+                </ImageReveal>
                 <div className="plate__text">
-                  <span className="plate__title">A number, not a list.</span>
-                  <span className="plate__sub">
-                    Singlet, shorts, shoes. The bib says 400.
-                  </span>
+                  <span className="plate__title">{plate.title}</span>
+                  <span className="plate__sub">{plate.sub}</span>
                 </div>
               </article>
-            </ImageReveal>
-
-            <ImageReveal
-              className="plates__wrap"
-              direction="right"
-              delay={130}
-              duration={900}
-            >
-              <article className="plate">
-                <span className="plate__cat">MAP / TWO TURNS</span>
-                <MapArt />
-                <div className="plate__text">
-                  <span className="plate__title">Two turns and a straight.</span>
-                  <span className="plate__sub">
-                    Park path, canal towpath, Hampton Wick straight.
-                  </span>
-                </div>
-              </article>
-            </ImageReveal>
-
-            <ImageReveal
-              className="plates__wrap"
-              direction="up"
-              delay={260}
-              duration={900}
-            >
-              <article className="plate">
-                <span className="plate__cat">PLAN / TWELVE WEEKS</span>
-                <PlanArt />
-                <div className="plate__text">
-                  <span className="plate__title">Four blocks of three.</span>
-                  <span className="plate__sub">
-                    Base, hills, threshold, taper. Then again.
-                  </span>
-                </div>
-              </article>
-            </ImageReveal>
+            ))}
           </div>
         </div>
       </div>
