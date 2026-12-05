@@ -241,7 +241,7 @@ a {
 /* ---------- scroll-scrubbed fold study ---------- */
 
 .fold__scroll {
-  height: 160vh;
+  height: 120vh;
 }
 
 .fold__stage {
@@ -256,6 +256,10 @@ a {
   padding: var(--gutter);
   background: var(--canvas-deep);
   border-bottom: 1px solid var(--rule);
+}
+
+.fold {
+  margin-bottom: 0;
 }
 
 .fold__scene {
@@ -386,6 +390,7 @@ a {
 }
 
 .process .hf-pin__stage {
+  min-height: 100svh;
   border-top: 1px solid rgba(242, 236, 223, 0.2);
   border-bottom: 1px solid rgba(242, 236, 223, 0.2);
 }
@@ -393,10 +398,13 @@ a {
 .process__grid {
   position: relative;
   height: 100%;
+  min-height: 100%;
   display: grid;
   grid-template-columns: minmax(11rem, 0.8fr) minmax(0, 2fr);
   gap: clamp(2rem, 6vw, 6rem);
   padding: var(--gutter);
+  align-content: center;
+  overflow: hidden;
 }
 
 .process__rail {
@@ -464,6 +472,17 @@ a {
   will-change: opacity, transform;
 }
 
+.process__chapter-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
 .process__chapter .kicker {
   position: relative;
   z-index: 1;
@@ -512,13 +531,12 @@ a {
 }
 
 .process__metric {
-  position: absolute;
-  top: var(--gutter);
-  right: var(--gutter);
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   text-align: right;
+  flex-shrink: 0;
 }
 
 .process__metric-value {
@@ -535,19 +553,21 @@ a {
   color: rgba(242, 236, 223, 0.62);
 }
 
-/* Outline numeral sits behind metric only — never under body copy. */
+/* Outline numeral tucked behind the metric corner — never under body copy. */
 .process__watermark {
   position: absolute;
+  top: 4%;
   right: 2%;
-  bottom: -4%;
+  bottom: auto;
   z-index: 0;
   font-family: var(--display);
-  font-size: clamp(6rem, 16vw, 14rem);
+  font-size: clamp(4rem, 9vw, 8rem);
   line-height: 0.8;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 236, 223, 0.1);
+  -webkit-text-stroke: 1px rgba(242, 236, 223, 0.08);
   pointer-events: none;
   user-select: none;
+  opacity: 0.55;
 }
 
 .process__static {
@@ -642,12 +662,14 @@ a {
 }
 
 /* #180: observe unclipped shell; clip + fill live on inner layers. */
+.plate__reveal.hf-image,
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .plate__drift {
@@ -860,42 +882,45 @@ a {
 
   .process__grid {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: 0.75rem;
-    padding-top: 1.1rem;
-    padding-bottom: 1.1rem;
+    grid-template-rows: auto auto;
+    gap: 0.65rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    align-content: start;
   }
 
   .process__panels {
-    min-height: 16rem;
+    position: relative;
+    min-height: 18rem;
   }
 
   .process__chapter {
     justify-content: flex-start;
-    padding-top: 0.35rem;
+    padding-top: 0.15rem;
+    gap: 0.35rem;
   }
 
   .process__chapter h3 {
-    font-size: clamp(2.6rem, 12vw, 4.25rem);
-    margin-bottom: 0.65rem;
+    font-size: clamp(2.4rem, 11vw, 3.8rem);
+    margin-bottom: 0.4rem;
   }
 
   .process__chapter-lead {
-    margin-bottom: 0.85rem;
-    font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+    margin-bottom: 0.55rem;
+    font-size: clamp(1.1rem, 4vw, 1.35rem);
   }
 
   .process__lines li {
-    padding: 0.6rem 0;
-    font-size: 0.88rem;
+    padding: 0.5rem 0;
+    font-size: 0.86rem;
   }
 
   .process__rail {
     flex-direction: row;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 1rem 1.35rem;
-    padding: 0 0 0.85rem;
+    gap: 0.75rem 1.1rem;
+    padding: 0 0 0.65rem;
     border-right: 0;
     border-bottom: 1px solid rgba(242, 236, 223, 0.28);
   }
@@ -915,22 +940,16 @@ a {
     display: none;
   }
 
-  .process__metric {
-    position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    align-items: flex-start;
-    text-align: left;
-    padding-top: 0.5rem;
-    border-top: 1px solid rgba(242, 236, 223, 0.28);
+  .process__chapter-top {
+    margin-bottom: 0.15rem;
+  }
+
+  .process__metric-value {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
   }
 
   .process__watermark {
-    font-size: clamp(5rem, 22vw, 9rem);
-    right: 4%;
-    bottom: 8%;
-    opacity: 0.7;
+    display: none;
   }
 
   .plate-grid {

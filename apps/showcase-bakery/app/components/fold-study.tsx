@@ -117,11 +117,20 @@ export function FoldStudy() {
           const p = reduced ? 1 : clamp01(progress);
           const foldCount = Math.min(4, Math.floor(p * 4) + 1);
           const hydration = Math.round(62 + p * 16);
-          const stageStyle = { "--fold-p": p } as CSSProperties;
+          const stageStyle = {
+            "--fold-p": p,
+            background:
+              p > 0.85
+                ? `color-mix(in srgb, #e8dfcc ${Math.max(0, (1 - p) / 0.15) * 100}%, #201c17)`
+                : undefined,
+          } as CSSProperties;
 
           return (
-            <div className="fold__stage" style={stageStyle}>
-              <div className="fold__scene">
+            <div className="fold__stage" style={stageStyle} data-exit={p > 0.88 ? "true" : "false"}>
+              <div
+                className="fold__scene"
+                style={{ opacity: p > 0.88 ? 1 - (p - 0.88) / 0.12 : 1 }}
+              >
                 <span className="fold__frame" aria-hidden="true" />
                 <div className="fold__art" aria-hidden="true">
                   <DoughArt progress={p} />
@@ -131,7 +140,10 @@ export function FoldStudy() {
                 </p>
               </div>
 
-              <div className="fold__readout">
+              <div
+                className="fold__readout"
+                style={{ opacity: p > 0.88 ? 1 - (p - 0.88) / 0.12 : 1 }}
+              >
                 <p className="kicker">02 / THE METHOD</p>
                 <h2 className="fold__title" id="method-title">
                   Fold, then wait.
