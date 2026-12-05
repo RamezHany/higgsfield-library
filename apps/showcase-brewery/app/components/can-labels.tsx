@@ -47,7 +47,7 @@ export function CanLabels() {
     <div className="cans">
       {beers.map((beer, index) => (
         <article className="can" key={beer.code}>
-          <Parallax className="can__drift" distance={56} reverse={index % 2 === 1}>
+          <Parallax className="can__drift" distance={40} reverse={index % 2 === 1}>
             <span aria-hidden="true">{beer.code}</span>
           </Parallax>
 
@@ -67,13 +67,17 @@ export function CanLabels() {
 
               <div className="can-label__art" aria-hidden="true">
                 <div className="can-art">
-                  <span className="can-art__lid" />
+                  <span className="can-art__rim" />
+                  <span className="can-art__lid">
+                    <i />
+                  </span>
                   <span className="can-art__body">
+                    <span className="can-art__seam" />
                     <span className="can-art__band">
                       <strong>{beer.mark}</strong>
                       <em>{beer.style}</em>
                     </span>
-                    <span className="can-art__note">BREW NO. 004</span>
+                    <span className="can-art__note">BREW NO. 004 · 330 ML</span>
                   </span>
                   <span className="can-art__base" />
                 </div>

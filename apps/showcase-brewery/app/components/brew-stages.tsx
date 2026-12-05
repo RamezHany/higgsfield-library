@@ -34,19 +34,36 @@ function stageFill(progress: number, index: number): number {
   return clamp((progress - index / stages.length) * stages.length);
 }
 
-/** A pinned brewhouse: three CSS vessels fill in sequence as the batch advances. */
+/** Exclusive copy: outgoing stage fully hidden before the next appears. */
+function stageVisibility(scaled: number, index: number) {
+  const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
+  if (index !== active) {
+    return { opacity: 0, visibility: "hidden" as const };
+  }
+  const local = scaled - active;
+  const hold = local < 0.1 ? local / 0.1 : local > 0.9 ? (1 - local) / 0.1 : 1;
+  const clamped = Math.min(1, Math.max(0, hold));
+  const visible = clamped > 0.04;
+  return {
+    opacity: visible ? clamped : 0,
+    visibility: visible ? ("visible" as const) : ("hidden" as const),
+  };
+}
+
+/** A pinned brewhouse: three detailed vessels fill in sequence as the batch advances. */
 export function BrewStages() {
   return (
     <PinnedSection
       className="brew"
       stageClassName="brew__stage"
-      length="240vh"
+      length="180vh"
       start="top"
       end="bottom"
     >
       {(progress) => {
         const p = clamp(progress);
-        const active = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
+        const scaled = p * 3;
+        const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
         const stage = stages[active];
         const ghostStyle: CSSProperties = {
           transform: `translate3d(0, ${(0.5 - p) * 6}vh, 0)`,
@@ -70,38 +87,68 @@ export function BrewStages() {
                     className={index === active ? "vessel is-active" : "vessel"}
                     key={item.code}
                   >
+                    <span className="vessel__dome">
+                      <i className="vessel__hatch" />
+                      <i className="vessel__valve" />
+                    </span>
                     <span className="vessel__lip" />
                     <span className="vessel__body">
                       <span
                         className="vessel__fill"
                         style={{ height: `${stageFill(p, index) * 100}%` }}
                       />
+                      <span className="vessel__sight">
+                        <i />
+                        <i />
+                        <i />
+                        <i />
+                        <i />
+                      </span>
                       <span className="vessel__ticks">
                         <i />
                         <i />
                         <i />
                         <i />
                       </span>
+                      <span className="vessel__gauge">{item.temp}</span>
+                    </span>
+                    <span className="vessel__legs">
+                      <i />
+                      <i />
                     </span>
                     <span className="vessel__label">{item.name}</span>
-                    <span className="vessel__pipe" />
+                    <span className="vessel__pipe">
+                      <i className="vessel__flange" />
+                    </span>
                   </div>
                 ))}
               </div>
 
               <div className="brew__notes">
-                <span className="brew__index">{stage.code} / 03</span>
-                <h3>{stage.name}</h3>
-                <p className="brew__note">{stage.note}</p>
-                <p className="brew__detail">{stage.detail}</p>
-                <div className="brew__readout">
-                  <span>{stage.temp}</span>
-                  <span>{stage.time}</span>
-                  <span>{Math.round(p * 100)}%</span>
-                </div>
-                <div className="brew__bar" aria-hidden="true">
-                  <span style={{ width: `${stageFill(p, active) * 100}%` }} />
-                </div>
+                {stages.map((item, index) => {
+                  const { opacity, visibility } = stageVisibility(scaled, index);
+                  return (
+                    <div
+                      className="brew__notes-unit"
+                      key={item.code}
+                      style={{ opacity, visibility } as CSSProperties}
+                      aria-hidden={visibility === "hidden"}
+                    >
+                      <span className="brew__index">{item.code} / 03</span>
+                      <h3>{item.name}</h3>
+                      <p className="brew__note">{item.note}</p>
+                      <p className="brew__detail">{item.detail}</p>
+                      <div className="brew__readout">
+                        <span>{item.temp}</span>
+                        <span>{item.time}</span>
+                        <span>{Math.round(p * 100)}%</span>
+                      </div>
+                      <div className="brew__bar" aria-hidden="true">
+                        <span style={{ width: `${stageFill(p, index) * 100}%` }} />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

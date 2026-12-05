@@ -153,8 +153,18 @@ export default function Page() {
         </div>
 
         <footer className="footer">
-          <span>YEAST / 4 — Craft brewery</span>
-          <span>4 beers · 18h ferment · 24 tanks · Taproom 16:00</span>
+          <div className="footer__brand">
+            <span>YEAST / 4 — Craft brewery</span>
+            <span>4 beers · 18h ferment · 24 tanks · Taproom 16:00</span>
+          </div>
+          <div className="footer__credit">
+            <span>Original art and code · Built with Higgsfield Motion.</span>
+            <nav className="footer__links" aria-label="Project links">
+              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+            </nav>
+          </div>
         </footer>
       </section>
     </main>
