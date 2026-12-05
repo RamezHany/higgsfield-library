@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Parallax, Reveal, ScrollScrub, TextReveal } from "@higgsfield/motion";
+import { Parallax, Reveal, ScrollScrub } from "@higgsfield/motion";
 
 const tools = [
   {
@@ -114,9 +114,29 @@ function PinDemo() {
 
 function TypeDemo() {
   return (
-    <div className="mini mini--type" aria-hidden="true">
-      <TextReveal text="TYPE" split="chars" stagger={42} duration={520} />
-    </div>
+    <ScrollScrub start="enter" end="exit">
+      {(p) => (
+        <div className="mini mini--type" aria-hidden="true">
+          <span className="mini__type-staged">
+            {"TYPE".split("").map((ch, i) => {
+              const on = p >= (i + 0.35) / 4;
+              return (
+                <i
+                  key={ch}
+                  style={{
+                    opacity: on ? 1 : 0.2,
+                    transform: `translateY(${on ? 0 : 10}px)`,
+                  }}
+                >
+                  {ch}
+                </i>
+              );
+            })}
+          </span>
+          <span className="mini__caption">CHARS · {Math.round(p * 100)}%</span>
+        </div>
+      )}
+    </ScrollScrub>
   );
 }
 
@@ -127,19 +147,28 @@ function MediaDemo() {
         const frame = Math.min(2, Math.floor(p * 3));
         return (
           <div className="mini mini--media" aria-hidden="true">
-            {[0, 1, 2].map((i) => (
-              <svg
-                key={i}
-                className={`mini__frame${i === frame ? " is-active" : ""}`}
-                viewBox="0 0 80 40"
-                preserveAspectRatio="none"
-              >
-                <path d="M0 34 L80 34" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-                <circle cx={20 + i * 20} cy="18" r={8 + i * 3} style={{ fill: "var(--signal)" }} />
-                <path d={`M${20 + i * 20} 4 L${20 + i * 20} 12`} stroke="currentColor" strokeWidth="2" />
-              </svg>
-            ))}
-            <span>F{frame + 1}/3</span>
+            <div className="mini__film">
+              {[0, 1, 2].map((i) => (
+                <svg
+                  key={i}
+                  className={`mini__frame${i === frame ? " is-active" : ""}`}
+                  viewBox="0 0 80 40"
+                  preserveAspectRatio="none"
+                >
+                  <rect width="80" height="40" fill="currentColor" opacity="0.1" />
+                  <path d="M0 34 L80 34" stroke="currentColor" strokeWidth="1" opacity="0.45" />
+                  <circle cx={18 + i * 22} cy="18" r={7 + i * 3} style={{ fill: "var(--signal)" }} />
+                  <path d={`M${18 + i * 22} 4 L${18 + i * 22} 12`} stroke="currentColor" strokeWidth="2" />
+                  <text x="4" y="12" fill="currentColor" fontSize="8" opacity="0.7">
+                    {String(i + 1).padStart(2, "0")}
+                  </text>
+                </svg>
+              ))}
+            </div>
+            <span className="mini__film-meter">
+              <i style={{ width: `${Math.max(10, p * 100)}%` }} />
+            </span>
+            <span>F{frame + 1}/3 · SCRUB</span>
           </div>
         );
       }}

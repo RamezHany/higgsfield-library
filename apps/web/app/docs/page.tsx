@@ -353,7 +353,8 @@ import { PinnedSection } from "@higgsfield/motion";
               code={`import Image from "next/image";
 import { ImageReveal } from "@higgsfield/motion";
 
-<ImageReveal direction="right" mode="scroll">
+{/* Default mode is inView — reveals when the plate enters. */}
+<ImageReveal direction="right">
   <Image src="/detail.webp" alt="Product detail" fill />
 </ImageReveal>`}
             />
