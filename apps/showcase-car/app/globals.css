@@ -450,7 +450,7 @@ a {
 
 .drive {
   /* Compact scrub — next block arrives before an empty dark viewport. */
-  min-height: 70svh;
+  min-height: 52svh;
   padding: clamp(3.5rem, 7vw, 6rem) var(--pad) clamp(2.5rem, 5vw, 4rem);
   border-bottom: 1px solid var(--rule);
 }
@@ -462,7 +462,7 @@ a {
 .drive__inner {
   display: flex;
   flex-direction: column;
-  min-height: calc(70svh - clamp(6rem, 12vw, 10rem));
+  min-height: calc(52svh - clamp(5rem, 10vw, 8rem));
 }
 
 .drive__head {
@@ -836,6 +836,7 @@ a {
 }
 
 .plate {
+  height: auto;
   background: var(--canvas);
   min-width: 0;
 }
@@ -844,11 +845,15 @@ a {
   display: block;
   position: relative;
   overflow: hidden;
-  height: clamp(17rem, 29vw, 26rem);
+  height: auto;
+  aspect-ratio: 4 / 3;
 }
 
-/* #180: clip lives on inner shell — keep both shells filling the plate. */
-.plate__reveal.hf-image,
+/* #180: clip lives on inner shell — outer .hf-image stays relative. */
+.plate__reveal.hf-image {
+  position: relative;
+}
+
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
   display: block;
@@ -861,8 +866,8 @@ a {
   display: grid;
   place-items: center;
   width: 100%;
-  height: 100%;
-  min-height: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
   padding: clamp(0.75rem, 1.5vw, 1.5rem);
   background: var(--surface);
   border-bottom: 1px solid var(--rule);

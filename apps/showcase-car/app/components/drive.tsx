@@ -10,9 +10,10 @@ export function Drive() {
       <ScrollScrub className="drive__scrub" start="top" end="bottom">
         {(progress) => {
           const p = Math.min(1, Math.max(0, progress));
-          const speed = String(Math.round(p * 260)).padStart(3, "0");
-          const range = String(Math.round(p * 620)).padStart(3, "0");
-          const charge = String(Math.round(p * 100)).padStart(3, "0");
+          /* Enter on real figures — never a dead 000 board while on screen. */
+          const speed = String(Math.round(48 + p * (260 - 48))).padStart(3, "0");
+          const range = String(Math.round(180 + p * (620 - 180))).padStart(3, "0");
+          const charge = String(Math.round(18 + p * (100 - 18))).padStart(3, "0");
 
           return (
             <div className="drive__inner" style={{ "--p": p } as CSSProperties}>
