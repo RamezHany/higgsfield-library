@@ -498,9 +498,10 @@ dt {
   z-index: 1;
 }
 
-/* Override library 100svh + length — short stage so BASE exits into plates without a black canyon. */
+/* The outer pin MUST stay taller than the viewport for useScrollProgress to
+   measure a positive span; the sticky stage is shorter so the exit is tight. */
 .pyramid.hf-pin {
-  height: calc(84svh + 10vh);
+  height: calc(100svh + 12vh);
 }
 
 .pyramid__stage.hf-pin__stage {
@@ -539,6 +540,7 @@ dt {
   align-items: center;
   gap: 4vw;
   min-height: 0;
+  max-height: 56vh;
 }
 
 .pyramid__flacon {
@@ -553,7 +555,8 @@ dt {
   border: 1px solid var(--rule);
   background: var(--canvas);
   padding: 0.85rem 1rem;
-  overflow: visible;
+  max-height: 54vh;
+  overflow: hidden;
 }
 
 .pyramid__flacon .dry-flacon {
@@ -988,7 +991,7 @@ dt {
   }
 
   .pyramid.hf-pin {
-    height: calc(88svh + 8vh);
+    height: calc(100svh + 8vh);
   }
 
   .pyramid__stage.hf-pin__stage {
@@ -1091,8 +1094,15 @@ dt {
   }
 
   .pyramid__foot {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    grid-template-columns: none;
     gap: 0.75rem;
+  }
+
+  .pyramid__foot > * {
+    width: 100%;
   }
 
   .pyramid__clock {
