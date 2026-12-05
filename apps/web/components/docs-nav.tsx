@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-/** Sticky reference list that follows the section currently in view. */
+/** Sticky reference list that follows the section currently in view.
+ *  On narrow viewports it collapses into an "On this page" dropdown. */
 export function DocsNav({ items }: { items: readonly (readonly [string, string])[] }) {
   const [active, setActive] = useState(items[0]?.[0] ?? "");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const sections = items
@@ -25,19 +27,38 @@ export function DocsNav({ items }: { items: readonly (readonly [string, string])
     return () => observer.disconnect();
   }, [items]);
 
+  const activeLabel = items.find(([id]) => id === active)?.[1] ?? "On this page";
+
   return (
     <aside className="docs__nav" aria-label="Effect reference">
-      <span className="docs__nav-label">Reference</span>
-      {items.map(([id, label]) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          className={active === id ? "is-active" : undefined}
-          aria-current={active === id ? "location" : undefined}
-        >
-          {label}
-        </a>
-      ))}
+      <button
+        type="button"
+        className="docs__nav-toggle"
+        aria-expanded={open}
+        aria-controls="docs-nav-list"
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span className="docs__nav-label">On this page</span>
+        <span className="docs__nav-current">{activeLabel}</span>
+      </button>
+
+      <div
+        id="docs-nav-list"
+        className={`docs__nav-list${open ? " is-open" : ""}`}
+      >
+        <span className="docs__nav-label docs__nav-label--desktop">Reference</span>
+        {items.map(([id, label]) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className={active === id ? "is-active" : undefined}
+            aria-current={active === id ? "location" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            {label}
+          </a>
+        ))}
+      </div>
     </aside>
   );
 }

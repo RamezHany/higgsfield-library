@@ -76,29 +76,62 @@ function GridArt() {
   );
 }
 
-const revealCode = `<Reveal variant="clip" delay={130}>
-  <span>INTO PLACE</span>
+const revealCode = `<Reveal variant="up">
+  <span>RISE</span>
 </Reveal>`;
 
 export function RevealDemo() {
   const [key, setKey] = useState(0);
+  const [scrub, setScrub] = useState(1);
   return (
     <DemoFrame
-      label="Reveal — up, clip, fade"
+      label="Reveal — before / after"
+      note="SCRUB THE PROP"
       code={revealCode}
       action={<ReplayButton onClick={() => setKey((value) => value + 1)} />}
     >
-      <div className="demo-reveals" key={key}>
-        <Reveal variant="up">
-          <span className="demo-word">RISE</span>
-        </Reveal>
-        <Reveal variant="clip" delay={130}>
-          <span className="demo-word demo-word--outline">INTO PLACE</span>
-        </Reveal>
-        <Reveal variant="fade" delay={260}>
-          <span className="demo__caption">INTERSECTIONOBSERVER + CSS. NO ANIMATION DEPENDENCY.</span>
-        </Reveal>
+      <div className="demo-compare" key={key}>
+        <div className="demo-compare__pane" data-state="before">
+          <span
+            className="demo-word"
+            style={{
+              opacity: 0.22,
+              transform: `translateY(${(1 - scrub) * 18 + 18}px)`,
+            }}
+          >
+            RISE
+          </span>
+          <span className="demo__caption">BEFORE · hidden / translated</span>
+        </div>
+        <div className="demo-compare__pane" data-state="after">
+          <span
+            className="demo-word"
+            style={{
+              opacity: Math.max(0.15, scrub),
+              transform: `translateY(${(1 - scrub) * 28}px)`,
+            }}
+          >
+            RISE
+          </span>
+          <Reveal variant="clip" delay={80} threshold={0.05}>
+            <span className="demo-word demo-word--outline">INTO PLACE</span>
+          </Reveal>
+          <span className="demo__caption">AFTER · variant=&quot;up&quot; · {scrub.toFixed(2)}</span>
+        </div>
       </div>
+      <label className="demo-scrubber">
+        <span>BEFORE</span>
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.01}
+          value={scrub}
+          onChange={(event) => setScrub(Number(event.target.value))}
+          aria-label="Scrub reveal before and after"
+        />
+        <span>AFTER</span>
+      </label>
     </DemoFrame>
   );
 }
@@ -136,34 +169,62 @@ const pinCode = `<PinnedSection length="60vh">
 </PinnedSection>`;
 
 export function PinDemo() {
+  const [manual, setManual] = useState(0.4);
   return (
-    <DemoFrame label="PinnedSection — progress" note="SCROLL THROUGH THE HOLD" code={pinCode}>
-      <PinnedSection length="60vh">
-        {(progress) => (
-          <div className="demo-pin">
-            <div className="demo-pin__meta">
-              <span>PINNED STAGE / SCIENCE OF STILLNESS</span>
-              <span>{Math.round(progress * 100)}%</span>
+    <DemoFrame label="PinnedSection — hold the frame" note="SCROLL OR SCRUB" code={pinCode}>
+      <PinnedSection length="50vh">
+        {(progress) => {
+          const use = progress > 0.02 ? progress : manual;
+          return (
+            <div className="demo-pin">
+              <div className="demo-pin__meta">
+                <span>PINNED STAGE</span>
+                <span>{Math.round(use * 100)}%</span>
+              </div>
+              <div className="demo-compare demo-compare--pin">
+                <div className="demo-compare__pane" data-state="before">
+                  <span className="demo-pin__title-outline" style={{ opacity: 0.35 }}>
+                    HOLD
+                  </span>
+                  <span className="demo__caption">BEFORE · progress 0</span>
+                </div>
+                <div className="demo-compare__pane" data-state="after">
+                  <div className="demo-pin__title" style={{ opacity: 0.35 + use * 0.65 }}>
+                    <span>HOLD THE</span>
+                    <span className="demo-pin__title-outline">FRAME</span>
+                  </div>
+                  <span className="demo__caption">AFTER · progress {use.toFixed(2)}</span>
+                </div>
+              </div>
+              <div className="demo-pin__scene" aria-hidden="true">
+                <svg viewBox="0 0 600 90" preserveAspectRatio="none">
+                  <path d="M0 78 L600 78" stroke="currentColor" strokeWidth="1" opacity="0.4" />
+                  {Array.from({ length: 10 }, (_, i) => (
+                    <path key={i} d={`M${i * 66} 18 L${i * 66} 78`} stroke="currentColor" strokeWidth="1" opacity="0.25" />
+                  ))}
+                  <rect x={30 + use * 500} y="26" width="42" height="42" style={{ fill: "var(--signal)" }} />
+                  <path d={`M${30 + use * 500} 12 L${30 + use * 500} 22`} stroke="currentColor" strokeWidth="2" />
+                </svg>
+              </div>
+              <div className="demo-pin__track">
+                <span style={{ transform: `scaleX(${use})` }} />
+              </div>
+              <label className="demo-scrubber">
+                <span>0</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={use}
+                  onChange={(event) => setManual(Number(event.target.value))}
+                  aria-label="Scrub pin progress"
+                />
+                <span>1</span>
+              </label>
             </div>
-            <div className="demo-pin__title">
-              <span>HOLD THE</span>
-              <span className="demo-pin__title-outline">FRAME</span>
-            </div>
-            <div className="demo-pin__scene" aria-hidden="true">
-              <svg viewBox="0 0 600 90" preserveAspectRatio="none">
-                <path d="M0 78 L600 78" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-                {Array.from({ length: 10 }, (_, i) => (
-                  <path key={i} d={`M${i * 66} 18 L${i * 66} 78`} stroke="currentColor" strokeWidth="1" opacity="0.25" />
-                ))}
-                <rect x={30 + progress * 500} y="26" width="42" height="42" style={{ fill: "var(--signal)" }} />
-                <path d={`M${30 + progress * 500} 12 L${30 + progress * 500} 22`} stroke="currentColor" strokeWidth="2" />
-              </svg>
-            </div>
-            <div className="demo-pin__track">
-              <span style={{ transform: `scaleX(${progress})` }} />
-            </div>
-          </div>
-        )}
+          );
+        }}
       </PinnedSection>
     </DemoFrame>
   );
@@ -178,21 +239,61 @@ const textCode = `<TextReveal
 
 export function TextDemo() {
   const [key, setKey] = useState(0);
+  const [scrub, setScrub] = useState(1);
+  const letters = "MAKE THE SCROLL COUNT".split("");
   return (
     <DemoFrame
       label="TextReveal — characters"
+      note="SCRUB BEFORE → AFTER"
       code={textCode}
       action={<ReplayButton onClick={() => setKey((value) => value + 1)} />}
     >
-      <TextReveal
-        key={key}
-        as="h3"
-        className="demo-headline"
-        text="MAKE THE SCROLL COUNT"
-        split="chars"
-        stagger={26}
-      />
-      <span className="demo__caption">ONE ACCESSIBLE STRING — SPLIT ONLY FOR MOTION</span>
+      <div className="demo-compare" key={key}>
+        <div className="demo-compare__pane" data-state="before">
+          <span className="demo-headline demo-headline--ghost">MAKE THE SCROLL COUNT</span>
+          <span className="demo__caption">BEFORE · unstaged</span>
+        </div>
+        <div className="demo-compare__pane" data-state="after">
+          <span className="demo-headline demo-headline--scrub" aria-hidden="true">
+            {letters.map((ch, i) => {
+              const t = letters.length <= 1 ? 1 : i / (letters.length - 1);
+              const on = scrub >= t * 0.92;
+              return (
+                <i
+                  key={`${ch}-${i}`}
+                  style={{
+                    opacity: on ? 1 : 0.15,
+                    transform: `translateY(${on ? 0 : 14}px)`,
+                  }}
+                >
+                  {ch === " " ? "\u00a0" : ch}
+                </i>
+              );
+            })}
+          </span>
+          <TextReveal
+            as="h3"
+            className="demo-headline demo-headline--live"
+            text="MAKE THE SCROLL COUNT"
+            split="chars"
+            stagger={26}
+          />
+          <span className="demo__caption">AFTER · split=&quot;chars&quot; · {scrub.toFixed(2)}</span>
+        </div>
+      </div>
+      <label className="demo-scrubber">
+        <span>BEFORE</span>
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.01}
+          value={scrub}
+          onChange={(event) => setScrub(Number(event.target.value))}
+          aria-label="Scrub text reveal before and after"
+        />
+        <span>AFTER</span>
+      </label>
     </DemoFrame>
   );
 }
@@ -225,7 +326,7 @@ function PlateArt({ variant }: { variant: "one" | "two" }) {
   );
 }
 
-const imageCode = `<ImageReveal direction="right" mode="scroll">
+const imageCode = `<ImageReveal direction="right">
   <Plate />
 </ImageReveal>`;
 
@@ -234,21 +335,22 @@ export function ImageDemo() {
   return (
     <DemoFrame
       label="ImageReveal — clip edges"
+      note="DEFAULT inView · REVEALS ON ENTRY"
       code={imageCode}
       action={<ReplayButton onClick={() => setKey((value) => value + 1)} />}
     >
       <div className="demo-image-grid" key={key}>
-        <div>
-          <ImageReveal direction="up">
+        <div className="demo-image-card">
+          <ImageReveal direction="up" duration={900}>
             <PlateArt variant="one" />
           </ImageReveal>
-          <span className="demo__caption">PLATE 01 / ELEVATION STUDY</span>
+          <span className="demo__caption">PLATE 01 / ELEVATION · direction=&quot;up&quot;</span>
         </div>
-        <div>
-          <ImageReveal direction="right" delay={180}>
+        <div className="demo-image-card">
+          <ImageReveal direction="right" delay={160} duration={900}>
             <PlateArt variant="two" />
           </ImageReveal>
-          <span className="demo__caption">PLATE 02 / ROUTE STUDY</span>
+          <span className="demo__caption">PLATE 02 / ROUTE · direction=&quot;right&quot;</span>
         </div>
       </div>
     </DemoFrame>
