@@ -34,12 +34,131 @@ function stageVisibility(scaled: number, index: number) {
     return { opacity: 0, visibility: "hidden" as const, local: 0 };
   }
   const local = clamp(scaled - active);
-  // The active step label and drawing stay at full contrast for the whole slot.
   return {
     opacity: 1,
     visibility: "visible" as const,
     local,
   };
+}
+
+/** Thrown vessel as fine line profile — rim, wall, foot, dimension ticks (matches plates). */
+function ThrownVessel({
+  opening,
+  belly,
+  foot,
+  heightLabel,
+}: {
+  opening: number;
+  belly: number;
+  foot: number;
+  heightLabel: number;
+}) {
+  const cx = 140;
+  const top = 36;
+  const bottom = 268;
+  const openR = opening / 2;
+  const bellyR = belly / 2;
+  const footR = foot / 2;
+  const midY = top + (bottom - top) * 0.42;
+  const lowerY = top + (bottom - top) * 0.78;
+
+  const left = `
+    M ${cx - openR} ${top}
+    C ${cx - openR - 4} ${top + 18}, ${cx - bellyR} ${midY - 20}, ${cx - bellyR} ${midY}
+    C ${cx - bellyR} ${midY + 36}, ${cx - footR - 6} ${lowerY}, ${cx - footR} ${bottom - 14}
+    L ${cx - footR + 4} ${bottom}
+  `;
+  const right = `
+    M ${cx + openR} ${top}
+    C ${cx + openR + 4} ${top + 18}, ${cx + bellyR} ${midY - 20}, ${cx + bellyR} ${midY}
+    C ${cx + bellyR} ${midY + 36}, ${cx + footR + 6} ${lowerY}, ${cx + footR} ${bottom - 14}
+    L ${cx + footR - 4} ${bottom}
+  `;
+
+  return (
+    <svg
+      className="vessel-draw"
+      viewBox="0 0 280 300"
+      role="img"
+      aria-label="Thrown vessel profile with rim, wall, foot and dimension ticks"
+    >
+      {/* Centre axis */}
+      <line className="vessel-draw__axis" x1={cx} y1="20" x2={cx} y2="280" />
+
+      {/* Outer wall — left + right profiles */}
+      <path className="vessel-draw__profile" d={left} />
+      <path className="vessel-draw__profile" d={right} />
+
+      {/* Rim ellipse */}
+      <ellipse
+        className="vessel-draw__rim"
+        cx={cx}
+        cy={top}
+        rx={openR}
+        ry={Math.max(5, openR * 0.12)}
+      />
+      <ellipse
+        className="vessel-draw__rim vessel-draw__rim--inner"
+        cx={cx}
+        cy={top + 3}
+        rx={Math.max(8, openR - 10)}
+        ry={Math.max(3, openR * 0.08)}
+      />
+
+      {/* Inner wall hint */}
+      <path
+        className="vessel-draw__inner"
+        d={`
+          M ${cx - openR + 10} ${top + 8}
+          C ${cx - openR + 6} ${top + 28}, ${cx - bellyR + 12} ${midY}, ${cx - bellyR + 14} ${midY + 10}
+          M ${cx + openR - 10} ${top + 8}
+          C ${cx + openR - 6} ${top + 28}, ${cx + bellyR - 12} ${midY}, ${cx + bellyR - 14} ${midY + 10}
+        `}
+      />
+
+      {/* Foot ring */}
+      <ellipse
+        className="vessel-draw__foot"
+        cx={cx}
+        cy={bottom}
+        rx={footR}
+        ry={6}
+      />
+      <line
+        className="vessel-draw__foot"
+        x1={cx - footR + 6}
+        y1={bottom - 14}
+        x2={cx + footR - 6}
+        y2={bottom - 14}
+      />
+
+      {/* Height dimension */}
+      <line className="vessel-draw__dim" x1="232" y1={top} x2="232" y2={bottom} />
+      <line className="vessel-draw__dim" x1="226" y1={top} x2="238" y2={top} />
+      <line className="vessel-draw__dim" x1="226" y1={bottom} x2="238" y2={bottom} />
+      <text className="vessel-draw__label" x="246" y={(top + bottom) / 2} transform={`rotate(90 246 ${(top + bottom) / 2})`}>
+        H {heightLabel}
+      </text>
+
+      {/* Opening width tick */}
+      <line className="vessel-draw__dim" x1={cx - openR} y1="18" x2={cx + openR} y2="18" />
+      <line className="vessel-draw__dim" x1={cx - openR} y1="14" x2={cx - openR} y2="22" />
+      <line className="vessel-draw__dim" x1={cx + openR} y1="14" x2={cx + openR} y2="22" />
+      <text className="vessel-draw__label" x={cx} y="12" textAnchor="middle">
+        Ø {opening}
+      </text>
+
+      {/* Belly tick */}
+      <line className="vessel-draw__dim" x1={cx + bellyR + 4} y1={midY} x2={cx + bellyR + 18} y2={midY} />
+      <text className="vessel-draw__label" x={cx + bellyR + 22} y={midY + 3}>
+        Ø {belly}
+      </text>
+
+      <text className="vessel-draw__stamp" x="16" y="28">
+        THROW · PROFILE
+      </text>
+    </svg>
+  );
 }
 
 /** The wheel stays put while scroll centres, pulls and trims one vessel. */
@@ -59,33 +178,12 @@ export function ThrowingStages() {
         const pull = clamp(p / 0.62);
         const trim = clamp((p - 0.62) / 0.38);
 
-        /* Clay already on the wheel at pin entry — never a blank plumb line. */
-        const height = Math.round(210 + pull * 90 - trim * 24);
+        /* Whole vessel on screen from pin entry — never cropped at stage start. */
+        const heightLabel = Math.round(180 + pull * 40 - trim * 12);
         const opening = Math.round(72 + pull * 36 + trim * 8);
         const belly = Math.round(110 + pull * 42 - trim * 14);
-        const foot = Math.round(96 + pull * 6 - trim * 10);
+        const foot = Math.round(78 + pull * 8 - trim * 10);
 
-        const openHalf = opening / 4;
-        const bellyHalf = belly / 4;
-        const footHalf = foot / 4;
-        const clipPath = `polygon(
-          ${50 - openHalf}% 0%,
-          ${50 + openHalf}% 0%,
-          ${50 + openHalf + 1.5}% 9%,
-          ${50 + bellyHalf}% 40%,
-          ${50 + bellyHalf - 2}% 76%,
-          ${50 + footHalf}% 100%,
-          ${50 - footHalf}% 100%,
-          ${50 - bellyHalf + 2}% 76%,
-          ${50 - bellyHalf}% 40%,
-          ${50 - openHalf - 1.5}% 9%
-        )`;
-
-        const vesselStyle = { height: `${height}px`, clipPath } as CSSProperties;
-        const rimStyle = {
-          width: `${opening}px`,
-          bottom: `${30 + height - 8}px`,
-        } as CSSProperties;
         const trackStyle = { width: `${p * 100}%` } as CSSProperties;
 
         return (
@@ -108,8 +206,14 @@ export function ThrowingStages() {
                   <i />
                   <i />
                 </span>
-                <div className="vessel" style={vesselStyle} />
-                <span className="vessel__rim" style={rimStyle} />
+                <div className="vessel-stage">
+                  <ThrownVessel
+                    opening={opening}
+                    belly={belly}
+                    foot={foot}
+                    heightLabel={heightLabel}
+                  />
+                </div>
               </div>
 
               <div className="throwing__list">
