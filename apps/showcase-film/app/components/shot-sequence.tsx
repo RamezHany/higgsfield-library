@@ -89,6 +89,18 @@ function TakeArt({ progress, local }: { progress: number; local: number }) {
       <span className="viewfinder__corner viewfinder__corner--tr" />
       <span className="viewfinder__corner viewfinder__corner--bl" />
       <span className="viewfinder__corner viewfinder__corner--br" />
+      <svg className="viewfinder__scene" viewBox="0 0 640 360" aria-hidden="true">
+        <rect x="0" y="0" width="640" height="360" fill="rgba(243,239,229,0.03)" />
+        <line x1="0" y1="244" x2="640" y2="244" stroke="rgba(243,239,229,0.35)" strokeWidth="2" />
+        <rect x="72" y="72" width="196" height="172" fill="none" stroke="rgba(243,239,229,0.28)" strokeWidth="2" />
+        <line x1="170" y1="72" x2="170" y2="244" stroke="rgba(243,239,229,0.24)" strokeWidth="1" />
+        <circle cx="430" cy="152" r="42" fill="none" stroke="#f3efe5" strokeWidth="2" />
+        <path d="M372 244 C372 178 488 178 488 244" fill="none" stroke="#f3efe5" strokeWidth="2" />
+        <path d="M392 244 H468 V308 H392 Z" fill="none" stroke="#f3efe5" strokeWidth="2" />
+        <line x1="512" y1="40" x2="592" y2="26" stroke="#e23a2b" strokeWidth="4" />
+        <rect x="586" y="18" width="24" height="12" rx="2" fill="none" stroke="#e23a2b" strokeWidth="2" />
+        <text x="24" y="330" fill="rgba(243,239,229,0.62)" fontSize="13" letterSpacing="3">SC 04 / TK 01 — LOCKED OFF</text>
+      </svg>
       <span className="viewfinder__reticle" />
       <span className="viewfinder__rec">
         <span />
