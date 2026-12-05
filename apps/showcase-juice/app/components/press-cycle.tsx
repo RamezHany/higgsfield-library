@@ -1,8 +1,7 @@
 "use client";
 
 import { ScrollScrub } from "@higgsfield/motion";
-import type { CSSProperties } from "react";
-import { Produce } from "./css-produce";
+import { PressMachine } from "./press-machine";
 
 function between(value: number, start: number, end: number) {
   return Math.min(1, Math.max(0, (value - start) / (end - start)));
@@ -29,39 +28,15 @@ export function PressCycle() {
                 : progress < 0.72
                   ? "03 / HOLD"
                   : "04 / BOTTLE";
-          const style = {
-            "--crush": crush,
-            "--bottle": bottle,
-            "--drip": drip,
-          } as CSSProperties;
 
           return (
-            <div className="press__sticky" style={style}>
+            <div className="press__sticky">
               <div className="press__head">
                 <span className="eyebrow">02 / The press</span>
                 <h2 id="press-heading">Ninety seconds. Nothing added.</h2>
               </div>
 
-              <div className="press__machine" aria-hidden="true">
-                <span className="press__rail press__rail--left" />
-                <span className="press__rail press__rail--right" />
-                <div className="press__platen">
-                  <span className="press__platen-face" />
-                </div>
-                <div className="press__basket">
-                  <div className="press__load">
-                    <Produce kind="citrus" className="press__fruit press__fruit--a" />
-                    <Produce kind="ginger" className="press__fruit press__fruit--b" />
-                    <Produce kind="green" className="press__fruit press__fruit--c" />
-                  </div>
-                  <span className="press__mesh" />
-                </div>
-                <span className="press__flow" />
-                <div className="press__collector">
-                  <span className="press__liquid" />
-                  <span className="press__collector-mark">11 L</span>
-                </div>
-              </div>
+              <PressMachine crush={crush} drip={drip} bottle={bottle} />
 
               <div className="press__readout">
                 <span className="press__readout-label">CYCLE {phase}</span>
