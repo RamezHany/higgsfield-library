@@ -279,7 +279,19 @@ svg {
 .bike-svg__rim {
   fill: none;
   stroke: var(--muted);
-  stroke-width: 4;
+  stroke-width: 3;
+}
+
+.bike-svg__rim-inner {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+
+.bike-svg__joint {
+  fill: var(--canvas);
+  stroke: var(--accent);
+  stroke-width: 2;
 }
 
 .bike-svg__rotor {
@@ -312,7 +324,7 @@ svg {
 .bike-svg__bar {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 11;
+  stroke-width: 6;
   stroke-linecap: round;
 }
 
@@ -336,7 +348,7 @@ svg {
 }
 
 .bike-svg__crank {
-  stroke-width: 9;
+  stroke-width: 5;
 }
 
 .bike-svg__chain {
@@ -621,17 +633,33 @@ svg {
 
 .scene-svg__tube {
   stroke: var(--ink);
-  stroke-width: 18;
+  stroke-width: 8;
   stroke-linecap: round;
 }
 
 .scene-svg__tube-thin {
   stroke: rgba(244, 244, 241, 0.78);
-  stroke-width: 7;
+  stroke-width: 4;
+}
+
+.scene-svg__tube-fill {
+  fill: var(--ink);
+}
+
+.scene-svg__tube-fill--fork {
+  fill: rgba(244, 244, 241, 0.88);
+}
+
+.scene-svg__hub-front {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
 }
 
 .scene-svg__node {
-  fill: var(--accent);
+  fill: var(--canvas);
+  stroke: var(--accent);
+  stroke-width: 2;
 }
 
 .scene-svg__angle,
@@ -808,30 +836,31 @@ svg {
 
 .story {
   position: relative;
-  padding: clamp(6rem, 12vw, 12rem) var(--pad);
+  padding: clamp(4rem, 9vw, 8rem) var(--pad);
   border-bottom: 1px solid var(--rule);
   overflow: clip;
 }
 
 .story__ghost {
   position: absolute;
-  top: 12%;
+  top: auto;
+  bottom: 2%;
   right: 0;
   left: 0;
   z-index: 0;
   display: flex;
   justify-content: center;
-  opacity: 0.16;
+  opacity: 0.1;
   pointer-events: none;
 }
 
 .story__ghost span {
   font-family: var(--display);
-  font-size: clamp(6rem, 24vw, 22rem);
+  font-size: clamp(4rem, 14vw, 12rem);
   line-height: 0.8;
   letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
+  -webkit-text-stroke: 1.5px var(--ink);
 }
 
 .story__head {
@@ -879,6 +908,15 @@ svg {
 
 .plate__reveal {
   display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .plate__canvas {

@@ -81,8 +81,14 @@ export function Wheel({
 const CHAINRING_TEETH = Array.from({ length: 26 }, (_, index) => index * (360 / 26));
 const TEETH = Array.from({ length: 11 }, (_, index) => 11 + index * 3);
 
-/** Full side elevation: frame triangle, transmission, brakes and measurements. */
+/** Full side elevation: aligned 700c wheels, slender tubes, joints and fork. */
 export function BikeSide({ className }: { className?: string }) {
+  const rear = { x: 190, y: 300 };
+  const front = { x: 810, y: 300 };
+  const bb = { x: 420, y: 300 };
+  const seat = { x: 340, y: 148 };
+  const head = { x: 690, y: 168 };
+
   return (
     <svg
       className={["bike", className].filter(Boolean).join(" ")}
@@ -92,125 +98,119 @@ export function BikeSide({ className }: { className?: string }) {
     >
       <g className="bike-svg__grid" aria-hidden="true">
         <line x1="40" y1="300" x2="960" y2="300" />
-        <line x1="185" y1="40" x2="185" y2="410" />
-        <line x1="815" y1="40" x2="815" y2="410" />
-        <line x1="430" y1="40" x2="430" y2="410" />
+        <line x1={rear.x} y1="40" x2={rear.x} y2="410" />
+        <line x1={front.x} y1="40" x2={front.x} y2="410" />
+        <line x1={bb.x} y1="40" x2={bb.x} y2="410" />
       </g>
 
-      {/* rolling stock — filled tyre walls, rim and hub */}
-      <g className="bike-svg__wheel" transform="translate(185 300)">
-        <circle className="bike-svg__tire-fill" r="112" />
-        <circle className="bike-svg__tire-hole" r="96" />
-        <circle className="bike-svg__rim" r="93" />
-        <circle className="bike-svg__rotor" r="52" />
-        <circle className="bike-svg__hub" r="14" />
-        {WHEEL_SPOKES.slice(0, 12).map((angle) => {
-          const r = (angle * Math.PI) / 180;
-          return (
-            <line
-              key={angle}
-              x1={Math.cos(r) * 17}
-              y1={Math.sin(r) * 17}
-              x2={Math.cos(r) * 90}
-              y2={Math.sin(r) * 90}
-            />
-          );
-        })}
-      </g>
-      <g className="bike-svg__wheel" transform="translate(815 300)">
-        <circle className="bike-svg__tire-fill" r="112" />
-        <circle className="bike-svg__tire-hole" r="96" />
-        <circle className="bike-svg__rim" r="93" />
-        <circle className="bike-svg__rotor" r="52" />
-        <circle className="bike-svg__hub" r="14" />
-        {WHEEL_SPOKES.slice(0, 12).map((angle) => {
-          const r = (angle * Math.PI) / 180;
-          return (
-            <line
-              key={angle}
-              x1={Math.cos(r) * 17}
-              y1={Math.sin(r) * 17}
-              x2={Math.cos(r) * 90}
-              y2={Math.sin(r) * 90}
-            />
-          );
-        })}
-      </g>
+      {/* rolling stock — matched hubs on the same centreline */}
+      {[rear, front].map((hub, index) => (
+        <g className="bike-svg__wheel" key={index} transform={`translate(${hub.x} ${hub.y})`}>
+          <circle className="bike-svg__tire-fill" r="108" />
+          <circle className="bike-svg__tire-hole" r="94" />
+          <circle className="bike-svg__rim" r="90" />
+          <circle className="bike-svg__rim-inner" r="84" />
+          <circle className="bike-svg__rotor" r="48" />
+          <circle className="bike-svg__hub" r="12" />
+          {WHEEL_SPOKES.slice(0, 16).map((angle) => {
+            const r = (angle * Math.PI) / 180;
+            return (
+              <line
+                key={angle}
+                x1={Math.cos(r) * 14}
+                y1={Math.sin(r) * 14}
+                x2={Math.cos(r) * 86}
+                y2={Math.sin(r) * 86}
+              />
+            );
+          })}
+        </g>
+      ))}
 
-      {/* main triangle and fork — filled tube polygons, not thin strokes */}
+      {/* main triangle + fork — slender filled tubes with joint clusters */}
       <g className="bike-svg__tubes">
-        <polygon className="bike-svg__tube-fill" points="185,292 430,292 430,308 185,308" />
-        <polygon className="bike-svg__tube-fill" points="178,308 342,148 358,156 194,312" />
-        <polygon className="bike-svg__tube-fill" points="342,148 438,308 422,312 334,156" />
-        <polygon className="bike-svg__tube-fill" points="350,148 690,162 690,178 350,162" />
-        <polygon className="bike-svg__tube-fill" points="422,292 720,224 704,240 414,308" />
-        <polygon className="bike-svg__tube-fill bike-svg__tube-fill--head" points="682,162 720,224 700,238 668,174" />
-        <polygon className="bike-svg__tube-fill bike-svg__tube-fill--fork" points="712,228 815,294 815,306 704,240" />
-        <polygon className="bike-svg__tube-fill bike-svg__tube-fill--fork" points="712,238 815,304 815,314 704,250" />
-        <polygon className="bike-svg__tube-fill bike-svg__tube-fill--thin" points="346,155 338,116 348,114 356,153" />
-        <polygon className="bike-svg__tube-fill bike-svg__tube-fill--thin" points="690,170 654,136 662,130 698,164" />
+        {/* chainstay */}
+        <polygon className="bike-svg__tube-fill" points={`${rear.x},${bb.y - 4} ${bb.x},${bb.y - 4} ${bb.x},${bb.y + 4} ${rear.x},${bb.y + 4}`} />
+        {/* seat tube */}
+        <polygon className="bike-svg__tube-fill" points="336,152 424,296 416,304 328,160" />
+        {/* down tube */}
+        <polygon className="bike-svg__tube-fill" points="414,296 686,172 694,180 422,304" />
+        {/* top tube */}
+        <polygon className="bike-svg__tube-fill" points="348,148 686,164 686,172 348,156" />
+        {/* seat stay */}
+        <polygon className="bike-svg__tube-fill" points={`${rear.x + 8},292 348,156 354,162 ${rear.x + 14},298`} />
+        {/* head tube */}
+        <polygon className="bike-svg__tube-fill bike-svg__tube-fill--head" points="678,156 702,210 692,216 668,162" />
+        {/* fork blades */}
+        <polygon className="bike-svg__tube-fill bike-svg__tube-fill--fork" points="698,214 808,292 804,300 690,222" />
+        <polygon className="bike-svg__tube-fill bike-svg__tube-fill--fork" points="702,220 812,296 808,304 694,228" />
+        {/* seat post + stem */}
+        <polygon className="bike-svg__tube-fill bike-svg__tube-fill--thin" points="338,152 332,118 342,116 348,150" />
+        <polygon className="bike-svg__tube-fill bike-svg__tube-fill--thin" points="688,168 652,136 660,130 696,162" />
         <path
           className="bike-svg__bar"
-          d="M654 136 C 628 132, 608 142, 606 158 C 604 178, 618 192, 632 196"
+          d="M652 136 C 628 130, 610 140, 608 156 C 606 174, 620 188, 634 192"
         />
+        {/* TIG joints */}
+        <circle className="bike-svg__joint" cx={seat.x} cy={seat.y} r="7" />
+        <circle className="bike-svg__joint" cx={bb.x} cy={bb.y} r="9" />
+        <circle className="bike-svg__joint" cx={head.x} cy={head.y} r="7" />
+        <circle className="bike-svg__joint" cx={rear.x} cy={rear.y} r="6" />
+        <circle className="bike-svg__joint" cx={front.x} cy={front.y} r="6" />
       </g>
 
-      {/* saddle, contact points and bottle bosses */}
-      <polygon className="bike-svg__saddle" points="294,112 392,110 374,124 312,126" />
-      <rect className="bike-svg__boss" x="555" y="256" width="8" height="8" />
-      <rect className="bike-svg__boss" x="578" y="246" width="8" height="8" />
+      <polygon className="bike-svg__saddle" points="292,112 386,110 370,122 310,124" />
+      <rect className="bike-svg__boss" x="548" y="250" width="7" height="7" />
+      <rect className="bike-svg__boss" x="570" y="240" width="7" height="7" />
 
-      {/* transmission: chainring teeth, chain, cassette and derailleur */}
       <g className="bike-svg__drive">
-        <circle className="bike-svg__chainring" cx="430" cy="300" r="42" />
+        <circle className="bike-svg__chainring" cx={bb.x} cy={bb.y} r="38" />
         {CHAINRING_TEETH.map((angle) => {
           const r = (angle * Math.PI) / 180;
           return (
             <line
               key={angle}
-              x1={430 + Math.cos(r) * 42}
-              y1={300 + Math.sin(r) * 42}
-              x2={430 + Math.cos(r) * 49}
-              y2={300 + Math.sin(r) * 49}
+              x1={bb.x + Math.cos(r) * 38}
+              y1={bb.y + Math.sin(r) * 38}
+              x2={bb.x + Math.cos(r) * 44}
+              y2={bb.y + Math.sin(r) * 44}
             />
           );
         })}
-        <circle className="bike-svg__crank-center" cx="430" cy="300" r="11" />
-        <line className="bike-svg__crank" x1="430" y1="300" x2="472" y2="352" />
-        <rect className="bike-svg__pedal" x="458" y="350" width="42" height="10" />
-        <line className="bike-svg__chain" x1="185" y1="282" x2="430" y2="258" />
-        <line className="bike-svg__chain" x1="185" y1="318" x2="430" y2="342" />
-        <circle className="bike-svg__cog" cx="185" cy="300" r="21" />
-        <circle className="bike-svg__cog-inner" cx="185" cy="300" r="12" />
+        <circle className="bike-svg__crank-center" cx={bb.x} cy={bb.y} r="9" />
+        <line className="bike-svg__crank" x1={bb.x} y1={bb.y} x2="460" y2="348" />
+        <rect className="bike-svg__pedal" x="448" y="346" width="36" height="8" />
+        <line className="bike-svg__chain" x1={rear.x} y1="284" x2={bb.x} y2="262" />
+        <line className="bike-svg__chain" x1={rear.x} y1="316" x2={bb.x} y2="338" />
+        <circle className="bike-svg__cog" cx={rear.x} cy={rear.y} r="18" />
+        <circle className="bike-svg__cog-inner" cx={rear.x} cy={rear.y} r="10" />
         <path
           className="bike-svg__derailleur"
-          d="M205 316 L236 326 L250 352 M218 330 L248 338 M250 352 L280 360"
+          d="M210 316 L238 326 L250 350 M220 328 L246 336 M250 350 L276 358"
         />
-        <circle className="bike-svg__jockey" cx="250" cy="352" r="12" />
-        <circle className="bike-svg__jockey" cx="280" cy="360" r="12" />
-        <circle className="bike-svg__jockey-core" cx="250" cy="352" r="3" />
-        <circle className="bike-svg__jockey-core" cx="280" cy="360" r="3" />
+        <circle className="bike-svg__jockey" cx="250" cy="350" r="10" />
+        <circle className="bike-svg__jockey" cx="276" cy="358" r="10" />
+        <circle className="bike-svg__jockey-core" cx="250" cy="350" r="2.5" />
+        <circle className="bike-svg__jockey-core" cx="276" cy="358" r="2.5" />
       </g>
 
-      {/* disc brakes */}
       <g className="bike-svg__brakes">
-        <rect x="151" y="232" width="26" height="15" />
-        <rect x="823" y="232" width="26" height="15" />
-        <line x1="164" y1="247" x2="185" y2="300" />
-        <line x1="836" y1="247" x2="815" y2="300" />
+        <rect x={rear.x - 28} y="236" width="22" height="12" />
+        <rect x={front.x + 8} y="236" width="22" height="12" />
+        <line x1={rear.x - 17} y1="248" x2={rear.x} y2={rear.y} />
+        <line x1={front.x + 19} y1="248" x2={front.x} y2={front.y} />
       </g>
 
-      {/* measurement marks and drawing labels */}
       <g className="bike-svg__measure" aria-hidden="true">
-        <line x1="185" y1="392" x2="815" y2="392" />
-        <line x1="185" y1="384" x2="185" y2="400" />
-        <line x1="815" y1="384" x2="815" y2="400" />
-        <line x1="430" y1="386" x2="430" y2="398" />
+        <line x1={rear.x} y1="392" x2={front.x} y2="392" />
+        <line x1={rear.x} y1="384" x2={rear.x} y2="400" />
+        <line x1={front.x} y1="384" x2={front.x} y2="400" />
+        <line x1={bb.x} y1="386" x2={bb.x} y2="398" />
       </g>
       <text className="bike-svg__label" x="500" y="385" textAnchor="middle">
         1,012 MM WHEELBASE
       </text>
-      <text className="bike-svg__label" x="468" y="145">
+      <text className="bike-svg__label" x="460" y="140">
         6061-T6
       </text>
       <text className="bike-svg__label bike-svg__label--accent" x="444" y="417">
