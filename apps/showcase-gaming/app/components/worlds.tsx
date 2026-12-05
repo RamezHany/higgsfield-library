@@ -1,6 +1,7 @@
 "use client";
 
 import { PinnedSection } from "@higgsfield/motion";
+import { WorldPixelScene } from "./pixel-art";
 
 const worlds = [
   {
@@ -38,6 +39,7 @@ export function Worlds() {
         {(progress) => {
           const band = clamp01(progress) * worlds.length;
           const active = Math.min(worlds.length - 1, Math.floor(band));
+          const local = band - active;
 
           return (
             <>
@@ -51,42 +53,43 @@ export function Worlds() {
 
               <div className="worlds__viewport">
                 {worlds.map((world, index) => {
-                  const weight = clamp01(1 - Math.abs(band - index));
-                  const offset = (1 - weight) * (index <= active ? -30 : 30);
+                  const isActive = index === active;
+                  /* Hard cut: outgoing copy fully hidden before the next appears. */
+                  const sceneOpacity =
+                    index === active
+                      ? 1
+                      : index === active - 1 && local < 0.18
+                        ? 1 - local / 0.18
+                        : index === active + 1 && local > 0.82
+                          ? (local - 0.82) / 0.18
+                          : 0;
+                  const showCopy = isActive && local < 0.88;
+
                   return (
                     <article
                       key={world.id}
                       className={`world world--${index + 1}`}
-                      aria-hidden={weight < 0.5}
+                      aria-hidden={!isActive}
                       style={{
-                        opacity: weight,
-                        transform: `translate3d(0, ${offset}px, 0)`,
-                        zIndex: weight > 0.5 ? 2 : 1,
-                        pointerEvents: weight > 0.5 ? "auto" : "none",
+                        zIndex: isActive ? 2 : 1,
+                        pointerEvents: isActive ? "auto" : "none",
                       }}
                     >
-                      <div className="world__scene" aria-hidden="true">
-                        <div className="world__blocks">
-                          {Array.from({ length: 48 }, (_, i) => (
-                            <span
-                              key={i}
-                              className="world__block"
-                              data-tone={
-                                (i + index * 5) % 13 === 0
-                                  ? "accent"
-                                  : (i + index * 3) % 7 === 0
-                                    ? "open"
-                                    : "solid"
-                              }
-                            />
-                          ))}
-                        </div>
-                        <div className="world__horizon" />
-                        <span className="world__stamp" aria-hidden="true">
-                          {world.id}
-                        </span>
+                      <div
+                        className="world__scene"
+                        aria-hidden="true"
+                        style={{ opacity: sceneOpacity }}
+                      >
+                        <WorldPixelScene variant={(index + 1) as 1 | 2 | 3} />
+                        <span className="world__stamp">{world.id}</span>
                       </div>
-                      <div className="world__copy">
+                      <div
+                        className="world__copy"
+                        style={{
+                          opacity: showCopy ? 1 : 0,
+                          visibility: showCopy ? "visible" : "hidden",
+                        }}
+                      >
                         <span className="eyebrow">
                           WORLD {world.id} / 03 — {world.tag}
                         </span>
