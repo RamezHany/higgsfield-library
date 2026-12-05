@@ -99,24 +99,47 @@ export default function Page() {
             className="intro__title"
             text="We design the rules, then we prove them in public."
             split="words"
-            mode="scroll"
-            stagger={70}
+            mode="inView"
+            stagger={55}
           />
           <Reveal as="p" variant="up">
             A brand is not a drawing. It is a set of decisions repeated under pressure —
-            on a spreadsheet, a truck, a ticket queue. Our work is measured by how little
+            on a spreadsheet, a truck, a ticket stub. Our work is measured by how little
             explanation it needs in year three.
           </Reveal>
+          <div className="intro__proof" aria-hidden="true">
+            <svg className="proof-svg" viewBox="0 0 640 120" preserveAspectRatio="none">
+              <g fill="none" stroke="currentColor" strokeWidth="1.2">
+                {Array.from({ length: 13 }, (_, i) => (
+                  <path key={`v${i}`} d={`M${i * 50 + 20} 12v96`} className="proof-grid" />
+                ))}
+                {Array.from({ length: 5 }, (_, i) => (
+                  <path key={`h${i}`} d={`M20 ${i * 24 + 12}h600`} className="proof-grid" />
+                ))}
+                <rect x="70" y="28" width="140" height="64" className="proof-block" />
+                <rect x="240" y="28" width="90" height="28" className="proof-accent" />
+                <rect x="240" y="64" width="200" height="28" className="proof-block" />
+                <rect x="470" y="28" width="120" height="64" className="proof-accent" />
+              </g>
+            </svg>
+            <span>01 / SPECIMEN RESOLVED → 02 / METHOD IN MOTION</span>
+          </div>
         </div>
       </section>
 
-      <ProcessPin />
+      <div id="method">
+        <ProcessPin />
+      </div>
 
       <section className="cases" id="work">
         <div className="cases__head">
           <span className="eyebrow">03 / SELECTED WORK</span>
           <div>
-            <h2>Three systems.<br />Still in use.</h2>
+            <h2>
+              Three systems.
+              <br />
+              Still in use.
+            </h2>
             <p>
               Each plate is drawn from the delivered work: a mark, a page, and a route
               through a room. No renderings, no invented surfaces.
@@ -149,9 +172,15 @@ export default function Page() {
       </section>
 
       <footer className="footer">
-        <span>GRID / 08 — INDEPENDENT DESIGN STUDIO</span>
-        <span>Refshalevej, Copenhagen · Mon—Thu, 09:00—17:00 CET</span>
-        <span>IDENTITY / DIGITAL / EDITORIAL / ENVIRONMENT</span>
+        <div className="footer__brand">
+          <span>GRID / 08 — INDEPENDENT DESIGN STUDIO</span>
+          <span>Original art and code · Built with Higgsfield Motion.</span>
+        </div>
+        <nav className="footer__links" aria-label="Project links">
+          <a href="/higgsfield-library/">Back to index</a>
+          <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+          <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
+        </nav>
       </footer>
     </main>
   );
