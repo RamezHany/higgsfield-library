@@ -1,74 +1,31 @@
 "use client";
 
 import { PinnedSection, clamp, lerp } from "@higgsfield/motion";
+import { SpreadDrawing, type SpreadKind } from "./drawings";
 
 const views = [
   {
-    key: "PLAN",
+    key: "PLAN" as SpreadKind,
     number: "01",
     label: "ARRIVAL / THRESHOLD / ROUTE",
     title: "The ground is the first room.",
     copy: "We start at the pavement: where the door actually is, which way people turn, and what the building asks them to ignore.",
   },
   {
-    key: "ELEVATION",
+    key: "ELEVATION" as SpreadKind,
     number: "02",
     label: "FACE / MATERIAL / WEATHER",
     title: "A facade is a promise.",
     copy: "Drawings show the day the photo was taken. We record the other nine months — rain, repair, repainting, wear.",
   },
   {
-    key: "SECTION",
+    key: "SECTION" as SpreadKind,
     number: "03",
     label: "CUT / FLOOR / LIGHT",
     title: "The cut tells the truth.",
     copy: "Floor to floor, light to light. The section shows the decisions a finished building has learned to hide.",
   },
 ];
-
-function SpreadArt({ kind, progress }: { kind: string; progress: number }) {
-  if (kind === "PLAN") {
-    return (
-      <div className="drawing drawing--plan" aria-hidden="true">
-        <div className="drawing__cells">
-          {Array.from({ length: 30 }, (_, index) => (
-            <span key={index} className={index === 12 ? "is-marked" : undefined} />
-          ))}
-        </div>
-        <span className="plan__route" style={{ transform: `rotate(${lerp(-34, -18, progress)}deg)` }} />
-        <span className="plan__north">N ↑</span>
-      </div>
-    );
-  }
-
-  if (kind === "ELEVATION") {
-    return (
-      <div className="drawing drawing--elevation" aria-hidden="true">
-        {Array.from({ length: 6 }, (_, index) => (
-          <span
-            key={index}
-            className={index === 3 ? "elevation__bay is-marked" : "elevation__bay"}
-            style={{ height: `${lerp(28, 86, progress)}%` }}
-          />
-        ))}
-        <span className="elevation__datum" />
-      </div>
-    );
-  }
-
-  return (
-    <div className="drawing drawing--section" aria-hidden="true">
-      {[0, 1, 2, 3].map((floor) => (
-        <span
-          key={floor}
-          className="section__slab"
-          style={{ width: `${lerp(58, 94 - floor * 6, progress)}%` }}
-        />
-      ))}
-      <span className="section__cut" />
-    </div>
-  );
-}
 
 /** A single issue opens across three ruled columns while the stage is pinned. */
 export function IssueSpread() {
@@ -93,6 +50,7 @@ export function IssueSpread() {
                 <article
                   className="spread__column"
                   key={view.key}
+                  data-active={index === active ? "true" : "false"}
                   style={{
                     transform: `translateY(${lerp(14 - index * 14, 0, p)}px)`,
                     opacity: lerp(0.62, 1, p),
@@ -103,7 +61,9 @@ export function IssueSpread() {
                     <span>{view.key}</span>
                   </div>
 
-                  <SpreadArt kind={view.key} progress={p} />
+                  <div className="spread__drawing">
+                    <SpreadDrawing kind={view.key} />
+                  </div>
 
                   <div className="spread__caption">
                     <span className="spread__label">{view.label}</span>
