@@ -493,6 +493,24 @@ dt {
   line-height: 1.65;
 }
 
+.pyramid-desktop {
+  display: block;
+}
+
+.pyramid-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .pyramid-desktop {
+    display: none !important;
+  }
+
+  .pyramid-mobile {
+    display: block;
+  }
+}
+
 .pyramid {
   position: relative;
   z-index: 1;
@@ -1021,10 +1039,15 @@ dt {
     height: auto;
   }
 
-  .pyramid__flacon .p-label,
-  .pyramid__flacon .p-label-title,
-  .pyramid__flacon .p-label-num {
+  /* Hide only the outer SVG captions — keep NOIR / 07 on the paper label. */
+  .pyramid__flacon .dry-flacon > text.p-label {
     display: none;
+  }
+
+  .pyramid__flacon .p-label-title,
+  .pyramid__flacon .p-label-num,
+  .pyramid__flacon .dry-flacon g text.p-label {
+    display: unset;
   }
 
   .pyramid__flacon-meta {
@@ -1067,6 +1090,120 @@ dt {
     margin-top: -2vh;
     padding-top: clamp(2rem, 4vh, 3rem);
   }
+}
+
+/* Mobile flow — no pin, no absolute tiers: each step is card + note in document flow. */
+.pyramid--flow {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+
+.pyramid--flow .pyramid__inner {
+  height: auto;
+  padding: clamp(2rem, 5vh, 3.5rem) 5vw;
+  gap: 1.25rem;
+}
+
+.pyramid__flow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  margin-top: 1.25rem;
+}
+
+.pyramid__flow-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  position: relative;
+}
+
+.pyramid--flow .pyramid__flacon {
+  width: min(100%, 200px);
+  max-height: none;
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  background: var(--canvas);
+}
+
+.pyramid--flow .pyramid__flacon .dry-flacon {
+  max-height: 210px;
+  width: 100%;
+  height: auto;
+}
+
+.pyramid--flow .pyramid__tiers--flow {
+  position: relative;
+  min-height: 0;
+  background: transparent;
+}
+
+.pyramid--flow .tier {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.pyramid--flow .tier__detail {
+  max-height: none !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  font-size: max(11px, 0.95rem);
+  line-height: 1.45;
+}
+
+.pyramid--flow .tier__name {
+  font-size: clamp(1.5rem, 8vw, 2rem);
+}
+
+.pyramid--flow .tier__notes,
+.pyramid--flow .tier__window,
+.pyramid--flow .tier__index {
+  font-size: max(11px, 0.7rem);
+}
+
+.pyramid--flow .tier__window {
+  grid-column: 2;
+  opacity: 1 !important;
+}
+
+.pyramid__flow-window {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 500 11px/1.35 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.pyramid__flow-window span:last-child {
+  color: var(--accent);
+}
+
+.pyramid__foot--flow {
+  display: block;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  margin-top: 0.5rem;
+}
+
+.pyramid__foot--flow p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: max(11px, 0.95rem);
+  line-height: 1.5;
 }
 
 @media (max-width: 600px) {
@@ -1122,13 +1259,13 @@ dt {
     line-height: 1.4;
   }
 
-  /* One scent row at a time — no stacked TOP/HEART/BASE overlap at 390. */
-  .pyramid__tiers {
+  /* Pin path only (desktop). Flow path never uses absolute tiers. */
+  .pyramid.hf-pin .pyramid__tiers {
     position: relative;
     min-height: 10.5rem;
   }
 
-  .tier {
+  .pyramid.hf-pin .tier {
     position: absolute;
     inset: 0;
     grid-template-columns: 1.8rem 1fr;
@@ -1140,7 +1277,7 @@ dt {
     transition: opacity 220ms ease;
   }
 
-  .tier.is-active {
+  .pyramid.hf-pin .tier.is-active {
     position: relative;
     opacity: 1;
     visibility: visible;

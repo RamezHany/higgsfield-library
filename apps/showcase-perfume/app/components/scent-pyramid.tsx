@@ -12,6 +12,7 @@ const tiers = [
     window: "00:00 — 00:12",
     detail: "Cold-pressed peel from Calabria. Sharp, then gone in twelve minutes.",
     mark: 0,
+    progress: 0.08,
   },
   {
     index: "02",
@@ -20,6 +21,7 @@ const tiers = [
     window: "00:12 — 04:00",
     detail: "Orris rhizomes aged three years. Powdery, cool, the centre of the perfume.",
     mark: 0.36,
+    progress: 0.5,
   },
   {
     index: "03",
@@ -28,6 +30,7 @@ const tiers = [
     window: "04:00 — 12:00",
     detail: "Virginia cedar, dry vetiver, resin. Holds the line to the last hour.",
     mark: 0.7,
+    progress: 0.92,
   },
 ];
 
@@ -44,8 +47,103 @@ function phase(progress: number): string {
   return "01 / TOP — OPENING";
 }
 
-/** The dry-down of batch 07, drawn as three tiers that fill with scroll progress. */
-export function ScentPyramid() {
+function FlaconCard({ progress }: { progress: number }) {
+  return (
+    <div className="pyramid__flacon">
+      <DryFlacon progress={progress} />
+      <span className="pyramid__flacon-meta" aria-hidden="true">
+        <span>FIG. 02 / DRY DOWN</span>
+        <span>NOIR / 07 · 50 ML · 22% · BATCH 07</span>
+        <span>12 HOURS ON SKIN</span>
+      </span>
+    </div>
+  );
+}
+
+function TierBlock({
+  tier,
+  index,
+  active,
+  forceOpen = false,
+}: {
+  tier: (typeof tiers)[number];
+  index: number;
+  active: number;
+  forceOpen?: boolean;
+}) {
+  const isActive = forceOpen || index === active;
+  const detailStyle: CSSProperties | undefined = forceOpen
+    ? undefined
+    : {
+        opacity: isActive ? 1 : 0,
+        maxHeight: isActive ? "6rem" : 0,
+        overflow: "hidden",
+        margin: isActive ? undefined : 0,
+        pointerEvents: isActive ? "auto" : "none",
+      };
+
+  return (
+    <div
+      className={isActive ? "tier is-active" : "tier"}
+      data-active={isActive ? "true" : "false"}
+      aria-hidden={!isActive}
+    >
+      <span className="tier__index">{tier.index}</span>
+      <div className="tier__main">
+        <span className="tier__name">{tier.name}</span>
+        <span className="tier__notes">{tier.notes}</span>
+        <span className="tier__detail" style={detailStyle}>
+          {tier.detail}
+        </span>
+      </div>
+      <span className="tier__window" style={{ opacity: isActive ? 1 : 0.35 }}>
+        {tier.window}
+      </span>
+      <span className="tier__bar" aria-hidden="true">
+        <span
+          style={{
+            width: isActive || index < active ? "100%" : "0%",
+          }}
+        />
+      </span>
+    </div>
+  );
+}
+
+/** Mobile (<768px): no pin — each step is flacon card + full note in flow. */
+function PyramidFlow() {
+  return (
+    <div className="pyramid pyramid--flow">
+      <div className="pyramid__inner">
+        <div className="pyramid__head">
+          <span className="eyebrow">NOIR / 07 — SCENT PYRAMID</span>
+          <span className="pyramid__phase">01–03 / DRY DOWN</span>
+        </div>
+
+        <div className="pyramid__flow-list">
+          {tiers.map((tier, index) => (
+            <article className="pyramid__flow-step" key={tier.index}>
+              <FlaconCard progress={tier.progress} />
+              <div className="pyramid__tiers pyramid__tiers--flow">
+                <TierBlock tier={tier} index={index} active={index} forceOpen />
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="pyramid__foot pyramid__foot--flow">
+          <p>
+            Twenty-two percent concentrate changes shape for twelve hours on skin.
+            Top opens sharp, heart blooms powdery, base holds cedar to the last hour.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Desktop: pinned dry-down with clock 00:02 → 12:00. */
+function PyramidPin() {
   return (
     <PinnedSection
       className="pyramid"
@@ -66,50 +164,17 @@ export function ScentPyramid() {
             </div>
 
             <div className="pyramid__scene">
-              <div className="pyramid__flacon">
-                <DryFlacon progress={p} />
-                <span className="pyramid__flacon-meta" aria-hidden="true">
-                  <span>FIG. 02 / DRY DOWN</span>
-                  <span>NOIR / 07 · 50 ML · 22% · BATCH 07</span>
-                  <span>12 HOURS ON SKIN</span>
-                </span>
-              </div>
+              <FlaconCard progress={p} />
 
               <div className="pyramid__tiers" data-active={String(active)}>
-                {tiers.map((tier, index) => {
-                  const isActive = index === active;
-                  const detailStyle: CSSProperties = {
-                    opacity: isActive ? 1 : 0,
-                    maxHeight: isActive ? "6rem" : 0,
-                    overflow: "hidden",
-                    margin: isActive ? undefined : 0,
-                    pointerEvents: isActive ? "auto" : "none",
-                  };
-
-                  return (
-                    <div
-                      className={isActive ? "tier is-active" : "tier"}
-                      key={tier.index}
-                      data-active={isActive ? "true" : "false"}
-                      aria-hidden={!isActive}
-                    >
-                      <span className="tier__index">{tier.index}</span>
-                      <div className="tier__main">
-                        <span className="tier__name">{tier.name}</span>
-                        <span className="tier__notes">{tier.notes}</span>
-                        <span className="tier__detail" style={detailStyle}>
-                          {tier.detail}
-                        </span>
-                      </div>
-                      <span className="tier__window" style={{ opacity: isActive ? 1 : 0.35 }}>
-                        {tier.window}
-                      </span>
-                      <span className="tier__bar" aria-hidden="true">
-                        <span style={{ width: isActive ? "100%" : index < active ? "100%" : "0%" }} />
-                      </span>
-                    </div>
-                  );
-                })}
+                {tiers.map((tier, index) => (
+                  <TierBlock
+                    key={tier.index}
+                    tier={tier}
+                    index={index}
+                    active={active}
+                  />
+                ))}
               </div>
             </div>
 
@@ -130,7 +195,11 @@ export function ScentPyramid() {
                           : "pyramid__mark"
                       }
                       data-align={
-                        index === 0 ? "start" : index === tiers.length - 1 ? "end" : "mid"
+                        index === 0
+                          ? "start"
+                          : index === tiers.length - 1
+                            ? "end"
+                            : "mid"
                       }
                       style={{ left: `${tier.mark * 100}%` }}
                     >
@@ -152,5 +221,19 @@ export function ScentPyramid() {
         );
       }}
     </PinnedSection>
+  );
+}
+
+/** The dry-down of batch 07 — pinned on desktop, stacked in flow on mobile. */
+export function ScentPyramid() {
+  return (
+    <>
+      <div className="pyramid-desktop">
+        <PyramidPin />
+      </div>
+      <div className="pyramid-mobile">
+        <PyramidFlow />
+      </div>
+    </>
   );
 }
