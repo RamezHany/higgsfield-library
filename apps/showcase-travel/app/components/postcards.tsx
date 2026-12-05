@@ -30,6 +30,7 @@ const cards = [
   },
 ] as const;
 
+/** Three drawn postage plates — art always revealed (scroll + #180 shell fix). */
 export function Postcards() {
   return (
     <div className="postcards">
@@ -38,10 +39,13 @@ export function Postcards() {
           <ImageReveal
             className="postcard-card__frame"
             direction="up"
+            mode="scroll"
+            start="enter"
+            end="center"
             duration={950}
             delay={i * 90}
           >
-            <Parallax className="postcard-card__move" distance={56} reverse={i === 1}>
+            <Parallax className="postcard-card__move" distance={40} reverse={i === 1}>
               <div className={`postcard postcard--${card.place}`}>
                 <DestinationPostcard place={card.place} className="postcard__svg" />
                 <span className="postcard__stamp">{card.stamp}</span>

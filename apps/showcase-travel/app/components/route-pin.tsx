@@ -40,13 +40,19 @@ export function RoutePin() {
     <PinnedSection
       className="route"
       stageClassName="route__stage"
-      length="260vh"
+      length="190vh"
       start="top"
       end="bottom"
     >
       {(progress) => {
         const p = clamp01(progress);
-        const active = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
+        /* Three equal chapters with hard hand-offs — outgoing fully gone first. */
+        const segment = p * 3;
+        const active = Math.min(2, Math.floor(segment + 0.001));
+        const local = segment - active;
+        const chapterOpacity = local > 0.82 || (active > 0 && local < 0.08) ? 0 : 1;
+        /* Fade the pinned title before the next section takes the viewport. */
+        const titleOpacity = p > 0.88 ? Math.max(0, 1 - (p - 0.88) / 0.08) : 1;
 
         return (
           <div className="route__inner">
@@ -55,7 +61,10 @@ export function RoutePin() {
               <span className="route__legend">Three chapters / one line</span>
             </div>
 
-            <h2 className="route__title">
+            <h2
+              className="route__title"
+              style={{ opacity: titleOpacity }}
+            >
               Three stops.
               <br />
               One line.
@@ -66,26 +75,34 @@ export function RoutePin() {
             </div>
 
             <div className="route__chapters">
-              {chapters.map((chapter, index) => (
-                <article
-                  className={index === active ? "route__chapter is-active" : "route__chapter"}
-                  key={chapter.number}
-                  aria-hidden={index !== active}
-                >
-                  <div className="route__chapter-art">
-                    <DestinationPanorama place={chapter.place} className="route__panorama" />
-                  </div>
-                  <div className="route__chapter-copy">
-                    <div className="route__stop-top">
-                      <span className="route__roman">{chapter.number}</span>
-                      <span className="route__dates">{chapter.dates}</span>
+              {chapters.map((chapter, index) => {
+                const isActive = index === active && chapterOpacity > 0;
+                return (
+                  <article
+                    className={isActive ? "route__chapter is-active" : "route__chapter"}
+                    key={chapter.number}
+                    aria-hidden={!isActive}
+                    style={
+                      index === active
+                        ? ({ opacity: chapterOpacity } as CSSProperties)
+                        : undefined
+                    }
+                  >
+                    <div className="route__chapter-art">
+                      <DestinationPanorama place={chapter.place} className="route__panorama" />
                     </div>
-                    <h3>{chapter.city}</h3>
-                    <span className="route__coords">{chapter.coordinates}</span>
-                    <p>{chapter.detail}</p>
-                  </div>
-                </article>
-              ))}
+                    <div className="route__chapter-copy">
+                      <div className="route__stop-top">
+                        <span className="route__roman">{chapter.number}</span>
+                        <span className="route__dates">{chapter.dates}</span>
+                      </div>
+                      <h3>{chapter.city}</h3>
+                      <span className="route__coords">{chapter.coordinates}</span>
+                      <p>{chapter.detail}</p>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
 
             <div className="route__nav" aria-hidden="true">
