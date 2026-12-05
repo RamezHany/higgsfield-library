@@ -20,8 +20,9 @@ export function SpecimenScrub() {
       {(progress) => {
         const p = clamp(progress);
         const eased = easeOutCubic(p);
-        const size = lerp(12, 28, eased);
-        const tracking = lerp(-0.085, -0.02, eased);
+        /* Hero numeral — readable from entry, not a dim empty-panel ghost. */
+        const size = lerp(18, 26, eased);
+        const tracking = lerp(-0.07, -0.02, eased);
         const columns = Math.max(4, Math.round(lerp(4, MAX_COLUMNS, p)));
         const liveCell = Math.min(columns - 1, Math.floor(p * columns));
         const points = Math.round(lerp(96, 384, eased));
@@ -58,7 +59,7 @@ export function SpecimenScrub() {
                   <span
                     key={index}
                     className={index === liveCell ? "specimen__cell is-live" : "specimen__cell"}
-                    style={{ opacity: lerp(0.28, 1, eased) }}
+                    style={{ opacity: lerp(0.45, 1, eased) }}
                   />
                 ))}
               </div>
