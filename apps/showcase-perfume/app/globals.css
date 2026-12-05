@@ -532,13 +532,14 @@ dt {
 .pyramid__flacon {
   position: relative;
   display: flex;
-  width: min(100%, 260px);
+  width: min(100%, 380px);
+  min-width: 220px;
   flex-direction: column;
   align-items: center;
   margin: auto;
   border: 1px solid var(--rule);
   background: var(--canvas);
-  padding: 0.75rem;
+  padding: 1rem;
 }
 
 .pyramid__tiers {
@@ -555,7 +556,7 @@ dt {
   gap: 1.5rem;
   padding: 1.75rem 0;
   border-top: 1px solid var(--rule);
-  opacity: 0.55;
+  opacity: 0.88;
   transition: opacity 280ms ease;
 }
 
