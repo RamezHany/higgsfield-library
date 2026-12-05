@@ -22,7 +22,17 @@ const PHASES = [
 ];
 
 const TICKS = [9, 18, 27, 36, 45, 54, 63, 72, 81, 90];
-const BAYS = Array.from({ length: 9 }, (_, index) => index);
+const BAYS = [
+  { id: "A1", lane: "RTM" },
+  { id: "A2", lane: "AMS" },
+  { id: "A3", lane: "BRU" },
+  { id: "B1", lane: "LYS" },
+  { id: "B2", lane: "MIL" },
+  { id: "B3", lane: "MUC" },
+  { id: "C1", lane: "BRI" },
+  { id: "C2", lane: "ROM" },
+  { id: "C3", lane: "NAP" },
+];
 
 function clamp01(value: number) {
   return Math.min(1, Math.max(0, value));
@@ -39,13 +49,11 @@ export function Handoff() {
     >
       {(progress) => {
         const p = clamp01(progress);
-        const hub = clamp01(p / 0.3);
-        const line = clamp01((p - 0.28) / 0.38);
-        const mile = clamp01((p - 0.66) / 0.34);
-        const hubOpacity = Math.min(hub * 3, 1) * (1 - clamp01((p - 0.32) / 0.07));
-        const lineOpacity = clamp01((p - 0.3) / 0.07) * (1 - clamp01((p - 0.68) / 0.07));
-        const mileOpacity = clamp01((p - 0.66) / 0.07);
         const active = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
+        const local = Math.min(1, Math.max(0, p * 3 - active));
+        const hub = active === 0 ? local : 1;
+        const line = active === 1 ? local : active > 1 ? 1 : 0;
+        const mile = active === 2 ? local : 0;
 
         return (
           <div className="handoff__inner">
@@ -64,58 +72,59 @@ export function Handoff() {
             </div>
 
             <div className="handoff__scene" aria-hidden="true">
-              <div
-                className="scene-layer scene-layer--hub"
-                style={{ opacity: hubOpacity, transform: `scale(${0.96 + hub * 0.04})` }}
-              >
-                <span className="scene__tag">HUB 04 / LYON / 04:40</span>
-                <div className="hub__bays">
-                  {BAYS.map((index) => (
-                    <span
-                      className={`hub__bay${hub > (index + 1) / 10 ? " is-filled" : ""}`}
-                      key={index}
-                    >
-                      <span className="hub__bay-inner" />
-                    </span>
-                  ))}
+              {active === 0 ? (
+                <div className="scene-layer scene-layer--hub scene-layer--in" key="hub">
+                  <span className="scene__tag">HUB 04 / LYON / 04:40</span>
+                  <div className="hub__bays">
+                    {BAYS.map((bay, index) => (
+                      <span
+                        className={`hub__bay${hub > (index + 1) / 10 ? " is-filled" : ""}`}
+                        key={bay.id}
+                      >
+                        <span className="hub__bay-inner" />
+                        <span className="hub__bay-label">
+                          <strong>{bay.id}</strong>
+                          <em>{bay.lane}</em>
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                  <span className="hub__caption">SORT / 09 BAYS / 90 MIN</span>
                 </div>
-                <span className="hub__caption">SORT / 09 BAYS / 90 MIN</span>
-              </div>
+              ) : null}
 
-              <div
-                className="scene-layer scene-layer--line"
-                style={{ opacity: lineOpacity }}
-              >
-                <span className="scene__tag">LINE 07 / LYON — MILAN / SEALED</span>
-                <div className="line__rail">
-                  {TICKS.map((left) => (
-                    <span className="line__tick" key={left} style={{ left: `${left}%` }} />
-                  ))}
-                  <span className="line__base" />
-                  <span className="line__draw" style={{ transform: `scaleX(${line})` }} />
-                  <span className="line__token" style={{ left: `${line * 100}%` }} />
+              {active === 1 ? (
+                <div className="scene-layer scene-layer--line scene-layer--in" key="line">
+                  <span className="scene__tag">LINE 07 / LYON — MILAN / SEALED</span>
+                  <div className="line__rail">
+                    {TICKS.map((left) => (
+                      <span className="line__tick" key={left} style={{ left: `${left}%` }} />
+                    ))}
+                    <span className="line__base" />
+                    <span className="line__draw" style={{ transform: `scaleX(${line})` }} />
+                    <span className="line__token" style={{ left: `${line * 100}%` }} />
+                  </div>
+                  <span className="hub__caption">470 KM / ONE TRAILER / ONE MANIFEST</span>
                 </div>
-                <span className="hub__caption">470 KM / ONE TRAILER / ONE MANIFEST</span>
-              </div>
+              ) : null}
 
-              <div
-                className="scene-layer scene-layer--mile"
-                style={{ opacity: mileOpacity, transform: `scale(${0.97 + mile * 0.03})` }}
-              >
-                <span className="scene__tag">MILE 03 / BARI / DRIVER 218</span>
-                <div className="mile__grid">
-                  {[22, 44, 66, 88].map((left) => (
-                    <span className="mile__v" key={`v${left}`} style={{ left: `${left}%` }} />
-                  ))}
-                  {[28, 56, 84].map((top) => (
-                    <span className="mile__h" key={`h${top}`} style={{ top: `${top}%` }} />
-                  ))}
-                  <span className="mile__drop" style={{ transform: `scaleY(${mile})` }} />
-                  <span className="mile__turn" style={{ transform: `scaleX(${mile})` }} />
-                  <span className="mile__pin" style={{ opacity: mile }} />
+              {active === 2 ? (
+                <div className="scene-layer scene-layer--mile scene-layer--in" key="mile">
+                  <span className="scene__tag">MILE 03 / BARI / DRIVER 218</span>
+                  <div className="mile__grid">
+                    {[22, 44, 66, 88].map((left) => (
+                      <span className="mile__v" key={`v${left}`} style={{ left: `${left}%` }} />
+                    ))}
+                    {[28, 56, 84].map((top) => (
+                      <span className="mile__h" key={`h${top}`} style={{ top: `${top}%` }} />
+                    ))}
+                    <span className="mile__drop" style={{ transform: `scaleY(${mile})` }} />
+                    <span className="mile__turn" style={{ transform: `scaleX(${mile})` }} />
+                    <span className="mile__pin" style={{ opacity: mile }} />
+                  </div>
+                  <span className="hub__caption">BOOKED SLOT / 16:00 — 18:00 / SCANNED AT DOOR</span>
                 </div>
-                <span className="hub__caption">BOOKED SLOT / 16:00 — 18:00 / SCANNED AT DOOR</span>
-              </div>
+              ) : null}
             </div>
 
             <div className="handoff__phases">

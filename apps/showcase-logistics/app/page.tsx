@@ -100,8 +100,18 @@ export default function Page() {
       </section>
 
       <footer className="footer">
-        <span>ROUTE / 01 — Freight network, Rotterdam</span>
-        <span>01 network · 14 hubs · 98% on-time · 24h tracking</span>
+        <div className="footer__row">
+          <span>ROUTE / 01 — Freight network, Rotterdam</span>
+          <span>01 network · 14 hubs · 98% on-time · 24h tracking</span>
+        </div>
+        <div className="footer__credit">
+          <span>Original drawings and code · Built with Higgsfield Motion.</span>
+          <nav className="footer__links" aria-label="Project links">
+            <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+            <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+          </nav>
+        </div>
       </footer>
     </main>
   );

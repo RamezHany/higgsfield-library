@@ -50,20 +50,50 @@ function DocumentArt({ document }: { document: Document }) {
   if (document === "note") {
     return (
       <div className="doc doc--note" aria-hidden="true">
-        <div className="doc__stamp">R / 01</div>
-        <div className="doc__field">
-          <span>CONSIGNMENT</span>
-          <strong>R01-2026-0148</strong>
-        </div>
-        <div className="doc__field">
-          <span>LANE</span>
-          <strong>RTM → BRI</strong>
-        </div>
-        <div className="barcode">
+        <svg className="doc__svg" viewBox="0 0 280 360" role="presentation">
+          <rect className="doc__sheet" x="12" y="12" width="256" height="336" />
+          <rect className="doc__band" x="12" y="12" width="256" height="48" />
+          <text className="doc__band-type" x="28" y="42">
+            ROUTE / 01
+          </text>
+          <text className="doc__band-meta" x="248" y="42" textAnchor="end">
+            CN
+          </text>
+          <rect className="doc__stamp-box" x="28" y="78" width="72" height="28" />
+          <text className="doc__stamp-type" x="64" y="97" textAnchor="middle">
+            R / 01
+          </text>
+          <text className="doc__k" x="28" y="140">
+            CONSIGNMENT
+          </text>
+          <text className="doc__v" x="28" y="162">
+            R01-2026-0148
+          </text>
+          <line className="doc__rule" x1="28" y1="176" x2="252" y2="176" />
+          <text className="doc__k" x="28" y="200">
+            LANE
+          </text>
+          <text className="doc__v" x="28" y="222">
+            RTM → BRI
+          </text>
+          <line className="doc__rule" x1="28" y1="236" x2="252" y2="236" />
+          <text className="doc__k" x="28" y="260">
+            SEAL
+          </text>
+          <text className="doc__v" x="28" y="282">
+            8821 · ORIGIN LOCKED
+          </text>
           {BARS.map((width, index) => (
-            <span className="barcode__bar" key={index} style={{ width: `${width}px` }} />
+            <rect
+              key={index}
+              className="doc__bar"
+              x={28 + index * 8}
+              y={304}
+              width={width}
+              height={28}
+            />
           ))}
-        </div>
+        </svg>
       </div>
     );
   }
@@ -71,35 +101,83 @@ function DocumentArt({ document }: { document: Document }) {
   if (document === "manifest") {
     return (
       <div className="doc doc--manifest" aria-hidden="true">
-        <div className="doc__stamp">HUB / 04</div>
-        {SCANS.map((scan) => (
-          <div className="scan" key={scan.code}>
-            <strong>{scan.code}</strong>
-            <span>{scan.time}</span>
-            <span className="scan__note">{scan.note}</span>
-          </div>
-        ))}
+        <svg className="doc__svg" viewBox="0 0 280 360" role="presentation">
+          <rect className="doc__sheet" x="12" y="12" width="256" height="336" />
+          <rect className="doc__band" x="12" y="12" width="256" height="48" />
+          <text className="doc__band-type" x="28" y="42">
+            HUB MANIFEST
+          </text>
+          <text className="doc__band-meta" x="248" y="42" textAnchor="end">
+            04
+          </text>
+          <rect className="doc__stamp-box" x="28" y="78" width="88" height="28" />
+          <text className="doc__stamp-type" x="72" y="97" textAnchor="middle">
+            HUB / 04
+          </text>
+          {SCANS.map((scan, index) => {
+            const y = 140 + index * 48;
+            return (
+              <g key={scan.code}>
+                <rect className="doc__scan-mark" x="28" y={y - 14} width="10" height="10" />
+                <text className="doc__v" x="48" y={y - 4}>
+                  {scan.code}
+                </text>
+                <text className="doc__k" x="108" y={y - 4}>
+                  {scan.time}
+                </text>
+                <text className="doc__k" x="252" y={y - 4} textAnchor="end">
+                  {scan.note}
+                </text>
+                <line className="doc__rule" x1="28" y1={y + 14} x2="252" y2={y + 14} />
+              </g>
+            );
+          })}
+          <text className="doc__k" x="28" y="340">
+            CLOSED AT SEAL · NO EDITS DOWNSTREAM
+          </text>
+        </svg>
       </div>
     );
   }
 
   return (
     <div className="doc doc--delivery" aria-hidden="true">
-      <div className="doc__stamp">POD / 18:42</div>
-      <div className="doc__field">
-        <span>DELIVERED TO</span>
-        <strong>A. Moretti / Bari</strong>
-      </div>
-      <div className="doc__field">
-        <span>SLOT</span>
-        <strong>16:00 — 18:00</strong>
-      </div>
-      <div className="signature" aria-hidden="true">
-        <span className="signature__a" />
-        <span className="signature__b" />
-        <span className="signature__c" />
-      </div>
-      <span className="doc__foot">SIGNATURE CAPTURED AT DOOR</span>
+      <svg className="doc__svg" viewBox="0 0 280 360" role="presentation">
+        <rect className="doc__sheet" x="12" y="12" width="256" height="336" />
+        <rect className="doc__band" x="12" y="12" width="256" height="48" />
+        <text className="doc__band-type" x="28" y="42">
+          PROOF OF DELIVERY
+        </text>
+        <text className="doc__band-meta" x="248" y="42" textAnchor="end">
+          POD
+        </text>
+        <rect className="doc__stamp-box doc__stamp-box--accent" x="28" y="78" width="110" height="28" />
+        <text className="doc__stamp-type" x="83" y="97" textAnchor="middle">
+          POD / 18:42
+        </text>
+        <text className="doc__k" x="28" y="140">
+          DELIVERED TO
+        </text>
+        <text className="doc__v" x="28" y="162">
+          A. Moretti / Bari
+        </text>
+        <line className="doc__rule" x1="28" y1="176" x2="252" y2="176" />
+        <text className="doc__k" x="28" y="200">
+          SLOT
+        </text>
+        <text className="doc__v" x="28" y="222">
+          16:00 — 18:00
+        </text>
+        <line className="doc__rule" x1="28" y1="236" x2="252" y2="236" />
+        <path
+          className="doc__signature"
+          d="M40 290 C70 250, 90 310, 120 275 S170 250, 200 285 S230 300, 250 270"
+        />
+        <line className="doc__rule" x1="28" y1="310" x2="252" y2="310" />
+        <text className="doc__k" x="28" y="334">
+          SIGNATURE CAPTURED AT DOOR
+        </text>
+      </svg>
     </div>
   );
 }
