@@ -104,11 +104,18 @@ export function OnesieArt({ stage }: { stage: Stage }) {
   const patch = stage !== "newborn";
   const measure = stage === "newborn" ? "50 CM" : stage === "moving" ? "68 CM" : "86 CM";
   const sleeveDrop = stage === "newborn" ? 0 : stage === "moving" ? 6 : 12;
+  /* Crop tight to the garment so newborn fills the same ~40vh frame as later stages. */
+  const viewBox =
+    stage === "newborn"
+      ? "68 74 284 260"
+      : stage === "moving"
+        ? "58 70 304 280"
+        : "48 66 324 310";
 
   return (
     <svg
       className="ill ill-baby ill-onesie"
-      viewBox="50 70 320 300"
+      viewBox={viewBox}
       role="img"
       aria-label={`Technical drawing of the ${stage} onesie with seams, snaps and topstitching`}
     >
@@ -220,13 +227,20 @@ export function OnesieArt({ stage }: { stage: Stage }) {
       <text className="ill-label" x="200" y="214" textAnchor="middle">
         SMALL / 01
       </text>
-      <line className="ill-dim" x1="348" y1="96" x2="348" y2={hem} />
-      <line className="ill-dim" x1="342" y1="96" x2="354" y2="96" />
-      <line className="ill-dim" x1="342" y1={hem} x2="354" y2={hem} />
-      <text className="ill-label-small" x="336" y={(96 + hem) / 2} textAnchor="end">
+      <line className="ill-dim" x1="332" y1="96" x2="332" y2={hem} />
+      <line className="ill-dim" x1="326" y1="96" x2="338" y2="96" />
+      <line className="ill-dim" x1="326" y1={hem} x2="338" y2={hem} />
+      <text className="ill-label" x="318" y={(96 + hem) / 2} textAnchor="end">
         {measure}
       </text>
-      <text className="ill-label-small" x="64" y="360">
+      {/* Chest width tick */}
+      <line className="ill-dim" x1="148" y1="176" x2="252" y2="176" />
+      <line className="ill-dim" x1="148" y1="170" x2="148" y2="182" />
+      <line className="ill-dim" x1="252" y1="170" x2="252" y2="182" />
+      <text className="ill-label-small" x="200" y="168" textAnchor="middle">
+        {stage === "newborn" ? "42 CM" : stage === "moving" ? "48 CM" : "52 CM"} CHEST
+      </text>
+      <text className="ill-label-small" x="80" y={hem + 28}>
         ONE NECKLINE · ONE SNAP PITCH · THREE LENGTHS
       </text>
     </svg>
