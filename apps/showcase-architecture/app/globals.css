@@ -130,7 +130,9 @@ figure {
   display: flex;
   min-height: 100svh;
   flex-direction: column;
-  padding: clamp(1.2rem, 3vh, 2rem) var(--pad) 1.5rem;
+  padding: clamp(1.2rem, 3vh, 2rem) var(--pad) clamp(3rem, 12vh, 8rem);
+  /* Title clears the fold before the method bar arrives. */
+  scroll-padding-bottom: 12vh;
 }
 
 .hero__bar {
@@ -181,10 +183,13 @@ figure {
   letter-spacing: -0.035em;
   line-height: 0.92;
   text-transform: none;
+  overflow: visible;
 }
 
 .hero__line {
   display: block;
+  overflow: visible;
+  padding-block: 0.06em;
 }
 
 .hero__line--accent {
@@ -279,6 +284,8 @@ figure {
 .intro {
   padding: clamp(3.5rem, 8vh, 6.5rem) var(--pad);
   border-top: 1px solid var(--rule);
+  /* Keep the method bar from overlapping the departing hero title. */
+  scroll-margin-top: 8vh;
 }
 
 /* 03 — Pinned movement study: one plate at a time, clean grid */
@@ -472,13 +479,27 @@ figure {
 }
 
 .plate__image {
+  display: block;
   margin: 1rem 0;
+  aspect-ratio: 340 / 260;
+}
+
+/* #180 ImageReveal shell: clip/inner must fill the aspect-ratio parent. */
+.plate__image.hf-image,
+.plate__image .hf-image__clip,
+.plate__image .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
 }
 
 .plate__paper {
   position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
   overflow: hidden;
-  aspect-ratio: 340 / 260;
   background: var(--ink);
   border: 1px solid var(--rule);
 }
@@ -487,7 +508,7 @@ figure {
   position: absolute;
   inset: 0;
   z-index: 0;
-  opacity: 0.06;
+  opacity: 0.04;
   pointer-events: none;
 }
 

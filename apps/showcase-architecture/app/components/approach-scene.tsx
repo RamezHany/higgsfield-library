@@ -77,10 +77,10 @@ function ThresholdPlane() {
   const hatch = Array.from({ length: 12 }, (_, i) => 56 + i * 14);
   return (
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <rect x="2" y="2" width="396" height="296" fill="var(--ink)" stroke="var(--concrete)" strokeWidth="1.4" />
-      <path d="M72 36H108V264H72Z" fill="var(--ink-2)" stroke="var(--concrete)" strokeWidth="1.6" />
-      <path d="M292 36H328V264H292Z" fill="var(--ink-2)" stroke="var(--concrete)" strokeWidth="1.6" />
-      <g stroke="var(--concrete)" strokeWidth="0.7" opacity="0.55">
+      <rect x="2" y="2" width="396" height="296" fill="var(--ink)" stroke="var(--concrete)" strokeWidth="1.6" />
+      <path d="M72 36H108V264H72Z" fill="var(--ink-2)" stroke="var(--concrete)" strokeWidth="2" />
+      <path d="M292 36H328V264H292Z" fill="var(--ink-2)" stroke="var(--concrete)" strokeWidth="2" />
+      <g stroke="var(--concrete)" strokeWidth="1" opacity="0.85">
         {hatch.map((y) => (
           <g key={y}>
             <path d={`M72 ${y}H108`} />
@@ -88,18 +88,18 @@ function ThresholdPlane() {
           </g>
         ))}
       </g>
-      <path d="M60 36H340V54H60Z" fill="var(--ink-2)" stroke="var(--amber)" strokeWidth="1.6" />
-      <path d="M108 264L200 118" stroke="var(--concrete)" strokeWidth="2.2" />
-      <path d="M112 258L196 126" stroke="var(--concrete)" strokeWidth="1" opacity="0.65" />
-      <circle cx="200" cy="118" r="8" fill="none" stroke="var(--amber)" strokeWidth="1.6" />
+      <path d="M60 36H340V54H60Z" fill="var(--ink-2)" stroke="var(--amber)" strokeWidth="2" />
+      <path d="M108 264L200 118" stroke="var(--concrete)" strokeWidth="2.6" />
+      <path d="M112 258L196 126" stroke="var(--concrete)" strokeWidth="1.4" opacity="0.9" />
+      <circle cx="200" cy="118" r="8" fill="none" stroke="var(--amber)" strokeWidth="2" />
       <path d="M196 264H292V276H196Z" fill="var(--amber)" />
-      <path d="M56 264H344" stroke="var(--concrete)" strokeWidth="1.6" />
-      <g stroke="var(--concrete)" strokeWidth="0.9" opacity="0.55">
+      <path d="M56 264H344" stroke="var(--concrete)" strokeWidth="2" />
+      <g stroke="var(--concrete)" strokeWidth="1.2" opacity="0.9">
         {Array.from({ length: 18 }, (_, i) => (
           <path key={i} d={`M${60 + i * 16} 264l-9 10`} />
         ))}
       </g>
-      <g stroke="var(--concrete)" strokeWidth="1">
+      <g stroke="var(--concrete)" strokeWidth="1.3">
         <path d="M44 54H54M44 264H54M49 54V264" />
         <path d="M49 54l-3 7h6zM49 264l-3 -7h6z" fill="var(--concrete)" />
       </g>
@@ -114,7 +114,7 @@ function ThresholdPlane() {
       >
         2.40 M
       </text>
-      <text x="72" y="28" fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" opacity="0.9">
+      <text x="72" y="28" fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)">
         THRESHOLD SECTION
       </text>
     </svg>
@@ -179,12 +179,14 @@ function PlaneArt({ id }: { id: (typeof chapters)[number]["id"] }) {
  */
 export function ApproachScene() {
   return (
-    <PinnedSection className="approach" stageClassName="approach__stage" length="160vh">
+    <PinnedSection className="approach" stageClassName="approach__stage" length="130vh">
       {(progress) => {
         const p = clamp(progress);
         const active = Math.min(chapters.length - 1, Math.floor(p * chapters.length));
         const local = clamp(p * chapters.length - active);
-        const fade = 0.14;
+        // Hold fully opaque mid-slot; fade only at edges so copy never overlaps.
+        const hold =
+          local < 0.12 ? local / 0.12 : local > 0.88 ? (1 - local) / 0.12 : 1;
 
         return (
           <div className="scene">
@@ -197,15 +199,10 @@ export function ApproachScene() {
               <div className="scene__drawings" aria-hidden="true">
                 {chapters.map((chapter, index) => {
                   const isActive = index === active;
-                  let opacity = 0;
-                  if (isActive) {
-                    if (active > 0 && local < fade) opacity = local / fade;
-                    else if (active < chapters.length - 1 && local > 1 - fade) opacity = (1 - local) / fade;
-                    else opacity = 1;
-                  }
+                  const opacity = isActive ? hold : 0;
                   const style: CSSProperties = {
                     opacity,
-                    visibility: isActive ? "visible" : "hidden",
+                    visibility: isActive && hold > 0.02 ? "visible" : "hidden",
                     pointerEvents: isActive ? "auto" : "none",
                   };
                   return (
@@ -224,13 +221,12 @@ export function ApproachScene() {
               <div className="scene__copy" aria-live="polite">
                 {chapters.map((chapter, index) => {
                   const isActive = index === active;
+                  const opacity = isActive ? hold : 0;
                   const style: CSSProperties = {
-                    opacity: isActive ? 1 : 0,
-                    visibility: isActive ? "visible" : "hidden",
+                    opacity,
+                    visibility: isActive && hold > 0.02 ? "visible" : "hidden",
                     pointerEvents: isActive ? "auto" : "none",
-                    transition: isActive
-                      ? "opacity 200ms ease 120ms"
-                      : "opacity 0ms, visibility 0ms",
+                    transform: `translate3d(0, ${(1 - opacity) * 14}px, 0)`,
                   };
                   return (
                     <article className="scene__panel" key={chapter.id} style={style} aria-hidden={!isActive}>
