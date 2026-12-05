@@ -955,14 +955,18 @@ ul {
 }
 
 .endcap {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 3rem;
-  margin-top: 16vh;
-  padding: 8vh 0;
+  margin-top: clamp(3rem, 8vh, 8rem);
+  padding: clamp(3rem, 7vh, 6rem) 0;
   border-top: 2px solid var(--accent);
+  background: var(--canvas);
 }
 
 .endcap__side {
@@ -1134,3 +1138,34 @@ ul {
     animation: none;
   }
 }
+
+/* r2-salon-ir */
+.plate__reveal {
+  position: relative;
+  overflow: hidden;
+}
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cut__copy {
+  transition: opacity 120ms ease;
+}
+.cut__art {
+  transition: opacity 80ms linear;
+}
+@media (max-width: 700px) {
+  .plates {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .button, .mark {
+    min-height: 44px;
+  }
+  .eyebrow, .plate__top, .cut__spec {
+    font-size: max(0.6875rem, 11px);
+  }
+}
+
