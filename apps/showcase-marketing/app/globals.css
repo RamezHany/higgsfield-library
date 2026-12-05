@@ -13,7 +13,7 @@
   --accent-deep: #a82c0c;
   --pad: clamp(1.15rem, 4vw, 4rem);
   --display: var(--font-syne), "Arial Black", "Helvetica Neue", sans-serif;
-  --text: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text: var(--font-manrope), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: var(--font-plex), ui-monospace, "Cascadia Mono", monospace;
   /* Aliases for inline SVG text styles */
   --font-display: var(--display);
