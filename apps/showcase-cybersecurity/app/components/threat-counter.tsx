@@ -1,15 +1,20 @@
 "use client";
 
-import { ScrollScrub } from "@higgsfield/motion";
+import { ScrollScrub, clamp, easeOutCubic } from "@higgsfield/motion";
 
-const EVENTS = 12_480_663;
+/** Single source of truth for the year-end volume. */
+export const SIGNALS_REVIEWED = 12_480_663;
 
 export function ThreatCounter() {
   return (
     <section className="counter" id="numbers" aria-labelledby="counter-title">
       <ScrollScrub className="counter__pin" start="enter" end="exit">
         {(progress) => {
-          const counted = Math.round(EVENTS * progress);
+          const p = clamp(progress);
+          // Ease then lock to the final value so desktop and mobile end the same.
+          const eased = easeOutCubic(p);
+          const counted =
+            p >= 0.92 ? SIGNALS_REVIEWED : Math.round(SIGNALS_REVIEWED * eased);
 
           return (
             <div className="counter__inner shell">
@@ -27,34 +32,16 @@ export function ThreatCounter() {
                 {counted.toLocaleString("en-US")}
               </div>
               <p className="hf-sr-only">
-                {EVENTS.toLocaleString("en-US")} signals reviewed in 2025.
+                {SIGNALS_REVIEWED.toLocaleString("en-US")} signals reviewed in 2025.
               </p>
               <p className="counter__caption">
-                Signals reviewed in 2025 across client estates. The number moves
-                with your scroll; the work does not stop at the end of it.
+                Signals reviewed in 2025 across client estates. The count ends at{" "}
+                {SIGNALS_REVIEWED.toLocaleString("en-US")} — one figure, same on every
+                screen.
               </p>
 
               <div className="counter__track" aria-hidden="true">
-                <span style={{ width: `${progress * 100}%` }} />
-              </div>
-
-              <div className="counter__grid">
-                <div>
-                  <span className="counter__value">02</span>
-                  <span className="eyebrow">RESPONSE TEAMS</span>
-                </div>
-                <div>
-                  <span className="counter__value">24/7</span>
-                  <span className="eyebrow">MONITORING</span>
-                </div>
-                <div>
-                  <span className="counter__value">90s</span>
-                  <span className="eyebrow">FIRST TRIAGE</span>
-                </div>
-                <div>
-                  <span className="counter__value">140</span>
-                  <span className="eyebrow">COUNTRIES</span>
-                </div>
+                <span style={{ width: `${p * 100}%` }} />
               </div>
             </div>
           );
