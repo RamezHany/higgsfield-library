@@ -121,19 +121,19 @@ function Leader({
 /* Hero                                                                */
 /* ------------------------------------------------------------------ */
 
-/** progress 0 = capped at rest, 1 = cap lifted and nib tipped to the page. */
+/** progress 0 = capped at rest, 1 = cap lifted. One eased rotation only — no orientation jumps. */
 export function HeroPen({ progress }: { progress: number }) {
-  const t = clamp01(progress / 0.78);
-  const lift = easeOut(t);
-  const capTransform = `translate(${-62 * lift} ${-146 * lift}) rotate(${-16 * lift} 150 260)`;
-  const nibTransform = `translate(168 260) rotate(${-12 * t}) scale(1 ${1 - 0.34 * t}) translate(-168 -260)`;
+  const t = easeOut(clamp01(progress));
+  const angle = -10 - 16 * t;
+  const lift = t;
+  const capTransform = `translate(${-48 * lift} ${-128 * lift}) rotate(${-10 * lift} 150 260)`;
 
   return (
     <svg
       className="hero-pen"
       viewBox="0 0 720 520"
       role="img"
-      aria-label="Technical drawing of the NIB 01 fountain pen. As you scroll the cap lifts and the nib turns to show its writing face."
+      aria-label="Technical drawing of the NIB 01 fountain pen. As you scroll the cap lifts on a single eased rotation."
       style={lightPalette}
     >
       <DotGrid id="hero-dots" />
@@ -149,7 +149,7 @@ export function HeroPen({ progress }: { progress: number }) {
         PROFILE / SCALE 1:1
       </text>
 
-      <g transform="rotate(-14 360 260)">
+      <g transform={`rotate(${angle.toFixed(2)} 360 260)`}>
         <path className="draw-center" d="M36 260H650" />
 
         {/* Barrel, threads and grip. */}
@@ -175,19 +175,17 @@ export function HeroPen({ progress }: { progress: number }) {
           return <path key={x} d={`M${x} ${249 - index * 1.2}v${22 + index * 2.4}`} className="draw-hatch" />;
         })}
 
-        {/* Nib — tips forward to reveal the slit and breather hole. */}
-        <g transform={nibTransform}>
-          <path
-            d="M52 260c26-5 66-13 104-14l12 2v24l-12 2c-38-1-78-9-104-14Z"
-            fill="var(--brass)"
-            stroke="var(--ink)"
-            strokeWidth="2"
-          />
-          <path d="M52 260h94" stroke="var(--ink)" strokeWidth="1.7" />
-          <circle cx="146" cy="260" r="5.5" fill="var(--canvas)" stroke="var(--ink)" strokeWidth="1.5" />
-          <path d="M47 256l9 4-9 4Z" fill="var(--ink)" />
-          <path d="M74 250c22-5 46-10 68-11 M74 270c22 5 46 10 68 11" className="draw-engrave" />
-        </g>
+        {/* Nib stays in profile — rotation is on the whole pen only. */}
+        <path
+          d="M52 260c26-5 66-13 104-14l12 2v24l-12 2c-38-1-78-9-104-14Z"
+          fill="var(--brass)"
+          stroke="var(--ink)"
+          strokeWidth="2"
+        />
+        <path d="M52 260h94" stroke="var(--ink)" strokeWidth="1.7" />
+        <circle cx="146" cy="260" r="5.5" fill="var(--canvas)" stroke="var(--ink)" strokeWidth="1.5" />
+        <path d="M47 256l9 4-9 4Z" fill="var(--ink)" />
+        <path d="M74 250c22-5 46-10 68-11 M74 270c22 5 46 10 68 11" className="draw-engrave" />
 
         {/* Cap — painted last so it covers the nib at rest, then lifts clear. */}
         <g transform={capTransform}>

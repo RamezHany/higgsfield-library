@@ -45,15 +45,9 @@ function StudyArt({ study }: { study: Study }) {
   return <BalanceDrawing />;
 }
 
-/** One layer at a time: outgoing reaches zero before incoming starts. */
-function layerOpacity(index: number, active: number, local: number, total: number) {
-  if (index !== active) return 0;
-  const fade = 0.12;
-  if (active === 0 && local > 1 - fade && total > 1) return (1 - local) / fade;
-  if (active > 0 && local < fade) return local / fade;
-  if (active === total - 1) return 1;
-  if (local > 1 - fade) return (1 - local) / fade;
-  return 1;
+/** Hard cut: outgoing is fully hidden before the next index becomes active. */
+function layerOpacity(index: number, active: number) {
+  return index === active ? 1 : 0;
 }
 
 export function Phases() {
@@ -61,12 +55,11 @@ export function Phases() {
     <PinnedSection
       className="phase"
       stageClassName="phase__stage"
-      length="150vh"
+      length="130vh"
     >
       {(progress) => {
         const p = clamp(progress);
         const active = Math.min(PHASES.length - 1, Math.floor(p * PHASES.length));
-        const local = clamp(p * PHASES.length - active);
         const current = PHASES[active] ?? PHASES[0];
         const percent = String(Math.round(p * 100)).padStart(3, "0");
 
@@ -87,7 +80,7 @@ export function Phases() {
                       className={`phase__layer${isActive ? " is-active" : ""}`}
                       aria-hidden={!isActive}
                       style={{
-                        opacity: layerOpacity(index, active, local, PHASES.length),
+                        opacity: layerOpacity(index, active),
                         visibility: isActive ? "visible" : "hidden",
                         pointerEvents: isActive ? "auto" : "none",
                       }}
@@ -105,8 +98,10 @@ export function Phases() {
                       </div>
                       <div className="phase__caption">
                         <span className="phase__index">{phase.number} / 03</span>
-                        <h2>{phase.headline}</h2>
-                        <p>{phase.fact}</p>
+                        <div className="phase__caption-copy">
+                          <h2>{phase.headline}</h2>
+                          <p>{phase.fact}</p>
+                        </div>
                       </div>
                     </div>
                   );
