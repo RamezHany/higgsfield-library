@@ -35,5 +35,6 @@ test("useInView documents immediate layout check and safety timeout", () => {
   const src = readFileSync(join(root, "src/hooks/use-in-view.ts"), "utf8");
   assert.match(src, /safetyTimeoutMs/);
   assert.match(src, /layoutRatioInViewport/);
-  assert.match(src, /1500/);
+  assert.match(src, /1200/);
+  assert.match(src, /addEventListener\("scroll"/);
 });

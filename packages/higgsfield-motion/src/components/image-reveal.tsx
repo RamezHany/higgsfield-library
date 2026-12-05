@@ -41,7 +41,7 @@ export function ImageReveal({
   className,
   style,
 }: ImageRevealProps) {
-  const { ref: viewRef, inView } = useInView<HTMLDivElement>({ threshold: 0.2 });
+  const { ref: viewRef, inView } = useInView<HTMLDivElement>({ threshold: 0 });
   const { ref: scrollRef, progress } = useScrollProgress<HTMLDivElement>({
     start,
     end,
