@@ -398,9 +398,10 @@ svg {
 .aperture__stage {
   position: sticky;
   top: 0;
-  display: flex;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100svh;
-  flex-direction: column;
+  gap: 0.75rem;
   padding: var(--pad);
   overflow: clip;
   background: var(--canvas);
@@ -1390,7 +1391,22 @@ svg {
   }
 }
 
-/* r4 camera */
+/* r6 camera — iris and stop-scale in separate lanes; blades never cover labels. */
+.aperture {
+  overflow: clip;
+}
+
+.aperture__head {
+  position: relative;
+  z-index: 2;
+}
+
+.aperture__body {
+  align-items: start;
+  min-height: 0;
+  overflow: clip;
+}
+
 .aperture__note {
   position: relative;
   z-index: 2;
@@ -1398,30 +1414,75 @@ svg {
   padding-bottom: 0.75rem;
   margin-bottom: 0.5rem;
 }
-.aperture__foot, .aperture__scale {
+
+.aperture__foot {
   position: relative;
-  z-index: 1;
-  margin-top: 1.25rem;
+  z-index: 3;
+  flex-shrink: 0;
+  margin-top: 0;
+  padding-top: 0.85rem;
+  background: var(--canvas, #0f0e0c);
 }
-.aperture__body {
-  align-items: start;
+
+.aperture__scale {
+  position: relative;
+  z-index: 3;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
 }
-@media (max-width: 700px) {
+
+.aperture__iris-wrap {
+  overflow: hidden;
+  contain: paint;
+  isolation: isolate;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
   .aperture__body {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    grid-template-rows: auto auto;
+    gap: 0.85rem;
+    align-content: start;
   }
-  .aperture__note {
-    order: 1;
-  }
+
   .aperture__iris-wrap {
-    order: 0;
+    order: -1;
+    width: min(100%, 12.5rem);
+    max-height: min(32vh, 12.5rem);
+    justify-self: start;
+    padding-bottom: 1.25rem;
   }
+
+  .iris {
+    width: 100%;
+    max-width: 12.5rem;
+    max-height: min(28vh, 11rem);
+  }
+
+  .aperture__readout {
+    order: 1;
+    min-width: 0;
+  }
+
   .aperture__scale {
-    flex-wrap: wrap;
-    gap: 0.35rem;
+    font-size: max(0.6875rem, 11px);
+    letter-spacing: 0.04em;
   }
 }
+
+@media (max-width: 620px) {
+  .aperture__iris-wrap {
+    width: min(100%, 11rem);
+    max-height: min(28vh, 11rem);
+  }
+
+  .iris {
+    max-width: 11rem;
+    max-height: min(24vh, 10rem);
+  }
+}
+
 .chapters__assembly, .cutaway__shell {
   opacity: 1 !important;
   transform: none;
