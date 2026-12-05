@@ -201,35 +201,70 @@ export function PlatePixelField({ variant }: { variant: "basalt" | "cable" | "sp
   );
 }
 
-export function StudioRosterArt() {
-  const seats = [
-    [2, 4], [6, 4], [10, 4], [14, 4], [18, 4], [22, 4],
-    [2, 10], [6, 10], [10, 10], [14, 10], [18, 10], [22, 10],
-  ];
+/** Twelve distinct role sprites — engineer / artist / designer / composer / producer. */
+const ROLES: { label: string; cells: Cell[]; accent: Cell[] }[] = [
+  { label: "ENG", cells: [[1,0],[2,0],[0,1],[1,1],[2,1],[3,1],[1,2],[2,2],[0,3],[3,3],[1,4],[2,4],[0,5],[3,5]], accent: [[1,1],[2,1]] },
+  { label: "ENG", cells: [[1,0],[2,0],[0,1],[1,1],[2,1],[3,1],[1,2],[2,2],[0,3],[1,3],[2,3],[3,3],[0,5],[3,5]], accent: [[0,1],[3,1]] },
+  { label: "ENG", cells: [[0,0],[3,0],[0,1],[1,1],[2,1],[3,1],[1,2],[2,2],[1,3],[2,3],[0,4],[3,4],[1,5],[2,5]], accent: [[1,2],[2,2]] },
+  { label: "ENG", cells: [[1,0],[2,0],[1,1],[2,1],[0,2],[1,2],[2,2],[3,2],[1,3],[2,3],[0,4],[3,4],[0,5],[3,5]], accent: [[1,0],[2,0]] },
+  { label: "ENG", cells: [[0,0],[1,0],[2,0],[3,0],[1,1],[2,1],[0,2],[3,2],[1,3],[2,3],[1,4],[2,4],[0,5],[3,5]], accent: [[0,0],[3,0]] },
+  { label: "ART", cells: [[1,0],[2,0],[0,1],[1,1],[2,1],[3,1],[0,2],[3,2],[1,3],[2,3],[0,4],[1,4],[2,4],[3,4],[1,5],[2,5]], accent: [[0,2],[3,2]] },
+  { label: "ART", cells: [[0,0],[3,0],[1,1],[2,1],[0,2],[1,2],[2,2],[3,2],[1,3],[2,3],[0,4],[3,4],[1,5],[2,5]], accent: [[1,1],[2,1]] },
+  { label: "ART", cells: [[1,0],[2,0],[0,1],[3,1],[0,2],[1,2],[2,2],[3,2],[0,3],[3,3],[1,4],[2,4],[0,5],[3,5]], accent: [[1,2],[2,2]] },
+  { label: "DES", cells: [[0,0],[1,0],[2,0],[3,0],[0,1],[3,1],[0,2],[1,2],[2,2],[3,2],[1,3],[2,3],[1,4],[2,4],[1,5],[2,5]], accent: [[0,0],[1,0],[2,0],[3,0]] },
+  { label: "DES", cells: [[1,0],[2,0],[0,1],[1,1],[2,1],[3,1],[1,2],[2,2],[0,3],[1,3],[2,3],[3,3],[0,5],[1,5],[2,5],[3,5]], accent: [[1,2],[2,2]] },
+  { label: "CMP", cells: [[1,0],[2,0],[0,1],[3,1],[0,2],[1,2],[2,2],[3,2],[0,3],[3,3],[1,4],[2,4],[0,5],[1,5],[2,5],[3,5]], accent: [[1,4],[2,4]] },
+  { label: "PRD", cells: [[0,0],[1,0],[2,0],[3,0],[0,1],[3,1],[1,2],[2,2],[0,3],[1,3],[2,3],[3,3],[0,4],[3,4],[1,5],[2,5]], accent: [[1,2],[2,2]] },
+];
 
+export function StudioRosterArt() {
   return (
     <figure className="roster">
-      <svg viewBox="0 0 112 56" shapeRendering="crispEdges" aria-hidden="true">
-        <rect className="px-scene__ground" x="0" y="0" width="112" height="56" />
-        {Array.from({ length: 28 }, (_, i) => (
-          <rect key={`g-${i}`} className="px-scene__grid" x={(i % 14) * 8} y={Math.floor(i / 14) * 8} width="8" height="8" />
+      <svg viewBox="0 0 144 72" shapeRendering="crispEdges" aria-hidden="true">
+        <rect className="px-scene__ground" x="0" y="0" width="144" height="72" />
+        {Array.from({ length: 54 }, (_, i) => (
+          <rect
+            key={`g-${i}`}
+            className="px-scene__grid"
+            x={(i % 18) * 8}
+            y={Math.floor(i / 18) * 8}
+            width="8"
+            height="8"
+          />
         ))}
         <g className="px-fill px-fill--solid">
-          <rect x="4" y="2" width="104" height="4" />
-          <rect x="4" y="50" width="104" height="4" />
+          <rect x="4" y="2" width="136" height="4" />
+          <rect x="4" y="66" width="136" height="4" />
         </g>
-        {seats.map(([x, y], index) => (
-          <g key={index} transform={`translate(${x * 4} ${y * 3})`}>
-            <g className="px-fill px-fill--paper">{cellsToRects(PLAYER)}</g>
-            {index % 3 === 0 && (
-              <g className="px-fill px-fill--accent" transform="translate(0 -2)">
-                <rect x="1" y="0" width="2" height="1" />
+        {ROLES.map((role, index) => {
+          const col = index % 6;
+          const row = Math.floor(index / 6);
+          const x = 8 + col * 22;
+          const y = 12 + row * 28;
+          return (
+            <g key={role.label + index} transform={`translate(${x} ${y})`}>
+              <g className="px-fill px-fill--paper" transform="scale(2)">
+                {cellsToRects(role.cells)}
               </g>
-            )}
-          </g>
-        ))}
+              <g className="px-fill px-fill--accent" transform="scale(2)">
+                {cellsToRects(role.accent)}
+              </g>
+              <text
+                x="4"
+                y="22"
+                className="px-roster-label"
+                style={{ fontSize: 4, fill: "currentColor", fontFamily: "monospace" }}
+              >
+                {role.label}
+              </text>
+            </g>
+          );
+        })}
       </svg>
-      <figcaption>Floor plan — twelve desks, one FORGE/1 build machine, no publisher office.</figcaption>
+      <figcaption>
+        Roster — five engineers, three artists, two designers, one composer, one
+        producer. Twelve desks, one FORGE/1 build machine.
+      </figcaption>
     </figure>
   );
 }
