@@ -110,23 +110,28 @@ function CourseComposition({ kind }: { kind: string }) {
   if (kind === "cocktail") {
     return (
       <g>
-        <path
-          d="M232 168 L368 168 L344 258 Q300 288 256 258 Z"
-          fill="none"
-          stroke={C.cream}
-          strokeWidth={2}
-        />
-        <path d="M300 286 L300 396" stroke={C.cream} strokeWidth={2} />
-        <ellipse cx={300} cy={398} rx={44} ry={7} fill="none" stroke={C.cream} strokeWidth={2} />
-        <path d="M243 206 Q300 224 357 206 L348 250 Q300 274 252 250 Z" fill={C.wine} opacity={0.85} />
-        <g opacity={0.5}>
-          <Hatch x={252} y={210} width={100} height={38} gap={8} color={C.cream} strokeWidth={1} />
-        </g>
-        <circle cx={332} cy={200} r={23} fill="none" stroke={C.cream} strokeWidth={2} />
-        <path d="M332 177 L332 223 M309 200 L355 200" stroke={C.cream} strokeWidth={1} />
-        <DotRing cx={332} cy={200} r={13} count={9} size={1.6} color={C.cream} />
-        <path d="M246 178 L220 152 L238 146" fill="none" stroke={C.cream} strokeWidth={1.5} />
-        <DotRing cx={300} cy={420} r={54} count={18} size={2} color={C.rule} />
+        <path d="M236 168 L364 168 L338 262 Q300 292 262 262 Z" fill="none" stroke={C.cream} strokeWidth={2} />
+        <path d="M300 288 L300 396" stroke={C.cream} strokeWidth={2} />
+        <ellipse cx={300} cy={398} rx={46} ry={8} fill="none" stroke={C.cream} strokeWidth={2} />
+        <path d="M248 204 Q300 222 352 204 L340 254 Q300 278 260 254 Z" fill={C.wine} opacity={0.88} />
+        <path d="M256 214 Q300 230 344 214" fill="none" stroke={C.cream} strokeWidth={1} opacity={0.55} />
+        {/* Pear slice garnish */}
+        <path d="M348 176 Q372 168 382 188 Q370 210 348 200 Z" fill={C.surface} stroke={C.cream} strokeWidth={1.5} />
+        <path d="M356 182 Q368 180 374 190" fill="none" stroke={C.muted} strokeWidth={1} />
+        <circle cx={360} cy={188} r={2.5} fill={C.wineLight} />
+        {/* Smoked-salt rim ticks */}
+        {Array.from({ length: 11 }, (_, i) => (
+          <line
+            key={i}
+            x1={248 + i * 10.5}
+            y1={168}
+            x2={248 + i * 10.5}
+            y2={160}
+            stroke={C.cream}
+            strokeWidth={1.2}
+          />
+        ))}
+        <DotRing cx={300} cy={422} r={52} count={16} size={2} color={C.rule} />
       </g>
     );
   }
@@ -134,22 +139,42 @@ function CourseComposition({ kind }: { kind: string }) {
   if (kind === "oyster") {
     return (
       <g>
+        {/* Three hinged shells with meat + green apple batons */}
         {[
-          { x: 228, y: 272, rot: -16 },
-          { x: 318, y: 244, rot: 12 },
-          { x: 286, y: 344, rot: -6 },
+          { x: 226, y: 268, rot: -18 },
+          { x: 320, y: 248, rot: 14 },
+          { x: 278, y: 348, rot: -4 },
         ].map((o, i) => (
           <g key={i} transform={`rotate(${o.rot} ${o.x} ${o.y})`}>
-            <ellipse cx={o.x} cy={o.y} rx={44} ry={29} fill={C.surface} stroke={C.cream} strokeWidth={2} />
-            <ellipse cx={o.x} cy={o.y + 2} rx={34} ry={21} fill="none" stroke={C.muted} strokeWidth={1} />
-            <path d={`M${o.x - 24} ${o.y} Q${o.x} ${o.y + 16} ${o.x + 24} ${o.y}`} fill="none" stroke={C.cream} strokeWidth={1} />
-            <DotRing cx={o.x} cy={o.y} r={13} count={7} size={2} color={C.wineLight} />
+            <path
+              d={`M${o.x - 52} ${o.y + 4} Q${o.x - 40} ${o.y - 28} ${o.x} ${o.y - 32} Q${o.x + 40} ${o.y - 28} ${o.x + 52} ${o.y + 4} Q${o.x} ${o.y + 30} ${o.x - 52} ${o.y + 4}`}
+              fill={C.surface}
+              stroke={C.cream}
+              strokeWidth={2}
+            />
+            <path
+              d={`M${o.x - 36} ${o.y} Q${o.x} ${o.y - 18} ${o.x + 36} ${o.y} Q${o.x} ${o.y + 16} ${o.x - 36} ${o.y}`}
+              fill={C.muted}
+              opacity={0.55}
+            />
+            <ellipse cx={o.x} cy={o.y + 2} rx={22} ry={12} fill={C.cream} opacity={0.85} />
+            <path d={`M${o.x - 14} ${o.y} Q${o.x} ${o.y + 8} ${o.x + 14} ${o.y}`} fill="none" stroke={C.rule} strokeWidth={1} />
+            {/* Hinge ridges */}
+            <path d={`M${o.x - 44} ${o.y - 6} Q${o.x - 20} ${o.y - 22} ${o.x} ${o.y - 24}`} fill="none" stroke={C.rule} strokeWidth={1} />
           </g>
         ))}
-        <path d="M392 268 A46 46 0 0 1 392 360 L368 314 Z" fill="none" stroke={C.cream} strokeWidth={2} />
-        <path d="M392 268 L368 314 M392 360 L368 314" stroke={C.rule} strokeWidth={1} />
-        <DotRing cx={380} cy={314} r={10} count={6} size={1.6} color={C.cream} />
-        <path d="M196 214 L212 196 M204 226 L226 208 M188 232 L206 220" stroke={C.cream} strokeWidth={1.5} />
+        {/* Green apple batons */}
+        {[
+          { x: 372, y: 292, rot: 28 },
+          { x: 390, y: 318, rot: 42 },
+          { x: 368, y: 342, rot: 18 },
+        ].map((a, i) => (
+          <g key={i} transform={`rotate(${a.rot} ${a.x} ${a.y})`}>
+            <rect x={a.x - 6} y={a.y - 22} width={12} height={44} fill={C.surface} stroke={C.cream} strokeWidth={1.5} />
+            <line x1={a.x} y1={a.y - 18} x2={a.x} y2={a.y + 18} stroke={C.wineLight} strokeWidth={1} />
+          </g>
+        ))}
+        <path d="M188 210 L204 194 M196 222 L218 204" stroke={C.cream} strokeWidth={1.4} />
       </g>
     );
   }
@@ -157,22 +182,43 @@ function CourseComposition({ kind }: { kind: string }) {
   if (kind === "beet") {
     return (
       <g>
+        {/* Cut beet rounds with concentric rings + horseradish cream */}
         {[
-          { x: 250, y: 262, r: 48 },
-          { x: 350, y: 292, r: 42 },
-          { x: 282, y: 366, r: 38 },
+          { x: 248, y: 270, r: 52 },
+          { x: 348, y: 300, r: 44 },
+          { x: 286, y: 368, r: 36 },
         ].map((b, i) => (
           <g key={i}>
-            <circle cx={b.x} cy={b.y} r={b.r} fill={C.wine} opacity={0.9} />
+            <circle cx={b.x} cy={b.y} r={b.r} fill={C.wine} opacity={0.92} />
             <circle cx={b.x} cy={b.y} r={b.r} fill="none" stroke={C.cream} strokeWidth={2} />
-            <circle cx={b.x} cy={b.y} r={b.r - 10} fill="none" stroke={C.cream} strokeWidth={1} opacity={0.6} />
-            <DotRing cx={b.x} cy={b.y} r={b.r - 19} count={12} size={1.6} color={C.cream} />
+            {[0.72, 0.48, 0.28].map((s) => (
+              <circle key={s} cx={b.x} cy={b.y} r={b.r * s} fill="none" stroke={C.cream} strokeWidth={1} opacity={0.7} />
+            ))}
+            {/* Radial cut lines */}
+            {Array.from({ length: 8 }, (_, j) => {
+              const a = (j / 8) * Math.PI * 2;
+              return (
+                <line
+                  key={j}
+                  x1={b.x + Math.cos(a) * 6}
+                  y1={b.y + Math.sin(a) * 6}
+                  x2={b.x + Math.cos(a) * (b.r - 8)}
+                  y2={b.y + Math.sin(a) * (b.r - 8)}
+                  stroke={C.cream}
+                  strokeWidth={0.8}
+                  opacity={0.45}
+                />
+              );
+            })}
+            <circle cx={b.x} cy={b.y} r={5} fill={C.cream} />
           </g>
         ))}
-        <path d="M388 218 Q420 228 414 258 Q384 266 374 244 Z" fill={C.surface} stroke={C.cream} strokeWidth={2} />
-        <DotRing cx={396} cy={242} r={12} count={8} size={1.8} color={C.cream} />
-        <path d="M198 340 Q182 304 206 282 Q222 306 214 336" fill="none" stroke={C.cream} strokeWidth={1.5} />
-        <path d="M202 336 L202 382 M188 356 L216 346" stroke={C.cream} strokeWidth={1} />
+        {/* Horseradish cream quenelle */}
+        <path d="M392 224 Q418 232 412 262 Q388 272 378 248 Z" fill={C.cream} stroke={C.rule} strokeWidth={1.5} />
+        <path d="M386 236 Q400 242 404 254" fill="none" stroke={C.muted} strokeWidth={1} />
+        {/* Microgreen stems */}
+        <path d="M198 336 Q184 300 208 278 Q224 304 214 332" fill="none" stroke={C.cream} strokeWidth={1.5} />
+        <path d="M204 332 L204 378 M190 352 L218 342" stroke={C.cream} strokeWidth={1} />
       </g>
     );
   }
@@ -180,19 +226,32 @@ function CourseComposition({ kind }: { kind: string }) {
   if (kind === "bread") {
     return (
       <g>
+        {/* Sourdough loaf cross-section */}
         <path
-          d="M202 250 Q300 214 398 250 L386 352 Q300 388 214 352 Z"
+          d="M190 268 Q300 220 410 268 L398 360 Q300 398 202 360 Z"
           fill={C.surface}
           stroke={C.cream}
           strokeWidth={2}
         />
-        <path d="M218 262 Q300 232 382 262 L374 340 Q300 370 226 340 Z" fill="none" stroke={C.rule} strokeWidth={1.5} />
-        <DotRing cx={300} cy={300} r={52} count={22} size={2.2} color={C.muted} />
-        <DotRing cx={300} cy={300} r={26} count={11} size={2} color={C.rule} />
-        <path d="M348 214 Q386 224 380 258 Q350 268 336 240 Z" fill={C.wine} stroke={C.cream} strokeWidth={2} />
-        <Hatch x={348} y={222} width={34} height={30} gap={6} color={C.cream} strokeWidth={1} opacity={0.7} />
-        <DotRing cx={264} cy={382} r={20} count={7} size={2.4} color={C.cream} />
-        <path d="M188 218 L214 204 M196 232 L226 218 M206 244 L234 232" stroke={C.cream} strokeWidth={1.2} />
+        <path d="M210 278 Q300 242 390 278 L382 348 Q300 378 218 348 Z" fill="none" stroke={C.rule} strokeWidth={1.5} />
+        {/* Crumb holes */}
+        {[
+          [250, 300],
+          [290, 288],
+          [330, 304],
+          [270, 330],
+          [318, 336],
+          [360, 318],
+        ].map(([x, y], i) => (
+          <ellipse key={i} cx={x} cy={y} rx={i % 2 ? 8 : 11} ry={i % 2 ? 6 : 8} fill="none" stroke={C.muted} strokeWidth={1} />
+        ))}
+        {/* Score marks on crust */}
+        <path d="M230 256 Q300 238 370 256" fill="none" stroke={C.cream} strokeWidth={1.5} />
+        <path d="M246 248 L254 262 M300 236 L300 252 M354 248 L346 262" stroke={C.cream} strokeWidth={1.2} />
+        {/* Seaweed butter curl */}
+        <path d="M360 214 Q392 206 400 236 Q378 258 352 240 Q360 224 360 214" fill={C.wine} stroke={C.cream} strokeWidth={1.5} />
+        <Hatch x={358} y={218} width={36} height={28} gap={5} color={C.cream} strokeWidth={1} opacity={0.65} />
+        <path d="M188 220 L214 206 M196 234 L226 220" stroke={C.cream} strokeWidth={1.2} />
       </g>
     );
   }
@@ -200,29 +259,50 @@ function CourseComposition({ kind }: { kind: string }) {
   if (kind === "duck") {
     return (
       <g>
+        {/* Carved breast slices with fat cap + bone */}
         {[
-          { x: 244, y: 268, rot: -12 },
-          { x: 300, y: 292, rot: 4 },
-          { x: 354, y: 318, rot: 18 },
+          { x: 236, y: 286, rot: -16 },
+          { x: 292, y: 300, rot: -2 },
+          { x: 348, y: 314, rot: 14 },
         ].map((s, i) => (
           <g key={i} transform={`rotate(${s.rot} ${s.x} ${s.y})`}>
-            <ellipse cx={s.x} cy={s.y} rx={45} ry={27} fill={C.wine} opacity={0.88} />
-            <ellipse cx={s.x} cy={s.y} rx={45} ry={27} fill="none" stroke={C.cream} strokeWidth={2} />
-            <Hatch x={s.x - 38} y={s.y - 20} width={76} height={40} gap={9} color={C.cream} strokeWidth={1} opacity={0.55} />
+            <path
+              d={`M${s.x - 50} ${s.y + 8} Q${s.x - 40} ${s.y - 22} ${s.x} ${s.y - 28} Q${s.x + 42} ${s.y - 18} ${s.x + 48} ${s.y + 10} Q${s.x} ${s.y + 26} ${s.x - 50} ${s.y + 8}`}
+              fill={C.wine}
+              opacity={0.9}
+            />
+            <path
+              d={`M${s.x - 50} ${s.y + 8} Q${s.x - 40} ${s.y - 22} ${s.x} ${s.y - 28} Q${s.x + 42} ${s.y - 18} ${s.x + 48} ${s.y + 10} Q${s.x} ${s.y + 26} ${s.x - 50} ${s.y + 8}`}
+              fill="none"
+              stroke={C.cream}
+              strokeWidth={2}
+            />
+            {/* Fat cap strip */}
+            <path
+              d={`M${s.x - 44} ${s.y - 10} Q${s.x} ${s.y - 24} ${s.x + 40} ${s.y - 8}`}
+              fill="none"
+              stroke={C.cream}
+              strokeWidth={3}
+              opacity={0.7}
+            />
+            <Hatch x={s.x - 36} y={s.y - 10} width={72} height={28} gap={8} color={C.cream} strokeWidth={1} opacity={0.4} />
           </g>
         ))}
+        {/* Turnip rounds */}
         {[
-          { x: 238, y: 364 },
-          { x: 292, y: 378 },
-          { x: 348, y: 366 },
+          { x: 232, y: 372 },
+          { x: 288, y: 386 },
+          { x: 346, y: 374 },
         ].map((t, i) => (
           <g key={i}>
-            <circle cx={t.x} cy={t.y} r={19} fill={C.surface} stroke={C.cream} strokeWidth={2} />
-            <DotRing cx={t.x} cy={t.y} r={11} count={8} size={1.4} color={C.muted} />
+            <circle cx={t.x} cy={t.y} r={20} fill={C.surface} stroke={C.cream} strokeWidth={2} />
+            <circle cx={t.x} cy={t.y} r={12} fill="none" stroke={C.muted} strokeWidth={1} />
+            <circle cx={t.x} cy={t.y} r={4} fill={C.wineLight} />
           </g>
         ))}
-        <path d="M390 228 Q414 246 398 274 Q378 260 390 228 Z" fill={C.surface} stroke={C.cream} strokeWidth={1.5} />
-        <path d="M198 246 Q188 280 210 306 M206 250 Q214 284 196 310" fill="none" stroke={C.cream} strokeWidth={1.2} />
+        {/* Black garlic clove */}
+        <path d="M394 236 Q418 250 404 278 Q382 268 394 236 Z" fill={C.ink} stroke={C.cream} strokeWidth={1.5} />
+        <path d="M400 248 L408 262" stroke={C.muted} strokeWidth={1} />
       </g>
     );
   }
@@ -230,20 +310,39 @@ function CourseComposition({ kind }: { kind: string }) {
   if (kind === "fish") {
     return (
       <g>
+        {/* Turbot fillet with visible flake lines + lemon + capers */}
         <path
-          d="M198 286 Q300 232 402 286 Q368 350 300 356 Q232 350 198 286 Z"
+          d="M178 300 Q240 248 360 256 Q430 264 422 310 Q400 352 300 358 Q210 352 178 300 Z"
           fill={C.surface}
           stroke={C.cream}
           strokeWidth={2}
         />
-        <path d="M212 292 Q300 250 388 292" fill="none" stroke={C.muted} strokeWidth={1} />
-        <Hatch x={240} y={272} width={120} height={58} gap={10} color={C.cream} strokeWidth={1} opacity={0.65} />
-        <ellipse cx={300} cy={378} rx={72} ry={22} fill={C.wine} opacity={0.75} />
-        <ellipse cx={300} cy={378} rx={72} ry={22} fill="none" stroke={C.cream} strokeWidth={1.5} />
-        <DotRing cx={300} cy={378} r={13} count={7} size={2} color={C.cream} />
-        <DotRing cx={300} cy={378} r={42} count={12} size={2.4} color={C.cream} />
-        <path d="M380 330 A34 34 0 0 1 380 386" fill="none" stroke={C.cream} strokeWidth={2} />
-        <path d="M380 330 L358 358 M380 386 L358 358" stroke={C.rule} strokeWidth={1} />
+        {/* Flake / myomere lines */}
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <path
+            key={i}
+            d={`M${210 + i * 32} ${292 - i * 2} Q${230 + i * 32} ${310} ${210 + i * 32} ${330 + i}`}
+            fill="none"
+            stroke={C.muted}
+            strokeWidth={1.2}
+          />
+        ))}
+        <path d="M200 292 Q300 270 400 292" fill="none" stroke={C.cream} strokeWidth={1} opacity={0.5} />
+        {/* Brown butter pool */}
+        <ellipse cx={300} cy={380} rx={78} ry={18} fill={C.wine} opacity={0.55} />
+        <ellipse cx={300} cy={380} rx={78} ry={18} fill="none" stroke={C.cream} strokeWidth={1.5} />
+        {/* Lemon pith crescent */}
+        <path d="M386 328 A36 36 0 0 1 386 384" fill="none" stroke={C.cream} strokeWidth={3} />
+        <path d="M386 334 A28 28 0 0 1 386 378" fill="none" stroke={C.wineLight} strokeWidth={1.5} />
+        {/* Fried capers */}
+        {[
+          [248, 372],
+          [276, 384],
+          [308, 370],
+          [338, 386],
+        ].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={5} fill={C.surface} stroke={C.cream} strokeWidth={1.2} />
+        ))}
       </g>
     );
   }
@@ -251,38 +350,36 @@ function CourseComposition({ kind }: { kind: string }) {
   if (kind === "celeriac") {
     return (
       <g>
+        {/* Hay-roasted celeriac halves with cross-hatch flesh */}
+        <path
+          d="M210 300 Q248 220 300 230 Q300 300 300 370 Q248 380 210 300 Z"
+          fill={C.surface}
+          stroke={C.cream}
+          strokeWidth={2}
+        />
+        <path
+          d="M390 300 Q352 220 300 230 Q300 300 300 370 Q352 380 390 300 Z"
+          fill={C.surface}
+          stroke={C.cream}
+          strokeWidth={2}
+        />
+        <Hatch x={220} y={250} width={70} height={110} gap={9} color={C.muted} strokeWidth={1} opacity={0.7} />
+        <Hatch x={310} y={250} width={70} height={110} gap={9} color={C.muted} strokeWidth={1} opacity={0.7} />
+        <path d="M300 236 L300 364" stroke={C.cream} strokeWidth={2} />
+        {/* Cracked hazelnuts */}
         {[
-          { x: 252, y: 268, r: 54 },
-          { x: 356, y: 300, r: 46 },
-          { x: 282, y: 372, r: 40 },
-        ].map((c, i) => (
+          { x: 236, y: 380 },
+          { x: 268, y: 392 },
+          { x: 332, y: 390 },
+          { x: 364, y: 378 },
+        ].map((n, i) => (
           <g key={i}>
-            <circle cx={c.x} cy={c.y} r={c.r} fill={C.surface} stroke={C.cream} strokeWidth={2} />
-            <circle cx={c.x} cy={c.y} r={c.r - 9} fill="none" stroke={C.rule} strokeWidth={1} />
-            {Array.from({ length: 12 }, (_, j) => {
-              const a = (j / 12) * Math.PI * 2;
-              return (
-                <line
-                  key={j}
-                  x1={c.x + Math.cos(a) * 12}
-                  y1={c.y + Math.sin(a) * 12}
-                  x2={c.x + Math.cos(a) * (c.r - 12)}
-                  y2={c.y + Math.sin(a) * (c.r - 12)}
-                  stroke={C.muted}
-                  strokeWidth={1}
-                />
-              );
-            })}
-            <circle cx={c.x} cy={c.y} r={7} fill={C.wine} />
+            <ellipse cx={n.x} cy={n.y} rx={12} ry={9} fill={C.wine} stroke={C.cream} strokeWidth={1.4} />
+            <path d={`M${n.x - 6} ${n.y} L${n.x + 6} ${n.y}`} stroke={C.cream} strokeWidth={1} />
           </g>
         ))}
-        <DotRing cx={386} cy={390} r={26} count={18} size={2} color={C.muted} />
-        {[
-          { x: 204, y: 360 },
-          { x: 226, y: 386 },
-        ].map((n, i) => (
-          <ellipse key={i} cx={n.x} cy={n.y} rx={13} ry={9} fill={C.wine} stroke={C.cream} strokeWidth={1.5} transform={`rotate(-28 ${n.x} ${n.y})`} />
-        ))}
+        {/* Hay strands */}
+        <path d="M392 240 Q420 260 400 290 M404 236 Q430 258 412 286" fill="none" stroke={C.cream} strokeWidth={1.2} />
       </g>
     );
   }
@@ -290,26 +387,27 @@ function CourseComposition({ kind }: { kind: string }) {
   if (kind === "cheese") {
     return (
       <g>
-        <path d="M214 348 L214 252 L322 228 L322 322 Z" fill={C.surface} stroke={C.cream} strokeWidth={2} />
-        <path d="M322 228 L392 262 L392 348 L322 322 Z" fill={C.wine} opacity={0.8} stroke={C.cream} strokeWidth={2} />
-        <path d="M214 348 L322 322 L392 348 L286 374 Z" fill={C.surface} stroke={C.cream} strokeWidth={2} />
-        <DotRing cx={264} cy={288} r={11} count={6} size={3} color={C.rule} />
-        <DotRing cx={350} cy={300} r={10} count={5} size={3} color={C.cream} />
-        <circle cx={244} cy={330} r={6} fill={C.rule} />
-        <path d="M224 218 Q300 196 376 218" fill="none" stroke={C.cream} strokeWidth={1.5} />
-        <path d="M232 210 L232 226 M262 204 L262 220 M292 200 L292 216 M322 202 L322 218 M352 208 L352 224" stroke={C.muted} strokeWidth={1} />
+        {/* Wedge with rind, paste holes, quince paste cubes */}
+        <path d="M208 360 L208 248 L330 220 L330 330 Z" fill={C.surface} stroke={C.cream} strokeWidth={2} />
+        <path d="M330 220 L408 258 L408 350 L330 330 Z" fill={C.wine} opacity={0.75} stroke={C.cream} strokeWidth={2} />
+        <path d="M208 360 L330 330 L408 350 L292 382 Z" fill={C.surface} stroke={C.cream} strokeWidth={2} />
+        {/* Rind edge */}
+        <path d="M208 248 L330 220 L408 258" fill="none" stroke={C.wineLight} strokeWidth={3} />
+        {/* Paste holes */}
+        <circle cx={256} cy={286} r={7} fill="none" stroke={C.rule} strokeWidth={1.5} />
+        <circle cx={282} cy={310} r={5} fill="none" stroke={C.rule} strokeWidth={1.5} />
+        <circle cx={240} cy={328} r={4} fill="none" stroke={C.rule} strokeWidth={1.5} />
+        <circle cx={356} cy={290} r={6} fill="none" stroke={C.cream} strokeWidth={1.5} />
+        <circle cx={378} cy={312} r={4} fill="none" stroke={C.cream} strokeWidth={1.5} />
+        {/* Quince paste cubes */}
         {[
-          { x: 342, y: 380 },
-          { x: 378, y: 390 },
+          { x: 340, y: 372 },
+          { x: 372, y: 384 },
+          { x: 356, y: 400 },
         ].map((q, i) => (
-          <path
-            key={i}
-            d={`M${q.x - 26} ${q.y} A26 26 0 0 1 ${q.x + 26} ${q.y} L${q.x} ${q.y + 26} Z`}
-            fill="none"
-            stroke={C.cream}
-            strokeWidth={1.5}
-          />
+          <rect key={i} x={q.x - 14} y={q.y - 14} width={28} height={28} fill={C.wineLight} stroke={C.cream} strokeWidth={1.5} opacity={0.9} />
         ))}
+        <path d="M224 210 Q300 188 380 210" fill="none" stroke={C.cream} strokeWidth={1.3} />
       </g>
     );
   }
@@ -317,50 +415,81 @@ function CourseComposition({ kind }: { kind: string }) {
   if (kind === "leek") {
     return (
       <g>
+        {/* Charred leek halves — white stem + green leaves */}
         {[
-          { x: 250, y: 300, rot: -18 },
-          { x: 336, y: 296, rot: 14 },
+          { x: 248, y: 300, rot: -16 },
+          { x: 340, y: 296, rot: 12 },
         ].map((l, i) => (
           <g key={i} transform={`rotate(${l.rot} ${l.x} ${l.y})`}>
+            {/* White base */}
             <path
-              d={`M${l.x - 14} ${l.y - 82} L${l.x + 14} ${l.y - 82} L${l.x + 26} ${l.y + 74} Q${l.x} ${l.y + 92} ${l.x - 26} ${l.y + 74} Z`}
+              d={`M${l.x - 18} ${l.y + 10} L${l.x + 18} ${l.y + 10} L${l.x + 22} ${l.y + 78} Q${l.x} ${l.y + 96} ${l.x - 22} ${l.y + 78} Z`}
+              fill={C.cream}
+              stroke={C.rule}
+              strokeWidth={1.5}
+              opacity={0.9}
+            />
+            {/* Green leaves */}
+            <path
+              d={`M${l.x - 16} ${l.y + 12} L${l.x - 22} ${l.y - 78} L${l.x - 4} ${l.y - 70} L${l.x - 2} ${l.y + 12} Z`}
               fill={C.surface}
               stroke={C.cream}
-              strokeWidth={2}
+              strokeWidth={1.5}
             />
-            <Hatch x={l.x - 22} y={l.y - 60} width={44} height={120} gap={11} color={C.wineLight} strokeWidth={2} opacity={0.85} />
-            <path d={`M${l.x - 12} ${l.y - 62} L${l.x - 20} ${l.y + 64} M${l.x + 12} ${l.y - 62} L${l.x + 20} ${l.y + 64}`} stroke={C.muted} strokeWidth={1} />
+            <path
+              d={`M${l.x + 2} ${l.y + 12} L${l.x + 4} ${l.y - 74} L${l.x + 22} ${l.y - 68} L${l.x + 16} ${l.y + 12} Z`}
+              fill={C.surface}
+              stroke={C.cream}
+              strokeWidth={1.5}
+            />
+            <Hatch x={l.x - 20} y={l.y - 70} width={40} height={70} gap={10} color={C.wineLight} strokeWidth={2} opacity={0.7} />
+            {/* Char marks */}
+            <path d={`M${l.x - 10} ${l.y + 30} L${l.x + 10} ${l.y + 28} M${l.x - 12} ${l.y + 48} L${l.x + 12} ${l.y + 50}`} stroke={C.ink} strokeWidth={1.5} />
           </g>
         ))}
-        <circle cx={300} cy={382} r={30} fill={C.wineLight} opacity={0.9} />
-        <circle cx={300} cy={382} r={30} fill="none" stroke={C.cream} strokeWidth={2} />
-        <DotRing cx={300} cy={382} r={18} count={10} size={1.8} color={C.cream} />
-        <DotRing cx={396} cy={350} r={22} count={11} size={2} color={C.muted} />
+        {/* Pickled mustard seeds */}
+        <circle cx={300} cy={384} r={28} fill="none" stroke={C.cream} strokeWidth={1.5} />
+        {Array.from({ length: 12 }, (_, i) => {
+          const a = (i / 12) * Math.PI * 2;
+          return <circle key={i} cx={300 + Math.cos(a) * 14} cy={384 + Math.sin(a) * 14} r={3.5} fill={C.wineLight} />;
+        })}
+        <circle cx={300} cy={384} r={3.5} fill={C.wine} />
       </g>
     );
   }
 
+  // Cherry / buckwheat dessert
   return (
     <g>
-      <path d="M198 376 Q204 278 300 258 Q396 278 402 376 Z" fill={C.surface} stroke={C.cream} strokeWidth={2} />
-      <Hatch x={224} y={288} width={152} height={80} gap={8} color={C.muted} strokeWidth={1} opacity={0.75} />
+      {/* Buckwheat bowl */}
+      <path d="M198 360 Q210 268 300 250 Q390 268 402 360 Z" fill={C.surface} stroke={C.cream} strokeWidth={2} />
+      <Hatch x={224} y={280} width={152} height={70} gap={8} color={C.muted} strokeWidth={1} opacity={0.65} />
+      {/* Cultured cream */}
       <path
-        d="M258 340 Q282 292 304 320 Q326 288 348 332 Q332 372 300 374 Q270 370 258 340 Z"
+        d="M252 328 Q278 286 304 314 Q328 282 352 326 Q336 366 300 368 Q266 364 252 328 Z"
         fill={C.cream}
-        opacity={0.92}
+        opacity={0.95}
       />
-      <path d="M282 324 Q300 306 318 330 M290 344 Q306 328 324 348" fill="none" stroke={C.rule} strokeWidth={1.5} />
+      <path d="M278 318 Q300 300 322 324 M286 338 Q306 322 324 342" fill="none" stroke={C.rule} strokeWidth={1.3} />
+      {/* Sour cherries with stems */}
       {[
-        { x: 224, y: 332 },
-        { x: 380, y: 322 },
-        { x: 352, y: 386 },
+        { x: 228, y: 300 },
+        { x: 372, y: 292 },
+        { x: 340, y: 360 },
+        { x: 260, y: 372 },
       ].map((ch, i) => (
         <g key={i}>
-          <circle cx={ch.x} cy={ch.y} r={16} fill={C.wine} stroke={C.cream} strokeWidth={1.5} />
-          <path d={`M${ch.x} ${ch.y - 16} Q${ch.x + 14} ${ch.y - 38} ${ch.x + 26} ${ch.y - 30}`} fill="none" stroke={C.cream} strokeWidth={1.5} />
+          <circle cx={ch.x} cy={ch.y} r={15} fill={C.wine} stroke={C.cream} strokeWidth={1.5} />
+          <circle cx={ch.x - 4} cy={ch.y - 4} r={3} fill={C.cream} opacity={0.35} />
+          <path
+            d={`M${ch.x} ${ch.y - 15} Q${ch.x + 12} ${ch.y - 36} ${ch.x + 24} ${ch.y - 28}`}
+            fill="none"
+            stroke={C.cream}
+            strokeWidth={1.4}
+          />
         </g>
       ))}
-      <DotRing cx={300} cy={412} r={46} count={20} size={2} color={C.cream} />
+      <DotRing cx={300} cy={410} r={44} count={18} size={2} color={C.cream} />
     </g>
   );
 }

@@ -520,11 +520,13 @@ svg {
 
 .card__reveal {
   position: relative;
+  display: block;
   margin: 1.2rem 0;
   overflow: hidden;
+  height: 300px;
 }
 
-/* #180: clip lives on inner shell — both shells fill the plate. */
+/* #180 ImageReveal height chain */
 .card__reveal .hf-image__clip,
 .card__reveal .hf-image__inner {
   display: block;
@@ -534,7 +536,8 @@ svg {
 
 .card__paper {
   position: relative;
-  height: 300px;
+  height: 100%;
+  min-height: 300px;
   overflow: hidden;
   padding: 0.75rem;
   border: 1px solid var(--rule);
