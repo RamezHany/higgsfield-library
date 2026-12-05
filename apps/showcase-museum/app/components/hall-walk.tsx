@@ -97,9 +97,6 @@ export function HallWalk() {
                       className={showCopy ? "walk__bay is-active" : "walk__bay"}
                       key={room.number}
                     >
-                      <span className="walk__numeral" aria-hidden="true">
-                        {room.number}
-                      </span>
                       <div className="walk__bay-top">
                         <span className="label">Gallery {room.number} / 03</span>
                         <span className="label walk__bay-spec">{room.spec}</span>
