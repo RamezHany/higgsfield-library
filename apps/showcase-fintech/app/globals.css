@@ -549,7 +549,7 @@ ul {
 /* 05 — Artefact plates */
 
 .plates-section {
-  padding: 12vh 5vw 14vh;
+  padding: 12vh 5vw 16vh;
   border-top: 1px solid var(--ink);
 }
 
@@ -568,7 +568,14 @@ ul {
   border-bottom: 1px solid var(--ink);
 }
 
+/* Contain ImageReveal — never let absolute shells escape to the page. */
 .plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
   padding: 1.5rem 1.5rem 1.8rem;
   border-right: 1px solid var(--rule);
 }
@@ -578,6 +585,7 @@ ul {
 }
 
 .plate__frame {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -586,14 +594,24 @@ ul {
   background: var(--wash);
 }
 
-/* #180 ImageReveal height chain */
-.plate__frame.hf-image,
+/*
+  #180 / #408: keep the observed .hf-image shell in normal flow with aspect-ratio.
+  Only the inner clip layers are absolutely filled — never the outer shell.
+*/
+.plate__frame.hf-image {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
 .plate__frame .hf-image__clip,
 .plate__frame .hf-image__inner {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: inherit;
 }
 
 .plate__move {
@@ -818,7 +836,7 @@ ul {
 /* 06 — Particulars and close */
 
 .facts {
-  padding: 10vh 5vw;
+  padding: 14vh 5vw 10vh;
   border-top: 1px solid var(--ink);
 }
 
@@ -958,10 +976,16 @@ ul {
   .plate {
     border-right: 0;
     border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+    height: auto;
   }
 
   .plate:last-child {
     border-bottom: 0;
+  }
+
+  .plate__frame {
+    aspect-ratio: 5 / 4;
   }
 
   .ledger__stage {
