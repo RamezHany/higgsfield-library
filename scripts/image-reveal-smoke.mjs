@@ -52,11 +52,12 @@ function resolveFile(urlPath) {
 }
 
 async function loadPlaywright() {
+  const version = process.env.PLAYWRIGHT_VERSION || "1.65.2";
   try {
     return await import("playwright");
   } catch {
     const { execSync } = await import("node:child_process");
-    execSync("npm install -D playwright@1.51.1", {
+    execSync(`npm install -D playwright@${version}`, {
       stdio: "inherit",
       cwd: new URL("..", import.meta.url).pathname,
     });
