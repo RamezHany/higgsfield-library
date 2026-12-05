@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { PinnedSection, clamp, lerp } from "@higgsfield/motion";
 import { SpreadDrawing, type SpreadKind } from "./drawings";
 
@@ -30,7 +31,7 @@ const views = [
 /** A single issue opens across three ruled columns while the stage is pinned. */
 export function IssueSpread() {
   return (
-    <PinnedSection className="spread" stageClassName="spread__stage" length="260vh">
+    <PinnedSection className="spread" stageClassName="spread__stage" length="180vh">
       {(progress) => {
         const p = clamp(progress);
         const active = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
@@ -46,32 +47,40 @@ export function IssueSpread() {
             </div>
 
             <div className="spread__columns" style={{ gap: `${gap}vw` }}>
-              {views.map((view, index) => (
-                <article
-                  className="spread__column"
-                  key={view.key}
-                  data-active={index === active ? "true" : "false"}
-                  style={{
-                    transform: `translateY(${lerp(14 - index * 14, 0, p)}px)`,
-                    opacity: lerp(0.62, 1, p),
-                  }}
-                >
-                  <div className="spread__colhead">
-                    <span>{view.number}</span>
-                    <span>{view.key}</span>
-                  </div>
+              {views.map((view, index) => {
+                const on = index === active;
+                // Desktop: all three columns stay in the frame; inactive are quieter.
+                // Mobile CSS forces inactive opacity to 0 so captions never stack.
+                const style: CSSProperties = {
+                  transform: `translateY(${lerp(14 - index * 14, 0, p)}px)`,
+                  opacity: on ? 1 : lerp(0.55, 0.72, p),
+                  ["--col-on" as string]: on ? 1 : 0,
+                };
 
-                  <div className="spread__drawing">
-                    <SpreadDrawing kind={view.key} />
-                  </div>
+                return (
+                  <article
+                    className="spread__column"
+                    key={view.key}
+                    data-active={on ? "true" : "false"}
+                    style={style}
+                  >
+                    <div className="spread__colhead">
+                      <span>{view.number}</span>
+                      <span>{view.key}</span>
+                    </div>
 
-                  <div className="spread__caption">
-                    <span className="spread__label">{view.label}</span>
-                    <h3>{view.title}</h3>
-                    <p>{view.copy}</p>
-                  </div>
-                </article>
-              ))}
+                    <div className="spread__drawing">
+                      <SpreadDrawing kind={view.key} />
+                    </div>
+
+                    <div className="spread__caption">
+                      <span className="spread__label">{view.label}</span>
+                      <h3>{view.title}</h3>
+                      <p>{view.copy}</p>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
 
             <div className="spread__foot">
@@ -89,6 +98,10 @@ export function IssueSpread() {
                 <span style={{ width: `${p * 100}%` }} />
               </div>
             </div>
+
+            <span className="hf-sr-only" aria-live="polite">
+              {views[active].title}
+            </span>
           </div>
         );
       }}
