@@ -27,8 +27,21 @@ const stages = [
   },
 ];
 
-function stageProgress(p: number, index: number): number {
-  return clamp((p - index * 0.32) / 0.44);
+/** Exclusive stage: outgoing copy fully hidden before the next appears. */
+function stageVisibility(scaled: number, index: number) {
+  const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
+  if (index !== active) {
+    return { opacity: 0, visibility: "hidden" as const, local: 0 };
+  }
+  const local = scaled - active;
+  const hold = local < 0.12 ? local / 0.12 : local > 0.88 ? (1 - local) / 0.12 : 1;
+  const clamped = Math.min(1, Math.max(0, hold));
+  const visible = clamped > 0.05;
+  return {
+    opacity: visible ? clamped : 0,
+    visibility: visible ? ("visible" as const) : ("hidden" as const),
+    local: clamped,
+  };
 }
 
 /** The wheel stays put while scroll centres, pulls and trims one vessel. */
@@ -37,20 +50,22 @@ export function ThrowingStages() {
     <PinnedSection
       className="throwing"
       stageClassName="throwing__stage"
-      length="240vh"
+      length="140vh"
       start="top"
       end="bottom"
     >
       {(progress) => {
         const p = clamp(progress);
-        const active = p >= 0.66 ? 2 : p >= 0.33 ? 1 : 0;
+        const scaled = p * 3;
+        const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
         const pull = clamp(p / 0.62);
         const trim = clamp((p - 0.62) / 0.38);
 
-        const height = Math.round(34 + pull * 160 - trim * 14);
-        const opening = Math.round(32 + pull * 66 + trim * 10);
-        const belly = Math.round(58 + pull * 74 - trim * 12);
-        const foot = Math.round(58 + pull * 20 - trim * 8);
+        /* Start as a substantial centred lump so pin entry is never a blank viewport. */
+        const height = Math.round(88 + pull * 108 - trim * 14);
+        const opening = Math.round(54 + pull * 44 + trim * 10);
+        const belly = Math.round(78 + pull * 54 - trim * 12);
+        const foot = Math.round(70 + pull * 8 - trim * 8);
 
         const openHalf = opening / 4;
         const bellyHalf = belly / 4;
@@ -101,14 +116,15 @@ export function ThrowingStages() {
 
               <div className="throwing__list">
                 {stages.map((stage, index) => {
-                  const local = stageProgress(p, index);
+                  const { opacity, visibility, local } = stageVisibility(scaled, index);
                   const barStyle = { width: `${local * 100}%` } as CSSProperties;
-                  const rowStyle = { opacity: 0.42 + local * 0.58 } as CSSProperties;
+                  const rowStyle = { opacity, visibility } as CSSProperties;
 
                   return (
                     <div
                       className={index === active ? "stage is-active" : "stage"}
                       style={rowStyle}
+                      aria-hidden={visibility === "hidden"}
                       key={stage.index}
                     >
                       <span className="stage__index">{stage.index}</span>

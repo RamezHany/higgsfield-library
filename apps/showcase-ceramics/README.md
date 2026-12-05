@@ -1,6 +1,6 @@
 # CLAY / 09
 
-A single-page editorial showcase for a fictional ceramics studio. The canvas is off-white, the type is black, and terracotta is the only accent. The page is made from type, hairline rules and flat solids — no images, fonts, video or external assets.
+A single-page editorial showcase for a fictional ceramics studio. The canvas is off-white, the type is black, and terracotta is the only accent. The page is made from type, hairline rules and flat solids — no images, video or external assets. Type is loaded through `next/font/google` (Cormorant Garamond, Source Sans 3, IBM Plex Mono).
 
 ## Motion
 

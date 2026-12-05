@@ -140,7 +140,14 @@ export default function Page() {
 
         <footer className="footer">
           <span>CLAY / 09 — Ceramics studio</span>
-          <span>STONEWARE · 09 FORMS · 2-WEEK KILN · SMALL BATCHES</span>
+          <span className="footer__credit">
+            Original workshop drawings —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index
+            </a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
         </footer>
       </section>
     </main>
