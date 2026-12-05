@@ -3,6 +3,7 @@ import { Hero } from "./components/hero";
 import { Flip } from "./components/flip";
 import { Spots } from "./components/spots";
 import { Plates } from "./components/plates";
+import { SpecIcon } from "./components/skate-art";
 
 const SPECIFICATION = [
   { label: "Deck", value: "7-ply maple, 8.0 × 31.5 in" },
@@ -22,6 +23,12 @@ const ROSTER = [
   "D. Cole",
 ];
 
+const FACTS = [
+  { label: "Deck", value: "€79", kind: "deck" as const },
+  { label: "Complete", value: "€189", kind: "wheel" as const },
+  { label: "Ships", value: "Within 48 hours", kind: "box" as const },
+];
+
 export default function Page() {
   return (
     <main>
@@ -32,7 +39,7 @@ export default function Page() {
 
       <section className="spec" id="spec">
         <div className="spec__head">
-          <p className="eyebrow">04 / Specification</p>
+          <p className="eyebrow">05 / Specification</p>
           <Reveal variant="clip">
             <h2>
               ONE SHAPE.
@@ -70,18 +77,15 @@ export default function Page() {
               ))}
             </ol>
             <dl className="spec__facts">
-              <div>
-                <dt>Deck</dt>
-                <dd>€79</dd>
-              </div>
-              <div>
-                <dt>Complete</dt>
-                <dd>€189</dd>
-              </div>
-              <div>
-                <dt>Ships</dt>
-                <dd>Within 48 hours</dd>
-              </div>
+              {FACTS.map((fact) => (
+                <div key={fact.label}>
+                  <dt>
+                    <SpecIcon kind={fact.kind} />
+                    {fact.label}
+                  </dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
             </dl>
           </div>
         </div>
@@ -92,7 +96,14 @@ export default function Page() {
 
         <footer className="foot">
           <span>CURB — Skateboards / Bristol, UK</span>
-          <span>7-ply maple. 52 mm wheels. Six riders.</span>
+          <span className="foot__credit">
+            Original vector drawings —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index
+            </a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
         </footer>
       </section>
     </main>
