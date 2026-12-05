@@ -43,7 +43,7 @@ export function SteepChapters() {
     <PinnedSection
       className="steeps"
       stageClassName="steeps__stage"
-      length="200vh"
+      length="150vh"
       start="top"
       end="bottom"
     >

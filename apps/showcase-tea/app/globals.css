@@ -377,20 +377,22 @@ ul {
 
 .steeps__ghost {
   position: absolute;
-  top: auto;
-  bottom: 4%;
-  left: 4%;
+  inset: auto 6% 8% 6%;
   z-index: 0;
   margin: 0;
-  opacity: 0.05;
+  max-width: calc(100% - 12%);
+  overflow: hidden;
+  opacity: 0.08;
   transform: none;
   font-family: var(--display);
-  font-size: clamp(6rem, 14vw, 12rem);
+  font-size: clamp(4.5rem, 11vw, 9rem);
   font-weight: 700;
   letter-spacing: -0.09em;
-  line-height: 0.7;
+  line-height: 0.75;
   color: var(--accent);
   pointer-events: none;
+  white-space: nowrap;
+  text-overflow: clip;
 }
 
 .art {
@@ -648,7 +650,7 @@ ul {
 }
 
 .timer {
-  min-height: 180vh;
+  min-height: 140vh;
   padding: 0 5vw 8vh;
 }
 
@@ -1228,4 +1230,56 @@ ul {
     animation: none;
     transition: none;
   }
+}
+
+/* r2-tea */
+.tins .hf-image, .tin__reveal, .plates .hf-image {
+  position: relative;
+  overflow: hidden;
+}
+.tins .hf-image__clip,
+.tins .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.steeps__art {
+  /* intentional crop frame for outline wordmarks */
+  contain: paint;
+}
+.tins__ghost {
+  z-index: 0;
+  opacity: 0.12;
+  max-width: 45%;
+  overflow: hidden;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .steeps__ghost {
+    font-size: clamp(3rem, 18vw, 5rem);
+    inset: auto 4% 6% 4%;
+  }
+  .tins, .plates { grid-template-columns: 1fr; }
+  .button, a.cta { min-height: 44px; }
+  .eyebrow, .chapter__index, .chapter__note {
+    font-size: max(0.6875rem, 11px);
+  }
+}
+
+
+/* r2-tea-ir2 */
+.tin-plate__reveal {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 280px;
+}
+.tin-plate__reveal .hf-image__clip,
+.tin-plate__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tin {
+  min-height: 260px;
 }
