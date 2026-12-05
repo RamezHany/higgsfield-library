@@ -28,7 +28,7 @@ export function VinylChapter() {
       <PinnedSection
         className="grooves__pin"
         stageClassName="grooves__stage"
-        length="155vh"
+        length="135vh"
         start="top"
         end="bottom"
       >
@@ -89,10 +89,12 @@ export function VinylChapter() {
                       />
                       <circle cx="100" cy="100" r="4" fill="#0e0e0d" />
                     </svg>
+                    {/* Counter-rotate so label letters stay upright while the platter spins. */}
                     <div
                       className={`vinyl__label${
                         side.key === "B" ? " vinyl__label--b" : ""
                       }`}
+                      style={{ transform: `rotate(${-turns}deg)` }}
                     >
                       <span className="vinyl__label-side">{side.key}</span>
                       <span className="vinyl__label-cat">SA—018</span>
