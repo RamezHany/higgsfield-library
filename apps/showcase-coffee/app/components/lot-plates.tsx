@@ -35,54 +35,67 @@ const lots = [
   },
 ] as const;
 
-/** Original bag study: gusset, crimp, degassing valve, bean cluster and lot grid. */
+/** Original bag elevation: gusset, crimp, valve, bean cluster, lot grid. */
 function BagArt({ variant }: { variant: (typeof lots)[number]["variant"] }) {
+  const ink = variant === "dark" ? "#f3ecdf" : "#241a14";
   return (
     <div className="bag__art" aria-hidden="true">
-      <svg viewBox="0 0 240 150" fill="none" stroke="currentColor">
-        <g strokeWidth="1" strokeOpacity="0.75">
-          <path d="M14 14h212v122H14z" strokeDasharray="3 5" />
-          <path d="M24 24h192v102H24z" />
-          <path d="M24 24l14 14v74l-14 14M216 24l-14 14v74l14 14" />
-          <path d="M60 24v102M180 24v102" strokeDasharray="4 5" />
-          {/* lot grid */}
-          {Array.from({ length: 9 }, (_, i) => (
-            <path key={i} d={`M${32 + i * 22} 100v18`} strokeOpacity="0.5" />
-          ))}
-          {Array.from({ length: 4 }, (_, i) => (
-            <path key={i} d={`M32 ${104 + i * 5}h176`} strokeOpacity="0.35" />
-          ))}
-          {/* dimension line */}
-          <path d="M32 40h176M32 36v8M208 36v8" />
-          <path d="M32 40l6-3v6l-6-3zM208 40l-6-3v6l-6-3z" fill="currentColor" stroke="none" />
-        </g>
+      <svg viewBox="0 0 240 200" fill="none" stroke="currentColor">
+        {/* bag silhouette */}
+        <path
+          d="M48 28h144l18 18v118l-18 18H48l-18-18V46Z"
+          strokeWidth="1.8"
+          fill="currentColor"
+          fillOpacity="0.08"
+        />
+        <path d="M48 28h144v14H48z" strokeWidth="1.2" />
+        <path d="M40 46h160" strokeWidth="1" strokeOpacity="0.5" />
+        {/* gusset folds */}
+        <path d="M48 46l12 12v96l-12 12M192 46l-12 12v96l12 12" strokeWidth="1.2" strokeOpacity="0.7" />
+        <path d="M72 46v120M168 46v120" strokeWidth="1" strokeDasharray="4 5" strokeOpacity="0.55" />
         {/* degassing valve */}
-        <g strokeWidth="1.5">
-          <circle cx="120" cy="62" r="14" />
-          <circle cx="120" cy="62" r="8" />
-          <path d="M114 62h12M120 56v12" />
+        <g strokeWidth="1.6">
+          <circle cx="120" cy="88" r="18" />
+          <circle cx="120" cy="88" r="10" />
+          <path d="M112 88h16M120 80v16" />
+          <circle cx="120" cy="88" r="3" fill="currentColor" stroke="none" />
         </g>
         {/* bean cluster */}
         <g fill="currentColor" stroke="none">
           {[
-            [72, 66, -24],
-            [96, 76, 18],
-            [150, 72, -12],
-            [174, 62, 26],
-            [84, 88, 12],
-            [160, 90, -20],
+            [78, 118, -20],
+            [102, 130, 14],
+            [138, 124, -10],
+            [164, 116, 22],
+            [90, 142, 8],
+            [150, 144, -16],
+            [120, 136, 4],
           ].map(([cx, cy, angle], i) => (
             <g key={i} transform={`rotate(${angle} ${cx} ${cy})`}>
-              <ellipse cx={cx} cy={cy} rx="9" ry="6" opacity={variant === "dark" ? 0.9 : 0.7} />
-              <path d={`M${cx} ${cy - 5}c-3 3-3 7 0 10`} stroke={variant === "dark" ? "#241a14" : "#f3ecdf"} strokeOpacity="0.8" strokeWidth="1" fill="none" />
+              <ellipse cx={cx} cy={cy} rx="10" ry="6.5" opacity={0.75} />
+              <path
+                d={`M${cx} ${cy - 5.5}c-3.2 3.2-3.2 8 0 11`}
+                stroke={ink}
+                strokeOpacity="0.85"
+                strokeWidth="1"
+                fill="none"
+              />
             </g>
           ))}
         </g>
+        {/* lot grid + dimension */}
+        <g strokeWidth="1" strokeOpacity="0.55">
+          {Array.from({ length: 8 }, (_, i) => (
+            <path key={i} d={`M${58 + i * 16} 168v14`} />
+          ))}
+          <path d="M58 168h128" />
+          <path d="M58 48h124M58 44v8M182 44v8" />
+        </g>
         <text
-          x="26"
-          y="134"
+          x="52"
+          y="194"
           fill="currentColor"
-          style={{ fontFamily: "var(--font-mono)", fontSize: 8, letterSpacing: "0.14em" }}
+          style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.14em" }}
         >
           {variant === "light" ? "LOT 01 / WASHED" : variant === "dark" ? "LOT 02 / HONEY" : "LOT 03 / NATURAL"}
         </text>

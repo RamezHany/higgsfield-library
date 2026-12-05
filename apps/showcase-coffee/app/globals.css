@@ -447,20 +447,31 @@ ul {
 
 .lot__index {
   position: absolute;
-  top: 1rem;
-  right: 1.4rem;
+  top: auto;
+  bottom: 3.5rem;
+  right: 1rem;
   z-index: 0;
   color: #e3d7c4;
-  font-size: 7rem;
+  font-size: clamp(3rem, 8vw, 5rem);
   font-weight: 800;
   letter-spacing: -0.09em;
   line-height: 1;
+  opacity: 0.35;
   pointer-events: none;
 }
 
 .lot__reveal {
   position: relative;
   z-index: 1;
+  display: block;
+  overflow: hidden;
+}
+
+.lot__reveal .hf-image__clip,
+.lot__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .bag {
@@ -502,11 +513,11 @@ ul {
 
 .bag__art {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 42%;
+  left: 6%;
+  right: 6%;
+  top: 28%;
   z-index: 0;
-  opacity: 0.7;
+  opacity: 0.85;
   color: inherit;
   pointer-events: none;
 }
@@ -724,15 +735,32 @@ ul {
 
   .lots__grid {
     grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .lot {
     border-right: 0;
     border-bottom: 1px solid var(--rule);
+    padding: 1.25rem 0 1.75rem;
   }
 
   .lot:last-child {
     border-bottom: 0;
+  }
+
+  .lot__index {
+    font-size: 3.25rem;
+    bottom: 4.5rem;
+    opacity: 0.22;
+  }
+
+  .bag {
+    min-height: 280px;
+    max-width: 22rem;
+  }
+
+  .lot__line {
+    font-size: 0.95rem;
   }
 
   .roast__readout {
