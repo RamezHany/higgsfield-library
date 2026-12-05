@@ -32,7 +32,7 @@ const tiers = [
 ];
 
 function elapsed(progress: number): string {
-  const minutes = Math.round(progress * 720);
+  const minutes = 2 + Math.round(progress * 718);
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
   return `${String(hours).padStart(2, "0")}:${String(rest).padStart(2, "0")}`;
@@ -50,7 +50,7 @@ export function ScentPyramid() {
     <PinnedSection
       className="pyramid"
       stageClassName="pyramid__stage"
-      length="10vh"
+      length="12vh"
       start="top"
       end="bottom"
     >
