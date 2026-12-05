@@ -530,7 +530,7 @@ figure {
 /* --- Story and plates --- */
 
 .story {
-  padding: clamp(3.5rem, 8vh, 7rem) var(--pad) clamp(3rem, 7vh, 6rem);
+  padding: clamp(3.5rem, 8vh, 7rem) var(--pad) clamp(4.5rem, 10vh, 8rem);
 }
 
 .story__head {
@@ -586,22 +586,43 @@ figure {
   gap: clamp(1rem, 2.5vw, 2.6rem);
 }
 
+/* Contain ImageReveal — never let absolute shells escape to the page. */
+.plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
+}
+
 .plate__window {
   position: relative;
   display: block;
+  width: 100%;
   aspect-ratio: 3 / 4;
   border: 1px solid var(--ink);
   overflow: hidden;
 }
 
-/* #180 ImageReveal shell: clip/inner must fill the aspect-ratio parent. */
-.plate__window.hf-image,
+/*
+  #180 / #408: keep the observed .hf-image shell in normal flow with aspect-ratio.
+  Only the inner clip layers are absolutely filled — never the outer shell.
+*/
+.plate__window.hf-image {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
 .plate__window .hf-image__clip,
 .plate__window .hf-image__inner {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: inherit;
 }
 
 .plate__scene {
@@ -632,7 +653,7 @@ figure {
 
 .plate__bouquet {
   position: absolute;
-  inset: 14% 8% 16%;
+  inset: 8% 6% 12%;
   border: 1px solid var(--rule);
   overflow: hidden;
 }
@@ -640,7 +661,7 @@ figure {
 .plate__sprig {
   position: absolute;
   left: var(--left);
-  bottom: 8%;
+  bottom: 4%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -794,7 +815,7 @@ figure {
 /* --- Particulars and close --- */
 
 .particulars {
-  padding: clamp(2.5rem, 6vh, 5rem) var(--pad) 1.5rem;
+  padding: clamp(5rem, 12vh, 10rem) var(--pad) 1.5rem;
   background: var(--paper);
 }
 
@@ -1024,7 +1045,6 @@ figure {
 
   .plate__window {
     aspect-ratio: 4 / 5;
-    min-height: 280px;
   }
 
   .story__quote {
