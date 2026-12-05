@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal } from "@higgsfield/motion";
 
 const cases = [
   {
@@ -249,9 +249,6 @@ export function CasePlates() {
 
           <ImageReveal className="case__window" direction={item.direction} duration={1000}>
             <div className="case__sheet">
-              <Parallax distance={36} className="case__ghost">
-                <span aria-hidden="true">{item.number}</span>
-              </Parallax>
               <div className="art">
                 <PlateArt kind={item.art} />
               </div>
