@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@higgsfield/motion";
 import { BriefStamp, GridMarks, ThesisSeal } from "./artwork";
 
 export function WorkPlates() {
@@ -17,13 +17,6 @@ export function WorkPlates() {
           A grid sheet, a live brief and a thesis cover. Each is a record of a
           decision made in public — the same work the mentors argued about.
         </Reveal>
-        <Parallax
-          distance={36}
-          className="work__ghost"
-          style={{ position: "absolute" }}
-        >
-          <span aria-hidden="true">2026</span>
-        </Parallax>
       </div>
 
       <div className="work__grid">

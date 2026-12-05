@@ -116,9 +116,6 @@ function CourseStage({
       <div className="course__rail" aria-hidden="true">
         <span style={{ width: `${(progress * 100).toFixed(2)}%` }} />
       </div>
-      <span className="course__ghost" aria-hidden="true">
-        {stage.number}
-      </span>
     </div>
   );
 }
