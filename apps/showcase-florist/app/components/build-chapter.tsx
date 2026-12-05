@@ -2,7 +2,7 @@
 
 import { PinnedSection } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
-import { Flower } from "./flower";
+import { Flower, Stem } from "./flower";
 
 type Tone = "paper" | "ink" | "accent" | "outline";
 
@@ -22,55 +22,55 @@ const stems: Array<{
     grower: "Warm Hollow Farm",
     tone: "accent",
     petals: 7,
-    left: "18%",
+    left: "8%",
     height: "56%",
     bottom: "16%",
     base: -18,
-    size: "clamp(76px, 10vw, 148px)",
+    size: "clamp(64px, 8vw, 120px)",
   },
   {
     name: "HELLEBORE",
     grower: "Cedar Row Gardens",
     tone: "paper",
     petals: 5,
-    left: "32%",
+    left: "24%",
     height: "74%",
     bottom: "11%",
     base: -8,
-    size: "clamp(70px, 9vw, 132px)",
+    size: "clamp(58px, 7.5vw, 110px)",
   },
   {
     name: "TULIP",
     grower: "North Field",
     tone: "ink",
     petals: 6,
-    left: "47%",
+    left: "42%",
     height: "88%",
     bottom: "7%",
     base: 2,
-    size: "clamp(74px, 9vw, 138px)",
+    size: "clamp(62px, 8vw, 116px)",
   },
   {
     name: "ASTER",
     grower: "Little Acre",
     tone: "outline",
     petals: 8,
-    left: "62%",
+    left: "60%",
     height: "70%",
     bottom: "12%",
     base: 10,
-    size: "clamp(66px, 8.5vw, 124px)",
+    size: "clamp(56px, 7vw, 104px)",
   },
   {
     name: "SEED EUCALYPTUS",
     grower: "Riverbank Plot",
     tone: "paper",
     petals: 4,
-    left: "77%",
+    left: "76%",
     height: "52%",
     bottom: "18%",
     base: 20,
-    size: "clamp(60px, 8vw, 116px)",
+    size: "clamp(52px, 6.5vw, 96px)",
   },
 ];
 
@@ -146,6 +146,7 @@ export function BuildChapter() {
 
                   return (
                     <div className="build__stem" key={stem.name} style={style}>
+                      <Stem bend={(index - 2) * 5} />
                       <Flower tone={stem.tone} petals={stem.petals} />
                     </div>
                   );
