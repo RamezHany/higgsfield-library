@@ -153,7 +153,7 @@ function ToeDrawing() {
         <rect key={i} x={250 + i * 24} y="248" width="14" height="10" className="sh-art-lug" />
       ))}
       <text x="360" y="80" textAnchor="middle" className="sh-art-label-accent">
-        TOE / 000°
+        TOE / 024°
       </text>
       <text x="360" y="286" textAnchor="middle" className="sh-art-label">
         DOUBLED TOE CAP · FOREFOOT LUGS
@@ -392,7 +392,7 @@ export function ConstructionGrid({ className, style }: ArtProps) {
       <line x1="450" y1="40" x2="450" y2="660" className="sh-grid-line" />
       <line x1="120" y1="350" x2="780" y2="350" className="sh-grid-line" />
       <text x="460" y="62" className="sh-art-label">
-        000°
+        024°
       </text>
       <text x="700" y="340" className="sh-art-label">
         090°

@@ -406,7 +406,7 @@ ul {
 
 .turntable__scroll {
   position: relative;
-  height: 150vh;
+  height: 110vh;
 }
 
 .turntable__stage {
@@ -454,7 +454,7 @@ ul {
 
 .turntable__orbit {
   position: absolute;
-  width: min(58vw, 480px);
+  width: min(72vw, 620px);
   aspect-ratio: 1;
   border: 1px solid var(--rule);
   border-radius: 50%;
@@ -499,7 +499,8 @@ ul {
 .shoe {
   position: relative;
   z-index: 1;
-  width: min(72vw, 640px);
+  /* Scale the turntable shoe up — less empty dark field around it. */
+  width: min(88vw, 780px);
   aspect-ratio: 720 / 300;
   transform-style: preserve-3d;
 }
@@ -655,7 +656,8 @@ ul {
   flex-direction: column;
   justify-content: space-between;
   gap: 28px;
-  min-height: 380px;
+  height: auto;
+  min-height: 0;
   padding: 22px;
   border: 1px solid var(--rule);
   overflow: hidden;
@@ -1028,7 +1030,7 @@ ul {
 }
 .shoe { z-index: 1; }
 @media (max-width: 700px) {
-  .turntable__scroll { height: 165vh; }
+  .turntable__scroll { height: 120vh; }
   .plate-grid { grid-template-columns: 1fr; }
   .story__ghost { max-width: 70%; }
   .button, a.cta { min-height: 44px; }
