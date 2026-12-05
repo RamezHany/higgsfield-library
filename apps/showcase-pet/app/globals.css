@@ -1150,3 +1150,34 @@ svg {
     flex-direction: column;
   }
 }
+
+/* r4 pet */
+.walk__map, .walk__stage, .chapters__scene {
+  overflow: visible;
+}
+.walk__map-svg {
+  width: 100%;
+  max-width: none;
+  transform: none;
+}
+.notes, .field-notes {
+  min-height: min(70vh, 640px);
+  padding: clamp(2rem, 6vh, 4rem) 0;
+}
+.plates, .collection {
+  padding-bottom: clamp(5rem, 10vh, 8rem);
+  overflow: visible;
+}
+.plate.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.plate .hf-image__clip,
+.plate .hf-image__inner {
+  position: absolute;
+  inset: 0;
+}
