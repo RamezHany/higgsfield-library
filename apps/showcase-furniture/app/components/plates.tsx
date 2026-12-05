@@ -67,8 +67,8 @@ function PlateDrawing({ variant }: PlateDrawingProps) {
           <text className="drawing-label" x="40" y="60">
             01 / POST — THROUGH MORTISE
           </text>
-          <text className="drawing-label" x="242" y="128">
-            02 / RAIL — TENON
+          <text className="drawing-label" x="400" y="128" textAnchor="end">
+            02 / RAIL
           </text>
           <text className="drawing-walnut-text" x="60" y="318">
             03 / PIN — 6 MM WALNUT
@@ -111,7 +111,7 @@ function PlateDrawing({ variant }: PlateDrawingProps) {
             LONGITUDINAL GRAIN — FAS GRADE
           </text>
           <text className="drawing-walnut-text" x="34" y="336">
-            GRAIN RUNS THROUGH THE SEAT AND LEGS
+            GRAIN RUNS THROUGH THE SEAT
           </text>
         </g>
       )}
