@@ -5,6 +5,10 @@
   --muted: #6f6a61;
   --rule: #cbc5b8;
   --accent: #a13a21;
+  --display: var(--font-franklin), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text: var(--font-plex-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", monospace;
+  --font-mono: var(--mono);
 }
 
 *,
@@ -17,11 +21,19 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--text);
+  font-size: 1rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -56,10 +68,10 @@ h3 {
 .address__city,
 .address__homes,
 .address__date,
-.footer,
-.art__label {
-  font-size: 0.68rem;
-  font-weight: 700;
+.footer {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
   line-height: 1.3;
   text-transform: uppercase;
@@ -71,7 +83,7 @@ h3 {
   display: flex;
   min-height: 100svh;
   flex-direction: column;
-  padding: 3vh 5vw 2.4vh;
+  padding: 3vh clamp(1rem, 4vw, 5vw) 2.4vh;
 }
 
 .hero__bar {
@@ -110,10 +122,11 @@ h3 {
 }
 
 .hero__title {
-  font-size: clamp(4rem, 14.5vw, 14rem);
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 13vw, 12rem);
   font-weight: 800;
-  letter-spacing: -0.085em;
-  line-height: 0.8;
+  letter-spacing: -0.07em;
+  line-height: 0.82;
   text-transform: uppercase;
 }
 
@@ -137,7 +150,7 @@ h3 {
 
 .hero__lead {
   max-width: 52ch;
-  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.5;
 }
 
@@ -146,6 +159,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
+  min-height: 44px;
   padding: 1rem 1.3rem;
   border: 1px solid var(--accent);
   color: var(--accent);
@@ -186,7 +200,7 @@ h3 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
   gap: 4vw;
-  padding: 14vh 5vw;
+  padding: 14vh clamp(1rem, 4vw, 5vw);
   border-top: 1px solid var(--ink);
 }
 
@@ -201,10 +215,11 @@ h3 {
 .sheets__head h2,
 .ledger__head h2,
 .endcap h2 {
-  font-size: clamp(2.6rem, 6.4vw, 6.6rem);
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6.4vw, 6rem);
   font-weight: 800;
-  letter-spacing: -0.07em;
-  line-height: 0.9;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
   text-transform: uppercase;
 }
 
@@ -229,8 +244,9 @@ h3 {
   padding: 1.2rem;
   border: 1px solid var(--rule);
   color: var(--ink);
-  font-size: 0.66rem;
-  font-weight: 700;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -251,7 +267,7 @@ h3 {
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 1.5rem;
   height: 100%;
-  padding: 3vh 5vw;
+  padding: 3vh clamp(1rem, 4vw, 5vw);
 }
 
 .drawing__top,
@@ -270,14 +286,16 @@ h3 {
 
 .drawing__counter {
   color: var(--accent);
+  font-family: var(--mono);
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.14em;
 }
 
 .drawing__board {
   position: relative;
+  min-height: min(58vh, 520px);
   overflow: hidden;
   border: 1px solid var(--rule);
   background: var(--sheet);
@@ -286,147 +304,29 @@ h3 {
 .draft {
   position: absolute;
   inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
   will-change: clip-path, transform;
+  color: var(--ink);
 }
 
-.draft__plot,
-.draft__section,
-.draft__facade,
-.art__plot,
-.art__section,
-.art__facade {
-  position: absolute;
-  inset: 14% 12% 18%;
-}
-
-.draft__plot,
-.art__plot {
-  border: 1px solid var(--ink);
-}
-
-.draft__line,
-.draft__plot-line,
-.art__line {
-  position: absolute;
-  background: var(--ink);
-}
-
-.draft__line--vertical,
-.draft__plot-line:not(.draft__plot-line--horizontal),
-.art__line--vertical {
-  top: 0;
-  bottom: 0;
-  width: 1px;
-}
-
-.draft__line--horizontal,
-.draft__plot-line--horizontal,
-.art__line--horizontal {
-  right: 0;
-  left: 0;
-  height: 1px;
-  width: auto;
-}
-
-.draft__retained,
-.art__solid {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 28%;
-  height: 52%;
-  background: var(--accent);
-}
-
-.draft__dimension,
-.art__label {
-  position: absolute;
-  color: var(--muted);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.draft__dimension--wide,
-.art__label--top {
-  top: -1.6rem;
-  left: 0;
-}
-
-.draft__dimension--tall {
-  top: 50%;
-  right: -2.6rem;
-  transform: rotate(90deg);
-  transform-origin: center;
-  white-space: nowrap;
-}
-
-.draft__slab {
-  position: absolute;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: var(--ink);
-}
-
-.draft__core,
-.art__core {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 22%;
-  width: 11%;
-  border-right: 1px solid var(--ink);
-  border-left: 1px solid var(--ink);
-}
-
-.draft__step {
-  position: absolute;
-  width: 30px;
-  height: 1px;
-  background: var(--accent);
-  transform: rotate(-36deg);
-}
-
-.draft__facade {
-  display: flex;
-  gap: 3%;
-  align-items: stretch;
-  border-bottom: 2px solid var(--ink);
-}
-
-.draft__bay {
-  flex: 1;
-  border: 1px solid var(--ink);
-  border-bottom: 0;
-}
-
-.draft__ground {
-  position: absolute;
-  right: -8%;
-  bottom: 0;
-  left: -8%;
-  height: 1px;
-  background: var(--ink);
-}
-
-.draft__door {
-  position: absolute;
-  bottom: 0;
-  left: 44%;
-  width: 8%;
-  height: 34%;
-  background: var(--accent);
+.draft .plan-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
 }
 
 .drawing__sheet-tag {
   position: absolute;
   right: 1.1rem;
   bottom: 0.9rem;
+  z-index: 5;
   color: var(--muted);
-  font-size: 0.58rem;
-  font-weight: 700;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
 }
 
@@ -462,7 +362,7 @@ h3 {
 .drawing__note p {
   margin-top: 0.4rem;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -494,7 +394,7 @@ h3 {
 /* 04 — Drawn plates */
 
 .sheets {
-  padding: 12vh 5vw;
+  padding: 12vh clamp(1rem, 4vw, 5vw);
 }
 
 .sheets__head {
@@ -521,6 +421,7 @@ h3 {
 }
 
 .sheet {
+  min-width: 0;
   padding: 1.5rem;
   border-right: 1px solid var(--rule);
 }
@@ -542,9 +443,9 @@ h3 {
 
 .sheet__paper {
   position: relative;
-  height: 330px;
+  height: clamp(360px, 42vh, 480px);
   overflow: hidden;
-  padding: 1.2rem;
+  padding: 0.75rem;
   border: 1px solid var(--rule);
   background: var(--sheet);
 }
@@ -554,7 +455,8 @@ h3 {
   top: 0.4rem;
   right: 1.2rem;
   z-index: 0;
-  color: #e5e0d5;
+  color: #ddd7cb;
+  font-family: var(--display);
   font-size: 7.5rem;
   font-weight: 800;
   letter-spacing: -0.09em;
@@ -562,41 +464,17 @@ h3 {
   pointer-events: none;
 }
 
-.art {
+.sheet__drawing {
   position: relative;
   z-index: 1;
   height: 100%;
+  color: var(--ink);
 }
 
-.art__plot,
-.art__section,
-.art__facade {
-  inset: 16% 10% 18%;
-}
-
-.art__label--bottom {
-  bottom: -1.6rem;
-  left: 0;
-}
-
-.art__facade {
-  display: flex;
-  gap: 4%;
-  align-items: stretch;
-  border-bottom: 2px solid var(--ink);
-}
-
-.art__bay {
-  flex: 1;
-  border: 1px solid var(--ink);
-  border-bottom: 0;
-}
-
-.art__facade .art__solid {
-  right: 12%;
-  left: auto;
-  width: 9%;
-  height: 28%;
+.sheet__drawing .plan-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .sheet__stamp {
@@ -608,7 +486,8 @@ h3 {
 }
 
 .sheet__foot h3 {
-  font-size: 1.25rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -617,14 +496,14 @@ h3 {
 .sheet__foot p {
   margin-top: 0.6rem;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
 /* 05 — Particulars */
 
 .ledger {
-  padding: 10vh 5vw 12vh;
+  padding: 10vh clamp(1rem, 4vw, 5vw) 12vh;
   border-top: 1px solid var(--ink);
 }
 
@@ -640,6 +519,7 @@ h3 {
   max-width: 40ch;
   margin-left: auto;
   color: var(--muted);
+  font-size: 1rem;
   line-height: 1.55;
 }
 
@@ -691,15 +571,17 @@ h3 {
 }
 
 .stat__value {
-  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 6vw, 5rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.06em;
   line-height: 1;
 }
 
 .stat__name {
   color: var(--accent);
+  font-size: 0.75rem;
 }
 
 .ledger__list {
@@ -721,6 +603,7 @@ h3 {
 }
 
 .address__place {
+  font-family: var(--display);
   font-size: clamp(1.15rem, 2.4vw, 2rem);
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -731,12 +614,13 @@ h3 {
 .address__homes,
 .address__date {
   color: var(--muted);
+  font-size: 0.8125rem;
 }
 
 /* 06 — Closing */
 
 .endcap {
-  padding: 10vh 5vw 3vh;
+  padding: 10vh clamp(1rem, 4vw, 5vw) 3vh;
   border-top: 1px solid var(--ink);
 }
 
@@ -764,9 +648,26 @@ h3 {
   color: var(--muted);
 }
 
+.footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__credit {
+  max-width: 56ch;
+  text-align: right;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 0.6875rem;
+}
+
 @media (max-width: 900px) {
   .hero__bar {
     flex-wrap: wrap;
+  }
+
+  .hero__meta:last-child {
+    display: none;
   }
 
   .hero__foot,
@@ -803,6 +704,14 @@ h3 {
     border-bottom: 1px solid var(--rule);
   }
 
+  .sheet__paper {
+    height: 420px;
+  }
+
+  .drawing__board {
+    min-height: 360px;
+  }
+
   .drawing__bottom {
     grid-template-columns: 1fr;
   }
@@ -816,9 +725,11 @@ h3 {
   }
 
   .address {
-    grid-template-columns: 2.5rem 1fr 1fr;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.5rem 1rem;
   }
 
+  .address__city,
   .address__homes,
   .address__date {
     grid-column: 2;
@@ -826,5 +737,53 @@ h3 {
 
   .footer {
     flex-direction: column;
+  }
+
+  .footer__credit {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-inline: 14px;
+  }
+
+  .premise,
+  .drawing__frame,
+  .sheets,
+  .ledger,
+  .endcap {
+    padding-inline: 14px;
+  }
+
+  .hero__title {
+    font-size: clamp(3rem, 16vw, 4.5rem);
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .stat__value {
+    font-size: clamp(2.6rem, 14vw, 3.6rem);
+  }
+
+  .sheet__ghost {
+    font-size: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .drawing__note {
+    animation: none;
+  }
+
+  .draft {
+    will-change: auto;
   }
 }
