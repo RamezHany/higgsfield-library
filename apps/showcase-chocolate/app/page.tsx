@@ -1,5 +1,6 @@
 import { Parallax, Reveal, TextReveal } from "@higgsfield/motion";
 import { BarPlates } from "./components/bar-plates";
+import { HeroBar } from "./components/hero-bar";
 import { MakingChapters } from "./components/making-chapters";
 import { TemperCurve } from "./components/temper-curve";
 
@@ -36,10 +37,8 @@ export default function Page() {
           </h1>
 
           <aside className="hero__side">
-            <div className="hero__barart" aria-hidden="true">
-              <span className="hero__barart-line" />
-              <span className="hero__barart-bar" />
-              <span className="hero__barart-score" />
+            <div className="hero__barart">
+              <HeroBar />
             </div>
             <p className="hero__lead">
               One origin at a time. Huila, Colombia, at seventy percent, nine days in the
@@ -137,8 +136,18 @@ export default function Page() {
         </div>
 
         <footer className="footer">
-          <span>CACAO / 70 · SINGLE ORIGIN, HUILA</span>
-          <span>9-DAY CONCHE · 12 BARS / BATCH</span>
+          <div className="footer__row">
+            <span>CACAO / 70 · SINGLE ORIGIN, HUILA</span>
+            <span>9-DAY CONCHE · 12 BARS / BATCH</span>
+          </div>
+          <div className="footer__credit">
+            <span>Original drawings and code · Built with Higgsfield Motion.</span>
+            <nav className="footer__links" aria-label="Project links">
+              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+            </nav>
+          </div>
         </footer>
       </section>
     </main>
