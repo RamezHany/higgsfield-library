@@ -3,10 +3,10 @@
 import { ScrollScrub } from "@higgsfield/motion";
 
 const checkpoints = [
-  { label: "PARK GATE", x: 6, y: 30, at: 0 },
-  { label: "CANAL TURN", x: 50, y: 30, at: 0.34 },
-  { label: "FOOTBRIDGE", x: 50, y: 72, at: 0.64 },
-  { label: "EAST GATE", x: 92, y: 72, at: 1 },
+  { label: "PARK GATE", x: 14, y: 28, at: 0, align: "start" as const },
+  { label: "CANAL TURN", x: 50, y: 28, at: 0.34, align: "middle" as const },
+  { label: "FOOTBRIDGE", x: 50, y: 70, at: 0.64, align: "middle" as const },
+  { label: "EAST GATE", x: 86, y: 70, at: 1, align: "end" as const },
 ] as const;
 
 function clamp01(value: number) {
@@ -31,14 +31,14 @@ export function RouteScrub() {
           const leg2 = clamp01((progress - 0.34) / 0.3);
           const leg3 = clamp01((progress - 0.64) / 0.36);
 
-          let runnerX = 6 + leg1 * 44;
-          let runnerY = 30;
+          let runnerX = 14 + leg1 * 36;
+          let runnerY = 28;
           if (progress > 0.34 && progress <= 0.64) {
             runnerX = 50;
-            runnerY = 30 + leg2 * 42;
+            runnerY = 28 + leg2 * 42;
           } else if (progress > 0.64) {
-            runnerX = 50 + leg3 * 42;
-            runnerY = 72;
+            runnerX = 50 + leg3 * 36;
+            runnerY = 70;
           }
 
           return (
@@ -87,6 +87,7 @@ export function RouteScrub() {
                     <div
                       key={checkpoint.label}
                       className="route__checkpoint"
+                      data-align={checkpoint.align}
                       data-on={progress >= checkpoint.at}
                       style={{
                         left: `${checkpoint.x}%`,
