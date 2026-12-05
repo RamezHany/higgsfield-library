@@ -845,41 +845,38 @@ a {
 .art-svg__shell {
   fill: none;
   stroke: var(--ink);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.art-svg__shell-wall,
+.art-svg__damper,
+.art-svg__pad-block,
+.art-svg__cup-side {
+  fill: none;
+  stroke: var(--ink);
   stroke-width: 2;
 }
 
-.art-svg__shell-wall {
-  fill: var(--ink);
-}
-
-.art-svg__damper {
-  fill: var(--rule);
-}
-
-.art-svg__pad-block {
-  fill: #2c2924;
-  stroke: var(--muted);
-  stroke-width: 1;
-}
-
 .art-svg__anno {
-  fill: var(--muted);
+  fill: var(--ink);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 0.1em;
+  font-weight: 600;
 }
 
 .art-svg__band-line,
 .art-svg__yoke-line {
+  fill: none;
   stroke: var(--ink);
 }
 
 .art-svg__pivot {
-  fill: var(--ink);
-}
-
-.art-svg__cup-side {
-  fill: var(--ink);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
 }
 
 .drivers__note {
