@@ -60,7 +60,7 @@ const levels = [
   },
 ];
 
-/** Scrubs a nine-stop Scoville thermometer with labelled ticks and a live readout. */
+/** Scrubs a nine-stop Scoville thermometer with labelled bands and a live readout. */
 export function HeatScale() {
   return (
     <section className="heat" id="heat" aria-labelledby="heat-title">
@@ -98,22 +98,33 @@ export function HeatScale() {
                 </ol>
 
                 <div className="heat__track">
-                  <div className="heat__marks">
-                    {levels.map((item) => (
-                      <span
-                        key={item.step}
-                        className="heat__mark"
-                        style={{ bottom: `${(item.step / 8) * 100}%` }}
-                      >
-                        <i />
-                        <em>{item.shu === 0 ? "0 SHU" : `${(item.shu / 1000).toFixed(0)}k`}</em>
-                      </span>
-                    ))}
+                  <div className="heat__bands">
+                    {levels.map((item) => {
+                      const reached = step >= item.step;
+                      return (
+                        <div
+                          key={item.step}
+                          className={["heat__band", reached ? "is-on" : ""].filter(Boolean).join(" ")}
+                          style={{ bottom: `${(item.step / 8) * 100}%` }}
+                        >
+                          <span className="heat__band-dot" />
+                          <span className="heat__band-name">{item.name}</span>
+                          <span className="heat__band-shu">
+                            {item.shu === 0 ? "0 SHU" : `${(item.shu / 1000).toFixed(0)}k SHU`}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                   <span className="heat__fill" style={{ height }} />
                   <span className="heat__cursor" style={{ bottom: height }}>
                     <Chili className="heat__chili" />
                   </span>
+                  <div className="heat__ruler" aria-hidden="true">
+                    <span>1M</span>
+                    <span>500k</span>
+                    <span>0</span>
+                  </div>
                   <span className="heat__track-caption">SCOVILLE / LAB SCALE</span>
                 </div>
               </div>
@@ -125,6 +136,8 @@ export function HeatScale() {
                 <div className="heat__meter" aria-hidden="true">
                   <span className="heat__meter-fill" style={{ width: height }} />
                   <span className="heat__meter-end">1,000,000</span>
+                  <span className="heat__meter-mid">500,000</span>
+                  <span className="heat__meter-zero">0</span>
                 </div>
                 <div className="heat__current">
                   <span className="heat__current-title">
