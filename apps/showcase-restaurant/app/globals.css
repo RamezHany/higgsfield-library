@@ -501,7 +501,12 @@ svg {
 }
 
 .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
   min-width: 0;
+  overflow: hidden;
   padding: 1.25rem;
   border-right: 1px solid var(--rule);
 }
@@ -523,48 +528,49 @@ svg {
   display: block;
   margin: 1.2rem 0;
   overflow: hidden;
-  height: 300px;
 }
 
-/* #180 ImageReveal height chain */
+.card__reveal.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  overflow: hidden;
+}
+
 .card__reveal .hf-image__clip,
 .card__reveal .hf-image__inner {
-  display: block;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
 }
 
 .card__paper {
   position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
   height: 100%;
-  min-height: 300px;
+  min-height: 280px;
   overflow: hidden;
-  padding: 0.75rem;
+  padding: 0.5rem;
   border: 1px solid var(--rule);
   background: var(--surface);
 }
 
 .card__ghost {
-  position: absolute;
-  top: 0.35rem;
-  right: 0.7rem;
-  z-index: 0;
-  color: #221e1a;
-  font-family: var(--display);
-  font-size: 4.8rem;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  pointer-events: none;
+  display: none;
 }
 
 .card__svg {
   position: relative;
   z-index: 1;
   display: block;
-  width: 100%;
-  height: 100%;
-  max-height: 100%;
+  width: 92%;
+  height: 92%;
+  max-height: none;
+  transform: scale(1.35);
+  transform-origin: center;
 }
 
 .card__stamp {
