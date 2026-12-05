@@ -10,15 +10,16 @@ export function Signal() {
       <PinnedSection
         className="signal__pin"
         stageClassName="signal__stage"
-        length="160vh"
+        length="100vh"
         start="top"
         end="bottom"
       >
         {(progress) => {
           const p = clamp(progress);
+          /* Enter with nodes already joining — never 00 / 12 on screen. */
           const linked = Math.min(
             MESH_DEVICES.length,
-            Math.round(p * MESH_DEVICES.length),
+            Math.max(2, Math.round(2 + p * (MESH_DEVICES.length - 2))),
           );
           const percent = Math.round((linked / MESH_DEVICES.length) * 100);
 
