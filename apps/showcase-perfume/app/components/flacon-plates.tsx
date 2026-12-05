@@ -42,7 +42,7 @@ export function FlaconPlates() {
 
         return (
           <article className="plate" key={plate.index}>
-            <Parallax className="plate__drift" distance={70} reverse={index % 2 === 1}>
+            <Parallax className="plate__drift" distance={24} reverse={index % 2 === 1}>
               <span aria-hidden="true">{plate.index}</span>
             </Parallax>
 

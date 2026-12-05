@@ -11,6 +11,7 @@ const tiers = [
     notes: "BERGAMOT / BITTER ORANGE / PINK PEPPER",
     window: "00:00 — 00:12",
     detail: "Cold-pressed peel from Calabria. Sharp, then gone in twelve minutes.",
+    mark: 0,
   },
   {
     index: "02",
@@ -18,6 +19,7 @@ const tiers = [
     notes: "IRIS / ORRIS BUTTER / CARNATION",
     window: "00:12 — 04:00",
     detail: "Orris rhizomes aged three years. Powdery, cool, the centre of the perfume.",
+    mark: 0.36,
   },
   {
     index: "03",
@@ -25,6 +27,7 @@ const tiers = [
     notes: "CEDAR / VETIVER / LABDANUM",
     window: "04:00 — 12:00",
     detail: "Virginia cedar, dry vetiver, resin. Holds the line to the last hour.",
+    mark: 0.7,
   },
 ];
 
@@ -47,7 +50,7 @@ export function ScentPyramid() {
     <PinnedSection
       className="pyramid"
       stageClassName="pyramid__stage"
-      length="155vh"
+      length="120vh"
       start="top"
       end="bottom"
     >
@@ -67,10 +70,9 @@ export function ScentPyramid() {
                 <DryFlacon progress={p} />
               </div>
 
-              <div className="pyramid__tiers">
+              <div className="pyramid__tiers" data-active={String(active)}>
                 {tiers.map((tier, index) => {
                   const isActive = index === active;
-                  /* Outgoing detail fully gone before next opens — no stacked copy. */
                   const detailStyle: CSSProperties = {
                     opacity: isActive ? 1 : 0,
                     maxHeight: isActive ? "6rem" : 0,
@@ -107,9 +109,28 @@ export function ScentPyramid() {
             </div>
 
             <div className="pyramid__foot">
-              <span className="pyramid__clock" aria-hidden="true">
-                {elapsed(p)} / 12:00
-              </span>
+              <div className="pyramid__timeline" aria-hidden="true">
+                <div className="pyramid__clock-row">
+                  <span className="pyramid__clock">{elapsed(p)}</span>
+                  <span className="pyramid__clock-end">12:00</span>
+                </div>
+                <div className="pyramid__scale">
+                  <span className="pyramid__scale-fill" style={{ width: `${p * 100}%` }} />
+                  {tiers.map((tier) => (
+                    <span
+                      key={tier.index}
+                      className={
+                        active === tiers.indexOf(tier)
+                          ? "pyramid__mark is-active"
+                          : "pyramid__mark"
+                      }
+                      style={{ left: `${tier.mark * 100}%` }}
+                    >
+                      {tier.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
               <p>
                 Scroll to move through the dry-down. Twenty-two percent concentrate changes
                 shape for twelve hours on skin.

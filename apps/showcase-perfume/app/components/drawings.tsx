@@ -227,13 +227,14 @@ export function DryFlacon({ progress }: { progress: number }) {
 function BottlePlate({ clip }: { clip: string }) {
   return (
     <g>
-      <g transform="translate(-60 -18) scale(0.78)">
+      {/* Keep the full flacon inside the plate — no cap poking the prior section. */}
+      <g transform="translate(-36 8) scale(0.72)">
         <FlaconBody clip={clip} />
       </g>
       <text className="p-label" x="26" y="40">FIG. 03 / 50 ML CLEAR GLASS</text>
       <text className="p-label" x="334" y="40" textAnchor="end">1:1</text>
-      <Leader x1={250} y1={112} x2={318} y2={74} label="SPRAYER" anchor="end" />
-      <Leader x1={280} y1={312} x2={340} y2={348} label="LABEL / 07" />
+      <Leader x1={236} y1={128} x2={318} y2={88} label="SPRAYER" anchor="end" />
+      <Leader x1={268} y1={318} x2={340} y2={352} label="LABEL / 07" />
     </g>
   );
 }
