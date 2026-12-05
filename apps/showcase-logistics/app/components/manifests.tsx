@@ -188,7 +188,7 @@ export function Manifests() {
       <div className="manifests__head">
         <div>
           <p className="eyebrow">04 / The paperwork</p>
-          <Reveal variant="clip">
+          <Reveal variant="clip" threshold={0.08}>
             <h2>
               Paper that
               <br />
@@ -203,7 +203,7 @@ export function Manifests() {
         </p>
       </div>
 
-      <Parallax distance={70} className="manifests__pull">
+      <Parallax distance={48} className="manifests__pull">
         <p>If it isn&apos;t scanned, it didn&apos;t move.</p>
       </Parallax>
 
