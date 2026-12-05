@@ -43,7 +43,7 @@ export function CompartmentStudy() {
       <PinnedSection
         className="bays__pin"
         stageClassName="bays__stage"
-        length="220vh"
+        length="150vh"
         start="top"
         end="bottom"
       >
@@ -53,9 +53,20 @@ export function CompartmentStudy() {
             clamp01((progress - 0.31) / 0.34),
             clamp01((progress - 0.65) / 0.35),
           ];
-          const active = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+          const count = bays.length;
+          const scaled = progress * count;
+          const active = Math.min(count - 1, Math.floor(scaled));
           const bay = bays[active];
           const percent = Math.round(progress * 100);
+          const t = scaled - active;
+          const hold =
+            active === 0 && t < 0.1
+              ? 1
+              : t < 0.12
+                ? t / 0.12
+                : active === count - 1 || t <= 0.88
+                  ? 1
+                  : 1 - (t - 0.88) / 0.12;
 
           return (
             <div className="bays__inner shell">
@@ -113,7 +124,15 @@ export function CompartmentStudy() {
                   </div>
                 </div>
 
-                <div className="bays__readout" key={bay.no}>
+                <div
+                  className="bays__readout"
+                  key={bay.no}
+                  style={{
+                    opacity: hold,
+                    visibility: hold > 0.02 ? "visible" : "hidden",
+                    transform: `translate3d(0, ${(1 - hold) * 12}px, 0)`,
+                  }}
+                >
                   <span className="bays__step">
                     {bay.no} / 03 · {bay.key}
                   </span>
