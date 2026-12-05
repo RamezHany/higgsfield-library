@@ -49,23 +49,23 @@ function FrameScene() {
           <line key={`h${index}`} x1="10" y1={30 + index * 66} x2="590" y2={30 + index * 66} />
         ))}
       </g>
-      {/* slender tubes with joint clusters + fork */}
-      <polygon className="scene-svg__tube-fill" points="94,308 246,80 254,88 102,316" />
-      <polygon className="scene-svg__tube-fill" points="250,80 448,108 444,118 246,90" />
-      <polygon className="scene-svg__tube-fill" points="250,88 272,308 262,314 240,94" />
-      <polygon className="scene-svg__tube-fill" points="96,308 268,308 268,316 96,316" />
-      <polygon className="scene-svg__tube-fill" points="440,112 470,178 460,184 430,118" />
-      {/* fork blades to front hub */}
-      <polygon className="scene-svg__tube-fill scene-svg__tube-fill--fork" points="466,176 540,300 532,306 456,184" />
-      <polygon className="scene-svg__tube-fill scene-svg__tube-fill--fork" points="472,182 546,304 538,310 462,190" />
+      {/* slender stroke tubes — matched to orange callout weight */}
+      <g className="scene-svg__frame-lines" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path className="scene-svg__tube-stroke" d="M98 312 L250 84 L446 112" />
+        <path className="scene-svg__tube-stroke" d="M250 84 L268 312" />
+        <path className="scene-svg__tube-stroke" d="M98 312 L268 312" />
+        <path className="scene-svg__tube-stroke" d="M446 112 L466 180" />
+        <path className="scene-svg__tube-stroke scene-svg__tube-stroke--fork" d="M466 180 L540 304" />
+        <path className="scene-svg__tube-stroke scene-svg__tube-stroke--fork" d="M472 186 L540 304" />
+      </g>
       <circle className="scene-svg__hub-front" cx="540" cy="304" r="14" />
       <circle className="scene-svg__hub-front" cx="540" cy="304" r="5" />
       {/* TIG joints */}
-      <circle className="scene-svg__node" cx="250" cy="84" r="8" />
-      <circle className="scene-svg__node" cx="446" cy="112" r="8" />
-      <circle className="scene-svg__node" cx="268" cy="312" r="9" />
-      <circle className="scene-svg__node" cx="96" cy="312" r="8" />
-      <circle className="scene-svg__node" cx="466" cy="180" r="7" />
+      <circle className="scene-svg__node" cx="250" cy="84" r="6" />
+      <circle className="scene-svg__node" cx="446" cy="112" r="6" />
+      <circle className="scene-svg__node" cx="268" cy="312" r="6" />
+      <circle className="scene-svg__node" cx="96" cy="312" r="6" />
+      <circle className="scene-svg__node" cx="466" cy="180" r="5" />
       <path className="scene-svg__angle" d="M410 112 A 40 40 0 0 1 444 148" />
       <text className="scene-svg__label scene-svg__label--accent" x="392" y="98">
         72.5° HEAD
@@ -188,7 +188,7 @@ export function Chapters() {
   return (
     <section className="chapters" id="chapters">
       <PinnedSection
-        length="160vh"
+        length="120vh"
         className="chapters__pin"
         stageClassName="chapters__stage"
       >
