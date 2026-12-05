@@ -1345,3 +1345,49 @@ h2 {
     scroll-behavior: auto;
   }
 }
+
+
+/* r4 logistics plates */
+.manifests {
+  padding-bottom: clamp(5rem, 10vh, 8rem);
+  overflow: visible;
+}
+.document,
+.manifest-card,
+article.document {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  overflow: hidden;
+}
+.document__visual.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.document__visual .hf-image__clip,
+.document__visual .hf-image__inner {
+  position: absolute;
+  inset: 0;
+}
+.facts#numbers,
+.facts {
+  padding-top: clamp(4rem, 9vh, 7rem);
+  border-top: 1px solid var(--ink);
+}
+.facts__head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 5vh, 3.5rem);
+}
+.facts__head .eyebrow {
+  margin-bottom: 0.35rem;
+}
+.facts__head h2 {
+  margin: 0;
+}
+
