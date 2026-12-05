@@ -5,6 +5,11 @@ import {
   TextReveal,
 } from "@higgsfield/motion";
 import { Turntable } from "./components/turntable";
+import {
+  ConstructionGrid,
+  DropCalendar,
+  ShoeDrawing,
+} from "./components/shoe-art";
 
 export default function Page() {
   return (
@@ -27,25 +32,42 @@ export default function Page() {
           <span className="eyebrow">300 pairs / individually numbered</span>
         </div>
 
-        <TextReveal
-          as="h1"
-          className="hero__title"
-          text="BUILT FROM THE GROUND UP."
-          split="words"
-          mode="inView"
-          stagger={70}
-          duration={760}
-        />
+        <div className="hero__body">
+          <div className="hero__copy">
+            <TextReveal
+              as="h1"
+              className="hero__title"
+              text="BUILT FROM THE GROUND UP."
+              split="words"
+              mode="inView"
+              stagger={70}
+              duration={760}
+            />
 
-        <div className="hero__foot">
-          <p className="hero__lead">
-            The GW/01 Field Runner: a 68% recycled ripstop upper over a 42-lug
-            outsole cut for wet pavement. 268 g in US 9. Made in one run of 300,
-            with no restock.
-          </p>
-          <a className="button" href="#turntable">
-            Inspect the silhouette <span aria-hidden="true">↓</span>
-          </a>
+            <div className="hero__foot">
+              <p className="hero__lead">
+                The GW/01 Field Runner: a 68% recycled ripstop upper over a 42-lug
+                outsole cut for wet pavement. 268 g in US 9. Made in one run of 300,
+                with no restock.
+              </p>
+              <a className="button" href="#turntable">
+                Inspect the silhouette <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="hero__figure">
+            <div className="hero__figure-top">
+              <span>FIG. 01</span>
+              <span>GW/01 / LOT 03</span>
+            </div>
+            <ShoeDrawing />
+            <div className="hero__figure-foot">
+              <span>68% RIPSTOP</span>
+              <span>42 LUGS</span>
+              <span>268 G</span>
+            </div>
+          </div>
         </div>
 
         <div className="hero__cue">
@@ -79,15 +101,35 @@ export default function Page() {
           </div>
 
           <div className="story__plates">
-            <Parallax className="story__ghost" distance={200} axis="y" reverse>
-              <span aria-hidden="true">GW</span>
+            <Parallax className="story__ghost" distance={140} axis="y" reverse>
+              <span className="story__ghost-mark" aria-hidden="true">
+                GW
+              </span>
+              <ConstructionGrid />
             </Parallax>
 
             <div className="plate-grid">
               <ImageReveal className="plate-wrap" direction="up" duration={900}>
                 <article className="plate plate--upper">
                   <span className="plate__index">01 / Upper</span>
-                  <span className="plate__glyph">R</span>
+                  <div className="plate__art plate__art--upper" aria-hidden="true">
+                    <svg className="plate-svg" viewBox="0 0 280 160">
+                      <path
+                        d="M20 130 C20 80 48 52 96 44 L150 36 C176 34 196 18 230 18 L250 18 C262 40 268 70 268 110 L268 130 Z"
+                        className="plate-svg__fill"
+                      />
+                      <path
+                        d="M20 130 C20 80 48 52 96 44 L150 36 C176 34 196 18 230 18 L250 18 C262 40 268 70 268 110 L268 130 Z"
+                        className="plate-svg__line"
+                      />
+                      <path d="M96 44 L70 130 M150 36 L140 130 M230 18 L210 130" className="plate-svg__dash" />
+                      <rect x="168" y="54" width="64" height="36" className="plate-svg__panel" />
+                      <path d="M172 86 L228 58 M172 58 L228 86" className="plate-svg__dash" />
+                      <text x="20" y="152" className="plate-svg__label">
+                        4 PANELS / BONDED SEAMS
+                      </text>
+                    </svg>
+                  </div>
                   <div>
                     <p className="plate__spec">
                       68% post-consumer ripstop / bonded seams / doubled toe
@@ -105,10 +147,31 @@ export default function Page() {
               >
                 <article className="plate plate--outsole">
                   <span className="plate__index">02 / Outsole</span>
-                  <div className="lugs" aria-hidden="true">
-                    {Array.from({ length: 24 }, (_, i) => (
-                      <span key={i} />
-                    ))}
+                  <div className="plate__art plate__art--outsole" aria-hidden="true">
+                    <svg className="plate-svg" viewBox="0 0 280 160">
+                      <path
+                        d="M18 70 Q10 90 24 104 L48 116 L232 116 Q268 116 274 98 Q278 84 262 70 Z"
+                        className="plate-svg__fill-invert"
+                      />
+                      <path
+                        d="M18 70 Q10 90 24 104 L48 116 L232 116 Q268 116 274 98 Q278 84 262 70 Z"
+                        className="plate-svg__line-invert"
+                      />
+                      {Array.from({ length: 14 }, (_, i) => (
+                        <rect
+                          key={i}
+                          x={30 + i * 16}
+                          y="116"
+                          width="10"
+                          height="8"
+                          className="plate-svg__lug"
+                        />
+                      ))}
+                      <path d="M24 78 Q140 92 262 78" className="plate-svg__accent" />
+                      <text x="20" y="152" className="plate-svg__label-invert">
+                        42 LUGS / 4 MM DEPTH
+                      </text>
+                    </svg>
                   </div>
                   <div>
                     <p className="plate__spec">
@@ -123,12 +186,51 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="bridge" aria-label="Run facts">
+        <div className="shell bridge__grid">
+          <div className="bridge__item">
+            <span className="bridge__num">300</span>
+            <span className="bridge__label">Pairs in the run</span>
+          </div>
+          <div className="bridge__item">
+            <span className="bridge__num">268</span>
+            <span className="bridge__label">Grams / US 9</span>
+          </div>
+          <div className="bridge__item">
+            <span className="bridge__num">42</span>
+            <span className="bridge__label">Lugs on the block</span>
+          </div>
+          <div className="bridge__item">
+            <span className="bridge__num">03</span>
+            <span className="bridge__label">Release this season</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="release" id="release">
+        <div className="shell release__grid">
+          <div className="release__copy">
+            <span className="eyebrow">04 / Release dates</span>
+            <Reveal as="h2" className="section-title section-title--small" variant="up">
+              Three dates.<br />One pair.
+            </Reveal>
+            <p className="section-head__note">
+              001–300 are numbered on the heel tab. Requests open first, then the
+              drop, then whatever is left goes to the public list.
+            </p>
+          </div>
+          <div className="release__plate">
+            <DropCalendar />
+          </div>
+        </div>
+      </section>
+
       <section className="close" id="drop">
         <div className="shell">
           <div className="section-head section-head--split">
             <div>
-              <span className="eyebrow">04 / Release</span>
-              <Reveal as="h2" className="section-title" variant="up">
+              <span className="eyebrow">05 / Drop</span>
+              <Reveal as="h2" className="section-title section-title--small" variant="up">
                 14 November. 10:00 PT.
               </Reveal>
             </div>
@@ -173,7 +275,14 @@ export default function Page() {
 
       <footer className="site-footer shell">
         <span>GROUNDWORK · Portland, OR</span>
-        <span>Built from the ground up.</span>
+        <span className="site-footer__credit">
+          Original vector drawings —{" "}
+          <a href="https://ramezhany.github.io/higgsfield-library/">
+            Higgsfield Motion index
+          </a>{" "}
+          · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+          · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+        </span>
       </footer>
     </main>
   );

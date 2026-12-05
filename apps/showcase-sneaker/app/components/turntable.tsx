@@ -1,6 +1,7 @@
 "use client";
 
 import { ScrollScrub } from "@higgsfield/motion";
+import { ShoeDrawing } from "./shoe-art";
 
 function viewFor(angle: number) {
   if (angle < 30 || angle >= 330) return "LATERAL / OUTSIDE";
@@ -11,44 +12,20 @@ function viewFor(angle: number) {
   return "TOE / FOREFOOT";
 }
 
-function ShoeFace({ back = false }: { back?: boolean }) {
-  return (
-    <div className={`shoe__face${back ? " shoe__face--back" : ""}`}>
-      <div className="shoe__upper" />
-      <div className="shoe__collar" />
-      <div className="shoe__toe" />
-      <div className="shoe__heel" />
-      <div className="shoe__strap" />
-      <div className="shoe__mark" />
-      <div className="shoe__laces">
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="shoe__outsole" />
-      <div className="shoe__lugs">
-        {Array.from({ length: 9 }, (_, i) => (
-          <span key={i} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function Turntable() {
   return (
     <section className="turntable" id="turntable">
       <ScrollScrub className="turntable__scroll" start="top" end="bottom">
         {(progress) => {
           const angle = Math.round(progress * 360);
+          const showBack = angle > 90 && angle < 270;
 
           return (
             <div className="turntable__stage">
               <div className="turntable__head shell">
                 <div>
                   <span className="eyebrow">02 / Turntable</span>
-                  <h2>One shoe. Three hundred sixty degrees.</h2>
+                  <h2>One shoe. 360°.</h2>
                 </div>
                 <p>
                   Turn the GW/01. The lugged outsole wraps a recycled upper, and
@@ -66,10 +43,17 @@ export function Turntable() {
                   role="img"
                   aria-label={`GW/01 Field Runner at ${angle} degrees, ${viewFor(angle)} view`}
                 >
-                  <ShoeFace />
-                  <ShoeFace back />
+                  <div className="shoe__face">
+                    <ShoeDrawing />
+                  </div>
+                  <div className="shoe__face shoe__face--back">
+                    <ShoeDrawing back />
+                  </div>
                 </div>
                 <div className="turntable__floor" aria-hidden="true" />
+                <span className="turntable__ghost" aria-hidden="true">
+                  {showBack ? "01" : "GW"}
+                </span>
               </div>
 
               <div className="turntable__readout shell">
