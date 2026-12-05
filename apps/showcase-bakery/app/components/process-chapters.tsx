@@ -55,7 +55,7 @@ export function ProcessChapters() {
     <PinnedSection
       className="process"
       stageClassName="process__stage"
-      length="110vh"
+      length="100vh"
     >
       {(progress) => {
         const p = reduced ? 0.92 : clamp01(progress);
@@ -127,9 +127,15 @@ export function ProcessChapters() {
 
                 return (
                   <article className="process__chapter" key={chapter.number} style={style}>
-                    <span className="kicker">
-                      {chapter.number} / {chapter.name}
-                    </span>
+                    <div className="process__chapter-top">
+                      <span className="kicker">
+                        {chapter.number} / {chapter.name}
+                      </span>
+                      <div className="process__metric">
+                        <span className="process__metric-value">{chapter.metric}</span>
+                        <span className="kicker">{chapter.metricLabel}</span>
+                      </div>
+                    </div>
                     <h3>{chapter.name}</h3>
                     <p className="process__chapter-lead">{chapter.lead}</p>
                     <ul className="process__lines">
@@ -142,10 +148,6 @@ export function ProcessChapters() {
               })}
             </div>
 
-            <div className="process__metric">
-              <span className="process__metric-value">{chapters[active].metric}</span>
-              <span className="kicker">{chapters[active].metricLabel}</span>
-            </div>
             <span className="process__watermark" aria-hidden="true">
               {chapters[active].number}
             </span>
