@@ -42,11 +42,15 @@ function Swatch({ material }: { material: Material }) {
   if (material === "walnut") {
     return (
       <div className="swatch swatch--walnut" aria-hidden="true">
-        {Array.from({ length: 13 }, (_, index) => (
+        {Array.from({ length: 16 }, (_, index) => (
           <span
             className="swatch__grain"
             key={index}
-            style={{ left: `${6 + index * 7}%`, opacity: 0.2 + (index % 3) * 0.12 }}
+            style={{
+              left: `${4 + index * 6}%`,
+              opacity: 0.28 + (index % 4) * 0.12,
+              width: index % 3 === 0 ? 3 : 2,
+            }}
           />
         ))}
       </div>
@@ -56,11 +60,15 @@ function Swatch({ material }: { material: Material }) {
   if (material === "plaster") {
     return (
       <div className="swatch swatch--plaster" aria-hidden="true">
-        {Array.from({ length: 9 }, (_, index) => (
+        {Array.from({ length: 11 }, (_, index) => (
           <span
             className="swatch__trowel"
             key={index}
-            style={{ top: `${9 + index * 10}%`, width: `${24 + ((index * 19) % 58)}%` }}
+            style={{
+              top: `${6 + index * 8.5}%`,
+              width: `${38 + ((index * 23) % 48)}%`,
+              left: `${(index * 11) % 28}%`,
+            }}
           />
         ))}
       </div>
@@ -69,12 +77,16 @@ function Swatch({ material }: { material: Material }) {
 
   return (
     <div className="swatch swatch--limestone" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => (
-        <span className="swatch__stone-v" key={`v${index}`} style={{ left: `${18 + index * 16}%` }} />
-      ))}
       {Array.from({ length: 4 }, (_, index) => (
-        <span className="swatch__stone-h" key={`h${index}`} style={{ top: `${20 + index * 20}%` }} />
+        <span className="swatch__stone-v" key={`v${index}`} style={{ left: `${20 + index * 18}%` }} />
       ))}
+      {Array.from({ length: 3 }, (_, index) => (
+        <span className="swatch__stone-h" key={`h${index}`} style={{ top: `${24 + index * 24}%` }} />
+      ))}
+      <span className="swatch__fossil" style={{ left: "28%", top: "22%" }} />
+      <span className="swatch__fossil" style={{ left: "62%", top: "48%", width: 9, height: 6 }} />
+      <span className="swatch__fossil" style={{ left: "44%", top: "71%", width: 6, height: 4 }} />
+      <span className="swatch__fossil" style={{ left: "76%", top: "31%", width: 5, height: 5 }} />
     </div>
   );
 }
