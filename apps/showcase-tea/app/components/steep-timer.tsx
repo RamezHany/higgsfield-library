@@ -8,7 +8,8 @@ const ticks = Array.from({ length: 36 }, (_, index) => index);
 const steps = ["RINSE", "HEAT", "STEEP", "POUR"];
 
 function clock(progress: number): string {
-  const seconds = Math.round(progress * 180);
+  // The dial is never parked on 00:00 while it is on screen.
+  const seconds = 18 + Math.round(progress * 162);
   return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
