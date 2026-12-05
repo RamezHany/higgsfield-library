@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal } from "@higgsfield/motion";
 import { MovementArt } from "./art";
 
 const cards = [
@@ -50,9 +50,6 @@ export function MenuCards() {
             duration={950}
           >
             <div className="card__paper">
-              <Parallax distance={62} className="card__ghost">
-                <span aria-hidden="true">{card.number}</span>
-              </Parallax>
               <MovementArt kind={card.kind} className="card__svg" />
               <span className="card__stamp">NINE / SEASONAL</span>
             </div>
