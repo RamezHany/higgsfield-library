@@ -1,4 +1,5 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
+import { CompassArt, FactIcon, HeroArt, StampArt } from "./components/art";
 import { DepartureBoard } from "./components/departure-board";
 import { Postcards } from "./components/postcards";
 import { RoutePin } from "./components/route-pin";
@@ -8,21 +9,25 @@ const particulars = [
     number: "01",
     name: "Twelve trips",
     detail: "One departure a month, each built around a season rather than a sales calendar.",
+    icon: "trips",
   },
   {
     number: "02",
     name: "Eight people",
     detail: "The maximum on every trip. Two leaders travel with the group, plus one local fixer.",
+    icon: "people",
   },
   {
     number: "03",
     name: "2026 dates",
     detail: "Every departure, group size, and day count is published before the calendar turns.",
+    icon: "dates",
   },
   {
     number: "04",
     name: "Rooms included",
     detail: "Single rooms at no supplement. Flights are arranged with you, never bundled.",
+    icon: "rooms",
   },
 ];
 
@@ -40,28 +45,38 @@ export default function Page() {
         </header>
 
         <div className="hero__body">
-          <h1 className="hero__title">
-            <TextReveal as="span" className="hero__line" text="TWELVE" split="chars" stagger={55} />
-            <TextReveal as="span" className="hero__line" text="TRIPS." split="chars" stagger={50} />
-            <TextReveal
-              as="span"
-              className="hero__line hero__line--accent"
-              text="EIGHT SEATS."
-              split="chars"
-              stagger={46}
-            />
-          </h1>
+          <div className="hero__copy">
+            <h1 className="hero__title">
+              <TextReveal as="span" className="hero__line" text="TWELVE" split="chars" stagger={55} />
+              <TextReveal as="span" className="hero__line" text="TRIPS." split="chars" stagger={50} />
+              <TextReveal
+                as="span"
+                className="hero__line hero__line--accent"
+                text="EIGHT SEATS."
+                split="chars"
+                stagger={46}
+              />
+            </h1>
 
-          <div className="hero__foot">
-            <p className="hero__lead">
-              We run twelve departures a year, each capped at eight people. The routes follow
-              the season — ice in February, tiles in April, lanterns in November — and the
-              dates are published before you have to ask.
-            </p>
-            <a className="button" href="#departures">
-              See the 2026 dates <span aria-hidden="true">↘</span>
-            </a>
+            <div className="hero__foot">
+              <p className="hero__lead">
+                We run twelve departures a year, each capped at eight people. The routes follow
+                the season — ice in February, tiles in April, lanterns in November — and the
+                dates are published before you have to ask.
+              </p>
+              <a className="button" href="#departures">
+                See the 2026 dates <span aria-hidden="true">↘</span>
+              </a>
+            </div>
           </div>
+
+          <figure className="hero__plate">
+            <HeroArt className="hero__art" />
+            <figcaption className="hero__plate-cap">
+              <StampArt className="hero__stamp" />
+              <span>Fig. 01 / Airmail stack — Reykjavík · Lisbon · Kyoto</span>
+            </figcaption>
+          </figure>
         </div>
 
         <div className="hero__cue">
@@ -72,7 +87,10 @@ export default function Page() {
 
       <section className="intro" id="approach">
         <Reveal variant="up">
-          <span className="eyebrow">01 / The approach</span>
+          <div className="intro__aside">
+            <span className="eyebrow">01 / The approach</span>
+            <CompassArt className="intro__art" />
+          </div>
         </Reveal>
         <div>
           <h2>A route,<br />not a list.</h2>
@@ -88,8 +106,8 @@ export default function Page() {
         <div className="route-section__head">
           <span className="eyebrow">02 / The itinerary</span>
           <p>
-            Three chapters of the 2026 calendar, read left to right. Scroll to draw the line
-            from the north Atlantic to the Pacific.
+            Three chapters of the 2026 calendar, read in order. Scroll to draw the line from
+            the north Atlantic to the Pacific — one stop at a time.
           </p>
         </div>
         <RoutePin />
@@ -98,11 +116,13 @@ export default function Page() {
       <section className="postcards-section" id="postcards">
         <div className="postcards__head">
           <span className="eyebrow">03 / The postcards</span>
-          <h2>Seen,<br />not sold.</h2>
-          <p>
-            The three things you remember from each place: the weather, the street, and the
-            hour the light changes.
-          </p>
+          <div>
+            <h2>Seen,<br />not sold.</h2>
+            <p>
+              The three things you remember from each place: the weather, the street, and the
+              hour the light changes. Drawn as postage plates, not stock photographs.
+            </p>
+          </div>
         </div>
         <Postcards />
       </section>
@@ -120,6 +140,7 @@ export default function Page() {
           {particulars.map((item) => (
             <Reveal as="li" className="fact" key={item.number} variant="up">
               <span className="fact__number">{item.number}</span>
+              <FactIcon kind={item.icon} className="fact__icon" />
               <span className="fact__name">{item.name}</span>
               <span className="fact__detail">{item.detail}</span>
             </Reveal>
@@ -135,8 +156,16 @@ export default function Page() {
       </section>
 
       <footer className="footer">
-        <span>NORTH / SOUTH / Small-group travel, twelve times a year</span>
+        <span className="footer__brand">NORTH / SOUTH / Small-group travel, twelve times a year</span>
         <span>2026 dates · 8 seats maximum · Reykjavík / Lisbon / Kyoto</span>
+        <span className="footer__credit">
+          Original vector artwork —{" "}
+          <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
+          {" · "}
+          <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>
+          {" · "}
+          <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+        </span>
       </footer>
     </main>
   );

@@ -1,10 +1,24 @@
 :root {
-  --cream: #f2ece0;
-  --paper: #faf7f0;
+  /* Postal journal: aged paper, ink, deep stamp blue — not SaaS purple/glow. */
+  --paper: #f3ead8;
+  --cream: #ebe2cd;
   --ink: #171b20;
-  --muted: #6d685e;
-  --rule: #c9c0af;
-  --accent: #1747cf;
+  --muted: #564f44;
+  --rule: #c2b6a0;
+  --accent: #1a4f8c;
+  --stamp: #b84a2f;
+  --sky: #d7e2ec;
+
+  --display: var(--font-display), "Times New Roman", Georgia, serif;
+  --ui: var(--font-text), Arial, Helvetica, sans-serif;
+  --label: var(--font-mono), ui-monospace, monospace;
+
+  /* Type scale: hero → h2 → body ≥16px → labels ≥11px */
+  --fs-hero: clamp(3.5rem, 12vw, 11rem);
+  --fs-h2: clamp(2.4rem, 5.8vw, 5.75rem);
+  --fs-h3: clamp(1.55rem, 3vw, 2.6rem);
+  --fs-body: 1.0625rem;
+  --fs-label: 0.6875rem;
 }
 
 *,
@@ -19,10 +33,18 @@ html {
 
 body {
   margin: 0;
-  background: var(--cream);
+  overflow-x: clip;
+  background: var(--paper);
   color: var(--ink);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--ui);
+  font-size: var(--fs-body);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+.site {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 a {
@@ -35,7 +57,8 @@ h1,
 h2,
 h3,
 ul,
-figure {
+figure,
+figcaption {
   margin: 0;
 }
 
@@ -52,10 +75,12 @@ ul {
 .eyebrow,
 .hero__meta,
 .hero__cue,
+.hero__plate-cap,
 .route__legend,
 .route__dates,
 .route__coords,
 .route__foot,
+.route__nav-item,
 .postcard__stamp,
 .postcard__name,
 .postcard-card__index,
@@ -67,10 +92,12 @@ ul {
 .departures__foot,
 .fact__number,
 .fact__name,
-.footer {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
+.footer,
+.button {
+  font-family: var(--label);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
   line-height: 1.35;
   text-transform: uppercase;
 }
@@ -82,6 +109,15 @@ ul {
   min-height: 100svh;
   flex-direction: column;
   padding: 3vh 5vw 2.4vh;
+  background:
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent 11px,
+      color-mix(in srgb, var(--rule) 28%, transparent) 11px,
+      color-mix(in srgb, var(--rule) 28%, transparent) 12px
+    );
+  background-size: 100% 100%;
 }
 
 .hero__bar {
@@ -97,17 +133,20 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  min-height: 44px;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
 .mark__glyph {
-  width: 20px;
-  height: 11px;
+  width: 22px;
+  height: 12px;
   background: var(--ink);
   border-right: 9px solid var(--accent);
+  box-shadow: 4px 0 0 var(--stamp);
 }
 
 .hero__meta {
@@ -115,18 +154,20 @@ ul {
 }
 
 .hero__body {
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  padding: 8vh 0 5vh;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 4vw;
+  align-items: center;
+  padding: 5vh 0 3vh;
 }
 
 .hero__title {
-  font-size: clamp(4rem, 14vw, 14rem);
-  font-weight: 800;
-  letter-spacing: -0.085em;
-  line-height: 0.8;
+  font-family: var(--display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
   text-transform: uppercase;
 }
 
@@ -142,15 +183,15 @@ ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 2.5rem;
-  margin-top: 7vh;
+  gap: 2rem;
+  margin-top: 4.5vh;
   padding-top: 1.4rem;
   border-top: 1px solid var(--rule);
 }
 
 .hero__lead {
-  max-width: 50ch;
-  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  max-width: 48ch;
+  font-size: var(--fs-body);
   line-height: 1.55;
 }
 
@@ -158,20 +199,19 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.5rem;
+  min-height: 44px;
   padding: 0.95rem 1.25rem;
   border: 1px solid var(--accent);
   color: var(--accent);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.button:hover {
+.button:hover,
+.button:focus-visible {
   background: var(--accent);
   color: var(--paper);
+  outline: none;
 }
 
 .button--solid {
@@ -179,9 +219,39 @@ ul {
   color: var(--paper);
 }
 
-.button--solid:hover {
-  background: var(--paper);
-  color: var(--accent);
+.button--solid:hover,
+.button--solid:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.hero__plate {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 420px);
+}
+
+.hero__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+}
+
+.hero__plate-cap {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+  color: var(--muted);
+}
+
+.hero__stamp {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
 }
 
 .hero__cue {
@@ -203,39 +273,59 @@ ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 4vw;
-  padding: 14vh 5vw;
+  padding: 12vh 5vw;
   border-top: 1px solid var(--ink);
+  background: var(--cream);
+}
+
+.intro__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.intro__art {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  border: 1px solid var(--ink);
+  background: var(--paper);
 }
 
 .intro .eyebrow,
 .route-section__head .eyebrow,
 .postcards__head .eyebrow,
-.facts__head .eyebrow {
+.facts__head .eyebrow,
+.departures__head .eyebrow {
   color: var(--accent);
 }
 
 .intro h2,
 .facts__head h2,
-.endcap h2 {
-  font-size: clamp(2.6rem, 6.4vw, 6.6rem);
-  font-weight: 800;
-  letter-spacing: -0.07em;
-  line-height: 0.88;
+.endcap h2,
+.postcards__head h2 {
+  font-family: var(--display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
   text-transform: uppercase;
 }
 
-.intro p {
+.intro p,
+.route-section__head p,
+.postcards__head p {
   max-width: 46ch;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.55;
 }
 
 /* 03 — Pinned itinerary */
 
 .route-section {
-  padding-top: 12vh;
+  padding-top: 10vh;
   border-top: 1px solid var(--rule);
 }
 
@@ -244,20 +334,13 @@ ul {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 4vw;
   align-items: start;
-  padding: 0 5vw 10vh;
-}
-
-.route-section__head p {
-  max-width: 46ch;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.55;
+  padding: 0 5vw 6vh;
 }
 
 .route__stage {
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
-  background: var(--cream);
+  background: var(--paper);
 }
 
 .route__inner {
@@ -266,12 +349,14 @@ ul {
   height: 100%;
   flex-direction: column;
   justify-content: space-between;
-  gap: 2vh;
-  padding: 3vh 5vw;
+  gap: 1.6vh;
+  padding: 2.6vh 5vw 2.2vh;
+  overflow: hidden;
 }
 
 .route__head,
-.route__foot {
+.route__foot,
+.route__nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -283,77 +368,75 @@ ul {
 }
 
 .route__title {
-  font-size: clamp(2.6rem, 6.5vw, 6.5rem);
-  font-weight: 800;
-  letter-spacing: -0.07em;
-  line-height: 0.84;
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 7.5vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
   text-transform: uppercase;
 }
 
-.route__map {
-  position: relative;
-  height: 2px;
-  margin: 2vh 0 1vh;
-}
-
-.route__base,
-.route__spine {
-  position: absolute;
-  inset: 0;
-}
-
-.route__base {
-  background: var(--rule);
-}
-
-.route__spine {
-  background: var(--accent);
-  transform-origin: left center;
-}
-
-.route__dot {
-  position: absolute;
-  top: 50%;
-  z-index: 1;
-  width: 13px;
-  height: 13px;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
+.route__map-wrap {
+  width: 100%;
+  max-height: 28vh;
+  border: 1px solid var(--ink);
   background: var(--cream);
-  transform: translate(-50%, -50%);
+  overflow: hidden;
 }
 
-.route__dot.is-on {
-  border-color: var(--accent);
-  background: var(--accent);
+.route__map-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 28vh;
 }
 
-.route__branch {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  width: 2px;
-  height: 52px;
-  background: var(--ink);
-  transform-origin: bottom center;
-}
-
-.route__stops {
+.route__chapters {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 28vh;
+  flex: 1;
+}
+
+.route__chapter {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 2.5rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--rule);
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 1.1rem, 0);
+  /* Outgoing copy fully hidden before the next fade begins. */
+  transition:
+    opacity 110ms linear,
+    transform 0s linear 110ms,
+    visibility 0s linear 110ms;
+  pointer-events: none;
 }
 
-.route__stop {
-  opacity: 0.3;
-  transition: opacity 350ms ease;
-}
-
-.route__stop.is-active,
-.route__stop.is-done {
+.route__chapter.is-active {
   opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 240ms ease 130ms,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1) 130ms,
+    visibility 0s;
+  pointer-events: auto;
+}
+
+.route__chapter-art {
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  overflow: hidden;
+  aspect-ratio: 1200 / 360;
+}
+
+.route__panorama {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .route__stop-top {
@@ -365,51 +448,51 @@ ul {
 
 .route__roman {
   color: var(--accent);
+  font-family: var(--label);
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
 }
 
 .route__dates {
   color: var(--muted);
-  font-size: 0.58rem;
   font-variant-numeric: tabular-nums;
 }
 
-.route__stop h3 {
-  margin: 0.7rem 0 0.3rem;
-  font-size: clamp(1.6rem, 3vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -0.055em;
+.route__chapter h3 {
+  margin: 0.65rem 0 0.35rem;
+  font-family: var(--display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
+  color: var(--ink);
 }
 
 .route__coords {
   color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.58rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.route__stop p {
-  max-width: 34ch;
-  margin-top: 0.7rem;
-  color: var(--muted);
-  font-size: 0.85rem;
+.route__chapter p {
+  max-width: 36ch;
+  margin-top: 0.75rem;
+  color: var(--ink);
+  font-size: var(--fs-body);
   line-height: 1.5;
 }
 
-.route__stop::after {
-  content: "";
-  display: block;
-  height: 3px;
-  margin-top: 1rem;
-  background: var(--accent);
-  transform: scaleX(var(--hf-local, 0));
-  transform-origin: left center;
+.route__nav-item {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.route__nav-item.is-active {
+  color: var(--accent);
 }
 
 .route__foot {
-  padding-top: 1rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
 }
@@ -431,23 +514,7 @@ ul {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 4vw;
   align-items: start;
-  padding-bottom: 8vh;
-}
-
-.postcards__head h2 {
-  font-size: clamp(2.6rem, 6.4vw, 6.6rem);
-  font-weight: 800;
-  letter-spacing: -0.07em;
-  line-height: 0.88;
-  text-transform: uppercase;
-}
-
-.postcards__head p {
-  max-width: 44ch;
-  margin-top: 2rem;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.55;
+  padding-bottom: 6vh;
 }
 
 .postcards {
@@ -470,7 +537,8 @@ ul {
   width: 100%;
   aspect-ratio: 4 / 5;
   border: 1px solid var(--ink);
-  background: var(--paper);
+  background: var(--cream);
+  overflow: hidden;
 }
 
 .postcard-card__frame .hf-image__inner {
@@ -479,6 +547,40 @@ ul {
 
 .postcard-card__move {
   height: 100%;
+}
+
+.postcard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.postcard__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.postcard__stamp,
+.postcard__name {
+  position: absolute;
+  z-index: 5;
+  padding: 0.35rem 0.45rem;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+
+.postcard__stamp {
+  top: 5%;
+  left: 5%;
+  color: var(--stamp);
+}
+
+.postcard__name {
+  bottom: 5%;
+  left: 5%;
+  color: var(--ink);
 }
 
 .postcard-card__caption {
@@ -493,180 +595,20 @@ ul {
 }
 
 .postcard-card__caption strong {
-  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
 .postcard-card__caption span:last-child {
   color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.7rem;
+  font-family: var(--label);
+  font-size: var(--fs-label);
   font-variant-numeric: tabular-nums;
-}
-
-.postcard {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: var(--paper);
-}
-
-.postcard__stamp,
-.postcard__name {
-  position: absolute;
-  z-index: 5;
-}
-
-.postcard__stamp {
-  top: 6%;
-  left: 6%;
-  color: var(--accent);
-}
-
-.postcard__name {
-  bottom: 6%;
-  left: 6%;
-  color: var(--ink);
-}
-
-/* Postcard I — ice and open water */
-
-.postcard__sky,
-.postcard__sun,
-.postcard__ridge,
-.postcard__water {
-  position: absolute;
-}
-
-.postcard__sky {
-  inset: 0 0 40% 0;
-  background: var(--accent);
-}
-
-.postcard__sun {
-  top: 12%;
-  right: 14%;
-  width: 17%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--paper);
-}
-
-.postcard__ridge {
-  top: 34%;
-  right: 0;
-  left: 0;
-  height: 34%;
-  background: var(--ink);
-  clip-path: polygon(0 100%, 0 62%, 16% 28%, 30% 56%, 51% 6%, 69% 50%, 85% 20%, 100% 60%, 100% 100%);
-}
-
-.postcard__water {
-  inset: 68% 0 0;
-  border-top: 2px solid var(--ink);
-  background: var(--paper);
-}
-
-.postcard--ice .postcard__stamp {
-  color: var(--paper);
-}
-
-/* Postcard II — façade and tiled band */
-
-.postcard__facade {
-  position: absolute;
-  top: 10%;
-  right: 12%;
-  bottom: 32%;
-  left: 12%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(5, minmax(0, 1fr));
-  gap: 9% 12%;
-}
-
-.postcard__window {
-  display: block;
-  background: var(--ink);
-}
-
-.postcard__window:nth-child(3n + 2) {
-  background: var(--accent);
-}
-
-.postcard__tiles {
-  position: absolute;
-  top: 68%;
-  right: 0;
-  left: 0;
-  height: 18%;
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  background: var(--accent);
-}
-
-.postcard__tram {
-  position: absolute;
-  right: 14%;
-  bottom: 3%;
-  left: 14%;
-  height: 9%;
-  background: var(--ink);
-}
-
-/* Postcard III — gate and moon */
-
-.postcard__moon,
-.postcard__gate-top,
-.postcard__gate-left,
-.postcard__gate-right,
-.postcard__ground {
-  position: absolute;
-}
-
-.postcard__moon {
-  top: 12%;
-  left: 12%;
-  width: 15%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.postcard__gate-top {
-  top: 32%;
-  right: 14%;
-  left: 14%;
-  height: 5%;
-  background: var(--ink);
-}
-
-.postcard__gate-left {
-  top: 32%;
-  bottom: 16%;
-  left: 22%;
-  width: 5%;
-  background: var(--ink);
-}
-
-.postcard__gate-right {
-  top: 32%;
-  right: 22%;
-  bottom: 16%;
-  width: 5%;
-  background: var(--ink);
-}
-
-.postcard__ground {
-  inset: 84% 0 0;
-  background: var(--ink);
-}
-
-.postcard--kyoto .postcard__name {
-  color: var(--paper);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* 05 — Departure board */
@@ -710,24 +652,30 @@ ul {
 
 .departure {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 1fr);
+  grid-template-columns: 3rem minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 0.9fr) minmax(0, 1fr);
   gap: 1.5rem;
-  align-items: baseline;
+  align-items: center;
   padding: 1.3rem 0;
   border-bottom: 1px solid var(--rule);
-  will-change: opacity, transform;
+  /* Discrete show/hide — no ghosted mid-scroll copy. */
+  transition: opacity 90ms linear, visibility 0s linear 90ms, transform 220ms ease;
+}
+
+.departure.is-on {
+  transition: opacity 220ms ease 80ms, visibility 0s, transform 220ms ease 80ms;
 }
 
 .departure__number {
   color: var(--accent);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.7rem;
+  font-family: var(--label);
+  font-size: var(--fs-label);
 }
 
 .departure__city {
-  font-size: clamp(1.5rem, 3vw, 2.7rem);
-  font-weight: 800;
-  letter-spacing: -0.055em;
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
@@ -736,17 +684,24 @@ ul {
 .departure__seats,
 .departure__guide {
   color: var(--muted);
-  font-size: 0.6rem;
   font-variant-numeric: tabular-nums;
 }
 
 .departure__seats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--accent);
+}
+
+.departure__stamp {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
 }
 
 .departures__foot {
   color: var(--muted);
-  font-size: 0.6rem;
 }
 
 /* 06 — Particulars and close */
@@ -770,9 +725,9 @@ ul {
 
 .fact {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1.1fr) minmax(0, 2fr);
-  gap: 2rem;
-  align-items: baseline;
+  grid-template-columns: 3rem 2.5rem minmax(0, 1.1fr) minmax(0, 2fr);
+  gap: 1.25rem 1.5rem;
+  align-items: center;
   padding: 1.2rem 0;
   border-bottom: 1px solid var(--rule);
 }
@@ -782,10 +737,15 @@ ul {
   font-variant-numeric: tabular-nums;
 }
 
+.fact__icon {
+  width: 36px;
+  height: 36px;
+}
+
 .fact__detail {
   max-width: 64ch;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: var(--fs-body);
   line-height: 1.5;
 }
 
@@ -796,6 +756,12 @@ ul {
   gap: 3rem;
   padding: 12vh 5vw;
   border-top: 1px solid var(--rule);
+  background:
+    linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 16px, var(--stamp) 16px 24px, transparent 24px),
+    var(--paper);
+  background-size: 48px 4px, auto;
+  background-repeat: repeat-x, no-repeat;
+  background-position: top left, 0 0;
 }
 
 .endcap h2 {
@@ -803,17 +769,59 @@ ul {
 }
 
 .footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 1.4rem 5vw 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  padding: 1.6rem 5vw 2.2rem;
   border-top: 1px solid var(--ink);
   color: var(--muted);
 }
 
+.footer a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  color: var(--stamp);
+}
+
+.footer__credit {
+  grid-column: 1 / -1;
+}
+
+/* Mobile 390 — recompose, not only stack */
+
 @media (max-width: 900px) {
+  .hero {
+    padding: 2.4vh 4.5vw 2vh;
+    background: var(--paper);
+  }
+
   .hero__bar {
     flex-wrap: wrap;
+    row-gap: 0.55rem;
+  }
+
+  .hero__meta:last-child {
+    display: none;
+  }
+
+  .hero__body {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 3.5vh 0 2vh;
+  }
+
+  .hero__plate {
+    justify-self: stretch;
+    width: 100%;
+    max-width: 360px;
   }
 
   .hero__foot,
@@ -830,40 +838,59 @@ ul {
   .endcap,
   .footer,
   .departures__head,
-  .departures__foot {
+  .departures__foot,
+  .route__head,
+  .route__foot,
+  .route__nav {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
   }
 
   .hero__title {
-    font-size: clamp(3.4rem, 17vw, 8rem);
+    font-size: clamp(3rem, 16vw, 5.5rem);
+  }
+
+  .route__title {
+    font-size: clamp(2.6rem, 13vw, 4.4rem);
   }
 
   .route__inner {
-    gap: 1.5vh;
+    gap: 1.2vh;
+    padding: 2vh 4.5vw;
   }
 
-  .route__stops,
-  .postcards {
+  .route__map-wrap {
+    max-height: 22vh;
+  }
+
+  .route__map-art {
+    max-height: 22vh;
+  }
+
+  .route__chapters {
+    min-height: 34vh;
+  }
+
+  .route__chapter {
     grid-template-columns: 1fr;
-  }
-
-  .route__stops {
     gap: 1rem;
   }
 
-  .route__stop p {
-    display: none;
+  .route__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
   }
 
-  .route__branch {
-    display: none;
+  .postcards {
+    grid-template-columns: 1fr;
   }
 
   .postcard-card {
     border-right: 0;
     border-bottom: 1px solid var(--rule);
+    padding-inline: 0;
   }
 
   .postcard-card:last-child {
@@ -872,7 +899,7 @@ ul {
 
   .departure {
     grid-template-columns: 2.4rem 1fr;
-    gap: 0.4rem 1rem;
+    gap: 0.35rem 1rem;
   }
 
   .departure__city {
@@ -887,11 +914,37 @@ ul {
   }
 
   .fact {
-    grid-template-columns: 2.5rem 1fr;
-    gap: 0.5rem 1rem;
+    grid-template-columns: 2.4rem 2rem 1fr;
+    gap: 0.45rem 0.85rem;
   }
 
   .fact__detail {
-    grid-column: 2;
+    grid-column: 2 / -1;
+  }
+
+  .button {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .footer__credit {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero__title {
+    font-size: clamp(2.7rem, 15.5vw, 3.6rem);
+  }
+
+  .route__title {
+    font-size: clamp(2.35rem, 12vw, 3.2rem);
+  }
+
+  .intro h2,
+  .postcards__head h2,
+  .facts__head h2,
+  .endcap h2 {
+    font-size: clamp(2.1rem, 11vw, 3rem);
   }
 }

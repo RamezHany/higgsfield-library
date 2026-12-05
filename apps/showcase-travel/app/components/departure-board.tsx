@@ -2,6 +2,7 @@
 
 import { ScrollScrub } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { SeatStamp } from "./art";
 
 const departures = [
   { city: "Reykjavík", date: "06—11 FEB 2026", days: "06 days", seats: "08 seats", guide: "Sigrídur + Tom" },
@@ -27,23 +28,30 @@ export function DepartureBoard() {
 
           <ul className="departures__list">
             {departures.map((departure, index) => {
-              const local = clamp01((progress - index * 0.16) * 4);
+              const start = index * 0.18;
+              const local = clamp01((progress - start) / 0.22);
+              const visible = progress >= start - 0.01;
               return (
                 <li
-                  className="departure"
+                  className={visible ? "departure is-on" : "departure"}
                   key={departure.city}
                   style={
                     {
-                      opacity: 0.16 + 0.84 * local,
-                      transform: `translate3d(0, ${(1 - local) * 26}px, 0)`,
+                      opacity: visible ? 1 : 0,
+                      visibility: visible ? "visible" : "hidden",
+                      transform: `translate3d(0, ${(1 - local) * 18}px, 0)`,
                     } as CSSProperties
                   }
+                  aria-hidden={!visible}
                 >
                   <span className="departure__number">{String(index + 1).padStart(2, "0")}</span>
                   <span className="departure__city">{departure.city}</span>
                   <span className="departure__date">{departure.date}</span>
                   <span className="departure__days">{departure.days}</span>
-                  <span className="departure__seats">{departure.seats}</span>
+                  <span className="departure__seats">
+                    <SeatStamp className="departure__stamp" />
+                    {departure.seats}
+                  </span>
                   <span className="departure__guide">{departure.guide}</span>
                 </li>
               );
