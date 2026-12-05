@@ -10,7 +10,7 @@ export function PackBlueprint() {
         <text className="bp-text" x="22" y="42">
           CARRY / 04 — ELEVATION
         </text>
-        <text className="bp-text bp-text--right" x="398" y="42">
+        <text className="bp-text bp-text--right" x="374" y="42">
           SCALE 1:4
         </text>
 
