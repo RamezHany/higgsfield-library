@@ -80,14 +80,9 @@ export default function Page() {
       <section className="story" id="bar">
         <header className="story__head">
           <span className="eyebrow">04 / The bar</span>
-          <TextReveal
-            as="h2"
-            className="story__title"
-            text="TWELVE BARS, ONE ANSWER."
-            mode="scroll"
-            split="words"
-            stagger={70}
-          />
+          <Reveal as="h2" className="story__title" variant="clip">
+            TWELVE BARS, ONE ANSWER.
+          </Reveal>
           <p>
             We make the batch, then we name it. Three plates from the same seventy percent
             mass: the break, the long conche, and the wrap that goes out with it.
