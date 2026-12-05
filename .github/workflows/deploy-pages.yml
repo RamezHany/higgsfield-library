@@ -44,6 +44,13 @@ jobs:
             cp -R "$app/out/." "_site/showcase/$slug/"
           done
           touch _site/.nojekyll
+      - name: Install Playwright Chromium
+        run: npx --yes playwright@1.51.1 install chromium --with-deps
+      - name: Smoke ImageReveal / Reveal visibility
+        env:
+          SITE_ROOT: _site
+          SMOKE_PATHS: /showcase/pen/,/showcase/watch/,/showcase/car/,/showcase/eyewear/,/showcase/hotsauce/,/docs
+        run: node scripts/image-reveal-smoke.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -1,6 +1,6 @@
 {
   "name": "@higgsfield/motion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Scroll-native motion primitives for Next.js",
   "type": "module",
   "main": "./dist/index.js",
