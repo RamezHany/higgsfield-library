@@ -35,8 +35,14 @@ export function SheetPlates() {
                 className="sheet-card__image"
               >
                 <div className="sheet-card__canvas">
+                  <span className="sheet-card__cut" aria-hidden="true" />
+                  <span className="sheet-card__reg sheet-card__reg--tl" aria-hidden="true" />
+                  <span className="sheet-card__reg sheet-card__reg--tr" aria-hidden="true" />
+                  <span className="sheet-card__reg sheet-card__reg--bl" aria-hidden="true" />
+                  <span className="sheet-card__reg sheet-card__reg--br" aria-hidden="true" />
                   <Glyph kind={sheet.kind} tone={sheet.tone} />
                   <span className="sheet-card__no">{sheet.no}</span>
+                  <span className="sheet-card__stamp">PACK OF TEN / DIE-CUT VINYL</span>
                 </div>
               </ImageReveal>
               <div className="sheet-card__body">
