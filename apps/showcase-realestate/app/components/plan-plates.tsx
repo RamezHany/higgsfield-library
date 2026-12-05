@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal } from "@higgsfield/motion";
 import { PlanArt, type PlanKind } from "./plan-art";
 
 const plates: Array<{
@@ -47,11 +47,7 @@ export function PlanPlates() {
           </div>
 
           <ImageReveal className="sheet__reveal" direction="up" duration={950}>
-            <div className="sheet__paper">
-              <Parallax distance={56} className="sheet__ghost">
-                <span aria-hidden="true">{plate.number}</span>
-              </Parallax>
-              <div className="sheet__drawing">
+            <div className="sheet__paper"><div className="sheet__drawing">
                 <PlanArt kind={plate.kind} />
               </div>
               <span className="sheet__stamp">SURVEY / 2025</span>
