@@ -625,27 +625,6 @@ a {
   overflow: hidden;
 }
 
-.build__ghost {
-  position: absolute;
-  top: 4%;
-  right: 2%;
-  z-index: 0;
-  max-width: 40%;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.build__ghost span {
-  display: block;
-  font-family: var(--display);
-  font-size: clamp(6rem, 16vw, 14rem);
-  font-weight: 400;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(245, 244, 239, 0.18);
-}
-
 .build__head {
   position: relative;
   z-index: 1;
@@ -692,17 +671,41 @@ a {
 }
 
 .plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
   min-width: 0;
+  overflow: hidden;
   background: var(--canvas);
 }
 
 .plate__reveal {
+  position: relative;
   display: block;
+  overflow: hidden;
+}
+
+.plate__reveal.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+}
+
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  position: absolute;
+  inset: 0;
 }
 
 .plate__art {
   display: grid;
   place-items: center;
+  width: 100%;
+  height: 100%;
   min-height: clamp(16rem, 28vw, 24rem);
   padding: 1rem;
   border-bottom: 1px solid var(--rule);
@@ -983,31 +986,12 @@ a {
   }
 }
 
-/* r2-skate-ir */
-.plate__reveal {
-  position: relative;
-  overflow: hidden;
-  min-height: 220px;
-}
-.plate__reveal .hf-image__clip,
-.plate__reveal .hf-image__inner {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.plate__art {
-  min-height: 200px;
-}
 @media (max-width: 700px) {
   .deck {
     width: clamp(160px, 52vw, 240px);
   }
   .plates {
     grid-template-columns: 1fr;
-  }
-  .build__ghost {
-    max-width: 55%;
-    opacity: 0.7;
   }
   a.cta, .button, .site-nav a {
     min-height: 44px;
