@@ -417,7 +417,7 @@ li {
   top: 0;
   bottom: 0;
   width: 1px;
-  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 
 .course__grid-h {
@@ -427,13 +427,13 @@ li {
   bottom: auto;
   width: auto !important;
   height: 1px;
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
 }
 
 .course__blueprint {
   position: absolute;
   inset: 8% 6% 28%;
-  opacity: 0.06;
+  opacity: 0.04;
   pointer-events: none;
   z-index: 0;
 }
@@ -569,12 +569,8 @@ li {
   box-sizing: border-box;
 }
 
-.course__hud-name {
-  font-family: var(--display);
-  font-size: clamp(1rem, 1.8vw, 1.6rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
+.course__hud .label {
+  font-size: max(0.6875rem, 11px);
 }
 
 .course__rail {
@@ -793,7 +789,7 @@ li {
   padding-top: clamp(2.5rem, 6vh, 4.5rem);
   padding-bottom: 1.8rem;
   border-bottom: 1px solid var(--ink);
-  overflow: visible;
+  overflow: hidden;
 }
 
 .work__head > div,
@@ -804,16 +800,18 @@ li {
 }
 
 .work__ghost {
-  top: 0;
+  top: auto;
   right: 0;
-  max-width: 42%;
+  bottom: -0.35em;
+  z-index: 0;
+  max-width: 38%;
   overflow: hidden;
   font-family: var(--display);
-  font-size: clamp(4rem, 12vw, 10rem);
+  font-size: clamp(3.5rem, 10vw, 8rem);
   font-weight: 700;
   letter-spacing: -0.09em;
   line-height: 0.85;
-  color: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: color-mix(in srgb, var(--ink) 5%, transparent);
   pointer-events: none;
   user-select: none;
 }
@@ -842,16 +840,23 @@ li {
 }
 
 .sheet__window {
+  position: relative;
+  display: block;
   flex: 1;
-  min-height: 0;
+  overflow: hidden;
+  min-height: clamp(280px, 42vw, 420px);
+}
+
+.sheet__window.hf-image,
+.sheet__window .hf-image__clip,
+.sheet__window .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .sheet__window.hf-image[data-state="hidden"] .hf-image__clip {
   clip-path: inset(0 0 0 0);
-}
-
-.sheet__window .hf-image__inner {
-  height: 100%;
 }
 
 .sheet__art {
@@ -1221,8 +1226,13 @@ li {
     gap: 0.35rem 1rem;
   }
 
-  .course__hud .label:last-child {
+  .course__hud .label:nth-child(3) {
     display: none;
+  }
+
+  .work__ghost {
+    max-width: 46%;
+    font-size: clamp(2.75rem, 18vw, 4.5rem);
   }
 
   .course__ghost {

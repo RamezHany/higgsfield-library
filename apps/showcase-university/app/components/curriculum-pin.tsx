@@ -110,8 +110,8 @@ function CourseStage({
 
       <div className="course__hud">
         <span className="label">Curriculum / {stage.term}</span>
-        <span className="course__hud-name">{stage.name}</span>
         <span className="label">{stage.weeks}</span>
+        <span className="label">{stage.number} / 03</span>
       </div>
       <div className="course__rail" aria-hidden="true">
         <span style={{ width: `${(progress * 100).toFixed(2)}%` }} />
