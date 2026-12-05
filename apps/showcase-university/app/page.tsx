@@ -1,4 +1,5 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
+import { FactGlyph, ProspectusStamp, StudioPlate } from "./components/artwork";
 import { CurriculumPin } from "./components/curriculum-pin";
 import { TermCounter } from "./components/term-counter";
 import { WorkPlates } from "./components/work-plates";
@@ -18,29 +19,38 @@ export default function Page() {
         </header>
 
         <section className="hero">
-          <div className="hero__top">
-            <span className="label">Design school / Three terms</span>
-            <span className="label">Twelve places per cohort</span>
+          <div className="hero__copy">
+            <div className="hero__top">
+              <span className="label">Design school / Three terms</span>
+              <span className="label">Twelve places per cohort</span>
+            </div>
+
+            <TextReveal
+              as="h1"
+              className="hero__title"
+              text="MAKE IT. THEN DEFEND IT."
+              split="words"
+              stagger={105}
+              duration={760}
+            />
+
+            <div className="hero__foot">
+              <p className="hero__lead">
+                INSTITUTE is an independent design school in Copenhagen. Three
+                terms, eighteen mentors, twelve places in the cohort. You leave
+                with work you can explain in public.
+              </p>
+              <a className="button" href="#curriculum">
+                See the three terms <span aria-hidden="true">↓</span>
+              </a>
+            </div>
           </div>
 
-          <TextReveal
-            as="h1"
-            className="hero__title"
-            text="MAKE IT. THEN DEFEND IT."
-            split="words"
-            stagger={105}
-            duration={760}
-          />
-
-          <div className="hero__foot">
-            <p className="hero__lead">
-              INSTITUTE is an independent design school in Copenhagen. Three
-              terms, eighteen mentors, twelve places in the cohort. You leave
-              with work you can explain in public.
-            </p>
-            <a className="button" href="#curriculum">
-              See the three terms <span aria-hidden="true">↓</span>
-            </a>
+          <div className="hero__visual">
+            <StudioPlate className="hero__plate" />
+            <span className="label hero__visual-cap">
+              Studio instrument / Compass study
+            </span>
           </div>
 
           <div className="hero__cue" aria-hidden="true">
@@ -51,18 +61,22 @@ export default function Page() {
 
         <div className="facts" aria-label="School at a glance">
           <div className="facts__item">
+            <FactGlyph kind="terms" />
             <span className="facts__number">03</span>
             <span className="label">Terms</span>
           </div>
           <div className="facts__item">
+            <FactGlyph kind="mentors" />
             <span className="facts__number">18</span>
             <span className="label">Mentors</span>
           </div>
           <div className="facts__item">
+            <FactGlyph kind="seats" />
             <span className="facts__number">12</span>
             <span className="label">Cohort places</span>
           </div>
           <div className="facts__item">
+            <FactGlyph kind="intake" />
             <span className="facts__number">26</span>
             <span className="label">Intake</span>
           </div>
@@ -95,37 +109,52 @@ export default function Page() {
                 Twelve seats. One cohort.
               </Reveal>
             </div>
-            <p className="apply__note">
-              We read portfolios, not grades. Tell us what you made, what you
-              changed after critique, and what you would make next.
-            </p>
+            <div className="apply__aside">
+              <p className="apply__note">
+                We read portfolios, not grades. Tell us what you made, what you
+                changed after critique, and what you would make next.
+              </p>
+              <ProspectusStamp className="apply__stamp" />
+            </div>
           </div>
 
           <table className="ledger">
             <tbody>
               <tr>
                 <th scope="row">Terms</th>
-                <td>Three terms of twelve weeks: foundations, studio, thesis.</td>
+                <td>
+                  Three terms of twelve weeks: foundations, studio, thesis.
+                </td>
               </tr>
               <tr>
                 <th scope="row">Mentors</th>
-                <td>Eighteen practising designers, one for every two students.</td>
+                <td>
+                  Eighteen practising designers, one for every two students.
+                </td>
               </tr>
               <tr>
                 <th scope="row">Cohort</th>
-                <td>Twelve places. Small enough that every desk is known by name.</td>
+                <td>
+                  Twelve places. Small enough that every desk is known by name.
+                </td>
               </tr>
               <tr>
                 <th scope="row">Intake</th>
-                <td>2026 intake. Applications reviewed on a rolling basis.</td>
+                <td>
+                  2026 intake. Applications reviewed on a rolling basis.
+                </td>
               </tr>
               <tr>
                 <th scope="row">Teaching</th>
-                <td>Monday to Thursday, 09:00–17:00. Fridays are for making.</td>
+                <td>
+                  Monday to Thursday, 09:00–17:00. Fridays are for making.
+                </td>
               </tr>
               <tr>
                 <th scope="row">Location</th>
-                <td>Refshalevej 12, Copenhagen. One studio, one critique room.</td>
+                <td>
+                  Refshalevej 12, Copenhagen. One studio, one critique room.
+                </td>
               </tr>
             </tbody>
           </table>
@@ -137,14 +166,25 @@ export default function Page() {
             >
               Request the prospectus <span aria-hidden="true">↗</span>
             </a>
-            <span className="label">2026 intake · Twelve places · Copenhagen</span>
+            <span className="label">
+              2026 intake · Twelve places · Copenhagen
+            </span>
           </div>
         </section>
 
         <footer className="footer">
           <span className="footer__brand">INSTITUTE</span>
-          <span className="label">Independent design school · Copenhagen</span>
-          <span className="label">© 2026 INSTITUTE</span>
+          <span className="label footer__place">
+            Independent design school · Copenhagen
+          </span>
+          <span className="footer__credit label">
+            © 2026 INSTITUTE · Built with{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index
+            </a>
+            {" · "}
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+          </span>
         </footer>
       </div>
     </main>
