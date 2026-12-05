@@ -123,10 +123,11 @@ export function ScoopStack() {
                 <Cone className="stack__cone" clipId="stack-cone-clip" />
                 {flavours.map((flavour, index) => {
                   const layer = Math.max(0, Math.min(1, fill - index + 1));
+                  /* Compact vertical stack so scoops stay inside the art lane. */
                   const style = {
-                    bottom: `${7.2 + index * 2.6}rem`,
+                    bottom: `${3.2 + index * 1.55}rem`,
                     opacity: layer,
-                    transform: `translate3d(-50%, ${(1 - layer) * 9}rem, 0) scale(${0.68 + 0.32 * layer})`,
+                    transform: `translate3d(-50%, ${(1 - layer) * 5}rem, 0) scale(${0.68 + 0.32 * layer})`,
                   } as CSSProperties;
 
                   return (
