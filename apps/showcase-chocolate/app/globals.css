@@ -892,7 +892,7 @@ ol {
 /* --- Story and ImageReveal plates --- */
 
 .story {
-  padding: clamp(5rem, 12vh, 11rem) clamp(1.2rem, 4vw, 4.5rem) clamp(4rem, 10vh, 9rem);
+  padding: clamp(5rem, 12vh, 11rem) clamp(1.2rem, 4vw, 4.5rem) clamp(5rem, 12vh, 10rem);
 }
 
 .story__head {
@@ -946,22 +946,43 @@ ol {
   gap: clamp(1rem, 2.5vw, 2.6rem);
 }
 
+/* Contain ImageReveal — never let absolute shells escape to the page. */
+.plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
+}
+
 .plate__window {
   position: relative;
   display: block;
+  width: 100%;
   overflow: hidden;
   border: 1px solid var(--cream);
   aspect-ratio: 3 / 4;
 }
 
-/* #180 ImageReveal height chain */
-.plate__window.hf-image,
+/*
+  #180 / #408: keep the observed .hf-image shell in normal flow with aspect-ratio.
+  Only the inner clip layers are absolutely filled — never the outer shell.
+*/
+.plate__window.hf-image {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
 .plate__window .hf-image__clip,
 .plate__window .hf-image__inner {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: inherit;
 }
 
 .melanger {
@@ -1138,7 +1159,7 @@ ol {
 /* --- Particulars and close --- */
 
 .particulars {
-  padding: clamp(4rem, 10vh, 9rem) clamp(1.2rem, 4vw, 4.5rem) 1.5rem;
+  padding: clamp(5rem, 12vh, 10rem) clamp(1.2rem, 4vw, 4.5rem) 1.5rem;
   background: var(--paper);
 }
 
