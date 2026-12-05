@@ -1,6 +1,7 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
 import { ShelfWalk } from "./components/shelf-walk";
 import { CoverPlates } from "./components/cover-plates";
+import { RoomArt } from "./components/room-art";
 
 const rooms = [
   {
@@ -9,6 +10,7 @@ const rooms = [
     copy:
       "New books go out at 09:00, face up, with a card saying why we bought them. If we would not recommend it to a friend, it does not get the table.",
     detail: "Restocked daily / 09:00",
+    art: "front" as const,
   },
   {
     number: "02",
@@ -16,6 +18,7 @@ const rooms = [
     copy:
       "Poetry and small presses run the length of the wall. The shelves are low enough to see over, and the stools are not decoration — sit with a book before you decide.",
     detail: "780 poetry titles / 12 presses",
+    art: "long" as const,
   },
   {
     number: "03",
@@ -23,6 +26,7 @@ const rooms = [
     copy:
       "Events happen here twice a week: a reading on Thursday at 19:00, a workshop on Saturday at 11:00. Forty chairs, a long table, no stage.",
     detail: "Events twice a week / 40 seats",
+    art: "back" as const,
   },
 ];
 
@@ -80,21 +84,19 @@ export default function Page() {
       <section className="intro" id="shop">
         <span className="eyebrow">01 / The shop</span>
         <div className="intro__grid">
-          <h2>
-            A shop with
-            <br />
-            an opinion.
-          </h2>
-          <p>
-            MARGIN opened in 2009 with 600 books and a narrow staircase. We now keep
-            4,200 titles across three rooms, but the rule has not changed: someone here
-            has to have read it before it reaches a shelf.
-          </p>
-          <p>
-            We buy every week, stock small presses alongside the big ones, and put a
-            handwritten card on anything worth your evening. Open until 22:00, because
-            the best decisions about books happen after work.
-          </p>
+          <h2>A shop with an opinion.</h2>
+          <div className="intro__copy">
+            <p>
+              MARGIN opened in 2009 with 600 books and a narrow staircase. We now keep
+              4,200 titles across three rooms, but the rule has not changed: someone here
+              has to have read it before it reaches a shelf.
+            </p>
+            <p>
+              We buy every week, stock small presses alongside the big ones, and put a
+              handwritten card on anything worth your evening. Open until 22:00, because
+              the best decisions about books happen after work.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -126,6 +128,7 @@ export default function Page() {
         <div className="rooms__grid">
           {rooms.map((room) => (
             <Reveal as="article" className="room" variant="up" key={room.number}>
+              <RoomArt kind={room.art} />
               <span className="room__number">{room.number}</span>
               <h3>{room.title}</h3>
               <p>{room.copy}</p>
@@ -151,8 +154,15 @@ export default function Page() {
         </div>
 
         <footer className="footer">
-          <span>MARGIN / INDEPENDENT BOOKSELLERS</span>
-          <span>18 Bell Street, Glasgow G1 1LQ · Mon–Sat 09:00–22:00</span>
+          <div className="footer__brand">
+            <span>MARGIN / Independent booksellers · Glasgow</span>
+            <span>Original illustrations · Built with Higgsfield Motion.</span>
+          </div>
+          <nav className="footer__links" aria-label="Project links">
+            <a href="/higgsfield-library/">Back to index</a>
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
+          </nav>
         </footer>
       </section>
     </main>
