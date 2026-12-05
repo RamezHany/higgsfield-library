@@ -138,17 +138,28 @@ export default function Page() {
       </section>
 
       <section className="method" id="method">
-        <header className="section-head section-head--tight">
+        <header className="section-head section-head--tight section-head--method">
           <span className="eyebrow">03 / Method</span>
-          <div>
-            <h2>
-              Three moves.
-              <br />
-              No guesswork.
-            </h2>
-            <p>
-              The same sequence for all six formulas. Change the pan, not the routine.
-            </p>
+          <div className="method-head__grid">
+            <div>
+              <h2>
+                Three moves.
+                <br />
+                No guesswork.
+              </h2>
+              <p>
+                The same sequence for all six formulas. Change the pan, not the routine.
+              </p>
+            </div>
+            <ol className="method-head__steps" aria-label="Three application moves">
+              {ritual.map((item) => (
+                <li key={item.step}>
+                  <span>{item.step}</span>
+                  <strong>{item.title}</strong>
+                  <em>{item.copy}</em>
+                </li>
+              ))}
+            </ol>
           </div>
         </header>
         <ColourChapters />

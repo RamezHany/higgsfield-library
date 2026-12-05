@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal } from "@higgsfield/motion";
 import { CompactSvg, FinishPlateSvg, FormulaSvg } from "./illustrations";
 
 const plates = [
@@ -43,10 +43,6 @@ export function CompactPlates() {
 
         return (
           <article className="plate" key={plate.index}>
-            <Parallax className="plate__ghost" distance={70} reverse={index === 1}>
-              <span aria-hidden="true">{plate.index}</span>
-            </Parallax>
-
             <ImageReveal
               className="plate__reveal"
               direction={direction}
