@@ -406,42 +406,7 @@ li {
   overflow: hidden;
 }
 
-.course__grid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.course__grid > span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: color-mix(in srgb, var(--ink) 4%, transparent);
-}
-
-.course__grid-h {
-  left: 0 !important;
-  right: 0;
-  top: auto;
-  bottom: auto;
-  width: auto !important;
-  height: 1px;
-  background: color-mix(in srgb, var(--ink) 3%, transparent);
-}
-
-.course__blueprint {
-  position: absolute;
-  inset: 8% 6% 28%;
-  opacity: 0.04;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.course__blueprint-svg {
-  width: 100%;
-  height: 100%;
-}
+/* Removed faint course__grid / course__blueprint under text — drawing sits beside copy. */
 
 .course__panels {
   position: absolute;
@@ -453,37 +418,30 @@ li {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.1fr) minmax(0, 0.9fr);
-  grid-template-areas: "num text modules";
-  gap: 1.25rem 2.5rem;
+  grid-template-columns: auto minmax(0, 1fr) minmax(12rem, 0.95fr);
+  grid-template-areas: "num text drawing";
+  gap: 1.25rem 2rem;
   align-items: center;
   min-width: 0;
 }
 
-/* The step number is a full-contrast label in its own lane, never a ghost
-   behind a heading. */
+/* Full-contrast step number — solid ink, never a ghost stroke behind headings. */
 .course__num {
   position: relative;
   left: auto;
   top: auto;
   grid-area: num;
-  align-self: center;
+  align-self: start;
   z-index: 1;
+  padding-top: 0.35rem;
   font-family: var(--display);
-  font-size: clamp(3rem, 8vw, 7rem);
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
   font-weight: 700;
   letter-spacing: -0.09em;
-  line-height: 0.75;
+  line-height: 0.85;
   color: var(--ink);
   pointer-events: none;
   user-select: none;
-}
-
-@supports (-webkit-text-stroke: 1px #000000) {
-  .course__num {
-    color: transparent;
-    -webkit-text-stroke: 1.25px color-mix(in srgb, var(--ink) 6%, transparent);
-  }
 }
 
 .course__text {
@@ -491,6 +449,7 @@ li {
   z-index: 1;
   grid-area: text;
   min-width: 0;
+  background: var(--paper);
 }
 
 .course__text > .label {
@@ -517,11 +476,31 @@ li {
 .course__modules {
   position: relative;
   z-index: 1;
-  grid-area: modules;
   list-style: none;
+  margin-top: 1.4rem;
   border-top: 1px solid var(--ink);
   min-width: 0;
-  align-self: center;
+  max-width: 36ch;
+}
+
+/* Deliberate full-contrast studio plan beside the copy. */
+.course__drawing {
+  grid-area: drawing;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.course__drawing-svg {
+  width: 100%;
+  height: auto;
+  max-height: min(42vh, 320px);
 }
 
 .course__modules li {
@@ -1086,29 +1065,30 @@ li {
   }
 
   .course__panel {
-    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
       "num text"
-      "num modules";
+      "drawing drawing";
     gap: 0.75rem 1.25rem;
   }
 
   .course__num {
     grid-area: num;
-    align-self: center;
-    font-size: clamp(5rem, 18vw, 12rem);
+    align-self: start;
+    font-size: clamp(2.2rem, 12vw, 3.5rem);
   }
 
   .course__text {
     grid-area: text;
   }
 
-  .course__modules {
-    grid-area: modules;
+  .course__drawing {
+    grid-area: drawing;
+    max-height: 28vh;
   }
 
-  .course__blueprint {
-    inset: 10% 4% 30%;
+  .course__drawing-svg {
+    max-height: 24vh;
   }
 
   .terms__counter {
@@ -1172,12 +1152,16 @@ li {
     grid-template-columns: 1fr;
     grid-template-areas:
       "text"
-      "modules";
+      "drawing";
     align-content: center;
   }
 
   .course__num {
     display: none;
+  }
+
+  .course__drawing {
+    max-height: 22vh;
   }
 
   .label,
@@ -1193,10 +1177,6 @@ li {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-  }
-
-  .course__blueprint {
-    display: none;
   }
 
   .course__timeline {

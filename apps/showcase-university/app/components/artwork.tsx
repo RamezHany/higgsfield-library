@@ -148,26 +148,31 @@ export function BlueprintRoom({ className }: ArtProps) {
       role="img"
       aria-label="Plan drawing of the studio and critique room with desks and dimension lines"
     >
-      <rect x="70" y="70" width="560" height="450" className="u-wash" />
-      <rect x="640" y="70" width="490" height="450" className="u-wash-accent" />
-      <rect x="70" y="70" width="1060" height="450" className="u-line" />
+      {/* Rooms — line only, no wash blocks under type */}
+      <rect x="70" y="70" width="560" height="450" className="u-line" />
+      <rect x="640" y="70" width="490" height="450" className="u-line" />
       <path d="M640 70 V520" className="u-accent-line" />
       <path d="M70 380 H630 M70 210 H630" className="u-line u-thin" />
+      {/* Twelve desks as outlined plan symbols */}
       {Array.from({ length: 12 }, (_, i) => (
-        <rect
-          key={i}
-          x={100 + (i % 6) * 85}
-          y={i < 6 ? 120 : 410}
-          width="64"
-          height="42"
-          className={i === 2 ? "u-accent-fill" : "u-fill"}
-          opacity={i === 2 ? 1 : 0.55}
-        />
+        <g key={i}>
+          <rect
+            x={100 + (i % 6) * 85}
+            y={i < 6 ? 120 : 410}
+            width="64"
+            height="42"
+            className={i === 2 ? "u-accent-line" : "u-line"}
+          />
+          <path
+            d={`M${112 + (i % 6) * 85} ${i < 6 ? 141 : 431} h40`}
+            className="u-line u-thin"
+          />
+        </g>
       ))}
+      {/* Critique table */}
       <rect x="720" y="200" width="320" height="180" className="u-line" />
-      <rect x="760" y="240" width="240" height="16" className="u-fill" />
-      <rect x="760" y="280" width="180" height="10" className="u-fill" opacity="0.45" />
-      <rect x="760" y="310" width="210" height="10" className="u-fill" opacity="0.35" />
+      <rect x="760" y="240" width="240" height="16" className="u-line" />
+      <path d="M760 280 H940 M760 310 H970" className="u-line u-thin" />
       <path d="M70 560 H1130 M70 554 V566 M1130 554 V566" className="u-line u-thin" />
       <text x="600" y="590" textAnchor="middle" className="u-label">
         ONE STUDIO / ONE CRITIQUE ROOM

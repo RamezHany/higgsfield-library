@@ -50,10 +50,6 @@ function CourseStage({
 
   return (
     <div className="course__room">
-      <div className="course__blueprint" aria-hidden="true">
-        <BlueprintRoom className="course__blueprint-svg" />
-      </div>
-
       <div className="course__panels">
         <article className="course__panel" style={panelStyle} key={stage.number}>
           <span className="course__num" aria-hidden="true">
@@ -65,29 +61,33 @@ function CourseStage({
             </span>
             <h2 className="course__name">{stage.name}</h2>
             <p className="course__line">{stage.line}</p>
+            <ol className="course__modules">
+              {stage.modules.map((module, order) => {
+                const amount = Math.max(
+                  0,
+                  Math.min(1, local * 3.2 - order * 0.28),
+                );
+                return (
+                  <li
+                    key={module}
+                    style={{
+                      opacity: visible ? amount : 0,
+                      transform: `translate3d(0, ${((1 - amount) * 16).toFixed(1)}px, 0)`,
+                    }}
+                  >
+                    <span className="course__module-index">
+                      {String(order + 1).padStart(2, "0")}
+                    </span>
+                    <span>{module}</span>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
-          <ol className="course__modules">
-            {stage.modules.map((module, order) => {
-              const amount = Math.max(
-                0,
-                Math.min(1, local * 3.2 - order * 0.28),
-              );
-              return (
-                <li
-                  key={module}
-                  style={{
-                    opacity: visible ? amount : 0,
-                    transform: `translate3d(0, ${((1 - amount) * 16).toFixed(1)}px, 0)`,
-                  }}
-                >
-                  <span className="course__module-index">
-                    {String(order + 1).padStart(2, "0")}
-                  </span>
-                  <span>{module}</span>
-                </li>
-              );
-            })}
-          </ol>
+          {/* Full-contrast plan drawing beside copy — never a faint grid under headings. */}
+          <div className="course__drawing" aria-hidden="true">
+            <BlueprintRoom className="course__drawing-svg" />
+          </div>
         </article>
       </div>
 
