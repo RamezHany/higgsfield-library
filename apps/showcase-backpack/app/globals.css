@@ -380,8 +380,38 @@ ul {
 
 /* 02 — Compartments */
 
+.bays-desktop {
+  display: block;
+}
+
+.bays-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .bays-desktop {
+    display: none !important;
+  }
+
+  .bays-mobile {
+    display: block;
+  }
+}
+
+.bays {
+  overflow-x: clip;
+}
+
+.bays__pin.hf-pin {
+  /* Contain the stage so drawings cannot spill 72px past the section. */
+  overflow: clip;
+}
+
 .bays__stage {
   background: var(--surface);
+  overflow: clip;
+  height: 100%;
+  max-height: 100svh;
 }
 
 .bays__inner {
@@ -449,8 +479,8 @@ ul {
   min-height: 0;
   flex: 0 0 auto;
   align-items: center;
-  /* Never clip the drawing or its caption — the panel grows with content. */
-  overflow: visible;
+  /* Clip to the panel; captions live inside the SVG viewBox. */
+  overflow: hidden;
   padding: 0.5rem 1.2rem 2.15rem;
   border: 1px solid #6d7588;
   background: #1f2430;
@@ -479,12 +509,10 @@ ul {
   stroke: var(--accent);
 }
 
-.bay[data-active="true"] .bd-text {
-  fill: var(--ink);
-}
-
+/* Active knock-outs are accent blue — label type must stay paper/white. */
+.bay[data-active="true"] .bd-text,
 .bay[data-active="true"] .bd-text--accent {
-  fill: var(--accent);
+  fill: #f7f4ec;
 }
 
 .bay__inside {
@@ -503,7 +531,7 @@ ul {
   display: block;
   width: min(100%, 28rem);
   height: auto;
-  max-height: none;
+  max-height: min(28vh, 11.5rem);
   margin-inline: auto;
 }
 
@@ -568,6 +596,7 @@ ul {
   letter-spacing: 0.06em;
 }
 
+/* Non-active accent labels stay blue on dark panel (must follow .bd-text). */
 .bd-text--accent {
   fill: var(--accent);
 }
@@ -1144,6 +1173,58 @@ ul {
 
 /* Responsive ------------------------------------------------------------ */
 
+/* Mobile flow — no pin, no overlays: drawing then copy per step. */
+.bays__flow {
+  padding-block: clamp(2rem, 6vh, 4rem);
+}
+
+.bays__flow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+  padding-top: 1.5rem;
+}
+
+.bays__flow-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+}
+
+.bays__flow-step .bay {
+  width: 100%;
+  flex: none;
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bays__flow-step .bay__flap {
+  display: none;
+}
+
+.bays__flow-step .bay__inside {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.bays__flow-step .bays__readout {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+  padding-top: 0.25rem;
+}
+
+.bays__flow-step .bay-diagram svg {
+  max-height: none;
+  width: 100%;
+}
+
+.bays--flow {
+  overflow: visible;
+}
+
 @media (max-width: 900px) {
   .masthead__meta {
     display: none;
@@ -1184,8 +1265,12 @@ ul {
   }
 
   .bay-diagram svg {
-    max-height: none;
+    max-height: min(28vh, 11.5rem);
     width: 100%;
+  }
+
+  .bays__flow-step .bay-diagram svg {
+    max-height: none;
   }
 
   .modes__grid {
