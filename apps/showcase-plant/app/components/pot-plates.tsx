@@ -1,12 +1,13 @@
 import { ImageReveal, Reveal } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
-import { Leaf, type LeafTone } from "./leaf";
+import { Leaf, type LeafShape, type LeafTone } from "./leaf";
 
 type Sprig = {
   tilt: number;
   length: string;
   size: string;
   tone: LeafTone;
+  shape: LeafShape;
 };
 
 type Plate = {
@@ -30,9 +31,9 @@ const plates: Plate[] = [
     water: "Every 10 days",
     direction: "up",
     sprigs: [
-      { tilt: -36, length: "52%", size: "clamp(36px, 4vw, 58px)", tone: "accent" },
-      { tilt: -9, length: "70%", size: "clamp(38px, 4.4vw, 64px)", tone: "ink" },
-      { tilt: 25, length: "58%", size: "clamp(34px, 3.8vw, 54px)", tone: "pale" },
+      { tilt: -36, length: "52%", size: "clamp(36px, 4vw, 58px)", tone: "accent", shape: "heart" },
+      { tilt: -9, length: "70%", size: "clamp(38px, 4.4vw, 64px)", tone: "ink", shape: "oval" },
+      { tilt: 25, length: "58%", size: "clamp(34px, 3.8vw, 54px)", tone: "pale", shape: "round" },
     ],
   },
   {
@@ -44,9 +45,9 @@ const plates: Plate[] = [
     water: "Once a week",
     direction: "right",
     sprigs: [
-      { tilt: -28, length: "78%", size: "clamp(40px, 4.6vw, 68px)", tone: "ink" },
-      { tilt: 3, length: "92%", size: "clamp(44px, 5vw, 74px)", tone: "accent" },
-      { tilt: 33, length: "74%", size: "clamp(38px, 4.4vw, 62px)", tone: "pale" },
+      { tilt: -28, length: "78%", size: "clamp(40px, 4.6vw, 68px)", tone: "ink", shape: "oval" },
+      { tilt: 3, length: "92%", size: "clamp(44px, 5vw, 74px)", tone: "accent", shape: "split" },
+      { tilt: 33, length: "74%", size: "clamp(38px, 4.4vw, 62px)", tone: "pale", shape: "lance" },
     ],
   },
   {
@@ -58,9 +59,9 @@ const plates: Plate[] = [
     water: "Every 14 days",
     direction: "up",
     sprigs: [
-      { tilt: -22, length: "66%", size: "clamp(34px, 3.8vw, 54px)", tone: "pale" },
-      { tilt: 2, length: "84%", size: "clamp(36px, 4.2vw, 60px)", tone: "accent" },
-      { tilt: 27, length: "62%", size: "clamp(32px, 3.6vw, 50px)", tone: "ink" },
+      { tilt: -22, length: "66%", size: "clamp(34px, 3.8vw, 54px)", tone: "pale", shape: "striped" },
+      { tilt: 2, length: "84%", size: "clamp(36px, 4.2vw, 60px)", tone: "accent", shape: "striped" },
+      { tilt: 27, length: "62%", size: "clamp(32px, 3.6vw, 50px)", tone: "ink", shape: "lance" },
     ],
   },
 ];
@@ -69,6 +70,13 @@ function PlateScene({ plate }: { plate: Plate }) {
   return (
     <div className={`plate__scene plate__scene--${plate.number}`}>
       <span className="plate__index">PLATE {plate.number} / 03</span>
+      <div className="plate__background" aria-hidden="true">
+        <span className="plate__windowframe" />
+        <span className="plate__lightmark" />
+        {[0, 1, 2, 3, 4].map((line) => (
+          <span className="plate__floorline" key={line} style={{ bottom: `${6 + line * 7}%` }} />
+        ))}
+      </div>
       <div className="plate__pot" aria-hidden="true">
         {plate.sprigs.map((sprig, index) => (
           <span
@@ -83,11 +91,14 @@ function PlateScene({ plate }: { plate: Plate }) {
               } as CSSProperties
             }
           >
-            <Leaf tone={sprig.tone} />
+            <Leaf tone={sprig.tone} shape={sprig.shape} />
           </span>
         ))}
         <span className="plate__potbody" />
       </div>
+      <span className="plate__dimension" aria-hidden="true">
+        ↕ {plate.number === "02" ? "1.8 M FROM GLASS" : "30 CM POT"}
+      </span>
       <span className="plate__stamp">LEAF / 02 · BRISTOL</span>
     </div>
   );

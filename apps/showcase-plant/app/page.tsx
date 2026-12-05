@@ -1,5 +1,6 @@
 import { Parallax, Reveal, TextReveal } from "@higgsfield/motion";
 import { CareCards } from "./components/care-cards";
+import { FieldNotes } from "./components/field-notes";
 import { Leaf } from "./components/leaf";
 import { PotPlates } from "./components/pot-plates";
 import { PottingChapter } from "./components/potting-chapter";
@@ -39,9 +40,11 @@ export default function Page() {
           <aside className="hero__side">
             <div className="hero__plant" aria-hidden="true">
               <span className="hero__pot" />
-              <span className="hero__sprig hero__sprig--1"><Leaf tone="accent" /></span>
-              <span className="hero__sprig hero__sprig--2"><Leaf tone="ink" /></span>
-              <span className="hero__sprig hero__sprig--3"><Leaf tone="pale" /></span>
+              <span className="hero__sprig hero__sprig--1"><Leaf tone="accent" shape="heart" /></span>
+              <span className="hero__sprig hero__sprig--2"><Leaf tone="ink" shape="split" /></span>
+              <span className="hero__sprig hero__sprig--3"><Leaf tone="pale" shape="striped" /></span>
+              <span className="hero__sprig hero__sprig--4"><Leaf tone="accent" shape="round" /></span>
+              <span className="hero__sprig hero__sprig--5"><Leaf tone="ink" shape="lance" /></span>
             </div>
             <p className="hero__lead">
               Two ranges, four nurseries within thirty miles, and a care card written for
@@ -81,14 +84,9 @@ export default function Page() {
       <section className="story" id="ranges">
         <header className="story__head">
           <span className="eyebrow">03 / The ranges</span>
-          <TextReveal
-            as="h2"
-            className="story__title"
-            text="ONE PLANT, THREE PLACES."
-            mode="scroll"
-            split="words"
-            stagger={70}
-          />
+          <Reveal as="h2" className="story__title" variant="up">
+            One plant, three places.
+          </Reveal>
           <p>
             The same four growers supply both ranges. We choose the pot and the position
             before we choose the plant, so what you take home already has a place to be.
@@ -105,11 +103,13 @@ export default function Page() {
         <PotPlates />
       </section>
 
+      <FieldNotes />
+
       <CareCards />
 
       <section className="particulars" id="particulars">
         <div className="particulars__head">
-          <span className="eyebrow">05 / The particulars</span>
+          <span className="eyebrow">06 / The particulars</span>
           <Reveal as="h2" variant="up">
             Know before you call.
           </Reveal>
@@ -140,6 +140,14 @@ export default function Page() {
 
         <footer className="footer">
           <span>LEAF / 02 · HOUSEPLANTS, BRISTOL</span>
+          <span className="footer__credit">
+            Original vector drawings —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
+            {" · "}
+            <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>
+            {" · "}
+            <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
           <span>TWO RANGES · DELIVERY TUESDAYS · 09:00–13:00</span>
         </footer>
       </section>
