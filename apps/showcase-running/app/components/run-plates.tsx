@@ -1,4 +1,4 @@
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@higgsfield/motion";
 
 const blockHeights = [42, 50, 46, 58, 66, 62, 78, 84, 80, 52, 44, 36];
 
@@ -9,7 +9,17 @@ function KitArt() {
       <span className="kit__strap kit__strap--right" />
       <div className="kit__body">
         <span className="kit__bib">400</span>
+        <span className="kit__stitch">
+          {Array.from({ length: 9 }, (_, i) => <i key={i} />)}
+        </span>
       </div>
+      <svg className="kit__shoe" viewBox="0 0 180 70" focusable="false">
+        <path className="ks-outline" d="M12 46 Q18 20 44 18 L70 38 Q96 48 132 50 L162 54 Q170 56 170 62 H14 Z" />
+        <path className="ks-sole" d="M12 62 H170 V66 H12 Z" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <path className="ks-lace" key={i} d={`M${40 + i * 9} ${26 + i * 3} L${52 + i * 9} ${36 + i * 2}`} />
+        ))}
+      </svg>
       <div className="kit__hem" />
     </div>
   );
@@ -24,7 +34,10 @@ function MapArt() {
           className={[2, 7, 8, 13, 18, 19].includes(index) ? "is-route" : undefined}
         />
       ))}
+      <span className="streetmap__river" />
+      <span className="streetmap__north">N ↑</span>
       <div className="streetmap__pin" />
+      <span className="streetmap__tag">CANAL TURN</span>
     </div>
   );
 }
@@ -40,6 +53,7 @@ function PlanArt() {
           />
         </div>
       ))}
+      <div className="plan__baseline" />
       <div className="plan__blocks">
         <span>01</span>
         <span>02</span>
@@ -55,7 +69,7 @@ export function RunPlates() {
     <section className="plates" id="plan">
       <div className="shell">
         <div className="plates__head">
-          <span className="eyebrow">04 / What you bring</span>
+          <span className="eyebrow">05 / What you bring</span>
           <Reveal as="h2" className="section-title" variant="up">
             Bring shoes.
           </Reveal>
@@ -67,10 +81,6 @@ export function RunPlates() {
         </div>
 
         <div className="plates__stage">
-          <Parallax className="plates__ghost" distance={190} axis="y" reverse>
-            <span aria-hidden="true">12</span>
-          </Parallax>
-
           <div className="plates__grid">
             <ImageReveal className="plates__wrap" direction="up" duration={900}>
               <article className="plate">

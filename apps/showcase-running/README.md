@@ -2,7 +2,10 @@
 
 A Next.js App Router showcase for a London running club. The page is a route in scroll form: an oversized 06:30 statement, a scroll-scrubbed pace panel and CSS route line, pinned mile markers at 01 / 05 / 10, three CSS-drawn plates, and a particulars table.
 
-No images, fonts, video, or external assets are loaded. The track, route map, elevation trace, bib, street grid, and twelve-week plan are CSS and markup.
+Type is Archivo Black (display), Barlow (text) and Space Mono (labels), all loaded through
+`next/font/google`. No images, video, or other external assets are loaded. The hero route
+plate, track, route map, mile medallions, elevation trace, bib, shoe, street grid and
+twelve-week board are original inline SVG, CSS and markup.
 
 ## Run
 
@@ -20,4 +23,6 @@ Built with `@higgsfield/motion`: `TextReveal` and `Reveal` for the typed stateme
 
 ## Originality
 
-All code, copy, and art direction in this app are original and were written for this showcase. No borrowed components or ideas are used, so no source links or attributions are needed.
+All code, copy, and art direction in this app are original and were written for this showcase.
+No borrowed components or ideas are used, so no source links or attributions are needed. The
+only external resource is the Google font files fetched by `next/font` at build time.
