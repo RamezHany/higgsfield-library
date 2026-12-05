@@ -245,7 +245,7 @@ svg {
 /* 02 — The room */
 
 .room {
-  padding: 12vh clamp(1rem, 5vw, 4.5rem);
+  padding: 8vh clamp(1rem, 5vw, 4.5rem);
   border-top: 1px solid var(--rule);
 }
 
@@ -409,7 +409,7 @@ svg {
   right: 0;
   bottom: -1.7rem;
   color: var(--muted);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   white-space: nowrap;
 }
 
@@ -452,7 +452,7 @@ svg {
 
 .service__chapter {
   color: var(--muted);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
 }
 
 .service__chapter.is-active {
@@ -474,7 +474,7 @@ svg {
 /* 04 — Menu cards */
 
 .menu {
-  padding: 12vh clamp(1rem, 5vw, 4.5rem);
+  padding: 8vh clamp(1rem, 5vw, 4.5rem);
 }
 
 .menu__head {
@@ -515,11 +515,21 @@ svg {
   justify-content: space-between;
   gap: 0.75rem;
   color: var(--muted);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
 }
 
 .card__reveal {
+  position: relative;
   margin: 1.2rem 0;
+  overflow: hidden;
+}
+
+/* #180: clip lives on inner shell — both shells fill the plate. */
+.card__reveal .hf-image__clip,
+.card__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .card__paper {
@@ -548,8 +558,10 @@ svg {
 .card__svg {
   position: relative;
   z-index: 1;
+  display: block;
   width: 100%;
   height: 100%;
+  max-height: 100%;
 }
 
 .card__stamp {
@@ -558,7 +570,7 @@ svg {
   left: 1rem;
   z-index: 2;
   color: var(--accent-bright);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
 }
 
 .card__foot h3 {
@@ -579,7 +591,7 @@ svg {
 /* 05 — Service ledger */
 
 .ledger {
-  padding: 10vh clamp(1rem, 5vw, 4.5rem) 12vh;
+  padding: 8vh clamp(1rem, 5vw, 4.5rem) 9vh;
   border-top: 1px solid var(--rule);
 }
 
@@ -869,7 +881,12 @@ svg {
   }
 
   .card__paper {
-    height: 260px;
+    height: 240px;
+  }
+
+  .card__ghost {
+    font-size: 3.4rem;
+    opacity: 0.85;
   }
 
   .stat {
@@ -878,11 +895,11 @@ svg {
   }
 
   .service__chapter {
-    font-size: 0.58rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.1em;
   }
 
   .service__stamp {
-    font-size: 0.58rem;
+    font-size: 0.6875rem;
   }
 }
