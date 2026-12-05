@@ -28,13 +28,16 @@ function CutFigure() {
       {/* cloth roll edge */}
       <path d="M24 40h272v240H24z" stroke="#0c0c0a" strokeWidth="1.5" />
       <path d="M24 40h272" stroke="#d9ff21" strokeWidth="6" />
-      {/* marker layout — jacket panels */}
+
+      {/* Seam-allowance envelopes (outer) then cut lines (inner) */}
+      <path
+        d="M42 66h98l12 24v84l-20 28H48l-18-28V90l12-24Z"
+        fill="none"
+        stroke="#0c0c0a"
+        strokeWidth="1"
+        opacity="0.35"
+      />
       <path d="M48 72h90l8 20v80l-16 24H56l-16-24V92l8-20Z" fill="#0c0c0a" />
-      <path d="M158 80h70v110H158z" fill="#0c0c0a" />
-      <path d="M248 88l40 70-18 8-34-60 12-18Z" fill="#0c0c0a" />
-      <path d="M48 210h100v48H48z" fill="#0c0c0a" />
-      <path d="M168 210h90v48h-90z" fill="#0c0c0a" />
-      {/* cut path dashed */}
       <path
         d="M48 72h90l8 20v80l-16 24H56l-16-24V92l8-20Z"
         stroke="#d9ff21"
@@ -42,10 +45,38 @@ function CutFigure() {
         strokeDasharray="4 3"
         fill="none"
       />
-      {/* notches */}
+
+      <path d="M152 74h82v122H152z" fill="none" stroke="#0c0c0a" strokeWidth="1" opacity="0.35" />
+      <path d="M158 80h70v110H158z" fill="#0c0c0a" />
+      <path d="M158 80h70v110H158z" stroke="#d9ff21" strokeWidth="1.2" strokeDasharray="3 3" fill="none" />
+
+      <path d="M242 82l48 78-22 10-40-68 14-20Z" fill="none" stroke="#0c0c0a" strokeWidth="1" opacity="0.35" />
+      <path d="M248 88l40 70-18 8-34-60 12-18Z" fill="#0c0c0a" />
+
+      <path d="M42 204h112v60H42z" fill="none" stroke="#0c0c0a" strokeWidth="1" opacity="0.35" />
+      <path d="M48 210h100v48H48z" fill="#0c0c0a" />
+      <path d="M162 204h102v60H162z" fill="none" stroke="#0c0c0a" strokeWidth="1" opacity="0.35" />
+      <path d="M168 210h90v48h-90z" fill="#0c0c0a" />
+
+      {/* Grain arrows — double-headed, parallel to warp */}
+      <g stroke="#d9ff21" strokeWidth="1.6">
+        <path d="M93 96v88" />
+        <path d="M93 96l-5 8M93 96l5 8M93 184l-5-8M93 184l5-8" fill="none" />
+        <path d="M193 96v78" />
+        <path d="M193 96l-5 8M193 96l5 8M193 174l-5-8M193 174l5-8" fill="none" />
+      </g>
+      <text x="98" y="142" fill="#d9ff21" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.14em" }}>
+        GRAIN
+      </text>
+
+      {/* Notches + seam allowance callout */}
       <path d="M48 110h-10M138 110h10M158 120h-8M228 120h8" stroke="#d9ff21" strokeWidth="2" />
+      <path d="M42 150h-14" stroke="#0c0c0a" strokeWidth="1.2" />
+      <text x="8" y="154" fill="#0c0c0a" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.1em" }}>
+        10 MM
+      </text>
       <text x="48" y="300" fill="#0c0c0a" style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em" }}>
-        MARKER · ONE WAY · NESTED
+        SA · GRAIN · NESTED
       </text>
     </svg>
   );
@@ -124,7 +155,7 @@ const figures = [CutFigure, SewFigure, FinishFigure];
 export function ProcessChapter() {
   return (
     <section id="process" className="process">
-      <PinnedSection length="170vh" stageClassName="process__stage">
+      <PinnedSection length="135vh" stageClassName="process__stage">
         {(progress) => {
           const count = steps.length;
           const scaled = progress * count;
