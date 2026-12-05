@@ -62,7 +62,7 @@ export function ThrowingStages() {
         const trim = clamp((p - 0.62) / 0.38);
 
         /* Clay already on the wheel at pin entry — never a blank plumb line. */
-        const height = Math.round(148 + pull * 72 - trim * 18);
+        const height = Math.round(210 + pull * 90 - trim * 24);
         const opening = Math.round(72 + pull * 36 + trim * 8);
         const belly = Math.round(110 + pull * 42 - trim * 14);
         const foot = Math.round(96 + pull * 6 - trim * 10);

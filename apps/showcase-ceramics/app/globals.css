@@ -353,18 +353,56 @@ a {
   left: 50%;
   width: 220px;
   margin-left: -110px;
-  background: linear-gradient(180deg, #c4a07a 0%, var(--terra) 55%, #8a5a3a 100%);
-  box-shadow: inset 0 0 0 1px rgba(21, 19, 15, 0.25);
+  background:
+    linear-gradient(180deg, transparent 0 8%, rgba(166, 110, 72, 0.22) 8% 42%, transparent 42%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 46%,
+      rgba(21, 19, 15, 0.08) 46% 50%,
+      transparent 50% 100%
+    ),
+    transparent;
+  border-left: 1.5px solid var(--ink);
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  box-shadow: none;
+}
+
+.vessel::before {
+  content: "";
+  position: absolute;
+  inset: 10% 18% 22%;
+  border: 1px solid var(--terra);
+  border-bottom: 0;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.vessel::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  height: 14%;
+  border-top: 1px solid var(--ink);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 6px,
+    rgba(21, 19, 15, 0.18) 6px 7px
+  );
+  pointer-events: none;
 }
 
 .vessel__rim {
   position: absolute;
   left: 50%;
   height: 16px;
-  border: 1px solid var(--ink);
+  border: 1.5px solid var(--ink);
   border-radius: 50%;
   background: var(--canvas);
   transform: translateX(-50%);
+  box-shadow: inset 0 0 0 4px rgba(166, 110, 72, 0.15);
 }
 
 .throwing__list {
@@ -492,29 +530,41 @@ a {
 
 .plate {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
   min-width: 0;
+  overflow: hidden;
 }
 
 .plate__reveal {
+  position: relative;
   display: block;
   width: 100%;
   overflow: hidden;
 }
 
-/* #180 ImageReveal height chain */
-.plate__reveal.hf-image,
+.plate__reveal.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
+  position: absolute;
+  inset: 0;
 }
 
 .plate__card {
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  height: 100%;
   min-height: clamp(22rem, 38vw, 30rem);
   padding: 1.2rem;
   border: 1px solid var(--rule);
@@ -644,7 +694,7 @@ a {
 /* Specification and close */
 
 .spec {
-  padding: 0 var(--gutter) 2rem;
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter) 2rem;
 }
 
 .spec__head {
