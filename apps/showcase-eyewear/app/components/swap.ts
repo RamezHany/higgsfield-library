@@ -40,3 +40,24 @@ export function hardOpacity(
 ): number {
   return activeLayer(progress, count) === index ? 1 : 0;
 }
+
+/**
+ * Overlapping crossfade for stacked drawings. Outgoing fades while incoming
+ * rises so the stage never hard-cuts or drops to an empty frame.
+ */
+export function crossfadeOpacity(
+  progress: number,
+  index: number,
+  count: number,
+): number {
+  if (count <= 1) return 1;
+  const fade = 0.18;
+  const u = Math.min(1, Math.max(0, progress)) * count;
+  const t = u - index;
+  if (t < -fade) return 0;
+  if (t < 0) return (t + fade) / fade;
+  if (index === count - 1) return 1;
+  if (t <= 1 - fade) return 1;
+  if (t >= 1) return 0;
+  return (1 - t) / fade;
+}

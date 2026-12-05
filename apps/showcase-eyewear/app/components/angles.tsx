@@ -3,7 +3,7 @@
 import { clamp, lerp, ScrollScrub } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
 import { FrameFront, FrameProfile, FrameThreeQuarter } from "./frame-art";
-import { activeLayer, hardOpacity } from "./swap";
+import { activeLayer, crossfadeOpacity } from "./swap";
 
 const VIEWS = [
   {
@@ -27,9 +27,9 @@ const VIEWS = [
 ] as const;
 
 /**
- * Three distinct drawings swap on scroll — front, three-quarter, and profile —
- * instead of rotating one flat silhouette. Copy and art share the same hard
- * opacity windows so nothing overlaps mid-transition.
+ * Three distinct drawings crossfade on scroll — front, three-quarter, and
+ * profile — instead of rotating one flat silhouette. Art blends across the
+ * hand-off so the stage never hard-cuts or goes empty.
  */
 export function Angles() {
   return (
@@ -54,7 +54,7 @@ export function Angles() {
 
                 <div className="angles__stack" role="img" aria-label={VIEWS[active].label}>
                   {VIEWS.map((view, index) => {
-                    const opacity = hardOpacity(p, index, VIEWS.length);
+                    const opacity = crossfadeOpacity(p, index, VIEWS.length);
                     const Art = view.Art;
                     return (
                       <div
@@ -63,10 +63,10 @@ export function Angles() {
                         style={
                           {
                             opacity,
-                            visibility: opacity > 0 ? "visible" : "hidden",
+                            visibility: opacity > 0.02 ? "visible" : "hidden",
                           } as CSSProperties
                         }
-                        aria-hidden={opacity === 0}
+                        aria-hidden={opacity < 0.02}
                       >
                         <Art />
                       </div>
