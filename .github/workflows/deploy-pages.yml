@@ -16,7 +16,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pin 24.04: ubuntu-latest moved to 26.04 and older Playwright builds fail there.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -45,11 +46,14 @@ jobs:
           done
           touch _site/.nojekyll
       - name: Install Playwright Chromium
-        run: npx --yes playwright@1.51.1 install chromium --with-deps
+        # >=1.61 supports Ubuntu 26.04; keep 24.04 + recent Playwright for CI stability.
+        # Source: https://github.com/microsoft/playwright/releases (Ubuntu 26.04 in 1.61+)
+        run: npx --yes playwright@1.65.2 install chromium --with-deps
       - name: Smoke ImageReveal / Reveal visibility
         env:
           SITE_ROOT: _site
           SMOKE_PATHS: /showcase/pen/,/showcase/watch/,/showcase/car/,/showcase/eyewear/,/showcase/hotsauce/,/docs
+          PLAYWRIGHT_VERSION: 1.65.2
         run: node scripts/image-reveal-smoke.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -57,7 +61,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
