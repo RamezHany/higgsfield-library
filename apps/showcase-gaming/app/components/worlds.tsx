@@ -32,7 +32,7 @@ export function Worlds() {
   return (
     <section className="worlds" id="worlds">
       <PinnedSection
-        length="240vh"
+        length="165vh"
         className="worlds__pin"
         stageClassName="worlds__stage"
       >
