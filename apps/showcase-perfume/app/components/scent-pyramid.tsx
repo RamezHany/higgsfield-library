@@ -116,13 +116,16 @@ export function ScentPyramid() {
                 </div>
                 <div className="pyramid__scale">
                   <span className="pyramid__scale-fill" style={{ width: `${p * 100}%` }} />
-                  {tiers.map((tier) => (
+                  {tiers.map((tier, index) => (
                     <span
                       key={tier.index}
                       className={
-                        active === tiers.indexOf(tier)
+                        active === index
                           ? "pyramid__mark is-active"
                           : "pyramid__mark"
+                      }
+                      data-align={
+                        index === 0 ? "start" : index === tiers.length - 1 ? "end" : "mid"
                       }
                       style={{ left: `${tier.mark * 100}%` }}
                     >

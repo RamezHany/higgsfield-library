@@ -683,7 +683,9 @@ dt {
 .pyramid__scale {
   position: relative;
   height: 2px;
-  margin-top: 1.15rem;
+  margin-top: 0.85rem;
+  /* Reserve a clear lane under the rule so TOP/HEART/BASE never sit on the stroke. */
+  margin-bottom: 1.35rem;
   background: var(--rule);
 }
 
@@ -695,7 +697,7 @@ dt {
 
 .pyramid__mark {
   position: absolute;
-  top: 0.55rem;
+  top: 0.7rem;
   transform: translateX(-50%);
   font: 500 0.62rem/1 var(--mono);
   letter-spacing: 0.12em;
@@ -707,11 +709,12 @@ dt {
   color: var(--accent);
 }
 
-.pyramid__mark:first-of-type {
+/* data-align — :first-of-type fails because scale-fill is also a span. */
+.pyramid__mark[data-align="start"] {
   transform: translateX(0);
 }
 
-.pyramid__mark:last-of-type {
+.pyramid__mark[data-align="end"] {
   transform: translateX(-100%);
 }
 
@@ -987,7 +990,36 @@ dt {
 
   .pyramid__scene {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    align-content: start;
+    gap: 0.85rem;
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .pyramid__flacon {
+    /* Own solid lane above the notes — never paint over HEART/BASE copy. */
+    width: min(100%, 148px);
+    min-width: 0;
+    max-height: 26vh;
+    margin: 0 auto;
+    padding: 0.4rem 0.5rem;
+    background: var(--surface);
+    isolation: isolate;
+    z-index: 0;
+  }
+
+  .pyramid__flacon .dry-flacon {
+    max-height: 22vh;
+    width: 100%;
+    height: auto;
+  }
+
+  .pyramid__tiers {
+    z-index: 1;
+    background: var(--surface);
+    min-height: 0;
   }
 
   .pyramid.hf-pin {
@@ -997,10 +1029,6 @@ dt {
   .pyramid__stage.hf-pin__stage {
     height: 88svh;
     max-height: 88svh;
-  }
-
-  .pyramid__flacon {
-    width: min(100%, 260px);
   }
 
   .pyramid__foot {
@@ -1028,14 +1056,38 @@ dt {
   }
 
   .pyramid__flacon {
-    /* Whole bottle readable on 390 — not a cropped thumbnail. */
-    width: min(100%, 240px);
-    padding: 0.5rem 0.65rem;
+    /* Compact solid card above notes — readable bottle, no overlap at 390. */
+    width: min(100%, 120px);
+    max-height: 22vh;
+    padding: 0.35rem 0.4rem;
+    background: var(--surface);
   }
 
   .pyramid__foot {
     /* Kill the black gap under the clock before the next section. */
     gap: 0.45rem;
+  }
+
+  .pyramid__timeline {
+    padding-inline: 0.15rem;
+  }
+
+  .pyramid__scale {
+    margin-bottom: 1.5rem;
+  }
+
+  .pyramid__mark {
+    top: 0.8rem;
+    font-size: 0.55rem;
+  }
+
+  .pyramid__mark[data-align="start"] {
+    left: 0 !important;
+    transform: translateX(0);
+  }
+
+  .pyramid__mark[data-align="end"] {
+    transform: translateX(-100%);
   }
 
   .pyramid__foot p {
