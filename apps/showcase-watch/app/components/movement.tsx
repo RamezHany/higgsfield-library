@@ -2,6 +2,7 @@
 
 import { PinnedSection } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { BarrelArt, CaseArt, EscapementArt } from "./watch-illustrations";
 
 const LAYERS = [
   {
@@ -24,19 +25,40 @@ const LAYERS = [
   },
 ] as const;
 
+/** Exclusive stage fades — outgoing copy fully hidden before the next appears. */
+function stageVisibility(scaled: number, index: number) {
+  const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
+  if (index !== active) {
+    return { opacity: 0, visibility: "hidden" as const, hold: 0 };
+  }
+  const local = scaled - active;
+  // Hold fully opaque in the middle; fade only at edges so no ghosts.
+  const hold =
+    local < 0.1 ? local / 0.1 : local > 0.9 ? (1 - local) / 0.1 : 1;
+  const clamped = Math.min(1, Math.max(0, hold));
+  const visible = clamped > 0.04;
+  return {
+    opacity: visible ? clamped : 0,
+    visibility: visible ? ("visible" as const) : ("hidden" as const),
+    hold: clamped,
+  };
+}
+
 export function Movement() {
   return (
     <section className="movement" id="movement">
       <PinnedSection
-        length="260vh"
+        length="170vh"
         className="movement__pin"
         stageClassName="movement__stage"
       >
         {(progress) => {
           const p = Math.min(1, Math.max(0, progress));
           const scaled = p * LAYERS.length;
-          const active = Math.min(LAYERS.length - 1, Math.floor(scaled));
+          const active = Math.min(LAYERS.length - 1, Math.floor(Math.min(scaled, LAYERS.length - 0.001)));
           const counter = String(Math.round(p * 100)).padStart(3, "0");
+          const rotate = p * 48;
+          const noteVis = stageVisibility(scaled, active);
 
           return (
             <div className="movement__inner" style={{ "--p": p } as CSSProperties}>
@@ -51,18 +73,13 @@ export function Movement() {
                   <span className="movement__count-unit">/ 100 — separation</span>
                   <ol className="movement__list">
                     {LAYERS.map((layer, i) => {
-                      const distance = Math.abs(scaled - (i + 0.5));
-                      const opacity = Math.max(0, 1 - distance * 1.15);
+                      const { opacity, visibility } = stageVisibility(scaled, i);
                       return (
                         <li
                           key={layer.id}
                           className={i === active ? "is-active" : undefined}
-                          style={
-                            {
-                              opacity,
-                              transform: `translateY(${(scaled - (i + 0.5)) * -8}px)`,
-                            } as CSSProperties
-                          }
+                          style={{ opacity, visibility } as CSSProperties}
+                          aria-hidden={visibility === "hidden"}
                         >
                           <span className="movement__num">{layer.id}</span>
                           <span className="movement__name">{layer.name}</span>
@@ -78,8 +95,7 @@ export function Movement() {
 
                 <div className="movement__scene">
                   {LAYERS.map((layer, i) => {
-                    const distance = Math.abs(scaled - (i + 0.5));
-                    const opacity = Math.max(0, 1 - distance * 1.35);
+                    const { opacity, visibility, hold } = stageVisibility(scaled, i);
                     return (
                       <div
                         className={`movement__layer movement__layer--${i}`}
@@ -87,42 +103,15 @@ export function Movement() {
                         style={
                           {
                             opacity,
-                            transform: `translate3d(0, ${(scaled - (i + 0.5)) * 34}px, 0) scale(${1 - distance * 0.04})`,
+                            visibility,
+                            transform: `translate3d(0, ${(1 - hold) * 16}px, 0)`,
                           } as CSSProperties
                         }
                         aria-hidden="true"
                       >
-                        {i === 0 && (
-                          <div className="escape">
-                            <span className="escape__wheel" />
-                            <span className="escape__wheel-inner" />
-                            <span className="escape__fork" />
-                            <span className="escape__balance" />
-                            <span className="escape__balance-bar" />
-                            <span className="escape__jewel" />
-                          </div>
-                        )}
-                        {i === 1 && (
-                          <div className="barrel">
-                            <span className="barrel__ring" />
-                            <span className="barrel__coil" />
-                            <span className="barrel__coil barrel__coil--mid" />
-                            <span className="barrel__arbor" />
-                            <span className="barrel__tooth barrel__tooth--a" />
-                            <span className="barrel__tooth barrel__tooth--b" />
-                          </div>
-                        )}
-                        {i === 2 && (
-                          <div className="case-art">
-                            <span className="case-art__lug case-art__lug--a" />
-                            <span className="case-art__lug case-art__lug--b" />
-                            <span className="case-art__body" />
-                            <span className="case-art__bezel" />
-                            <span className="case-art__crown" />
-                            <span className="case-art__dial" />
-                            <span className="case-art__hand" />
-                          </div>
-                        )}
+                        {i === 0 && <EscapementArt rotate={rotate} />}
+                        {i === 1 && <BarrelArt rotate={rotate * 0.7} />}
+                        {i === 2 && <CaseArt rotate={rotate * 1.2} />}
                         <span className="movement__layer-label">{layer.name}</span>
                       </div>
                     );
@@ -131,7 +120,17 @@ export function Movement() {
               </div>
 
               <div className="movement__foot">
-                <p className="movement__note">{LAYERS[active].note}</p>
+                <p
+                  className="movement__note"
+                  style={
+                    {
+                      opacity: noteVis.opacity,
+                      visibility: noteVis.visibility,
+                    } as CSSProperties
+                  }
+                >
+                  {LAYERS[active].note}
+                </p>
                 <p className="movement__foot-meta">Calibre M39 · 25 jewels · 39 mm</p>
               </div>
             </div>
