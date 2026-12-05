@@ -1,4 +1,4 @@
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@higgsfield/motion";
 
 /** Ballistic weave plate — 8×8 draft with warp/weft callouts. */
 function WeaveArt() {
@@ -85,12 +85,7 @@ export function MaterialPlates() {
           </p>
         </div>
 
-        <div className="plates__stage">
-          <Parallax className="plates__ghost" distance={90} axis="y" reverse>
-            <span aria-hidden="true">SPEC</span>
-          </Parallax>
-
-          <div className="plates__grid">
+        <div className="plates__stage"><div className="plates__grid">
             <ImageReveal className="plates__wrap" direction="up" duration={900}>
               <article className="plate">
                 <span className="plate__cat">SHELL / 1680 D</span>
