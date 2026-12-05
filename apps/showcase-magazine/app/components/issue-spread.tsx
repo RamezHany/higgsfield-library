@@ -31,7 +31,7 @@ const views = [
 /** A single issue opens across three ruled columns while the stage is pinned. */
 export function IssueSpread() {
   return (
-    <PinnedSection className="spread" stageClassName="spread__stage" length="180vh">
+    <PinnedSection className="spread" stageClassName="spread__stage" length="130vh">
       {(progress) => {
         const p = clamp(progress);
         const active = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;

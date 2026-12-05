@@ -137,6 +137,23 @@ export default function Page() {
             ))}
           </div>
           <div className="network__map">
+            <div className="network__cities" aria-label="Correspondents by city">
+              {correspondents.map((item, index) => (
+                <article className="network__city-card" key={`m-${item.city}`}>
+                  <strong>0{index + 1} / {item.city}</strong>
+                  <span>
+                    {item.city === "LISBON"
+                      ? "38°43′N / 9°08′W"
+                      : item.city === "ROTTERDAM"
+                        ? "51°55′N / 4°29′E"
+                        : item.city === "MEXICO CITY"
+                          ? "19°26′N / 99°08′W"
+                          : "34°41′N / 135°30′E"}
+                  </span>
+                  <p>{item.beat}</p>
+                </article>
+              ))}
+            </div>
             <RouteDiagram />
             <p>
               Correspondents file measured drawings with the copy. The route between cities
