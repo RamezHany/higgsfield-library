@@ -291,6 +291,78 @@ export function BedArt({ className }: ArtProps) {
   );
 }
 
+/** Compact morning-route plan that fills the scrubbed walk readout. */
+export function RouteMapArt({ className, progress = 0 }: ArtProps & { progress?: number }) {
+  const p = Math.min(1, Math.max(0, progress));
+  const route =
+    "M80 160 C180 150 260 140 340 120 S480 80 560 95 S700 140 820 155 S960 160 1120 150";
+  const marks = [
+    { x: 80, y: 160, t: "0 M" },
+    { x: 340, y: 120, t: "460" },
+    { x: 560, y: 95, t: "920" },
+    { x: 820, y: 155, t: "1380" },
+    { x: 1120, y: 150, t: "1840" },
+  ];
+  const tipIndex = Math.min(marks.length - 1, Math.floor(p * (marks.length - 1) + 0.001));
+  const tipNext = Math.min(marks.length - 1, tipIndex + 1);
+  const local = p * (marks.length - 1) - tipIndex;
+  const tipX = marks[tipIndex].x + (marks[tipNext].x - marks[tipIndex].x) * local;
+  const tipY = marks[tipIndex].y + (marks[tipNext].y - marks[tipIndex].y) * local;
+
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 1200 220"
+      role="img"
+      aria-label="Morning route plan from harbour to park to home"
+    >
+      <rect x="1" y="1" width="1198" height="218" fill="none" className="art-line art-thin" />
+      <text x="24" y="32" className="art-label art-accent-text">
+        ROUTE PLAN / 1.84 KM · 06:40
+      </text>
+      <path d="M24 44 H360" className="art-line art-thin" />
+
+      <rect x="60" y="70" width="160" height="90" className="art-fill" opacity="0.35" />
+      <text x="140" y="120" textAnchor="middle" className="art-label">
+        HARBOUR
+      </text>
+      <ellipse cx="640" cy="120" rx="110" ry="48" className="art-fill" opacity="0.28" />
+      <text x="640" y="124" textAnchor="middle" className="art-label">
+        PARK
+      </text>
+      <path d="M860 70 V180" className="art-accent-line art-thin" />
+      <text x="872" y="100" className="art-label">
+        CANAL
+      </text>
+      <rect x="1020" y="78" width="120" height="80" className="art-fill" opacity="0.4" />
+      <text x="1080" y="124" textAnchor="middle" className="art-label">
+        HOME
+      </text>
+
+      <path d={route} fill="none" className="art-line art-dash art-faint" />
+      <path
+        d={route}
+        fill="none"
+        className="art-accent-line"
+        pathLength={1}
+        strokeDasharray={1}
+        strokeDashoffset={1 - p}
+      />
+      <circle cx={tipX} cy={tipY} r="8" className="art-accent-fill" />
+      <circle cx={tipX} cy={tipY} r="14" className="art-line art-thin" />
+
+      {marks.map((mark) => (
+        <g key={mark.t}>
+          <circle cx={mark.x} cy={mark.y} r="4" className="art-fill" />
+          <text x={mark.x} y={mark.y + 28} textAnchor="middle" className="art-label">
+            {mark.t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function ConstructionSheet({ className }: ArtProps) {
   return (
     <svg
