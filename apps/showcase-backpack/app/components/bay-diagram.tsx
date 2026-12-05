@@ -19,7 +19,7 @@ export function BayDiagram({ kind }: { kind: number }) {
             />
           ))}
           <path className="bd-accent-line" d="M44 42v48M90 42v48" />
-          <rect className="bd-label-bg" x="36" y="6" width="108" height="14" />
+          <rect className="bd-label-bg" x="28" y="6" width="124" height="14" />
           <text className="bd-text" x="90" y="17" textAnchor="middle">
             ORGANISER / 6 SLOTS
           </text>
@@ -31,11 +31,11 @@ export function BayDiagram({ kind }: { kind: number }) {
           ))}
           <path className="bd-accent-line" d="M186 38v-8M274 38v-8M186 30h88" />
           <path className="bd-accent-line" d="M176 98h108M176 92v12M284 92v12" />
-          <rect className="bd-label-bg" x="176" y="6" width="108" height="14" />
+          <rect className="bd-label-bg" x="172" y="6" width="116" height="14" />
           <text className="bd-text bd-text--accent" x="230" y="17" textAnchor="middle">
             LAPTOP SLEEVE
           </text>
-          <rect className="bd-label-bg" x="188" y="80" width="84" height="12" />
+          <rect className="bd-label-bg" x="182" y="80" width="96" height="12" />
           <text className="bd-text" x="230" y="90" textAnchor="middle">
             18 MM CLEAR
           </text>
@@ -64,7 +64,7 @@ export function BayDiagram({ kind }: { kind: number }) {
           <text className="bd-text bd-text--accent" x="160" y="17" textAnchor="middle">
             1:1 SLEEVE STRIP · 16-INCH · DUAL ZIP
           </text>
-          <rect className="bd-label-bg" x="48" y="122" width="224" height="14" />
+          <rect className="bd-label-bg" x="36" y="122" width="248" height="14" />
           <text className="bd-text" x="160" y="133" textAnchor="middle">
             18 MM SUSPENSION / LAPTOP NEVER TOUCHES BASE
           </text>
