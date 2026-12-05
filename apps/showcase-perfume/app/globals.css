@@ -466,7 +466,12 @@ dt {
 
 .chapter__head,
 .story__head {
-  padding: 12vh 5vw 8vh;
+  padding: 10vh 5vw 5vh;
+}
+
+.chapter__head {
+  /* Less lead-in so the pin stage owns the next viewport sooner. */
+  padding-bottom: 4vh;
 }
 
 .chapter__head h2,
@@ -493,8 +498,15 @@ dt {
   z-index: 1;
 }
 
-.pyramid__stage {
+/* Override library 100svh + length — short stage so BASE exits into plates without a black canyon. */
+.pyramid.hf-pin {
+  height: calc(84svh + 10vh);
+}
+
+.pyramid__stage.hf-pin__stage {
   background: var(--surface);
+  height: 84svh;
+  max-height: 84svh;
   /* Contain the flacon so it cannot poke into the next chapter. */
   overflow: hidden;
 }
@@ -503,7 +515,7 @@ dt {
   display: flex;
   height: 100%;
   flex-direction: column;
-  padding: 4vh 5vw;
+  padding: 2.5vh 5vw 2vh;
 }
 
 .pyramid__head {
@@ -532,14 +544,22 @@ dt {
 .pyramid__flacon {
   position: relative;
   display: flex;
-  width: min(100%, 380px);
-  min-width: 220px;
+  width: min(100%, 420px);
+  min-width: 240px;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   margin: auto;
   border: 1px solid var(--rule);
   background: var(--canvas);
-  padding: 1rem;
+  padding: 0.85rem 1rem;
+  overflow: visible;
+}
+
+.pyramid__flacon .dry-flacon {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
 }
 
 .pyramid__tiers {
@@ -721,8 +741,9 @@ dt {
 .story {
   position: relative;
   z-index: 2;
-  /* Follow the pyramid pin directly — Made to be held enters as a block. */
-  padding: clamp(4.5rem, 10vh, 8rem) 5vw 14vh;
+  /* Pull into the pin exit so Made to be held arrives as BASE leaves. */
+  margin-top: -4vh;
+  padding: clamp(2.75rem, 5vh, 4.5rem) 5vw 14vh;
   background: var(--canvas);
   isolation: isolate;
 }
@@ -737,7 +758,7 @@ dt {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5vw;
-  margin-top: 8vh;
+  margin-top: 4vh;
 }
 
 .plate {
@@ -966,13 +987,27 @@ dt {
     gap: 1.5rem;
   }
 
+  .pyramid.hf-pin {
+    height: calc(88svh + 8vh);
+  }
+
+  .pyramid__stage.hf-pin__stage {
+    height: 88svh;
+    max-height: 88svh;
+  }
+
   .pyramid__flacon {
-    width: min(100%, 220px);
+    width: min(100%, 260px);
   }
 
   .pyramid__foot {
     grid-template-columns: 1fr;
     gap: 0.85rem;
+  }
+
+  .story {
+    margin-top: -2vh;
+    padding-top: clamp(2rem, 4vh, 3rem);
   }
 }
 
@@ -986,13 +1021,23 @@ dt {
   }
 
   .pyramid__inner {
-    padding: 3vh 5vw 2vh;
+    padding: 2vh 5vw 1.25vh;
   }
 
   .pyramid__flacon {
     /* Whole bottle readable on 390 — not a cropped thumbnail. */
-    width: min(100%, 220px);
-    padding: 0.65rem;
+    width: min(100%, 240px);
+    padding: 0.5rem 0.65rem;
+  }
+
+  .pyramid__foot {
+    /* Kill the black gap under the clock before the next section. */
+    gap: 0.45rem;
+  }
+
+  .pyramid__foot p {
+    font-size: 0.92rem;
+    line-height: 1.4;
   }
 
   /* One scent row at a time — no stacked TOP/HEART/BASE overlap at 390. */

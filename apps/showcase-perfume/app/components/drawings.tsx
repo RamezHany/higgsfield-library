@@ -175,20 +175,24 @@ export function DryFlacon({ progress }: { progress: number }) {
   return (
     <svg
       className="dry-flacon"
-      viewBox="0 0 260 440"
+      viewBox="0 0 300 480"
       role="img"
       aria-label="Flacon whose liquid level rises through Top, Heart and Base movements as the page scrolls."
       style={{ "--clip": `${id}-glass` } as CSSProperties}
     >
-      <Grid id={id} width={260} height={440} />
-      <rect width="260" height="440" fill={`url(#${id})`} />
-      <Reg x={16} y={16} />
-      <Reg x={244} y={16} />
-      <Reg x={16} y={424} />
-      <Reg x={244} y={424} />
-      <text className="p-label" x="22" y="42">FIG. 02 / DRY DOWN</text>
+      <Grid id={id} width={300} height={480} />
+      <rect width="300" height="480" fill={`url(#${id})`} />
+      <Reg x={18} y={18} />
+      <Reg x={282} y={18} />
+      <Reg x={18} y={462} />
+      <Reg x={282} y={462} />
+      <text className="p-label" x="24" y="44">FIG. 02 / DRY DOWN</text>
 
-      <g transform="translate(-100 -28) scale(0.5)">
+      {/*
+        Full flacon inside the frame — prior translate(-100) scale(0.5) clipped
+        the left edge so NOIR read as OIR. Center at readable size.
+      */}
+      <g transform="translate(12 38) scale(0.62)">
         <rect x="224" y="34" width="32" height="18" className="p-solid" />
         <rect x="216" y="48" width="48" height="16" className="p-brass" />
         <rect x="196" y="62" width="88" height="66" className="p-ivory-fill" />
@@ -211,11 +215,11 @@ export function DryFlacon({ progress }: { progress: number }) {
 
       {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((index) => (
         <g key={index}>
-          <path d={`M20 ${86 + index * 27}h12`} className="p-thin" />
-          <path d={`M228 ${86 + index * 27}h12`} className="p-thin" />
+          <path d={`M22 ${92 + index * 28}h12`} className="p-thin" />
+          <path d={`M266 ${92 + index * 28}h12`} className="p-thin" />
         </g>
       ))}
-      <text className="p-label" x="130" y="428" textAnchor="middle">12 HOURS ON SKIN</text>
+      <text className="p-label" x="150" y="458" textAnchor="middle">12 HOURS ON SKIN</text>
     </svg>
   );
 }
