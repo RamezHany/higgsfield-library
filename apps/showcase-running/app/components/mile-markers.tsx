@@ -113,8 +113,24 @@ export function MileMarkers() {
                   <span className="miles__step">
                     {marker.key} · MILE {marker.mile}
                   </span>
-                  <div className="miles__number" aria-hidden="true">
-                    {marker.mile}
+                  <div className="miles__badge" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" focusable="false">
+                      <circle className="mb-ring" cx="60" cy="60" r="54" />
+                      <circle className="mb-inner" cx="60" cy="60" r="44" />
+                      {Array.from({ length: 24 }, (_, index) => {
+                        const angle = (index * Math.PI) / 12;
+                        const inner = index % 6 === 0 ? 46 : 50;
+                        return (
+                          <path
+                            className="mb-tick"
+                            key={index}
+                            d={`M${60 + Math.cos(angle) * inner} ${60 + Math.sin(angle) * inner} L${60 + Math.cos(angle) * 54} ${60 + Math.sin(angle) * 54}`}
+                          />
+                        );
+                      })}
+                      <text className="mb-label" x="60" y="45" textAnchor="middle">MILE</text>
+                      <text className="mb-number" x="60" y="86" textAnchor="middle">{marker.mile}</text>
+                    </svg>
                   </div>
                   <h2>{marker.title}</h2>
                   <p>{marker.note}</p>

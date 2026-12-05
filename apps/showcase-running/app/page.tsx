@@ -1,7 +1,9 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
 import { RouteScrub } from "./components/route-scrub";
 import { MileMarkers } from "./components/mile-markers";
+import { RouteDiagram } from "./components/route-diagram";
 import { RunPlates } from "./components/run-plates";
+import { WeekPlan } from "./components/week-plan";
 
 export default function Page() {
   return (
@@ -54,20 +56,9 @@ export default function Page() {
             </div>
           </div>
 
-          <div className="track-figure" aria-hidden="true">
-            <div className="track-figure__frame">
-              <div className="track-figure__start" />
-              <div className="track-figure__lane">
-                <span>01</span>
-              </div>
-              <div className="track-figure__lane track-figure__lane--mid">
-                <span>02</span>
-              </div>
-              <div className="track-figure__lane">
-                <span>03</span>
-              </div>
-            </div>
-            <div className="track-figure__caption">Start line / 06:30</div>
+          <div className="track-figure">
+            <RouteDiagram />
+            <div className="track-figure__caption">Route plate / 10 km / start 06:30</div>
           </div>
         </div>
 
@@ -86,12 +77,13 @@ export default function Page() {
 
       <RouteScrub />
       <MileMarkers />
+      <WeekPlan />
       <RunPlates />
 
       <section className="details shell" id="details">
         <div className="details__head">
           <div>
-            <span className="eyebrow">04 / Particulars</span>
+            <span className="eyebrow">06 / Particulars</span>
             <Reveal as="h2" className="section-title" variant="up">
               Come back next week.
             </Reveal>
@@ -151,6 +143,14 @@ export default function Page() {
 
       <footer className="site-footer shell">
         <span>TEMPO · London running club</span>
+        <span className="footer__credit">
+          Original vector drawings —{" "}
+          <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
+          {" · "}
+          <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>
+          {" · "}
+          <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+        </span>
         <span>Same time tomorrow.</span>
       </footer>
     </main>
