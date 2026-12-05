@@ -16,5 +16,5 @@ coverage in 140 countries.
 
 Type is loaded via `next/font` (Chakra Petch + IBM Plex Sans/Mono). Art direction
 uses a cool steel paper ground with teal signal accents — distinct from the
-lime-on-black gaming/car look. All drawings are original filled SVG; no Syncode
+lime-on-black gaming/car look. All drawings are original filled SVG; no borrowed
 branding, purple SaaS gradients or glow effects.
