@@ -49,7 +49,7 @@ export function SeriesWalk() {
   return (
     <section className="series" id="series">
       <PinnedSection
-        length="160vh"
+        length="135vh"
         className="series__pin"
         stageClassName="series__stage"
       >
