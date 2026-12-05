@@ -865,16 +865,7 @@ svg {
 }
 
 .story__ghost {
-  position: absolute;
-  top: auto;
-  bottom: 1%;
-  right: 2%;
-  left: auto;
-  z-index: 0;
-  display: flex;
-  justify-content: flex-end;
-  opacity: 0.06;
-  pointer-events: none;
+  display: none;
 }
 
 .story__ghost span {
@@ -1364,3 +1355,30 @@ svg {
     animation: none;
   }
 }
+
+/* r4 bicycle gap */
+.story {
+  padding-bottom: clamp(5rem, 12vh, 9rem);
+}
+.chapters {
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+}
+.scene:not(.is-active) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
+/* r4 bicycle handoff */
+.wheel-scrub, .scrub {
+  padding-bottom: clamp(2rem, 6vh, 4rem);
+}
+.chapters__pin {
+  margin-top: 2vh;
+}
+.chapters__copy-swap {
+  min-height: 12rem;
+}
+.story__ghost span { display: none !important; }
+

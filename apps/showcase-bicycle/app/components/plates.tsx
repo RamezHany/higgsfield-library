@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@higgsfield/motion";
 
 /** Original detail drawings: a TIG joint, a cockpit and a tyre/route profile. */
 function JointPlate() {
@@ -164,10 +164,6 @@ const PLATES = [
 export function Plates() {
   return (
     <section className="story" id="story">
-      <Parallax distance={200} className="story__ghost">
-        <span aria-hidden="true">SPOKE</span>
-      </Parallax>
-
       <div className="story__head">
         <p className="eyebrow">04 / 05 — The machine, in three plates</p>
         <Reveal variant="clip">
