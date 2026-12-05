@@ -488,13 +488,10 @@ ul {
   fill: var(--accent);
 }
 
-.bay[data-active="true"] .bay__name {
-  color: var(--accent);
-}
-
 .bay__inside {
   position: absolute;
-  inset: 18px 0 1.6rem;
+  /* Leave a clear band for bay__name so corner labels are never struck. */
+  inset: 18px 0 2.15rem;
   display: flex;
   align-items: center;
   padding-inline: 1.2rem;
@@ -613,21 +610,26 @@ ul {
 .bay__name {
   position: absolute;
   z-index: 3;
-  left: 1.2rem;
-  right: 1.2rem;
-  bottom: 0.55rem;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.35rem;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+  padding: 0.28rem 0.55rem;
   color: var(--soft);
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
+  /* Knock-out so panel strokes never cross 01 / MAIN · 16 L etc. */
+  background: #1f2430;
+  pointer-events: none;
 }
 
 .bay[data-active="true"] .bay__name {
   color: var(--accent);
+  background: #151922;
 }
 
 .bays__readout {
@@ -1167,7 +1169,23 @@ ul {
   }
 
   .bays__scene {
-    max-height: 38vh;
+    max-height: 42vh;
+  }
+
+  .bay__inside {
+    inset: 16px 0 2.35rem;
+  }
+
+  .bay__name {
+    left: 0.4rem;
+    right: 0.4rem;
+    bottom: 0.25rem;
+    padding: 0.3rem 0.45rem;
+    font-size: max(11px, 0.65rem);
+  }
+
+  .bay-diagram svg {
+    max-height: calc(100% - 0.15rem);
   }
 
   .modes__grid {
