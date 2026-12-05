@@ -410,6 +410,7 @@ a:focus-visible {
 
 .plates__ghost {
   position: absolute;
+  z-index: 0;
   top: 2%;
   right: 3%;
   opacity: 0.16;
@@ -429,6 +430,7 @@ a:focus-visible {
 
 .plates__head {
   position: relative;
+  z-index: 1;
   max-width: 48rem;
   margin-bottom: clamp(2rem, 5vw, 4rem);
 }
@@ -451,6 +453,7 @@ a:focus-visible {
 
 .plates__grid {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2.5vw, 2rem);
@@ -522,10 +525,6 @@ a:focus-visible {
 
 .signal {
   border-bottom: 2px solid var(--ink);
-}
-
-.signal__scrub {
-  height: 250vh;
 }
 
 .signal__stage {
@@ -930,12 +929,27 @@ a:focus-visible {
     gap: 0.4rem;
   }
 
-  .signal__scrub {
-    height: 320vh;
-  }
-
   .signal__mesh {
     display: none;
+  }
+
+  .plates__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta,
+  .hero__actions a,
+  a.cta {
+    min-height: 44px;
+  }
+
+  .eyebrow,
+  .plate__label,
+  .plate__caption,
+  .rooms__item,
+  .signal__node span,
+  .signal__node small {
+    font-size: max(0.6875rem, 11px);
   }
 
   .mesh__svg {

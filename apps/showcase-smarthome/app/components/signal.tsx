@@ -1,22 +1,29 @@
 "use client";
 
-import { clamp, easeOutCubic, ScrollScrub } from "@higgsfield/motion";
+import { clamp, easeOutCubic, PinnedSection } from "@higgsfield/motion";
 import { MESH_DEVICES, MeshMap } from "./art";
 
+/** Mesh join counter is driven by pin progress so it counts while on screen. */
 export function Signal() {
   return (
     <section className="signal" id="signal">
-      <ScrollScrub className="signal__scrub" start="top" end="bottom">
+      <PinnedSection
+        className="signal__pin"
+        stageClassName="signal__stage"
+        length="160vh"
+        start="top"
+        end="bottom"
+      >
         {(progress) => {
           const p = clamp(progress);
           const linked = Math.min(
             MESH_DEVICES.length,
-            Math.floor(p * (MESH_DEVICES.length + 1)),
+            Math.round(p * MESH_DEVICES.length),
           );
           const percent = Math.round((linked / MESH_DEVICES.length) * 100);
 
           return (
-            <div className="signal__stage">
+            <>
               <div className="signal__head">
                 <span className="eyebrow">04 / Local control</span>
                 <h2>The mesh stays in the house.</h2>
@@ -29,10 +36,18 @@ export function Signal() {
                     {MESH_DEVICES.map((device, index) => (
                       <div
                         key={`${device.label}-${device.room}`}
-                        className={index < linked ? "signal__node is-linked" : "signal__node"}
+                        className={
+                          index < linked
+                            ? "signal__node is-linked"
+                            : "signal__node"
+                        }
                         style={{
                           opacity:
-                            0.55 + easeOutCubic(clamp(p * 14 - index)) * 0.45,
+                            0.55 +
+                            easeOutCubic(
+                              clamp(p * MESH_DEVICES.length - index),
+                            ) *
+                              0.45,
                         }}
                       >
                         <i />
@@ -49,7 +64,9 @@ export function Signal() {
                     <small> / 12</small>
                   </span>
                   <span className="signal__state">
-                    {linked === MESH_DEVICES.length ? "MESH COMPLETE" : "JOINING MESH"}
+                    {linked === MESH_DEVICES.length
+                      ? "MESH COMPLETE"
+                      : "JOINING MESH"}
                   </span>
                   <dl className="signal__facts">
                     <div>
@@ -78,10 +95,10 @@ export function Signal() {
                   <span style={{ width: `${p * 100}%` }} />
                 </div>
               </div>
-            </div>
+            </>
           );
         }}
-      </ScrollScrub>
+      </PinnedSection>
     </section>
   );
 }

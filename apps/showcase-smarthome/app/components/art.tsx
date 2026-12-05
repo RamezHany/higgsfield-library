@@ -122,16 +122,19 @@ export function RoomArt({ scene, local }: { scene: string; local: number }) {
   const night = scene === "EVENING";
   const away = scene === "AWAY";
   const line = night || away ? canvas : ink;
-  const softLine = night || away ? rule : rule;
+  const softLine = rule;
   const sunY = night ? 168 + local * 34 : 152 - local * 82;
-  const sunOpacity = away ? 0.12 : night ? 0.3 : 1;
-  const beamWidth = away ? 0 : night ? 78 + local * 64 : 42 + local * 26;
+  const sunOpacity = away ? 0 : night ? 0.3 : 1;
+  const beamWidth = away ? 28 + local * 18 : night ? 78 + local * 64 : 42 + local * 26;
   const hatch = Array.from({ length: 7 }, (_, i) => 268 + i * 13);
+  const wall = away ? "#1a222c" : night ? ink : paper;
+  const floor = away ? "#121820" : night ? "#161613" : canvas;
+  const windowFill = away ? "#0a1018" : night ? "#101010" : canvas;
 
   return (
     <svg className="rooms__svg" viewBox="0 0 640 360" aria-hidden="true">
-      <rect x="0" y="0" width="640" height="264" fill={night ? ink : paper} />
-      <rect x="0" y="264" width="640" height="96" fill={night ? "#161613" : canvas} />
+      <rect x="0" y="0" width="640" height="264" fill={wall} />
+      <rect x="0" y="264" width="640" height="96" fill={floor} />
       <g stroke={line} strokeWidth="1" opacity="0.75">
         {hatch.map((y) => (
           <path key={y} d={`M0 ${y}h640`} />
@@ -142,16 +145,24 @@ export function RoomArt({ scene, local }: { scene: string; local: number }) {
       </g>
       <g stroke={line} strokeWidth="2" fill="none">
         <path d="M0 264h640" />
-        <rect x="36" y="34" width="176" height="140" fill={night ? "#101010" : canvas} />
+        <rect x="36" y="34" width="176" height="140" fill={windowFill} />
         <path d="M36 74h176M36 114h176M36 154h176M124 34v140" strokeWidth="1" />
       </g>
-      <g opacity={sunOpacity}>
-        <circle cx="124" cy={sunY} r="22" fill={accent} />
-        <g stroke={accent} strokeWidth="1">
-          <path d={`M124 ${sunY - 32}v-14M124 ${sunY + 32}v14M84 ${sunY}h-14M164 ${sunY}h14`} />
-          <path d={`M96 ${sunY - 28}l-10-10M152 ${sunY - 28}l10-10M96 ${sunY + 28}l-10 10M152 ${sunY + 28}l10 10`} />
+      {!away && (
+        <g opacity={sunOpacity}>
+          <circle cx="124" cy={sunY} r="22" fill={accent} />
+          <g stroke={accent} strokeWidth="1">
+            <path d={`M124 ${sunY - 32}v-14M124 ${sunY + 32}v14M84 ${sunY}h-14M164 ${sunY}h14`} />
+            <path d={`M96 ${sunY - 28}l-10-10M152 ${sunY - 28}l10-10M96 ${sunY + 28}l-10 10M152 ${sunY + 28}l10 10`} />
+          </g>
         </g>
-      </g>
+      )}
+      {away && (
+        <g opacity={0.35 + local * 0.25}>
+          <rect x="48" y="48" width="40" height="28" fill="none" stroke={accent} strokeWidth="1.5" />
+          <text x="52" y="66" style={mono} fill={accent}>ARMED</text>
+        </g>
+      )}
 
       {/* Table, chair, floor lamp */}
       <g stroke={line} strokeWidth="2" fill="none">
@@ -159,14 +170,15 @@ export function RoomArt({ scene, local }: { scene: string; local: number }) {
         <path d="M432 325h58v6h-58zM438 267v58M484 267v58M432 267h58" />
         <path d="M560 264v-88M548 176h24l10 24h-44zM544 264h32" />
       </g>
-      {!away && (
-        <g>
-          <path
-            d={`M560 200 L${560 - beamWidth / 2} 264 L${560 + beamWidth / 2} 264 Z`}
-            fill={accent}
-            opacity={night ? 0.42 : 0.12}
-          />
-          {Array.from({ length: 5 }, (_, i) => (
+      {/* Dim standby beam when away; full beam otherwise */}
+      <g>
+        <path
+          d={`M560 200 L${560 - beamWidth / 2} 264 L${560 + beamWidth / 2} 264 Z`}
+          fill={accent}
+          opacity={away ? 0.08 + local * 0.06 : night ? 0.42 : 0.12}
+        />
+        {!away &&
+          Array.from({ length: 5 }, (_, i) => (
             <path
               key={i}
               d={`M560 208 L${560 - beamWidth / 2 + (i * beamWidth) / 5} 264`}
@@ -175,26 +187,91 @@ export function RoomArt({ scene, local }: { scene: string; local: number }) {
               opacity={night ? 0.5 : 0.18}
             />
           ))}
+      </g>
+
+      {/* Door + locked bolts (front + back) */}
+      <g stroke={line} strokeWidth="2" fill="none">
+        <path d="M40 264V104h84v160" />
+        <rect x="98" y="182" width="14" height="30" fill={night || away ? wall : canvas} />
+        <circle cx="105" cy="195" r="3" fill={away ? accent : night ? softLine : accent} stroke="none" />
+        {away && (
+          <>
+            <path d="M112 192h22" stroke={accent} strokeWidth="3" />
+            <rect x="128" y="186" width="10" height="14" fill={accent} stroke="none" />
+            <path d="M580 264V120h44v144" />
+            <rect x="598" y="186" width="14" height="30" fill={wall} />
+            <circle cx="605" cy="199" r="3" fill={accent} stroke="none" />
+            <path d="M598 198h-18" stroke={accent} strokeWidth="3" />
+            <rect x="570" y="192" width="10" height="14" fill={accent} stroke="none" />
+          </>
+        )}
+      </g>
+
+      {/* Sensors: armed rings when away */}
+      <g>
+        <circle
+          cx="228"
+          cy="212"
+          r="8"
+          fill={away ? "none" : night ? softLine : accent}
+          stroke={away ? accent : line}
+          strokeWidth={away ? 2.5 : 1.5}
+        />
+        {away && <circle cx="228" cy="212" r="3" fill={accent} stroke="none" />}
+        <circle
+          cx="516"
+          cy="230"
+          r="8"
+          fill={away ? "none" : night ? softLine : accent}
+          stroke={away ? accent : line}
+          strokeWidth={away ? 2.5 : 1.5}
+        />
+        {away && <circle cx="516" cy="230" r="3" fill={accent} stroke="none" />}
+        {away && (
+          <g stroke={accent} strokeWidth="1" fill="none" opacity={0.7 + local * 0.3}>
+            <circle cx="228" cy="212" r={14 + local * 6} strokeDasharray="3 4" />
+            <circle cx="516" cy="230" r={14 + local * 6} strokeDasharray="3 4" />
+          </g>
+        )}
+      </g>
+
+      {/* Wall lamp dimmed for away */}
+      {away && (
+        <g>
+          <path d="M300 84h40v8H300z" fill={line} stroke="none" opacity="0.5" />
+          <path d="M308 92v18M332 92v18" stroke={line} strokeWidth="1.5" />
+          <path
+            d={`M320 110 L${300 - local * 8} 160 L${340 + local * 8} 160 Z`}
+            fill={accent}
+            opacity={0.1 + local * 0.08}
+          />
+          <text x="300" y="76" style={mono} fill={accent}>
+            LAMP 03 / 8%
+          </text>
         </g>
       )}
 
-      {/* Door, lock and two sensors */}
-      <g stroke={line} strokeWidth="2" fill="none">
-        <path d="M40 264V104h84v160" />
-        <rect x="98" y="182" width="14" height="30" fill={night ? ink : canvas} />
-        <circle cx="105" cy="195" r="3" fill={night || away ? softLine : accent} stroke="none" />
-      </g>
-      <g>
-        <circle cx="228" cy="212" r="8" fill={night || away ? softLine : accent} stroke={line} strokeWidth="1.5" />
-        <circle cx="516" cy="230" r="8" fill={night || away ? softLine : accent} stroke={line} strokeWidth="1.5" />
-      </g>
       <g style={mono} fill={line}>
-        <text x="36" y="92">ENTRY / DEV 06</text>
-        <text x="198" y="238">STAT / DEV 11</text>
-        <text x="500" y="256">SENSOR / DEV 08</text>
-        <text x="560" y="150" textAnchor="middle">LAMP 04</text>
+        <text x="36" y="92">{away ? "ENTRY / LOCKED" : "ENTRY / DEV 06"}</text>
+        <text x="198" y="238">{away ? "SENSOR ARMED" : "STAT / DEV 11"}</text>
+        <text x="500" y="256">{away ? "SENSOR ARMED" : "SENSOR / DEV 08"}</text>
+        <text x="560" y="150" textAnchor="middle">
+          {away ? "LAMP 04 / OFF" : "LAMP 04"}
+        </text>
+        {away && (
+          <text x="580" y="112" textAnchor="middle" fill={accent}>
+            BACK / LOCKED
+          </text>
+        )}
       </g>
-      <text x="604" y="26" textAnchor="end" style={label} fill={line}>{scene}</text>
+      <text x="604" y="26" textAnchor="end" style={label} fill={away ? accent : line}>
+        {scene}
+      </text>
+      {away && (
+        <text x="36" y="26" style={label} fill={accent}>
+          STATE / AWAY · BRIDGE AWAKE
+        </text>
+      )}
     </svg>
   );
 }
