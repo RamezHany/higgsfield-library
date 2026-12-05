@@ -283,8 +283,8 @@ a {
 }
 
 .movement__pin {
-  /* Keep drawing + caption on screen for the whole (shortened) pin. */
-  --hf-pin-length: 95vh;
+  /* Short pin — art + copy fill the sticky stage for the whole travel. */
+  --hf-pin-length: 55vh;
 }
 
 .movement__inner {
@@ -473,7 +473,8 @@ a {
   position: relative;
   z-index: 2;
   overflow: hidden;
-  padding: clamp(3.5rem, 7vw, 6.5rem) var(--pad);
+  /* Enter as a full block after the pin — no clipped headline at the edge. */
+  padding: clamp(4.5rem, 9vw, 7.5rem) var(--pad) clamp(3.5rem, 7vw, 6.5rem);
   border-bottom: 1px solid var(--rule);
   background: var(--canvas);
   isolation: isolate;
@@ -547,19 +548,30 @@ a {
 }
 
 .plate {
+  height: auto;
   background: var(--canvas);
   overflow: hidden;
 }
 
 .plate__reveal {
+  position: relative;
   display: block;
   overflow: hidden;
+}
+
+.plate__reveal.hf-image,
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .plate__canvas {
   display: grid;
   place-items: center;
-  height: clamp(15rem, 26vw, 24rem);
+  aspect-ratio: 1 / 1.05;
+  height: auto;
   padding: 1.25rem;
   background: var(--surface);
   border-bottom: 1px solid var(--rule);
@@ -751,8 +763,12 @@ a {
   }
 
   .movement__scene {
-    height: 34vh;
-    min-height: 13rem;
+    height: min(38vh, 16rem);
+    min-height: 12rem;
+  }
+
+  .plate__canvas {
+    aspect-ratio: 1 / 0.92;
   }
 
   .movement__note {

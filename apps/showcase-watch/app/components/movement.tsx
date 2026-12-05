@@ -26,21 +26,18 @@ const LAYERS = [
 ] as const;
 
 /**
- * Exclusive stage with hard cuts — never fade both layers to empty.
- * Soft edge only while the active layer remains on screen.
+ * Exclusive hard cuts — outgoing fully hidden before the next arrives.
+ * Active layer stays solid for the whole slot so the sticky stage is never empty.
  */
 function stageVisibility(scaled: number, index: number) {
   const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
   if (index !== active) {
     return { opacity: 0, visibility: "hidden" as const, hold: 0 };
   }
-  const local = scaled - active;
-  const hold =
-    local < 0.12 ? 0.7 + (local / 0.12) * 0.3 : local > 0.88 ? 0.7 + ((1 - local) / 0.12) * 0.3 : 1;
   return {
-    opacity: hold,
+    opacity: 1,
     visibility: "visible" as const,
-    hold,
+    hold: 1,
   };
 }
 
@@ -48,9 +45,11 @@ export function Movement() {
   return (
     <section className="movement" id="movement">
       <PinnedSection
-        length="95vh"
+        length="55vh"
         className="movement__pin"
         stageClassName="movement__stage"
+        start="top"
+        end="bottom"
       >
         {(progress) => {
           const p = Math.min(1, Math.max(0, progress));
