@@ -2,6 +2,7 @@
 
 import { ScrollScrub, clamp } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { BurnCandle } from "./candle-art";
 
 const ticks = Array.from({ length: 45 }, (_, index) => index);
 
@@ -18,19 +19,10 @@ export function BurnStudy() {
       {(progress) => {
         const p = clamp(progress);
         const hours = Math.round(p * 45);
-        const wax = Math.round(168 - p * 126);
+        const wax = p * 0.76;
         const stretch = 1.08 + Math.sin(p * 19) * 0.07 - p * 0.18;
         const lean = Math.sin(p * 13) * 3.2;
         const size = 0.94 + Math.sin(p * 27) * 0.04 - p * 0.12;
-
-        const waxStyle = { height: `${wax}px` } as CSSProperties;
-        const surfaceStyle = { bottom: `${wax}px` } as CSSProperties;
-        const flameStyle = {
-          bottom: `${wax + 24}px`,
-          "--flame-stretch": stretch,
-          "--flame-lean": `${lean}deg`,
-          "--flame-size": size,
-        } as CSSProperties;
         const barStyle = { width: `${p * 100}%` } as CSSProperties;
 
         return (
@@ -43,16 +35,8 @@ export function BurnStudy() {
             </div>
 
             <div className="burn__scene">
-              <div className="burn__candle" aria-hidden="true">
-                <div className="candle-vessel">
-                  <span className="candle-vessel__wax" style={waxStyle} />
-                  <span className="candle-vessel__surface" style={surfaceStyle} />
-                  <span className="candle-vessel__wick" style={surfaceStyle} />
-                  <span className="flame" style={flameStyle}>
-                    <span className="flame__body" />
-                    <span className="flame__core" />
-                  </span>
-                </div>
+              <div className="burn__art">
+                <BurnCandle wax={wax} stretch={stretch} lean={lean} size={size} />
                 <span className="burn__caption">220 G / SOY BLEND / 06</span>
               </div>
 

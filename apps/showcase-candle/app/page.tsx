@@ -2,6 +2,7 @@ import { Reveal, TextReveal } from "@higgsfield/motion";
 import { BurnStudy } from "./components/burn-study";
 import { WaxLayers } from "./components/wax-layers";
 import { PourPlates } from "./components/pour-plates";
+import { HeroCandle, PourDiagram } from "./components/candle-art";
 
 const specification = [
   ["WAX", "Soy blend, 220 g. No paraffin, no dye."],
@@ -12,7 +13,14 @@ const specification = [
   ["CURE", "Ten days, covered, before a label goes on."],
   ["POUR", "120 jars per batch, numbered by hand."],
   ["VESSEL", "Matte ivory glass, 85 mm across, made to be kept."],
-];
+] as const;
+
+const HERO_STATS = [
+  ["BURN", "45 HRS"],
+  ["WAX", "220 G"],
+  ["SCENTS", "06"],
+  ["POUR", "120 JARS"],
+] as const;
 
 export default function Page() {
   return (
@@ -28,31 +36,46 @@ export default function Page() {
         </header>
 
         <div className="hero__body">
-          <p className="hero__kicker">Batch 06 — pouring now</p>
-          <h1 className="hero__title">
-            <TextReveal as="span" className="hero__word" text="WICK" split="chars" stagger={70} />
-            <TextReveal
-              as="span"
-              className="hero__word hero__word--accent"
-              text="/ 06"
-              split="chars"
-              stagger={80}
-            />
-          </h1>
+          <div className="hero__copy">
+            <p className="hero__kicker">Batch 06 — pouring now</p>
+            <h1 className="hero__title">
+              <TextReveal as="span" className="hero__word" text="WICK" split="chars" stagger={70} />
+              <TextReveal
+                as="span"
+                className="hero__word hero__word--accent"
+                text="/ 06"
+                split="chars"
+                stagger={80}
+              />
+            </h1>
 
-          <Reveal as="p" className="hero__statement" variant="clip" delay={260}>
-            Six scents. One flame. Forty-five hours of light.
-          </Reveal>
+            <Reveal as="p" className="hero__statement" variant="clip" delay={260}>
+              Six scents. One flame. Forty-five hours of light.
+            </Reveal>
 
-          <div className="hero__foot">
-            <p className="hero__lead">
-              We pour soy blend candles by hand, six scents at a time. Every jar is
-              hand-wicked, cured for ten days, and stamped with the number of the pour it
-              came from.
-            </p>
-            <a className="button" href="#burn">
-              Follow the burn <span aria-hidden="true">↓</span>
-            </a>
+            <dl className="hero__stats">
+              {HERO_STATS.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="hero__foot">
+              <p className="hero__lead">
+                We pour soy blend candles by hand, six scents at a time. Every jar is
+                hand-wicked, cured for ten days, and stamped with the number of the pour it
+                came from.
+              </p>
+              <a className="button" href="#burn">
+                Follow the burn <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="hero__art">
+            <HeroCandle />
           </div>
         </div>
 
@@ -80,6 +103,9 @@ export default function Page() {
               it 06 once more.
             </Reveal>
           </div>
+        </div>
+        <div className="intro__diagram">
+          <PourDiagram />
         </div>
       </section>
 
@@ -157,6 +183,19 @@ export default function Page() {
           <span>WICK / 06 — Candle studio</span>
           <span>06 SCENTS · 45 HOURS · SOY BLEND · BATCH POURS</span>
         </footer>
+        <div className="credit">
+          <span>
+            Original art, copy and code — no borrowed assets. Built with Higgsfield
+            Motion.
+          </span>
+          <nav aria-label="Project links">
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index ↗
+            </a>
+            <a href="https://github.com/ramezhany/higgsfield-library">GitHub ↗</a>
+            <a href="https://github.com/sponsors/ramezhany">Sponsor ↗</a>
+          </nav>
+        </div>
       </section>
     </main>
   );

@@ -2,6 +2,7 @@
 
 import { PinnedSection, clamp } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { JarDiagram } from "./candle-art";
 
 const layers = [
   {
@@ -25,7 +26,7 @@ const layers = [
     detail:
       "Fragrance oil stirred in at 62°C, then rested for ten days. The formula is dosed to read at room temperature, not over a burning wick.",
   },
-];
+] as const;
 
 function layerProgress(p: number, index: number): number {
   return clamp((p - index * 0.3) / 0.42);
@@ -44,9 +45,9 @@ export function WaxLayers() {
       {(progress) => {
         const p = clamp(progress);
         const active = p >= 0.66 ? 2 : p >= 0.33 ? 1 : 0;
-        const waxOn = 0.32 + layerProgress(p, 0) * 0.68;
-        const wickOn = 0.24 + layerProgress(p, 1) * 0.76;
-        const scentOn = 0.2 + layerProgress(p, 2) * 0.8;
+        const waxOn = 0.7 + layerProgress(p, 0) * 0.3;
+        const wickOn = 0.7 + layerProgress(p, 1) * 0.3;
+        const scentOn = 0.7 + layerProgress(p, 2) * 0.3;
         const trackStyle = { width: `${p * 100}%` } as CSSProperties;
 
         return (
@@ -59,32 +60,18 @@ export function WaxLayers() {
             </div>
 
             <div className="layers__scene">
-              <div className="layers__diagram" aria-hidden="true">
-                <span className="layers__axis" />
-                <span className="layers__wax" style={{ opacity: waxOn }} />
-                <span className="layers__surface" style={{ opacity: waxOn }} />
-                <span className="layers__wick" style={{ opacity: wickOn }} />
-                <span className="layers__scent" style={{ opacity: scentOn }}>
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className="layers__diagram-label">CUT / 06</span>
+              <div className="layers__diagram">
+                <JarDiagram waxOn={waxOn} wickOn={wickOn} scentOn={scentOn} active={active} />
               </div>
 
               <div className="layers__list">
                 {layers.map((layer, index) => {
                   const local = layerProgress(p, index);
                   const barStyle = { width: `${local * 100}%` } as CSSProperties;
-                  const rowStyle = { opacity: 0.42 + local * 0.58 } as CSSProperties;
 
                   return (
                     <div
                       className={index === active ? "layer is-active" : "layer"}
-                      style={rowStyle}
                       key={layer.index}
                     >
                       <span className="layer__index">{layer.index}</span>

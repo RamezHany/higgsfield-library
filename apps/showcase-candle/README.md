@@ -1,26 +1,21 @@
 # WICK / 06
 
-A single-page editorial showcase for a fictional candle studio. The canvas is near-black, the type is ivory, and amber is the only accent. Everything on the page is type, hairline rules and flat solids — no images, fonts, video or external assets.
+A Next.js 16 App Router showcase for a candle studio, built on `@higgsfield/motion`.
 
-## Motion
+All code, copy, and art direction in this app are original. Type is self-hosted through `next/font/google` (Libre Baskerville, DM Sans, IBM Plex Mono). The hero jar, burn study, anatomy cutaway, pour diagram and product plates are hand-authored filled SVG. A footer credit links back to the Higgsfield Motion index, the GitHub repository and the sponsor page.
 
-- `TextReveal` splits the wordmark into characters; `Reveal` draws the statement up behind a clip edge.
-- `ScrollScrub` drives the burn study: a CSS flame leans and shortens while a wax level drops and a 45-hour counter fills.
-- `PinnedSection` holds the anatomy scene while wax, wick and scent layers take over one at a time.
-- `ImageReveal` uncovers the three product plates; `Parallax` drifts the large plate numerals.
+## What is here
 
-## Copy
-
-Six scents, a 45-hour burn, a soy blend, and 120-jar batch pours are the facts the page is built around. Formulas, cure times and batch numbers are invented for this studio.
-
-## Originality
-
-All code, copy and art direction are original. No borrowed components or ideas are used, so no source links are needed.
+- A character-split hero with `TextReveal` beside a large labelled jar drawing (wax, wick, flame, scent).
+- A `ScrollScrub` burn study that drops the wax level from hour 0 to 45.
+- A pinned wax / wick / scent anatomy cutaway with always-readable layer copy.
+- Three filled SVG object plates (vessel, blend, batch number) uncovered with `ImageReveal`.
+- A specification list: soy blend, 45-hour burn, six scents, 120-jar pours.
 
 ## Run
-
-From the repository root:
 
 ```bash
 npm run dev -w @higgsfield/showcase-candle
 ```
+
+Other scripts: `build`, `start`, `typecheck`.
