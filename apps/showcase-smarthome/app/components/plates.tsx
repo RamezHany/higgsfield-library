@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal } from "@higgsfield/motion";
 import { DeviceArt, type DeviceKind } from "./art";
 
 const PLATES: {
@@ -36,10 +36,6 @@ const PLATES: {
 export function Plates() {
   return (
     <section className="plates" id="devices">
-      <Parallax className="plates__ghost" distance={170} axis="y">
-        <span aria-hidden="true">03</span>
-      </Parallax>
-
       <div className="plates__head">
         <span className="eyebrow">03 / The devices</span>
         <h2>Three plates from the house.</h2>
