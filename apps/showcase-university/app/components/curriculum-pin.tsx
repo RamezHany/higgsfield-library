@@ -127,7 +127,7 @@ export function CurriculumPin() {
   return (
     <section className="course" id="curriculum" aria-label="The three terms">
       <PinnedSection
-        length="260vh"
+        length="200vh"
         className="course__pin"
         stageClassName="course__stage"
       >

@@ -8,7 +8,7 @@ export function WorkPlates() {
     <section className="work" id="work" aria-label="Work from the terms">
       <div className="work__head">
         <Parallax
-          distance={110}
+          distance={48}
           className="work__ghost"
           style={{ position: "absolute" }}
         >
