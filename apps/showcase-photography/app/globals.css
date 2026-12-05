@@ -376,7 +376,7 @@ figure {
 /* Print plates */
 
 .gallery {
-  padding: clamp(80px, 12vh, 150px) 0;
+  padding: clamp(48px, 7vh, 96px) 0;
 }
 
 .section-head {
@@ -443,17 +443,21 @@ figure {
 
 .gallery__ghost {
   position: absolute;
-  top: -4%;
-  right: -2%;
+  top: auto;
+  bottom: -6%;
+  right: -4%;
   z-index: 0;
+  max-width: 42%;
+  overflow: hidden;
   font-family: var(--display);
-  font-size: clamp(7.5rem, 22vw, 22rem);
+  font-size: clamp(5rem, 14vw, 14rem);
   font-weight: 400;
   line-height: 0.8;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(210, 38, 30, 0.28);
+  -webkit-text-stroke: 1.5px rgba(210, 38, 30, 0.18);
   pointer-events: none;
+  user-select: none;
 }
 
 .print-grid {
@@ -465,7 +469,18 @@ figure {
 }
 
 .print-wrap {
+  display: block;
+  position: relative;
   min-width: 0;
+  overflow: hidden;
+}
+
+/* #180: clip lives on inner shell — keep both shells filling the plate. */
+.print-wrap .hf-image__clip,
+.print-wrap .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .print-wrap--wide {
@@ -727,6 +742,18 @@ figure {
   .button {
     width: 100%;
     min-height: 48px;
+  }
+
+  .gallery__ghost {
+    display: none;
+  }
+
+  .eyebrow {
+    font-size: max(0.6875rem, 11px);
+  }
+
+  .print-grid {
+    grid-template-columns: 1fr;
   }
 
   .series__facts {
