@@ -566,7 +566,7 @@ h2 {
 /* 04 — Material plates */
 
 .plates {
-  padding: 8vh 4.5vw 8vh;
+  padding: 8vh 4.5vw 12vh;
   border-bottom: 1px solid var(--ink);
 }
 
@@ -603,23 +603,44 @@ h2 {
   gap: 2.2vw;
 }
 
+/* Contain ImageReveal — never let absolute shells escape to the page. */
+.plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
+}
+
 .plate__visual {
   position: relative;
   display: block;
-  height: clamp(220px, 34vh, 420px);
-  min-height: 220px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  min-height: 0;
   border: 1px solid var(--ink);
   overflow: hidden;
 }
 
-/* #180 ImageReveal shell: clip/inner must fill the sized plate. */
-.plate__visual.hf-image,
+/*
+  #180 / #408: keep the observed .hf-image shell in normal flow with aspect-ratio.
+  Only the inner clip layers are absolutely filled — never the outer shell.
+*/
+.plate__visual.hf-image {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
 .plate__visual .hf-image__clip,
 .plate__visual .hf-image__inner {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: inherit;
 }
 
 .swatch {
@@ -631,39 +652,74 @@ h2 {
 }
 
 .swatch--walnut {
-  background: var(--walnut);
+  background:
+    repeating-linear-gradient(
+      92deg,
+      var(--walnut) 0 7px,
+      color-mix(in srgb, var(--walnut-deep) 55%, var(--walnut)) 7px 9px,
+      var(--walnut) 9px 15px,
+      color-mix(in srgb, var(--walnut-deep) 35%, transparent) 15px 16px
+    ),
+    var(--walnut);
 }
 
 .swatch__grain {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--walnut-deep);
+  top: -4%;
+  bottom: -4%;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--walnut-deep) 12%,
+    transparent 28%,
+    var(--walnut-deep) 48%,
+    transparent 62%,
+    var(--walnut-deep) 78%,
+    transparent 100%
+  );
+  opacity: 0.55;
+  transform: skewX(-4deg);
 }
 
 .swatch--plaster {
-  background: #e7e1d4;
+  background:
+    repeating-linear-gradient(
+      8deg,
+      #e7e1d4 0 18px,
+      #ddd6c6 18px 19px,
+      #ebe4d6 19px 34px
+    ),
+    #e7e1d4;
 }
 
 .swatch__trowel {
   position: absolute;
-  left: 6%;
-  height: 1px;
-  background: var(--muted);
-  opacity: 0.32;
+  left: 4%;
+  height: 2px;
+  background: color-mix(in srgb, var(--muted) 70%, #cfc6b4);
+  opacity: 0.42;
+  transform: rotate(-1.5deg);
+  border-radius: 1px;
 }
 
 .swatch--limestone {
-  background: #d2cab9;
+  background:
+    radial-gradient(circle at 22% 34%, #c4b9a4 0 1.5px, transparent 2px),
+    radial-gradient(circle at 68% 18%, #b9ad96 0 1px, transparent 1.5px),
+    radial-gradient(circle at 44% 72%, #c8bda8 0 2px, transparent 2.5px),
+    radial-gradient(circle at 81% 58%, #b5a88f 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 12% 80%, #c2b59f 0 1px, transparent 1.5px),
+    radial-gradient(circle at 55% 42%, #aea18a 0 1.4px, transparent 2px),
+    #d2cab9;
 }
 
 .swatch__stone-v,
 .swatch__stone-h {
   position: absolute;
   display: block;
-  background: var(--muted);
-  opacity: 0.35;
+  background: color-mix(in srgb, var(--muted) 55%, #b7aa94);
+  opacity: 0.28;
 }
 
 .swatch__stone-v {
@@ -676,6 +732,16 @@ h2 {
   right: 0;
   left: 0;
   height: 1px;
+}
+
+.swatch__fossil {
+  position: absolute;
+  width: 7px;
+  height: 5px;
+  border: 1px solid color-mix(in srgb, var(--muted) 60%, #a89880);
+  border-radius: 50% 40% 55% 45%;
+  opacity: 0.45;
+  background: transparent;
 }
 
 .plate__meta {
@@ -712,7 +778,7 @@ h2 {
 /* 05 — Facts */
 
 .facts {
-  padding: 8vh 4.5vw 8vh;
+  padding: 12vh 4.5vw 8vh;
 }
 
 .facts__head {
@@ -904,8 +970,9 @@ h2 {
   }
 
   .plate__visual {
-    height: clamp(240px, 42vh, 380px);
-    min-height: 240px;
+    aspect-ratio: 5 / 4;
+    height: auto;
+    min-height: 0;
   }
 
   .room__beat-tab {
