@@ -1,6 +1,6 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
 import { CutChapters } from "./components/cut-chapters";
-import { ChairPlate, ToolPlate } from "./components/shop-art";
+import { ChairPlate, HeroFigure } from "./components/shop-art";
 import { StylePlates } from "./components/style-plates";
 
 const facts = [
@@ -47,34 +47,38 @@ export default function Page() {
         </header>
 
         <div className="hero__body">
-          <p className="hero__kicker">The shop for one good haircut</p>
-          <h1 className="hero__title">
-            <TextReveal as="span" className="hero__word" text="CUT" split="chars" stagger={80} />
-            <TextReveal
-              as="span"
-              className="hero__word hero__word--slash"
-              text="/ 11"
-              split="chars"
-              stagger={90}
-            />
-          </h1>
+          <div className="hero__copy">
+            <p className="hero__kicker">The shop for one good haircut</p>
+            <h1 className="hero__title">
+              <TextReveal as="span" className="hero__word" text="CUT" split="chars" stagger={80} />
+              <TextReveal
+                as="span"
+                className="hero__word hero__word--slash"
+                text="/ 11"
+                split="chars"
+                stagger={90}
+              />
+            </h1>
 
-          <Reveal as="p" className="hero__statement" variant="clip" delay={280}>
-            Eleven hands. One standard.
-          </Reveal>
+            <Reveal as="p" className="hero__statement" variant="clip" delay={280}>
+              Eleven hands. One standard.
+            </Reveal>
 
-          <div className="hero__foot">
-            <p className="hero__lead">
-              We cut hair, not personalities. One fixed price, one forty-five minute chair,
-              and a shape you can still wear six weeks later.
-            </p>
-            <div className="hero__tools" aria-hidden="true">
-              <ToolPlate />
+            <div className="hero__foot">
+              <p className="hero__lead">
+                We cut hair, not personalities. One fixed price, one forty-five minute chair,
+                and a shape you can still wear six weeks later.
+              </p>
+              <a className="button button--accent" href="#details">
+                Book a chair <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <a className="button button--accent" href="#details">
-              Book a chair <span aria-hidden="true">↗</span>
-            </a>
           </div>
+
+          <figure className="hero__figure">
+            <HeroFigure />
+            <figcaption>Fig. 01 — Dry section at the chair</figcaption>
+          </figure>
         </div>
 
         <div className="hero__cue">
@@ -132,21 +136,23 @@ export default function Page() {
       </section>
 
       <section className="work" id="work">
-        <header className="section-head">
-          <span className="eyebrow">04 / The work</span>
-          <div>
-            <h2>
-              Three shapes.
-              <br />
-              No house style.
-            </h2>
-            <p>
-              Plates from the chair: what was asked for, what was cut, and what it does
-              after six weeks of ordinary wear.
-            </p>
-          </div>
-        </header>
-        <StylePlates />
+        <div className="work__compose">
+          <header className="section-head work__head">
+            <span className="eyebrow">04 / The work</span>
+            <div>
+              <h2>
+                Three shapes.
+                <br />
+                No house style.
+              </h2>
+              <p>
+                Plates from the chair: what was asked for, what was cut, and what it does
+                after six weeks of ordinary wear.
+              </p>
+            </div>
+          </header>
+          <StylePlates />
+        </div>
       </section>
 
       <section className="details" id="details">
