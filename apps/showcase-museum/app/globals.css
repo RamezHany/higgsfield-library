@@ -542,15 +542,19 @@ ul {
 }
 
 .plates__ghost {
-  top: -3rem;
+  top: auto;
+  bottom: -1.5rem;
   right: 0;
   z-index: 0;
+  max-width: 36%;
+  overflow: hidden;
   font-family: var(--display);
-  font-size: clamp(8rem, 20vw, 20rem);
+  font-size: clamp(5rem, 12vw, 12rem);
   letter-spacing: -0.09em;
   line-height: 0.8;
-  color: rgba(17, 17, 17, 0.05);
+  color: rgba(17, 17, 17, 0.045);
   pointer-events: none;
+  user-select: none;
 }
 
 .plates__intro {
@@ -578,17 +582,24 @@ ul {
 }
 
 .plate__window {
+  display: block;
+  position: relative;
   flex: 1;
+  overflow: hidden;
 }
 
+/* #180: clip lives on inner shell — keep both shells filling the plate. */
+.plate__window .hf-image__clip,
 .plate__window .hf-image__inner {
+  display: block;
+  width: 100%;
   height: 100%;
 }
 
 .plate__art {
   position: relative;
   height: 100%;
-  min-height: clamp(420px, 48vw, 560px);
+  min-height: clamp(360px, 42vw, 520px);
   overflow-x: clip;
   padding: 1.1rem;
   border: 1px solid var(--ink);
@@ -835,10 +846,34 @@ ul {
     font-size: clamp(2.6rem, 12vw, 4.2rem);
   }
 
+  .walk__bay {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 5vw 5.5rem;
+  }
+
+  .walk__bay-copy {
+    margin-top: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Recompose gallery frame for 390px: drawing fills mid-viewport, not a tiny footer tile. */
   .walk__plinth {
-    right: 8vw;
-    bottom: 17vh;
-    width: 48vw;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: none;
+    margin-top: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .walk__plinth svg {
+    height: calc(100% - 34px);
+  }
+
+  .walk__hud {
+    bottom: 1.2vh;
   }
 
   .facts__item {
@@ -846,8 +881,16 @@ ul {
     gap: 0.85rem;
   }
 
+  .plates__grid {
+    overflow: visible;
+  }
+
   .plate__art {
-    min-height: 340px;
+    min-height: 300px;
+  }
+
+  .plates {
+    padding-bottom: 2rem;
   }
 
   .ledger th {
