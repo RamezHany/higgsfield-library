@@ -2,7 +2,7 @@
 
 A Next.js 16 App Router showcase for an electric car company, built on `@higgsfield/motion`.
 
-All code and art direction in this app are original. The layout, copy, type system, and every illustration were written and drawn for this showcase. No components, images, icons, fonts, or design ideas were borrowed from anywhere, so no source links are needed. Type is self-hosted through `next/font/google` (Space Grotesk, Inter, JetBrains Mono).
+All code and art direction in this app are original. The layout, copy, type system, and every illustration were written and drawn for this showcase. No components, images, icons, fonts, or design ideas were borrowed from anywhere, so no source links are needed. Type is self-hosted through `next/font/google` (Syne, Sora, IBM Plex Mono).
 
 ## What is here
 

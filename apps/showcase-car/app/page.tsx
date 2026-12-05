@@ -24,7 +24,7 @@ export default function Page() {
       <section className="spec" id="specification">
         <div className="spec__head">
           <p className="eyebrow">05 / 05 — Specification &amp; allocation</p>
-          <Reveal variant="clip">
+          <Reveal variant="clip" threshold={0.08}>
             <h2>
               ONE CAR.
               <br />
