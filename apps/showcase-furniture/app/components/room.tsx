@@ -20,10 +20,12 @@ function arrive(progress: number, from: number, to: number) {
  * 03 — dry-fit with drawbore pin driven
  */
 export function WorkedJoint({ progress }: { progress: number }) {
-  const board = 1 - arrive(progress, 0.28, 0.4);
-  const cut = arrive(progress, 0.3, 0.46) * (1 - arrive(progress, 0.62, 0.74));
-  const fit = arrive(progress, 0.64, 0.8);
-  const pin = arrive(progress, 0.78, 0.94);
+  /* Hard phase swaps so each third of the pin reads as a different drawing. */
+  const phase = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+  const board = phase === 0 ? 1 : 0;
+  const cut = phase === 1 ? 1 : 0;
+  const fit = phase === 2 ? 1 : 0;
+  const pin = phase === 2 ? arrive(progress, 0.72, 0.88) : 0;
 
   return (
     <svg
