@@ -161,58 +161,58 @@ export function JarDiagram({
 /** Four-station pour diagram: warm, dose, pour, cure. */
 export function PourDiagram() {
   const stations = [
-    { x: 80, title: "WARM", note: "SOY / 62°C" },
-    { x: 240, title: "DOSE", note: "8% OIL" },
-    { x: 400, title: "POUR", note: "120 JARS" },
-    { x: 560, title: "CURE", note: "10 DAYS" },
+    { x: 90, title: "WARM", note: "SOY / 62°C" },
+    { x: 270, title: "DOSE", note: "8% OIL" },
+    { x: 450, title: "POUR", note: "120 JARS" },
+    { x: 630, title: "CURE", note: "10 DAYS" },
   ] as const;
 
   return (
     <svg
       className="pour-diagram"
-      viewBox="0 0 640 260"
+      viewBox="0 0 720 300"
       role="img"
       aria-label="Pour process: warm soy at 62 degrees, dose oil at eight percent, pour 120 jars, cure for ten days"
     >
-      <line className="pour-diagram__rail" x1="30" y1="150" x2="610" y2="150" />
+      <line className="pour-diagram__rail" x1="40" y1="168" x2="680" y2="168" />
       {stations.map((station, index) => (
         <g key={station.title}>
-          <line className="pour-diagram__tick" x1={station.x} y1="138" x2={station.x} y2="162" />
-          <circle className="pour-diagram__node" cx={station.x} cy="150" r="7" />
+          <line className="pour-diagram__tick" x1={station.x} y1="152" x2={station.x} y2="184" />
+          <circle className="pour-diagram__node" cx={station.x} cy="168" r="10" />
           {index === 0 && (
             <g className="pour-diagram__pot">
-              <path d="M52 88 H108 L102 132 H58 Z" />
-              <line x1="80" y1="88" x2="80" y2="66" />
-              <circle cx="80" cy="60" r="7" />
-              <line x1="88" y1="60" x2="108" y2="60" />
+              <path d="M48 88 H132 L124 148 H56 Z" />
+              <line x1="90" y1="88" x2="90" y2="58" />
+              <circle cx="90" cy="50" r="10" />
+              <line x1="100" y1="50" x2="128" y2="50" />
             </g>
           )}
           {index === 1 && (
             <g className="pour-diagram__dropper">
-              <rect x="222" y="70" width="36" height="52" rx="3" />
-              <line x1="240" y1="122" x2="240" y2="146" />
-              <circle cx="240" cy="150" r="4" />
+              <rect x="242" y="70" width="56" height="68" rx="4" />
+              <line x1="270" y1="138" x2="270" y2="164" />
+              <circle cx="270" cy="168" r="5" />
             </g>
           )}
           {index === 2 && (
             <g className="pour-diagram__jars">
-              <rect x="372" y="92" width="26" height="46" rx="3" />
-              <rect x="400" y="82" width="26" height="56" rx="3" />
-              <rect x="428" y="70" width="26" height="68" rx="3" />
+              <rect x="410" y="100" width="34" height="56" rx="4" />
+              <rect x="450" y="86" width="34" height="70" rx="4" />
+              <rect x="490" y="72" width="34" height="84" rx="4" />
             </g>
           )}
           {index === 3 && (
             <g className="pour-diagram__cure">
               {Array.from({ length: 10 }, (_, day) => (
-                <line key={day} x1={534 + day * 6} y1={94} x2={534 + day * 6} y2={124} />
+                <line key={day} x1={592 + day * 8} y1={96} x2={592 + day * 8} y2={140} />
               ))}
-              <rect x="528" y="88" width="68" height="40" rx="3" />
+              <rect x="584" y="88" width="92" height="56" rx="4" />
             </g>
           )}
-          <text className="pour-diagram__title" x={station.x} y="196" textAnchor="middle">
+          <text className="pour-diagram__title" x={station.x} y="228" textAnchor="middle">
             {station.title}
           </text>
-          <text className="pour-diagram__note" x={station.x} y="220" textAnchor="middle">
+          <text className="pour-diagram__note" x={station.x} y="258" textAnchor="middle">
             {station.note}
           </text>
         </g>

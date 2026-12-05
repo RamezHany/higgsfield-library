@@ -403,7 +403,7 @@ svg {
 }
 
 .pour-diagram {
-  width: min(100%, 44rem);
+  width: min(100%, 56rem);
   height: auto;
 }
 
@@ -436,12 +436,13 @@ svg {
 .pour-diagram__title,
 .pour-diagram__note {
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: 20px;
   letter-spacing: 1.5px;
   fill: var(--paper);
 }
 
 .pour-diagram__note {
+  font-size: 16px;
   fill: var(--amber);
 }
 
@@ -622,13 +623,25 @@ svg {
   flex-direction: column;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 2rem var(--gutter) 2.4rem;
+  /* Keep the jar below the sticky chapter chrome — no top clip. */
+  padding: clamp(1.25rem, 3vh, 2rem) var(--gutter) 1.5rem;
+  overflow: hidden;
 }
 
 .layers__diagram {
   min-width: 0;
+  max-height: min(58vh, 26rem);
   justify-self: center;
-  width: min(100%, 26rem);
+  width: min(100%, 22rem);
+  align-self: center;
+}
+
+.layers__diagram .jar-diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: min(58vh, 26rem);
+  object-fit: contain;
 }
 
 .jar-diagram {
@@ -782,17 +795,22 @@ svg {
 .plate__reveal {
   display: block;
   position: relative;
+  width: 100%;
   overflow: hidden;
 }
 
+/* #180 ImageReveal height chain */
+.plate__reveal.hf-image,
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .plate__card {
+  min-height: clamp(18rem, 36vw, 26rem);
   padding: 1.2rem;
   border: 1px solid var(--rule);
   background: rgba(242, 237, 227, 0.02);
