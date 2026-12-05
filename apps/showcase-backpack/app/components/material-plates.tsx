@@ -49,7 +49,7 @@ export function MaterialPlates() {
     <section className="plates" id="material">
       <div className="shell">
         <div className="plates__head">
-          <span className="eyebrow">03 / The materials</span>
+          <span className="eyebrow">04 / The materials</span>
           <Reveal as="h2" className="section-title" variant="up">
             Nothing decorative.
           </Reveal>
@@ -61,8 +61,8 @@ export function MaterialPlates() {
         </div>
 
         <div className="plates__stage">
-          <Parallax className="plates__ghost" distance={190} axis="y" reverse>
-            <span aria-hidden="true">04</span>
+          <Parallax className="plates__ghost" distance={90} axis="y" reverse>
+            <span aria-hidden="true">SPEC</span>
           </Parallax>
 
           <div className="plates__grid">
