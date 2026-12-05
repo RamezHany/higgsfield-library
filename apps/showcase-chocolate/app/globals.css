@@ -3,10 +3,23 @@
   --paper: #1a1714;
   --cream: #f0e8db;
   --rust: #b4532a;
-  --rule: rgba(240, 232, 219, 0.22);
-  --sans: Arial, Helvetica, sans-serif;
-  --display: Georgia, "Times New Roman", serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  /* Brighter rust reserved for type on the dark ground; flat rust stays for fills. */
+  --rust-text: #e07a4f;
+  --rule: rgba(240, 232, 219, 0.38);
+  --rule-strong: rgba(240, 232, 219, 0.7);
+
+  --sans: var(--font-text), Arial, Helvetica, sans-serif;
+  --display: var(--font-display), Georgia, "Times New Roman", serif;
+  --mono: var(--font-mono), "Courier New", monospace;
+
+  /* One scale for the whole page. */
+  --fs-label: 0.72rem;
+  --fs-body: 1rem;
+  --fs-body-lg: 1.0625rem;
+  --fs-md: clamp(1.5rem, 2.6vw, 2.25rem);
+  --fs-lg: clamp(2.25rem, 5vw, 4.5rem);
+  /* Cap the hero so "NO SHORTCUTS." never spills into the side column. */
+  --fs-xl: clamp(2.75rem, 7.2vw, 7.25rem);
 }
 
 * {
@@ -15,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -22,7 +36,14 @@ body {
   background: var(--canvas);
   color: var(--cream);
   font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+.site {
+  overflow-x: clip;
 }
 
 a {
@@ -60,8 +81,8 @@ ol {
 .particulars__value,
 .footer {
   font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
@@ -69,12 +90,13 @@ ol {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 3rem;
+  gap: 2rem;
   min-width: 16rem;
+  min-height: 48px;
   border: 1px solid var(--cream);
-  padding: 0.85rem 1.1rem;
+  padding: 0.7rem 1.1rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   transition: background-color 240ms ease, color 240ms ease;
@@ -104,6 +126,7 @@ ol {
   display: flex;
   flex-direction: column;
   padding: 1.4rem clamp(1.2rem, 4vw, 4.5rem) 1.5rem;
+  overflow-x: clip;
 }
 
 .hero__bar {
@@ -123,45 +146,66 @@ ol {
 }
 
 .mark span {
-  color: var(--rust);
+  color: var(--rust-text);
 }
 
 .hero__body {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(14rem, 20rem);
   align-items: end;
-  gap: clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(2.5rem, 7vh, 6rem) 0;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: clamp(1.5rem, 3vh, 2.5rem);
+  min-width: 0;
+  padding: clamp(2rem, 6vh, 5rem) 0;
 }
 
 .hero__title {
   align-self: end;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(3rem, 11.2vw, 11.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.075em;
+  font-size: var(--fs-xl);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
 }
 
 .hero__line {
   display: block;
+  max-width: 100%;
+  overflow: hidden;
   white-space: nowrap;
 }
 
 .hero__line--accent {
-  color: var(--rust);
+  color: var(--cream);
   font-style: italic;
 }
 
+/* A flat rust rule replaces the low-contrast red ghost type. */
+.hero__line--accent::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 0.08em;
+  background: var(--rust);
+}
+
 .hero__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  min-width: 0;
   padding-bottom: 0.4rem;
 }
 
 .hero__lead {
-  max-width: 34ch;
-  margin-bottom: 2rem;
-  font-size: clamp(0.92rem, 1.2vw, 1.06rem);
+  max-width: 38ch;
+  font-size: var(--fs-body-lg);
   line-height: 1.55;
 }
 
@@ -180,63 +224,92 @@ ol {
 }
 
 .hero__barart {
-  position: relative;
-  width: clamp(110px, 12vw, 170px);
-  height: clamp(150px, 16vw, 220px);
-  margin-bottom: 2rem;
+  width: clamp(180px, 22vw, 280px);
+  max-width: 100%;
 }
 
-.hero__barart-line {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--rule);
+.hero-bar {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.hero__barart-bar {
-  position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 12%;
-  bottom: 12%;
-  border: 1px solid var(--cream);
-  background: var(--paper);
-  transform: rotate(-8deg);
+.hero-bar__paper {
+  fill: var(--paper);
+  stroke: var(--cream);
+  stroke-width: 1.5;
 }
 
-.hero__barart-bar::after {
-  content: "";
-  position: absolute;
-  left: 66.66%;
-  top: 33.33%;
-  width: 33.34%;
-  height: 33.34%;
-  background: var(--rust);
+.hero-bar__fold,
+.hero-bar__crease,
+.hero-bar__rules path,
+.hero-bar__marks path {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
 }
 
-.hero__barart-score {
-  position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 12%;
-  bottom: 12%;
-  transform: rotate(-8deg);
+.hero-bar__piece {
+  fill: var(--canvas);
+  stroke: var(--cream);
+  stroke-width: 1;
 }
 
-.hero__barart-score::before,
-.hero__barart-score::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--rule);
+.hero-bar__piece.is-filled {
+  fill: var(--rust);
 }
 
-.hero__barart-score::before { left: 33.33%; }
-.hero__barart-score::after { left: 66.66%; }
+.hero-bar__score {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.hero-bar__emboss {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 0.75;
+}
+
+.hero-bar__band-fill {
+  fill: var(--rust);
+}
+
+.hero-bar__band-type,
+.hero-bar__band-meta,
+.hero-bar__caption,
+.hero-bar__weight,
+.hero-bar__dim {
+  font-family: var(--mono);
+  letter-spacing: 0.1em;
+}
+
+.hero-bar__band-type {
+  fill: var(--cream);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero-bar__band-meta {
+  fill: var(--cream);
+  font-size: 11px;
+}
+
+.hero-bar__caption {
+  fill: var(--cream);
+  font-size: 11px;
+}
+
+.hero-bar__weight {
+  fill: var(--rust-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-bar__dim {
+  fill: var(--rule-strong);
+  font-size: 11px;
+}
 
 /* --- Intro --- */
 
@@ -262,7 +335,7 @@ ol {
 .intro__copy {
   max-width: 48ch;
   margin-top: 2.2rem;
-  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
   line-height: 1.6;
 }
 
@@ -302,7 +375,7 @@ ol {
 .temper__head p {
   max-width: 34ch;
   margin-top: 1.5rem;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 
@@ -321,7 +394,7 @@ ol {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: rgba(240, 232, 219, 0.65);
+  color: rgba(240, 232, 219, 0.85);
 }
 
 .temper__plot {
@@ -380,7 +453,7 @@ ol {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
-  color: rgba(240, 232, 219, 0.65);
+  color: rgba(240, 232, 219, 0.85);
 }
 
 .temper__readout {
@@ -389,7 +462,7 @@ ol {
 }
 
 .temper__readout-label {
-  color: rgba(240, 232, 219, 0.65);
+  color: rgba(240, 232, 219, 0.85);
 }
 
 .temper__value {
@@ -410,7 +483,7 @@ ol {
 }
 
 .temper__phase {
-  color: var(--rust);
+  color: var(--rust-text);
 }
 
 .temper__bar {
@@ -481,13 +554,13 @@ ol {
 }
 
 .making__heading em {
-  color: var(--rust);
+  color: var(--rust-text);
   font-style: italic;
 }
 
 .making__body {
   max-width: 38ch;
-  font-size: clamp(0.85rem, 1.05vw, 1rem);
+  font-size: var(--fs-body);
   line-height: 1.55;
 }
 
@@ -505,10 +578,10 @@ ol {
   border-bottom: 1px solid var(--rule);
   padding: 0.48rem 0;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.28;
+  opacity: 0.62;
   transition: opacity 320ms ease;
 }
 
@@ -527,6 +600,28 @@ ol {
 .making__scene {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+}
+
+.making__scene[data-active="true"] {
+  pointer-events: auto;
+}
+
+/* The outgoing layer is removed on the same frame the incoming one mounts. */
+.making__art-in {
+  height: 100%;
+  animation: making-appear 220ms ease both;
+}
+
+@keyframes making-appear {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .making__progress {
@@ -606,6 +701,45 @@ ol {
   transform: translate(-50%, -50%);
 }
 
+.drum__vent {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 8%;
+  margin-left: -1px;
+  background: var(--cream);
+  transform: rotate(var(--a)) translateY(-390%);
+}
+
+.drum__ring {
+  position: absolute;
+  inset: 16%;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+}
+
+.scene__gauge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 28px;
+}
+
+.scene__gauge span {
+  width: 2px;
+  height: 45%;
+  background: var(--rule-strong);
+}
+
+.scene__gauge span:nth-child(4n + 1) {
+  height: 100%;
+  background: var(--rust);
+}
+
 .hopper {
   position: absolute;
   top: 12%;
@@ -623,6 +757,37 @@ ol {
   inset: 2px;
   background: var(--paper);
   clip-path: polygon(0 0, 100% 0, 72% 100%, 28% 100%);
+}
+
+.hopper__scale {
+  position: absolute;
+  top: 15%;
+  left: 32%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hopper__scale span {
+  width: 12px;
+  height: 1px;
+  background: var(--cream);
+}
+
+.mill__rollers {
+  position: absolute;
+  top: 37%;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.mill__roller {
+  width: clamp(32px, 6vh, 58px);
+  aspect-ratio: 1;
+  border: 1px solid var(--cream);
+  border-radius: 50%;
 }
 
 .grind__grit {
@@ -643,6 +808,29 @@ ol {
   background: var(--paper);
   transform: translateX(-50%);
   clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+}
+
+.mould__press {
+  position: absolute;
+  top: 2%;
+  left: 18%;
+  right: 18%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 6px;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  color: var(--cream);
+}
+
+.mould__press-tick {
+  width: 1px;
+  height: 8px;
+  background: var(--rule-strong);
 }
 
 .mould {
@@ -698,7 +886,7 @@ ol {
 }
 
 .story__head p {
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 
@@ -778,35 +966,46 @@ ol {
 }
 
 .art__snap {
-  width: 68%;
-  aspect-ratio: 3 / 4;
+  width: 80%;
+  aspect-ratio: 4 / 3;
   transform: rotate(-8deg);
 }
 
 .bar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  display: block;
   width: 100%;
   height: 100%;
-  border: 1px solid var(--cream);
 }
 
 .bar__piece {
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  fill: var(--canvas);
+  stroke: var(--cream);
+  stroke-width: 1;
 }
 
-.bar__piece:nth-child(4n) {
-  border-right: 0;
+.bar__piece.is-filled {
+  fill: var(--rust);
 }
 
-.bar__piece:nth-last-child(-n + 4) {
-  border-bottom: 0;
+.bar__score {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
 }
 
-.art__snap .bar__piece:nth-child(6) {
-  background: var(--rust);
+.bar__emboss,
+.bar__outline,
+.bar__marks {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.bar__type {
+  fill: var(--cream);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
 }
 
 .art__conche {
@@ -879,8 +1078,8 @@ ol {
 
 .plate__caption p {
   font-family: var(--display);
-  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
-  line-height: 1.2;
+  font-size: clamp(1.0625rem, 1.6vw, 1.5rem);
+  line-height: 1.25;
 }
 
 .plate__caption-note {
@@ -926,13 +1125,13 @@ ol {
 }
 
 .particulars__value {
-  color: var(--rust);
+  color: var(--rust-text);
   font-size: clamp(1.2rem, 2.4vw, 2.4rem);
   letter-spacing: -0.05em;
 }
 
 .particulars__detail {
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.5;
 }
 
@@ -959,7 +1158,7 @@ ol {
   grid-column: 1;
   max-width: 46ch;
   margin-top: 1.2rem;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 
@@ -970,14 +1169,68 @@ ol {
 
 .footer {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0.6rem;
   margin-top: clamp(4rem, 10vh, 8rem);
   border-top: 1px solid var(--rule);
   padding-top: 1rem;
 }
 
+.footer__row,
+.footer__credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer__credit {
+  color: rgba(240, 232, 219, 0.78);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.footer__links a:hover {
+  color: var(--rust-text);
+  border-bottom-color: var(--rust-text);
+}
+
 @media (max-width: 1100px) {
+  .hero__body {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .hero__title {
+    max-width: 12ch;
+  }
+
+  .hero__side {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 1.5rem;
+    max-width: 36rem;
+  }
+
+  .hero__side .button {
+    grid-column: 1 / -1;
+  }
+
   .temper__grid {
     grid-template-columns: minmax(0, 1fr) minmax(12rem, 26%);
   }
@@ -996,30 +1249,14 @@ ol {
 }
 
 @media (max-width: 900px) {
-  .hero__body,
   .story__head,
   .intro,
   .particulars__head {
     grid-template-columns: 1fr;
   }
 
-  .hero__side {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: end;
-    gap: 1.5rem;
-  }
-
-  .hero__barart {
-    margin-bottom: 0;
-  }
-
   .hero__lead {
     margin: 0 0 0.4rem;
-  }
-
-  .hero__side .button {
-    grid-column: 1 / -1;
   }
 
   .making__grid {
@@ -1048,10 +1285,19 @@ ol {
     display: block;
   }
 
+  .hero__bar {
+    flex-wrap: wrap;
+  }
+
+  .hero__title {
+    max-width: none;
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+  }
+
   .hero__barart {
-    width: 92px;
-    height: 130px;
-    margin-bottom: 1.5rem;
+    width: clamp(160px, 48vw, 220px);
+    height: auto;
+    margin-bottom: 0.75rem;
   }
 
   .temper__grid {

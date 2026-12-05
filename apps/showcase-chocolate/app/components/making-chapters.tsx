@@ -30,8 +30,21 @@ function RoastScene({ local }: { local: number }) {
             style={{ "--a": `${index * 30}deg` } as CSSProperties}
           />
         ))}
+        {Array.from({ length: 8 }, (_, index) => (
+          <span
+            className="drum__vent"
+            key={`vent-${index}`}
+            style={{ "--a": `${index * 45 + 22}deg` } as CSSProperties}
+          />
+        ))}
+        <span className="drum__ring" />
         <span className="drum__core" />
       </div>
+      <span className="scene__gauge" aria-hidden="true">
+        {Array.from({ length: 11 }, (_, index) => (
+          <span key={index} />
+        ))}
+      </span>
       <span className="scene__reading">
         {String(Math.round(local * 22)).padStart(2, "0")} MIN / 145°C / 12 KG
       </span>
@@ -44,6 +57,15 @@ function GrindScene({ local }: { local: number }) {
     <div className="scene scene--grind">
       <span className="scene__tag">MILL / 400 MICRONS</span>
       <div className="hopper" />
+      <div className="hopper__scale" aria-hidden="true">
+        {Array.from({ length: 5 }, (_, index) => (
+          <span key={index} />
+        ))}
+      </div>
+      <div className="mill__rollers" aria-hidden="true">
+        <span className="mill__roller" />
+        <span className="mill__roller" />
+      </div>
       {Array.from({ length: 18 }, (_, index) => {
         const fall = (easeOut(local) * 240 + index * 13) % 240;
         return (
@@ -71,6 +93,12 @@ function MouldScene({ local }: { local: number }) {
   return (
     <div className="scene scene--mould">
       <span className="scene__tag">MOULD / 12 CAVITIES</span>
+      <div className="mould__press" aria-hidden="true">
+        <span>HYDRAULIC PRESS / 12 CAVITIES / 27°C</span>
+        {Array.from({ length: 12 }, (_, index) => (
+          <span className="mould__press-tick" key={index} />
+        ))}
+      </div>
       <div className="mould">
         {Array.from({ length: 12 }, (_, index) => (
           <span
@@ -145,23 +173,20 @@ export function MakingChapters() {
 
               <div className="making__stagearea" aria-hidden="true">
                 {chapters.map((chapter, index) => {
-                  const start = index / 3;
-                  const end = (index + 1) / 3;
-                  const enter = between(progress, start, start + 0.07);
-                  const exit = index === 2 ? 0 : between(progress, end - 0.07, end);
-                  const opacity = Math.min(enter, 1 - exit);
+                  /* Hard swap: the outgoing scene is gone on the frame the next mounts. */
+                  const isActive = index === active;
                   return (
                     <div
                       className={`making__scene making__scene--${index + 1}`}
+                      data-active={isActive}
                       key={chapter.name}
-                      style={
-                        {
-                          opacity,
-                          transform: `translate3d(0, ${(1 - opacity) * 36}px, 0)`,
-                        } as CSSProperties
-                      }
+                      style={{ opacity: isActive ? 1 : 0 } as CSSProperties}
                     >
-                      {scenes[index]}
+                      {isActive ? (
+                        <div className="making__art-in" key={active}>
+                          {scenes[index]}
+                        </div>
+                      ) : null}
                     </div>
                   );
                 })}
