@@ -169,8 +169,11 @@ export function MakingChapters() {
           ];
           const words = ["Roast.", "Grind.", "Mould."] as const;
 
+          /* Fade the pin stage out in the last 8% so the next section arrives alone. */
+          const exit = progress > 0.92 ? 1 - (progress - 0.92) / 0.08 : 1;
+
           return (
-            <div className="making__grid">
+            <div className="making__grid" style={{ opacity: exit } as CSSProperties}>
               <div className="making__top">
                 <span className="eyebrow">03 / The making</span>
                 <span className="making__counter">
@@ -190,6 +193,7 @@ export function MakingChapters() {
                             ? "making__word is-done"
                             : "making__word"
                       }
+                      aria-hidden={index !== active ? true : undefined}
                     >
                       {index === 2 ? <em>{word}</em> : word}
                     </span>
