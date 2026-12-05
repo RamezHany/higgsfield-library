@@ -58,8 +58,12 @@ export function GrowthStages() {
           // Hold fully opaque through the middle of each third; fade only at edges.
           const hold =
             local < 0.1 ? local / 0.1 : local > 0.9 ? (1 - local) / 0.1 : 1;
-          const scale = 0.78 + p * 0.28;
+          /* Every stage fills ~40vh — no tiny newborn. Length grows via art, not CSS shrink. */
+          const scale = 1;
           const current = STAGES[active];
+          const centreBack = Math.round(50 + active * 18 + local * 6);
+          const chest = Math.round(42 + active * 5 + local * 2);
+          const sleeve = Math.round(14 + active * 4 + local * 2);
 
           return (
             <div className="growth__layout">
@@ -111,10 +115,9 @@ export function GrowthStages() {
                     <OnesieArt stage={current.stage} />
                   </div>
                   <div className="growth__measure">
-                    <span>{(50 + p * 36).toFixed(0)} cm centre back</span>
+                    <span>{centreBack} cm centre back</span>
                     <span>
-                      chest {(42 + p * 10).toFixed(0)} cm · sleeve{" "}
-                      {(14 + p * 8).toFixed(0)} cm
+                      chest {chest} cm · sleeve {sleeve} cm
                     </span>
                   </div>
                 </div>

@@ -226,12 +226,21 @@ ul {
 }
 
 .ill-baby .ill-label {
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .ill-baby .ill-label-small {
-  font-size: 9px;
-  opacity: 0.85;
+  font-size: 11px;
+  opacity: 1;
+}
+
+.grow-art .ill-onesie .ill-label {
+  font-size: 14px;
+}
+
+.grow-art .ill-onesie .ill-label-small {
+  font-size: 12px;
 }
 
 /* Hero */
@@ -468,35 +477,43 @@ ul {
 }
 
 .grow-art {
-  width: min(100%, 58vh);
-  max-height: 58vh;
+  width: min(100%, 48vh);
+  height: 42vh;
+  min-height: 280px;
+  max-height: 48vh;
   transform-origin: center center;
   will-change: transform;
+  display: grid;
+  place-items: center;
 }
 
 .grow-art .ill {
   display: block;
-  width: 100%;
-  height: auto;
-  max-height: 52vh;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 42vh;
 }
 
 .grow-art.ill-onesie,
 .grow-art .ill-onesie {
-  width: min(100%, 74vh);
-  max-height: 68vh;
+  width: auto;
+  height: 100%;
+  max-width: min(100%, 46vh);
+  max-height: 42vh;
 }
 
 .growth__measure {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: max(12px, 0.75rem);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   text-align: center;
+  color: var(--ink);
 }
 
 .growth__ruler {
@@ -822,8 +839,20 @@ ul {
   }
 
   .grow-art {
-    width: min(86vw, 46vh);
-    max-height: 46vh;
+    width: min(88vw, 44vh);
+    height: 40vh;
+    min-height: 220px;
+    max-height: 44vh;
+  }
+
+  .grow-art .ill,
+  .grow-art.ill-onesie,
+  .grow-art .ill-onesie {
+    max-height: 40vh;
+  }
+
+  .growth__measure {
+    font-size: max(11px, 0.7rem);
   }
 
   .growth__measure {
