@@ -277,21 +277,27 @@ a {
   border-bottom: 1px solid var(--rule);
 }
 
-.movement__stage {
+.movement__stage.hf-pin__stage {
   background: var(--canvas);
+  height: 82svh;
+  max-height: 82svh;
   overflow: hidden;
 }
 
 .movement__pin {
-  /* Short pin — art + copy fill the sticky stage for the whole travel. */
-  --hf-pin-length: 55vh;
+  /* Short pin — CASE hands off into NOTHING HIDDEN without a black canyon. */
+  --hf-pin-length: 8vh;
+}
+
+.movement__pin.hf-pin {
+  height: calc(82svh + 8vh);
 }
 
 .movement__inner {
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: var(--pad);
+  padding: clamp(1rem, 2.5vh, 1.75rem) var(--pad);
   overflow: hidden;
 }
 
@@ -412,8 +418,9 @@ a {
 
 .movement__scene {
   position: relative;
-  height: min(58vh, 30rem);
-  overflow: hidden;
+  /* Fit the full case (lugs included) — never crop the top edge. */
+  height: min(46vh, 24rem);
+  overflow: visible;
 }
 
 .movement__layer {
@@ -421,12 +428,13 @@ a {
   inset: 0;
   display: grid;
   place-items: center;
-  overflow: hidden;
+  overflow: visible;
   will-change: transform, opacity;
 }
 
 .movement__layer .ill {
-  width: min(92%, 26rem);
+  width: min(88%, 22rem);
+  max-height: 100%;
 }
 
 .movement__layer-label {
@@ -473,8 +481,9 @@ a {
   position: relative;
   z-index: 2;
   overflow: hidden;
-  /* Enter as a full block after the pin — no clipped headline at the edge. */
-  padding: clamp(4.5rem, 9vw, 7.5rem) var(--pad) clamp(3.5rem, 7vw, 6.5rem);
+  /* Pull into the pin exit so NOTHING HIDDEN arrives while CASE is still readable. */
+  margin-top: -3vh;
+  padding: clamp(2.75rem, 5vw, 4.5rem) var(--pad) clamp(3.5rem, 7vw, 6.5rem);
   border-bottom: 1px solid var(--rule);
   background: var(--canvas);
   isolation: isolate;
@@ -757,14 +766,28 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .movement__pin.hf-pin {
+    height: calc(86svh + 6vh);
+  }
+
+  .movement__stage.hf-pin__stage {
+    height: 86svh;
+    max-height: 86svh;
+  }
+
   .movement__body {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1rem;
   }
 
   .movement__scene {
-    height: min(38vh, 16rem);
-    min-height: 12rem;
+    height: min(34vh, 15rem);
+    min-height: 11rem;
+  }
+
+  .story {
+    margin-top: -2vh;
+    padding-top: clamp(2.25rem, 4vw, 3.5rem);
   }
 
   .plate__canvas {

@@ -45,7 +45,7 @@ export function Movement() {
   return (
     <section className="movement" id="movement">
       <PinnedSection
-        length="22vh"
+        length="8vh"
         className="movement__pin"
         stageClassName="movement__stage"
         start="top"
