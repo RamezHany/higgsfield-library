@@ -55,21 +55,30 @@ function SewFigure() {
   return (
     <svg className="process__svg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
       <rect width="320" height="320" fill="#efece1" />
-      {/* flat-fell seam study */}
-      <path d="M60 60h200v200H60z" stroke="#0c0c0a" strokeWidth="1.5" />
-      <path d="M100 60v200M220 60v200" stroke="#0c0c0a" strokeWidth="1" opacity="0.35" />
-      {/* overlapping seam allowance */}
-      <path d="M140 80v160" stroke="#0c0c0a" strokeWidth="8" />
-      <path d="M152 80v160" stroke="#d9ff21" strokeWidth="3" />
-      <path d="M164 80v160" stroke="#0c0c0a" strokeWidth="2" strokeDasharray="5 4" />
-      {/* stitch detail callouts */}
-      <circle cx="152" cy="120" r="18" stroke="#0c0c0a" strokeWidth="1.2" />
-      <path d="M170 120h40" stroke="#0c0c0a" strokeWidth="1" />
-      <text x="214" y="124" fill="#0c0c0a" style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.1em" }}>
+      {/* cloth panels under the needle — same visual weight as CUT / FINISH */}
+      <path d="M36 48h248v224H36z" stroke="#0c0c0a" strokeWidth="1.5" />
+      <path d="M36 48h248" stroke="#d9ff21" strokeWidth="6" />
+      <path d="M56 72h100v176H56z" fill="#0c0c0a" />
+      <path d="M164 72h100v176H164z" fill="#0c0c0a" opacity="0.85" />
+      {/* flat-fell overlap */}
+      <path d="M148 72v176" stroke="#efece1" strokeWidth="10" />
+      <path d="M152 72v176" stroke="#d9ff21" strokeWidth="3" />
+      <path d="M160 72v176" stroke="#efece1" strokeWidth="2" strokeDasharray="5 4" />
+      {/* two-needle stitch rows */}
+      {Array.from({ length: 9 }, (_, i) => (
+        <g key={i}>
+          <circle cx="148" cy={88 + i * 18} r="2.2" fill="#d9ff21" />
+          <circle cx="164" cy={88 + i * 18} r="2.2" fill="#d9ff21" />
+        </g>
+      ))}
+      {/* callout */}
+      <circle cx="156" cy="120" r="22" stroke="#efece1" strokeWidth="1.4" />
+      <path d="M178 120h36" stroke="#efece1" strokeWidth="1.2" />
+      <text x="218" y="124" fill="#efece1" style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.1em" }}>
         8 MM
       </text>
-      <path d="M80 250h160" stroke="#d9ff21" strokeWidth="2" />
-      <text x="60" y="300" fill="#0c0c0a" style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em" }}>
+      <path d="M56 268h208" stroke="#d9ff21" strokeWidth="2" />
+      <text x="48" y="300" fill="#0c0c0a" style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em" }}>
         FLAT-FELL · TWO NEEDLES
       </text>
     </svg>
@@ -115,16 +124,26 @@ const figures = [CutFigure, SewFigure, FinishFigure];
 export function ProcessChapter() {
   return (
     <section id="process" className="process">
-      <PinnedSection length="280vh" stageClassName="process__stage">
+      <PinnedSection length="170vh" stageClassName="process__stage">
         {(progress) => {
-          const step = Math.min(steps.length - 1, Math.floor(progress * steps.length));
+          const count = steps.length;
+          const scaled = progress * count;
+          const step = Math.min(count - 1, Math.floor(scaled));
           const active = steps[step];
           const Figure = figures[step];
-          const local = (progress * steps.length) % 1;
+          const t = scaled - step;
           // Exclusive hold: outgoing fully gone before next enters.
-          const hold = local < 0.1 ? local / 0.1 : local > 0.9 ? (1 - local) / 0.1 : 1;
+          const hold =
+            step === 0 && t < 0.1
+              ? 1
+              : t < 0.12
+                ? t / 0.12
+                : step === count - 1 || t <= 0.88
+                  ? 1
+                  : 1 - (t - 0.88) / 0.12;
           const textStyle = {
-            opacity: hold,
+            opacity: Math.max(hold, 0.92),
+            visibility: hold > 0.02 ? "visible" : "hidden",
             transform: `translate3d(0, ${(1 - hold) * 16}px, 0)`,
           } as CSSProperties;
 
