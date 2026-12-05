@@ -7,7 +7,8 @@ const facts = [
   {
     number: "01",
     name: "Reconcile",
-    detail: "First bank feed to signed period in three working days, with the exceptions listed by name.",
+    detail:
+      "First bank feed to signed period in three working days, with the exceptions listed by name.",
   },
   {
     number: "02",
@@ -17,7 +18,8 @@ const facts = [
   {
     number: "03",
     name: "Export",
-    detail: "Bank-grade CSV and PDF: 14 columns, attributed adjustments, and a verifiable file digest.",
+    detail:
+      "Bank-grade CSV and PDF: 14 columns, attributed adjustments, and a verifiable file digest.",
   },
   {
     number: "04",
@@ -25,6 +27,30 @@ const facts = [
     detail: "Every edit keeps its author, timestamp, and the source document that justified it.",
   },
 ];
+
+/** Ruled ledger paper — the signature surface for LEDGER. */
+function LedgerRule() {
+  return (
+    <svg
+      className="ledger-rule"
+      viewBox="0 0 1200 48"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <rect width="1200" height="48" fill="var(--wash)" />
+      {Array.from({ length: 24 }, (_, i) => (
+        <path
+          key={i}
+          d={`M${20 + i * 50} 8v32`}
+          stroke="var(--tick)"
+          strokeWidth="1"
+        />
+      ))}
+      <path d="M0 24h1200" stroke="var(--accent)" strokeWidth="1.5" />
+      <path d="M80 4v40M1120 4v40" stroke="var(--ink)" strokeWidth="1.5" />
+    </svg>
+  );
+}
 
 export default function Page() {
   return (
@@ -64,6 +90,8 @@ export default function Page() {
           </div>
         </div>
 
+        <LedgerRule />
+
         <div className="hero__cue">
           <span>Scroll / Capture → Categorise → Close</span>
           <span className="hero__cue-rule" aria-hidden="true" />
@@ -75,7 +103,11 @@ export default function Page() {
           <span className="eyebrow">01 / The record</span>
         </Reveal>
         <div>
-          <h2>One entry.<br />Every answer.</h2>
+          <h2>
+            One entry.
+            <br />
+            Every answer.
+          </h2>
           <p>
             A ledger should read like a document, not a dashboard. Every movement carries a
             date, a source, a category, and a human decision — so the number can be defended
@@ -87,7 +119,11 @@ export default function Page() {
       <section className="method" id="method">
         <div className="method__head">
           <span className="eyebrow">02 / The method</span>
-          <h2>Three movements,<br />one period.</h2>
+          <h2>
+            Three movements,
+            <br />
+            one period.
+          </h2>
           <p>
             The work does not disappear. It just happens in order, in one place, with nothing
             left to chase at the end.
@@ -99,7 +135,11 @@ export default function Page() {
       <section className="draw" id="draw">
         <div className="draw__head">
           <span className="eyebrow">03 / The draw</span>
-          <h2>A month,<br />in black and orange.</h2>
+          <h2>
+            A month,
+            <br />
+            in black and orange.
+          </h2>
           <p>
             Scroll the month. Each bar is a day of matched value; the orange mark is the line
             currently being closed.
@@ -123,7 +163,11 @@ export default function Page() {
       <section className="facts" id="facts">
         <div className="facts__head">
           <span className="eyebrow">05 / The particulars</span>
-          <h2>Small print,<br />in large type.</h2>
+          <h2>
+            Small print,
+            <br />
+            in large type.
+          </h2>
         </div>
         <ul className="facts__list">
           {facts.map((fact) => (
@@ -137,15 +181,26 @@ export default function Page() {
       </section>
 
       <section className="endcap" id="start">
-        <h2>Your month is already written.<br />Close it.</h2>
+        <h2>
+          Your month is already written.
+          <br />
+          Close it.
+        </h2>
         <a className="button button--solid" href="mailto:hello@ledger.example">
           Start a ledger <span aria-hidden="true">↗</span>
         </a>
       </section>
 
       <footer className="footer">
-        <span>LEDGER / Business finance, on the record</span>
-        <span>3-day reconciliation · 140 currencies · Bank-grade export</span>
+        <div className="footer__brand">
+          <span>LEDGER / Business finance, on the record</span>
+          <span>Original art and code · Built with Higgsfield Motion.</span>
+        </div>
+        <nav className="footer__links" aria-label="Project links">
+          <a href="/higgsfield-library/">Back to index</a>
+          <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+          <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
+        </nav>
       </footer>
     </main>
   );
