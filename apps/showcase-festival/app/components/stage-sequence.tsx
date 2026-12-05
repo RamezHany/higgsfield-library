@@ -229,10 +229,23 @@ export function StageSequence() {
       <PinnedSection
         className="stages__pin"
         stageClassName="stages__stage"
-        length="220vh"
+        length="170vh"
       >
         {(progress) => {
-          const index = Math.min(2, Math.floor(progress * 3));
+          const p = Math.min(1, Math.max(0, progress));
+          const index = Math.min(2, Math.floor(p * 3));
+          const fade = 0.14;
+
+          const layerOpacity = (i: number) => {
+            const u = p * 3;
+            const t = u - i;
+            if (t < -fade) return 0;
+            if (t < 0) return (t + fade) / fade;
+            if (i === 2) return 1;
+            if (t <= 1 - fade) return 1;
+            if (t >= 1) return 0;
+            return (1 - t) / fade;
+          };
 
           return (
             <div className="stages__inner shell">
@@ -242,13 +255,16 @@ export function StageSequence() {
               </div>
 
               <div className="stages__body">
-                {/* All three steps stay mounted. The outgoing layer reaches
-                    opacity 0 before the incoming layer starts its short fade. */}
+                {/* Layers crossfade: outgoing reaches 0 as incoming rises. */}
                 <div className="stages__layers">
                   {STAGES.map((item, i) => (
                     <div
                       key={item.number}
                       className={`stages__layer${i === index ? " is-active" : ""}`}
+                      style={{
+                        opacity: layerOpacity(i),
+                        pointerEvents: i === index ? "auto" : "none",
+                      }}
                       aria-hidden={i !== index}
                     >
                       <div className="stages__rail">

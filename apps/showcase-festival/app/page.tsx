@@ -125,7 +125,13 @@ export default function Page() {
         <div className="shell">
           <div className="section-head">
             <span className="eyebrow">03 / Lineup</span>
-            <Reveal as="h2" className="section-title" variant="up" duration={800}>
+            <Reveal
+              as="h2"
+              className="section-title"
+              variant="up"
+              duration={800}
+              threshold={0.08}
+            >
               Heads of the bill.
             </Reveal>
             <p className="section-head__note">
@@ -170,7 +176,7 @@ export default function Page() {
           <div className="section-head section-head--split">
             <div>
               <span className="eyebrow">04 / Running order</span>
-              <Reveal as="h2" className="section-title" variant="up">
+              <Reveal as="h2" className="section-title" variant="up" threshold={0.08}>
                 The night, by the hour.
               </Reveal>
             </div>
