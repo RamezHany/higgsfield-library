@@ -37,16 +37,16 @@ export function ArtefactPlates() {
   return (
     <section className="plates" id="plates" aria-label="Catalogue plates">
       <div className="plates__head">
-        <Parallax distance={130} className="plates__ghost" style={{ position: "absolute" }}>
+        <Parallax distance={90} className="plates__ghost" style={{ position: "absolute" }}>
           <span aria-hidden="true">220</span>
         </Parallax>
         <div>
           <span className="label">02 / Catalogue plates</span>
-          <Reveal as="h2" className="section-title">
+          <Reveal as="h2" className="section-title" threshold={0.08}>
             Three objects, drawn in type.
           </Reveal>
         </div>
-        <Reveal as="p" className="plates__intro" variant="up" delay={120}>
+        <Reveal as="p" className="plates__intro" variant="up" delay={120} threshold={0.08}>
           A plate is a way of looking twice. Each one reduces an object to a
           number, a word and a handful of rules — enough to recognise it, not
           enough to finish it.
