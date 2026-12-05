@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal, ScrollScrub } from "@higgsfield/motion";
+import { MailerArt } from "./mailer-art";
 
 export function Details() {
   return (
@@ -73,10 +74,21 @@ export function Details() {
         </div>
       </div>
 
+      <Reveal as="div" className="details__mailer" variant="up">
+        <MailerArt />
+      </Reveal>
+
       <footer className="footer">
         <span>PACK OF TEN / Drawn in Leeds</span>
-        <span>Ten at a time</span>
-        <span>Screened, not printed on demand</span>
+        <span>Ten at a time / screened, not printed on demand</span>
+        <span className="footer__credit">
+          Original vector artwork —{" "}
+          <a href="https://ramezhany.github.io/higgsfield-library/">
+            Higgsfield Motion index
+          </a>{" "}
+          · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+          <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+        </span>
       </footer>
     </section>
   );
