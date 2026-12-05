@@ -26,7 +26,10 @@ export function FormulaBalance() {
       {(progress) => {
         const p = clamp(progress);
         const step = phaseIndex(p);
-        const needle: CSSProperties = { transform: `rotate(${-120 + p * 240}deg)` };
+        /* Enter mid-dial — never a resting 0 while the gauge is on screen. */
+        const index = Math.max(12, Math.round(12 + p * 88));
+        const needleP = Math.max(0.12, p);
+        const needle: CSSProperties = { transform: `rotate(${-120 + needleP * 240}deg)` };
 
         return (
           <div className="balance__stage">
@@ -70,7 +73,7 @@ export function FormulaBalance() {
                 </div>
 
                 <div className="balance__readout">
-                  <span className="balance__index">{Math.round(p * 100)}</span>
+                  <span className="balance__index">{index}</span>
                   <span className="balance__index-unit">BALANCE INDEX / 100</span>
                   <span className="balance__ph">pH 5.2 — HELD CONSTANT</span>
                 </div>
@@ -83,7 +86,7 @@ export function FormulaBalance() {
                 </p>
 
                 {actives.map((item) => {
-                  const amount = item.target * p;
+                  const amount = Math.max(item.target * 0.12, item.target * p);
 
                   return (
                     <div className="active" key={item.name}>
