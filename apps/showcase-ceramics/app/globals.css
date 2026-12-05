@@ -5,6 +5,9 @@
   --rule: rgba(21, 19, 15, 0.2);
   --muted: rgba(21, 19, 15, 0.6);
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --font-serif: var(--font-display), "Times New Roman", serif;
+  --font-sans: var(--font-text), Helvetica, Arial, sans-serif;
+  --font-label: var(--font-mono), "Courier New", monospace;
 }
 
 * {
@@ -13,13 +16,15 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--canvas);
   color: var(--ink);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -38,7 +43,8 @@ a {
 }
 
 .eyebrow {
-  font-size: 0.66rem;
+  font-family: var(--font-label);
+  font-size: max(0.6875rem, 11px);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--muted);
@@ -49,7 +55,7 @@ a {
 .hero {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  min-height: 82svh;
   padding: 0 var(--gutter);
   border-bottom: 1px solid var(--rule);
 }
@@ -89,7 +95,7 @@ a {
   flex: 1;
   flex-direction: column;
   justify-content: center;
-  padding: 4rem 0;
+  padding: 2.4rem 0;
 }
 
 .hero__kicker {
@@ -102,6 +108,7 @@ a {
 
 .hero__title {
   margin: 1.6rem 0 0;
+  font-family: var(--font-serif);
   font-size: clamp(4.5rem, 15vw, 15rem);
   font-weight: 500;
   line-height: 0.8;
@@ -119,7 +126,7 @@ a {
 .hero__statement {
   max-width: 32ch;
   margin: 2.6rem 0 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(1.35rem, 3vw, 2.4rem);
   line-height: 1.18;
@@ -130,7 +137,7 @@ a {
   align-items: flex-end;
   justify-content: space-between;
   gap: 3rem;
-  margin-top: 4rem;
+  margin-top: 2.4rem;
 }
 
 .hero__lead {
@@ -145,10 +152,13 @@ a {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
+  justify-content: center;
   gap: 1.2rem;
+  min-height: 44px;
   padding: 1rem 1.4rem;
   border: 1px solid var(--rule);
-  font-size: 0.68rem;
+  font-family: var(--font-label);
+  font-size: max(0.6875rem, 11px);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   transition:
@@ -194,7 +204,7 @@ a {
   display: grid;
   grid-template-columns: minmax(120px, 1fr) 3fr;
   gap: 2rem;
-  padding: clamp(5rem, 12vw, 10rem) var(--gutter);
+  padding: clamp(3rem, 6vw, 5.5rem) var(--gutter);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -213,7 +223,8 @@ a {
 }
 
 .intro__title em {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
+  font-style: italic;
   font-weight: 400;
   color: var(--terra);
 }
@@ -239,7 +250,7 @@ a {
   display: grid;
   grid-template-columns: minmax(120px, 1fr) 3fr;
   gap: 2rem;
-  padding: clamp(4rem, 8vw, 7rem) var(--gutter) 2.5rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) 1.5rem;
 }
 
 .chapter__head h2 {
@@ -354,15 +365,25 @@ a {
 }
 
 .throwing__list {
+  position: relative;
   min-width: 0;
+  min-height: 14rem;
 }
 
 .stage {
+  position: absolute;
+  inset: 0 auto auto 0;
   display: grid;
+  width: 100%;
   grid-template-columns: 3rem 1fr;
   gap: 1rem;
   padding: 1.3rem 0 1.1rem;
   border-top: 1px solid var(--rule);
+  pointer-events: none;
+}
+
+.stage.is-active {
+  pointer-events: auto;
 }
 
 .stage__index {
@@ -430,7 +451,7 @@ a {
 /* Vessel plates */
 
 .story {
-  padding-bottom: clamp(5rem, 10vw, 9rem);
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -439,7 +460,7 @@ a {
   display: grid;
   grid-template-columns: minmax(120px, 1fr) 3fr;
   gap: 2rem;
-  padding: clamp(4rem, 8vw, 7rem) var(--gutter) 3rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) 2rem;
 }
 
 .story__head h2,
@@ -471,23 +492,24 @@ a {
   min-width: 0;
 }
 
-.plate__drift {
-  position: absolute;
-  top: -3.6rem;
-  right: 0.6rem;
-  pointer-events: none;
-}
-
-.plate__drift span {
-  font-size: clamp(4rem, 8vw, 7rem);
-  line-height: 1;
-  letter-spacing: -0.07em;
-  color: rgba(21, 19, 15, 0.08);
-}
-
 .plate__card {
+  position: relative;
   padding: 1.2rem;
   border: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.plate__ghost {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.6rem;
+  z-index: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  color: rgba(21, 19, 15, 0.07);
+  pointer-events: none;
 }
 
 .plate__top {
@@ -501,6 +523,7 @@ a {
 }
 
 .plate__art {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -508,6 +531,7 @@ a {
   margin: 1.2rem 0;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
+  z-index: 1;
 }
 
 .plate__meta {
@@ -625,7 +649,7 @@ a {
   grid-template-columns: 1fr 1fr;
   align-items: end;
   gap: 4rem;
-  padding: clamp(5rem, 10vw, 9rem) 0;
+  padding: clamp(3rem, 7vw, 6rem) 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -647,13 +671,25 @@ a {
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1rem 2rem;
   padding: 1.6rem 0 2rem;
-  font-size: 0.64rem;
+  font-family: var(--font-label);
+  font-size: max(0.6875rem, 11px);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.footer a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer__credit {
+  max-width: 52ch;
+  line-height: 1.5;
 }
 
 @media (max-width: 900px) {
@@ -692,11 +728,20 @@ a {
 
   .plates {
     grid-template-columns: 1fr;
-    gap: 4.5rem;
+    gap: 2.8rem;
   }
 
-  .plate__drift {
-    top: -3rem;
+  .throwing__list {
+    min-height: 11rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 0.5rem;
+  }
+
+  .hero__body {
+    padding: 2.4rem 0 1.6rem;
   }
 
   .footer {
@@ -706,15 +751,28 @@ a {
 
 @media (max-width: 560px) {
   .hero__bar {
-    font-size: 0.58rem;
+    flex-wrap: wrap;
+    font-size: max(0.6875rem, 11px);
   }
 
   .hero__title {
     font-size: clamp(3.6rem, 18vw, 6rem);
   }
 
+  .hero__statement {
+    font-size: clamp(1.2rem, 5.5vw, 1.7rem);
+  }
+
   .stage__detail {
     display: none;
+  }
+
+  .throwing__list {
+    min-height: 8.5rem;
+  }
+
+  .button {
+    width: 100%;
   }
 }
 

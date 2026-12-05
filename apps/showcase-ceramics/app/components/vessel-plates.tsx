@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal } from "@higgsfield/motion";
 
 const plates = [
   {
@@ -32,7 +32,7 @@ const plates = [
   },
 ];
 
-/** Three CSS-only vessel plates, uncovered as they enter the viewport. */
+/** Three CSS vessel plates — art lives inside ImageReveal (reveals after #180). */
 export function VesselPlates() {
   return (
     <div className="plates">
@@ -41,10 +41,6 @@ export function VesselPlates() {
 
         return (
           <article className="plate" key={plate.index}>
-            <Parallax className="plate__drift" distance={90} reverse={index % 2 === 1}>
-              <span aria-hidden="true">{plate.index}</span>
-            </Parallax>
-
             <ImageReveal
               className="plate__reveal"
               direction={direction}
@@ -60,6 +56,9 @@ export function VesselPlates() {
                 </div>
 
                 <div className="plate__art" aria-hidden="true">
+                  <span className="plate__ghost" aria-hidden="true">
+                    {plate.index}
+                  </span>
                   <div className={`form form--${plate.art}`}>
                     <span className="form__rim" />
                     <span className="form__foot" />
