@@ -68,6 +68,11 @@ export function ScentPyramid() {
             <div className="pyramid__scene">
               <div className="pyramid__flacon">
                 <DryFlacon progress={p} />
+                <span className="pyramid__flacon-meta" aria-hidden="true">
+                  <span>FIG. 02 / DRY DOWN</span>
+                  <span>NOIR / 07 · 50 ML · 22% · BATCH 07</span>
+                  <span>12 HOURS ON SKIN</span>
+                </span>
               </div>
 
               <div className="pyramid__tiers" data-active={String(active)}>

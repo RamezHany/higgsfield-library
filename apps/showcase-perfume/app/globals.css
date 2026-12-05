@@ -565,6 +565,11 @@ dt {
   height: auto;
 }
 
+/* Mobile-only readable caption: the small SVG card cannot render 11px labels. */
+.pyramid__flacon-meta {
+  display: none;
+}
+
 .pyramid__tiers {
   position: relative;
   z-index: 1;
@@ -1000,9 +1005,9 @@ dt {
 
   .pyramid__flacon {
     /* Own solid lane above the notes — never paint over HEART/BASE copy. */
-    width: min(100%, 148px);
+    width: min(100%, 180px);
     min-width: 0;
-    max-height: 26vh;
+    max-height: none;
     margin: 0 auto;
     padding: 0.4rem 0.5rem;
     background: var(--surface);
@@ -1011,9 +1016,31 @@ dt {
   }
 
   .pyramid__flacon .dry-flacon {
-    max-height: 22vh;
+    max-height: none;
     width: 100%;
     height: auto;
+  }
+
+  .pyramid__flacon .p-label,
+  .pyramid__flacon .p-label-title,
+  .pyramid__flacon .p-label-num {
+    display: none;
+  }
+
+  .pyramid__flacon-meta {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--rule);
+    font: 500 11px/1.35 var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .pyramid__flacon-meta span:first-child {
+    color: var(--accent);
   }
 
   .pyramid__tiers {
@@ -1056,9 +1083,9 @@ dt {
   }
 
   .pyramid__flacon {
-    /* Compact solid card above notes — readable bottle, no overlap at 390. */
-    width: min(100%, 120px);
-    max-height: 22vh;
+    /* Readable bottle plus 11px HTML caption, still in its own lane. */
+    width: min(100%, 180px);
+    max-height: none;
     padding: 0.35rem 0.4rem;
     background: var(--surface);
   }
