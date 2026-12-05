@@ -1301,3 +1301,44 @@ ul {
   }
 }
 
+
+/* r4 salon */
+.work__compose {
+  display: grid;
+  gap: clamp(1.5rem, 4vh, 3rem);
+}
+.work__head {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.plates {
+  margin-top: 0;
+}
+.cut__pin, .cut__stage {
+  overflow: visible;
+}
+.cut__scene svg, .chair-plate, .cut-art {
+  max-height: min(70vh, 640px);
+  width: 100%;
+  object-fit: contain;
+}
+.plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  overflow: hidden;
+}
+.plate__reveal.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  position: absolute;
+  inset: 0;
+}
