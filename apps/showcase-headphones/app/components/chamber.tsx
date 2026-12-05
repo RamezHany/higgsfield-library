@@ -1,6 +1,7 @@
 "use client";
 
 import { clamp, easeOutCubic, PinnedSection } from "@higgsfield/motion";
+import { ChamberLayerArt } from "./headphone-art";
 
 const LAYERS = [
   {
@@ -31,7 +32,7 @@ export function Chamber() {
     <PinnedSection
       className="chamber"
       stageClassName="chamber__stage"
-      length="200vh"
+      length="220vh"
     >
       {(progress) => {
         const p = clamp(progress);
@@ -39,6 +40,7 @@ export function Chamber() {
         const local = clamp(p * LAYERS.length - active);
         const current = LAYERS[active] ?? LAYERS[0];
         const percent = String(Math.round(p * 100)).padStart(3, "0");
+        const showDetail = local < 0.92;
 
         return (
           <div className="chamber__inner">
@@ -47,39 +49,39 @@ export function Chamber() {
               <span>Scroll to open — {percent}%</span>
             </div>
 
-            <div className="chamber__main">
-              <div className="chamber__number">
-                <span className="chamber__big">{current.number}</span>
-                <span className="chamber__of">/ 03</span>
-              </div>
-
-              <div className="chamber__steps">
-                <div className="chamber__stack" aria-hidden="true">
-                  {LAYERS.map((layer, index) => (
-                    <div
-                      key={layer.number}
-                      className={index === active ? "chamber__layer is-active" : "chamber__layer"}
-                    >
+            <div className="chamber__cards" aria-hidden="true">
+              {LAYERS.map((layer, index) => {
+                const on = index === active;
+                return (
+                  <div
+                    key={layer.number}
+                    className={on ? "chamber__card is-active" : "chamber__card"}
+                  >
+                    <div className="chamber__card-top">
                       <span>{layer.number}</span>
                       <span>{layer.title}</span>
                       <span>{layer.tag}</span>
                     </div>
-                  ))}
-                </div>
-
-                <div className="chamber__track" aria-hidden="true">
-                  <span className="chamber__fill" style={{ width: `${easeOutCubic(p) * 100}%` }} />
-                </div>
-              </div>
+                    <ChamberLayerArt layer={index as 0 | 1 | 2} />
+                  </div>
+                );
+              })}
             </div>
 
             <div
               className="chamber__detail"
               key={current.number}
-              style={{ opacity: 0.4 + local * 0.6 }}
+              style={{
+                opacity: showDetail ? 0.45 + local * 0.55 : 0,
+                visibility: showDetail ? "visible" : "hidden",
+              }}
             >
               <h2>{current.headline}</h2>
               <p>{current.fact}</p>
+            </div>
+
+            <div className="chamber__track" aria-hidden="true">
+              <span className="chamber__fill" style={{ width: `${easeOutCubic(p) * 100}%` }} />
             </div>
           </div>
         );
