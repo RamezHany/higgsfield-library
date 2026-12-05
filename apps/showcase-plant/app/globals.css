@@ -217,11 +217,16 @@ a {
   stroke: var(--accent);
 }
 
+.leaf__petiole {
+  fill: none;
+}
+
 .leaf__rib {
   fill: none;
   stroke: var(--ink);
   stroke-width: 1.4;
   stroke-opacity: 0.65;
+  stroke-linecap: round;
 }
 
 .leaf__veins path {
@@ -229,6 +234,7 @@ a {
   stroke: var(--ink);
   stroke-width: 1;
   stroke-opacity: 0.45;
+  stroke-linecap: round;
 }
 
 .hero__plant {
@@ -455,17 +461,31 @@ a {
   position: absolute;
   z-index: 1;
   left: 50%;
-  bottom: 25%;
-  width: 2px;
+  bottom: 24%;
+  width: 3px;
   height: var(--length);
-  background: var(--ink);
+  background: transparent;
   transform-origin: 50% 100%;
   transform: translateX(-50%) rotate(var(--tilt)) scaleY(var(--grow));
 }
 
+/* Curved petiole stem — not a straight black ray. */
+.potting__sprig::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 60% 40% 50% 50% / 12% 12% 88% 88%;
+  background: transparent;
+  border-left: 2.5px solid var(--ink);
+  border-bottom: 0;
+  transform: skewX(-8deg);
+  transform-origin: 50% 100%;
+  opacity: 0.92;
+}
+
 .potting__sprig .leaf {
   position: absolute;
-  bottom: 100%;
+  bottom: calc(100% - 10px);
   left: 50%;
   width: var(--size);
   transform: translateX(-50%) rotate(var(--counter)) scale(var(--grow));
@@ -616,11 +636,18 @@ a {
 }
 
 .plate__window {
+  display: block;
+  position: relative;
   border: 1px solid var(--ink);
   aspect-ratio: 3 / 4;
+  overflow: hidden;
 }
 
+/* #180: clip lives on inner shell — keep both shells filling the plate. */
+.plate__window .hf-image__clip,
 .plate__window .hf-image__inner {
+  display: block;
+  width: 100%;
   height: 100%;
 }
 
@@ -711,16 +738,26 @@ a {
   position: absolute;
   left: 50%;
   bottom: 20%;
-  width: 2px;
+  width: 3px;
   height: var(--length);
-  background: var(--ink);
+  background: transparent;
   transform-origin: 50% 100%;
   transform: translateX(-50%) rotate(var(--tilt));
 }
 
+.plate__sprig::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-left: 2.5px solid var(--ink);
+  border-radius: 50%;
+  transform: skewX(-10deg);
+  transform-origin: 50% 100%;
+}
+
 .plate__sprig .leaf {
   position: absolute;
-  bottom: 100%;
+  bottom: calc(100% - 8px);
   left: 50%;
   width: var(--size);
   transform: translateX(-50%) rotate(var(--counter));
@@ -1216,6 +1253,11 @@ a {
 
   .particulars__detail {
     grid-column: 1;
+  }
+
+  .button,
+  .endcap .button {
+    min-height: 44px;
   }
 
   .endcap .button {

@@ -39,7 +39,7 @@ export function PottingChapter() {
       <PinnedSection
         className="potting__pin"
         stageClassName="potting__stage"
-        length="260vh"
+        length="175vh"
       >
         {(progress) => {
           const placed = stems.filter((stem) => progress > stem.at).length;
