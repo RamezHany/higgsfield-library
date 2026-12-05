@@ -1,12 +1,17 @@
 "use client";
 
 import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { BriefStamp, GridMarks, ThesisSeal } from "./artwork";
 
 export function WorkPlates() {
   return (
     <section className="work" id="work" aria-label="Work from the terms">
       <div className="work__head">
-        <Parallax distance={110} className="work__ghost" style={{ position: "absolute" }}>
+        <Parallax
+          distance={110}
+          className="work__ghost"
+          style={{ position: "absolute" }}
+        >
           <span aria-hidden="true">2026</span>
         </Parallax>
         <div>
@@ -30,17 +35,12 @@ export function WorkPlates() {
             start="enter"
             end="center"
           >
-            <div className="sheet__art sheet__art--grid" aria-hidden="true">
+            <div className="sheet__art sheet__art--grid">
               <span className="sheet__tag">FOUNDATIONS / G—04</span>
-              <span className="sheet__specimen">Aa</span>
-              <span className="sheet__rule sheet__rule--top" />
-              <span className="sheet__rule sheet__rule--bottom" />
-              <span className="sheet__columns">
-                <i />
-                <i />
-                <i />
-                <i />
+              <span className="sheet__specimen" aria-hidden="true">
+                Aa
               </span>
+              <GridMarks className="sheet__drawing" />
               <span className="sheet__footer">TYPE / GRID / MATTER</span>
             </div>
           </ImageReveal>
@@ -58,16 +58,11 @@ export function WorkPlates() {
             start="enter"
             end="center"
           >
-            <div className="sheet__art sheet__art--brief" aria-hidden="true">
+            <div className="sheet__art sheet__art--brief">
               <span className="sheet__tag">STUDIO / BRIEF 07</span>
-              <span className="sheet__large">07</span>
-              <span className="sheet__rule sheet__rule--top" />
-              <span className="sheet__rows">
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
+              <BriefStamp className="sheet__stamp" />
+              <span className="sheet__large" aria-hidden="true">
+                07
               </span>
               <span className="sheet__footer">CRITIQUE / THURSDAY 16:00</span>
             </div>
@@ -86,16 +81,12 @@ export function WorkPlates() {
             start="enter"
             end="center"
           >
-            <div className="sheet__art sheet__art--thesis" aria-hidden="true">
+            <div className="sheet__art sheet__art--thesis">
               <span className="sheet__tag">THESIS / T—03</span>
-              <span className="sheet__index">INDEX</span>
-              <span className="sheet__rule sheet__rule--top" />
-              <span className="sheet__rule sheet__rule--vertical" />
-              <span className="sheet__rows sheet__rows--short">
-                <i />
-                <i />
-                <i />
+              <span className="sheet__index" aria-hidden="true">
+                INDEX
               </span>
+              <ThesisSeal className="sheet__stamp sheet__stamp--seal" />
               <span className="sheet__footer">36 WEEKS / ONE QUESTION</span>
             </div>
           </ImageReveal>
