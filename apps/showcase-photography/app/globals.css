@@ -843,3 +843,33 @@ figure {
     width: 100% !important;
   }
 }
+
+/* r4 photography */
+.gallery__ghost { display: none !important; }
+.print-wrap.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+}
+.print-wrap .hf-image__clip,
+.print-wrap .hf-image__inner {
+  position: absolute;
+  inset: 0;
+}
+.print__mat {
+  padding: 4% !important;
+}
+.print-grid > :first-child .print__mat,
+.print-wrap:first-child .print__mat {
+  padding: 2% !important;
+}
+.print-wrap:first-child {
+  aspect-ratio: 4 / 3;
+}
+.scene {
+  width: 100%;
+  height: 100%;
+}

@@ -1,6 +1,5 @@
 import {
   ImageReveal,
-  Parallax,
   Reveal,
   TextReveal,
 } from "@higgsfield/motion";
@@ -137,12 +136,7 @@ export default function Page() {
 
           <GalleryRail />
 
-          <div className="gallery__plates">
-            <Parallax className="gallery__ghost" distance={140} axis="y" reverse>
-              <span aria-hidden="true">HERE</span>
-            </Parallax>
-
-            <div className="print-grid">
+          <div className="gallery__plates"><div className="print-grid">
               {prints.map((print) => (
                 <ImageReveal
                   key={print.plate}
