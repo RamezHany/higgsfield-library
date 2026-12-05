@@ -47,15 +47,15 @@ export function MileMarkers() {
       <PinnedSection
         className="miles__pin"
         stageClassName="miles__stage"
-        length="42vh"
+        length="26vh"
         start="top"
         end="bottom"
       >
         {(progress) => {
           const active = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
           const marker = markers[active];
-          // Hard hand-off: outgoing copy fully leaves before the next section arrives.
-          const exit = progress > 0.88 ? clamp01((1 - progress) / 0.12) : 1;
+          // Hold the final marker at full contrast until the sticky stage releases.
+          const exit = 1;
 
           return (
             <div className="miles__inner shell" style={{ opacity: exit }}>
