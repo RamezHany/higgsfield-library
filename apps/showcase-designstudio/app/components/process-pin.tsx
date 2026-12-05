@@ -26,13 +26,30 @@ const chapters = [
   },
 ];
 
+/* Outgoing reaches 0 before the next fades in — titles never share the frame. */
+const FADE_IN = 0.12;
+const HOLD_END = 0.88;
+const FADE_OUT = 0.12;
+
+function textOpacity(progress: number, index: number, count: number) {
+  const u = progress * count;
+  const t = u - index;
+  if (t < 0 || t > 1) return 0;
+  const fadeIn = index === 0 ? 0 : FADE_IN;
+  if (t < fadeIn) return t / fadeIn;
+  if (index === count - 1) return 1;
+  if (t <= HOLD_END) return 1;
+  if (t >= 1) return 0;
+  return 1 - (t - HOLD_END) / FADE_OUT;
+}
+
 /** The studio method, held in place while a flat matrix aligns and a chapter changes. */
 export function ProcessPin() {
   return (
-    <PinnedSection className="process" stageClassName="process__stage" length="240vh">
+    <PinnedSection className="process" stageClassName="process__stage" length="170vh">
       {(progress) => {
         const p = clamp(progress);
-        const active = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+        const active = Math.min(chapters.length - 1, Math.floor(p * chapters.length));
         const chapter = chapters[active];
         const liveCell = Math.floor(p * 12);
 
@@ -80,10 +97,25 @@ export function ProcessPin() {
                 <div className="process__axis" />
               </div>
 
-              <div className="process__copy" key={chapter.index}>
-                <span className="process__weeks">{chapter.weeks}</span>
-                <h2>{chapter.title}</h2>
-                <p>{chapter.copy}</p>
+              <div className="process__copy-stack">
+                {chapters.map((item, index) => {
+                  const opacity = textOpacity(p, index, chapters.length);
+                  return (
+                    <div
+                      className="process__copy"
+                      key={item.index}
+                      style={{
+                        opacity,
+                        pointerEvents: opacity > 0 ? "auto" : "none",
+                      }}
+                      aria-hidden={opacity === 0}
+                    >
+                      <span className="process__weeks">{item.weeks}</span>
+                      <h2>{item.title}</h2>
+                      <p>{item.copy}</p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

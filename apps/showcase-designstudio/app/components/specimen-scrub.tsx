@@ -4,6 +4,15 @@ import { ScrollScrub, clamp, easeOutCubic, lerp } from "@higgsfield/motion";
 
 const MAX_COLUMNS = 12;
 
+const WEIGHTS = [
+  { label: "Light", weight: 300 },
+  { label: "Regular", weight: 400 },
+  { label: "Medium", weight: 500 },
+  { label: "Bold", weight: 700 },
+] as const;
+
+const GLYPHS = "Aa Bb Cc 08 12 / —".split(" ");
+
 /** A type specimen and its column grid resolve together as the viewport travels. */
 export function SpecimenScrub() {
   return (
@@ -11,11 +20,12 @@ export function SpecimenScrub() {
       {(progress) => {
         const p = clamp(progress);
         const eased = easeOutCubic(p);
-        const size = lerp(12, 33, eased);
+        const size = lerp(12, 28, eased);
         const tracking = lerp(-0.085, -0.02, eased);
         const columns = Math.max(4, Math.round(lerp(4, MAX_COLUMNS, p)));
         const liveCell = Math.min(columns - 1, Math.floor(p * columns));
         const points = Math.round(lerp(96, 384, eased));
+        const activeWeight = Math.min(WEIGHTS.length - 1, Math.floor(eased * WEIGHTS.length));
 
         return (
           <div className="specimen__stage">
@@ -29,7 +39,11 @@ export function SpecimenScrub() {
             <div className="specimen__field">
               <div
                 className="specimen__glyph"
-                style={{ fontSize: `${size}vw`, letterSpacing: `${tracking}em` }}
+                style={{
+                  fontSize: `${size}vw`,
+                  letterSpacing: `${tracking}em`,
+                  fontWeight: WEIGHTS[activeWeight].weight,
+                }}
                 aria-hidden="true"
               >
                 08
@@ -48,6 +62,30 @@ export function SpecimenScrub() {
                   />
                 ))}
               </div>
+
+              <div className="specimen__panel" aria-hidden="true">
+                <div className="specimen__weights">
+                  {WEIGHTS.map((item, index) => (
+                    <span
+                      key={item.label}
+                      className={
+                        index === activeWeight
+                          ? "specimen__weight is-live"
+                          : "specimen__weight"
+                      }
+                      style={{ fontWeight: item.weight }}
+                    >
+                      <em>{item.label}</em>
+                      <strong>08</strong>
+                    </span>
+                  ))}
+                </div>
+                <div className="specimen__glyphs">
+                  {GLYPHS.map((glyph) => (
+                    <span key={glyph}>{glyph}</span>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="specimen__readout">
@@ -60,8 +98,8 @@ export function SpecimenScrub() {
                 <strong>{String(columns).padStart(2, "0")}</strong>
               </div>
               <div className="specimen__metric">
-                <span>BASELINE</span>
-                <strong>12 / 16</strong>
+                <span>WEIGHT</span>
+                <strong>{WEIGHTS[activeWeight].label.toUpperCase()}</strong>
               </div>
               <div className="specimen__bar" aria-hidden="true">
                 <span style={{ width: `${p * 100}%` }} />

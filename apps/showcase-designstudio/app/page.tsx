@@ -81,7 +81,7 @@ export default function Page() {
 
       <section className="facts" id="studio" aria-label="Studio facts">
         {facts.map((fact, index) => (
-          <Reveal as="div" className="fact" key={fact.label} variant="up" delay={index * 90}>
+          <Reveal as="div" className="fact" key={fact.label} variant="up" delay={index * 90} threshold={0.08}>
             <strong>{fact.value}</strong>
             <span className="fact__label">{fact.label}</span>
             <span className="fact__note">{fact.note}</span>
@@ -102,7 +102,7 @@ export default function Page() {
             mode="inView"
             stagger={55}
           />
-          <Reveal as="p" variant="up">
+          <Reveal as="p" variant="up" threshold={0.08}>
             A brand is not a drawing. It is a set of decisions repeated under pressure —
             on a spreadsheet, a truck, a ticket stub. Our work is measured by how little
             explanation it needs in year three.
@@ -153,7 +153,7 @@ export default function Page() {
         <span className="eyebrow">04 / FOUR DISCIPLINES</span>
         <div className="capabilities__list">
           {disciplines.map((item, index) => (
-            <Reveal as="div" className="capability" key={item.name} variant="clip" delay={index * 80}>
+            <Reveal as="div" className="capability" key={item.name} variant="clip" delay={index * 80} threshold={0.08}>
               <span className="capability__index">0{index + 1}</span>
               <h3>{item.name}</h3>
               <p>{item.note}</p>

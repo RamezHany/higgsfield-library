@@ -294,7 +294,7 @@ h3 {
 /* 03 — Scroll-scrubbed specimen */
 
 .specimen {
-  height: 200vh;
+  height: 160vh;
   border-bottom: 1px solid var(--line);
   background: var(--ink);
   color: var(--sheet);
@@ -332,34 +332,108 @@ h3 {
 
 .specimen__field {
   position: relative;
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-direction: column;
-  justify-content: center;
+  grid-template-columns: minmax(0, 1.2fr) minmax(14rem, 0.8fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: stretch;
   min-height: 0;
+  padding: 1.5vh 0;
 }
 
 .specimen__glyph {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 42%;
+  left: 28%;
   z-index: 0;
-  color: var(--sheet);
+  color: rgba(245, 243, 237, 0.14);
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   transform: translate(-50%, -50%);
-  will-change: font-size, letter-spacing;
+  will-change: font-size, letter-spacing, font-weight;
+  pointer-events: none;
 }
 
 .specimen__columns {
   position: relative;
   z-index: 1;
   display: grid;
-  height: 58%;
+  height: 100%;
+  min-height: 0;
   align-self: stretch;
   gap: clamp(4px, 1vw, 14px);
+}
+
+.specimen__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid #3d4558;
+  background: #12151c;
+}
+
+.specimen__weights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.specimen__weight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid #2e3340;
+  color: #9aa0ae;
+  transition: border-color 300ms ease, color 300ms ease, background-color 300ms ease;
+}
+
+.specimen__weight em {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.specimen__weight strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: inherit;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: inherit;
+}
+
+.specimen__weight.is-live {
+  border-color: var(--accent);
+  background: rgba(232, 90, 58, 0.12);
+  color: var(--sheet);
+}
+
+.specimen__glyphs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.specimen__glyphs span {
+  display: grid;
+  place-items: center;
+  min-height: 2.4rem;
+  border: 1px solid #2e3340;
+  color: var(--sheet);
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
 .specimen__cell {
@@ -589,8 +663,16 @@ h3 {
   background: #a8abb5;
 }
 
+.process__copy-stack {
+  position: relative;
+  min-height: 14rem;
+}
+
 .process__copy {
-  animation: copy-in 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .process__weeks {
@@ -627,17 +709,6 @@ h3 {
   background: var(--accent);
 }
 
-@keyframes copy-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 1.2rem, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
 /* 06 — Case plates */
 
@@ -927,12 +998,34 @@ h3 {
     border-bottom: 0;
   }
 
+  .specimen__field {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .specimen__columns {
+    min-height: 28vh;
+  }
+
+  .specimen__glyph {
+    left: 50%;
+    top: 28%;
+  }
+
+  .specimen__panel {
+    min-height: 0;
+  }
+
   .specimen__readout {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .specimen__bar {
     grid-column: 1 / -1;
+  }
+
+  .process__copy-stack {
+    min-height: 12rem;
   }
 
   .footer {
@@ -982,10 +1075,6 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .process__copy {
-    animation: none;
   }
 
   .process__cell,

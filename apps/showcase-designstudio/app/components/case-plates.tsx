@@ -249,7 +249,7 @@ export function CasePlates() {
 
           <ImageReveal className="case__window" direction={item.direction} duration={1000}>
             <div className="case__sheet">
-              <Parallax distance={48} className="case__ghost">
+              <Parallax distance={36} className="case__ghost">
                 <span aria-hidden="true">{item.number}</span>
               </Parallax>
               <div className="art">
