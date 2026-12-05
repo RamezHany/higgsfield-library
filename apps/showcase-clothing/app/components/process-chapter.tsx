@@ -21,13 +21,112 @@ const steps = [
   },
 ];
 
+function CutFigure() {
+  return (
+    <svg className="process__svg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <rect width="320" height="320" fill="#efece1" />
+      {/* cloth roll edge */}
+      <path d="M24 40h272v240H24z" stroke="#0c0c0a" strokeWidth="1.5" />
+      <path d="M24 40h272" stroke="#d9ff21" strokeWidth="6" />
+      {/* marker layout — jacket panels */}
+      <path d="M48 72h90l8 20v80l-16 24H56l-16-24V92l8-20Z" fill="#0c0c0a" />
+      <path d="M158 80h70v110H158z" fill="#0c0c0a" />
+      <path d="M248 88l40 70-18 8-34-60 12-18Z" fill="#0c0c0a" />
+      <path d="M48 210h100v48H48z" fill="#0c0c0a" />
+      <path d="M168 210h90v48h-90z" fill="#0c0c0a" />
+      {/* cut path dashed */}
+      <path
+        d="M48 72h90l8 20v80l-16 24H56l-16-24V92l8-20Z"
+        stroke="#d9ff21"
+        strokeWidth="1.5"
+        strokeDasharray="4 3"
+        fill="none"
+      />
+      {/* notches */}
+      <path d="M48 110h-10M138 110h10M158 120h-8M228 120h8" stroke="#d9ff21" strokeWidth="2" />
+      <text x="48" y="300" fill="#0c0c0a" style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em" }}>
+        MARKER · ONE WAY · NESTED
+      </text>
+    </svg>
+  );
+}
+
+function SewFigure() {
+  return (
+    <svg className="process__svg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <rect width="320" height="320" fill="#efece1" />
+      {/* flat-fell seam study */}
+      <path d="M60 60h200v200H60z" stroke="#0c0c0a" strokeWidth="1.5" />
+      <path d="M100 60v200M220 60v200" stroke="#0c0c0a" strokeWidth="1" opacity="0.35" />
+      {/* overlapping seam allowance */}
+      <path d="M140 80v160" stroke="#0c0c0a" strokeWidth="8" />
+      <path d="M152 80v160" stroke="#d9ff21" strokeWidth="3" />
+      <path d="M164 80v160" stroke="#0c0c0a" strokeWidth="2" strokeDasharray="5 4" />
+      {/* stitch detail callouts */}
+      <circle cx="152" cy="120" r="18" stroke="#0c0c0a" strokeWidth="1.2" />
+      <path d="M170 120h40" stroke="#0c0c0a" strokeWidth="1" />
+      <text x="214" y="124" fill="#0c0c0a" style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.1em" }}>
+        8 MM
+      </text>
+      <path d="M80 250h160" stroke="#d9ff21" strokeWidth="2" />
+      <text x="60" y="300" fill="#0c0c0a" style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em" }}>
+        FLAT-FELL · TWO NEEDLES
+      </text>
+    </svg>
+  );
+}
+
+function FinishFigure() {
+  return (
+    <svg className="process__svg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <rect width="320" height="320" fill="#efece1" />
+      {/* pressed garment silhouette with label */}
+      <path
+        d="M110 48h100l20 28v160l-24 36H114l-24-36V76l20-28Z"
+        fill="#0c0c0a"
+      />
+      <path d="M130 76h60M140 200h40" stroke="#efece1" strokeWidth="1" opacity="0.5" />
+      {/* numbered label */}
+      <rect x="132" y="118" width="56" height="28" fill="#d9ff21" />
+      <text x="140" y="136" fill="#0c0c0a" style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.08em" }}>
+        No. 24
+      </text>
+      {/* measure lines */}
+      <path d="M70 48v224M70 48h16M70 272h16" stroke="#0c0c0a" strokeWidth="1.2" />
+      <path d="M70 48l6 4v-8l-6 4zM70 272l6-4v8l-6-4z" fill="#0c0c0a" />
+      <text
+        x="40"
+        y="168"
+        fill="#0c0c0a"
+        transform="rotate(-90 40 168)"
+        style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.14em" }}
+      >
+        CHEST 54 · LENGTH 72
+      </text>
+      <text x="60" y="300" fill="#0c0c0a" style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em" }}>
+        WASH · PRESS · NUMBER
+      </text>
+    </svg>
+  );
+}
+
+const figures = [CutFigure, SewFigure, FinishFigure];
+
 export function ProcessChapter() {
   return (
     <section id="process" className="process">
-      <PinnedSection length="300vh" stageClassName="process__stage">
+      <PinnedSection length="280vh" stageClassName="process__stage">
         {(progress) => {
           const step = Math.min(steps.length - 1, Math.floor(progress * steps.length));
           const active = steps[step];
+          const Figure = figures[step];
+          const local = (progress * steps.length) % 1;
+          // Exclusive hold: outgoing fully gone before next enters.
+          const hold = local < 0.1 ? local / 0.1 : local > 0.9 ? (1 - local) / 0.1 : 1;
+          const textStyle = {
+            opacity: hold,
+            transform: `translate3d(0, ${(1 - hold) * 16}px, 0)`,
+          } as CSSProperties;
 
           return (
             <>
@@ -39,11 +138,9 @@ export function ProcessChapter() {
               </div>
 
               <div className="process__body">
-                <div className="process__text">
+                <div className="process__text" style={textStyle} key={active.name}>
                   <span className="process__kicker">Run 05 — station {step + 1}</span>
-                  <h2 className="process__word" key={active.name}>
-                    {active.name}
-                  </h2>
+                  <h2 className="process__word">{active.name}</h2>
                   <p className="process__note">{active.note}</p>
                   <span className="process__spec">{active.spec}</span>
                 </div>
@@ -51,13 +148,10 @@ export function ProcessChapter() {
                 <div
                   className="process__figure"
                   data-step={step}
-                  style={{ "--turn": `${(progress - 0.5) * 14}deg` } as CSSProperties}
+                  style={{ "--turn": `${(progress - 0.5) * 8}deg`, opacity: 0.55 + hold * 0.45 } as CSSProperties}
                   aria-hidden="true"
                 >
-                  <span className="process__panel" />
-                  <span className="process__rule process__rule--a" />
-                  <span className="process__rule process__rule--b" />
-                  <span className="process__tag" />
+                  <Figure />
                 </div>
               </div>
 
