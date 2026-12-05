@@ -1280,3 +1280,32 @@ a {
     flex-direction: column;
   }
 }
+
+
+/* r4 plant plates */
+.story {
+  padding-bottom: clamp(5rem, 10vh, 8rem);
+  overflow: visible;
+}
+.plate,
+article.plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  overflow: hidden;
+}
+.plate__window.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.plate__window .hf-image__clip,
+.plate__window .hf-image__inner {
+  position: absolute;
+  inset: 0;
+}
+
