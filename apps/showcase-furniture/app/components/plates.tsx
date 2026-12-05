@@ -158,7 +158,7 @@ export function Plates() {
     <section className="craft" id="joint">
       <div className="craft__head">
         <p className="eyebrow">03 / Joinery</p>
-        <Reveal variant="clip">
+        <Reveal variant="clip" threshold={0.08}>
           <h2>THE JOINT DOES THE WORK.</h2>
         </Reveal>
         <p className="craft__intro">

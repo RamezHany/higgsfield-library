@@ -16,10 +16,11 @@ function arrive(progress: number, from: number, to: number) {
 /** Original exploded joinery drawing: workbench, tools, mortise post,
  *  shouldered tenon, drawbore pin, dimension lines and callouts. */
 export function WorkedJoint({ progress }: { progress: number }) {
-  const board = arrive(progress, 0.02, 0.28);
-  const cut = arrive(progress, 0.18, 0.46);
-  const fit = arrive(progress, 0.34, 0.62);
-  const pin = arrive(progress, 0.68, 0.9);
+  /* Board is already on the bench at progress 0 — first frame must not read empty. */
+  const board = 1;
+  const cut = arrive(progress, 0.12, 0.4);
+  const fit = arrive(progress, 0.3, 0.58);
+  const pin = arrive(progress, 0.62, 0.88);
 
   return (
     <svg
@@ -167,7 +168,7 @@ export function WorkedJoint({ progress }: { progress: number }) {
 
 export function Room() {
   return (
-    <PinnedSection className="room" stageClassName="room__stage" length="240vh">
+    <PinnedSection className="room" stageClassName="room__stage" length="180vh">
       {(progress) => {
         const phase = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
 
