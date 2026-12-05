@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal, TextReveal } from "@higgsfield/motion";
+import { ConstructionSheet, ConstructionSheetStack } from "./artwork";
 
 const SPEC = [
   { term: "Collections", value: "03 — Walk, Feed, Rest" },
@@ -48,6 +49,15 @@ export function Details() {
             ))}
           </div>
         </div>
+
+        <Reveal className="construction">
+          <div className="construction__head">
+            <span className="eyebrow">Construction sheet / 03</span>
+            <span className="eyebrow">Drawn at the bench, not in a studio</span>
+          </div>
+          <ConstructionSheet className="construction__svg construction__svg--wide" />
+          <ConstructionSheetStack className="construction__svg construction__svg--stack" />
+        </Reveal>
 
         <Reveal className="closing">
           <p className="closing__eyebrow">The 2026 line is open for orders</p>
