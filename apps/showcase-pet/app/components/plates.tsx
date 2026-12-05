@@ -47,7 +47,7 @@ export function Plates() {
             <Parallax
               className="plates__cell"
               key={plate.no}
-              distance={index === 1 ? 110 : 70}
+              distance={index === 1 ? 48 : 32}
               reverse={index === 1}
             >
               <ImageReveal
