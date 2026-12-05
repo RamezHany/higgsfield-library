@@ -27,22 +27,39 @@ function clamp01(value: number) {
   return Math.min(1, Math.max(0, value));
 }
 
+/** Exclusive detail: outgoing copy fully hidden before the next appears. */
+function detailVisibility(scaled: number, index: number) {
+  const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
+  if (index !== active) {
+    return { opacity: 0, visibility: "hidden" as const };
+  }
+  const local = scaled - active;
+  const hold = local < 0.1 ? local / 0.1 : local > 0.9 ? (1 - local) / 0.1 : 1;
+  const clamped = Math.min(1, Math.max(0, hold));
+  const visible = clamped > 0.04;
+  return {
+    opacity: visible ? clamped : 0,
+    visibility: visible ? ("visible" as const) : ("hidden" as const),
+  };
+}
+
 export function RoomAssembly() {
   return (
     <PinnedSection
       className="room"
       stageClassName="room__stage"
-      length="240vh"
+      length="140vh"
       start="top"
       end="bottom"
     >
       {(progress) => {
         const p = clamp01(progress);
+        const scaled = p * 3;
         const wall = clamp01(p / 0.26);
         const floor = clamp01((p - 0.2) / 0.3);
         const joinery = clamp01((p - 0.44) / 0.34);
         const light = clamp01((p - 0.72) / 0.28);
-        const active = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
+        const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
 
         return (
           <div className="room__inner">
@@ -110,21 +127,34 @@ export function RoomAssembly() {
               </span>
             </div>
 
-            <div className="room__beats">
+            <div className="room__beats" role="list">
               {BEATS.map((beat, index) => {
-                const local = clamp01((p - index / 3) * 3);
                 const state = index === active ? "active" : index < active ? "done" : "idle";
-
                 return (
-                  <article
-                    className="room__beat"
+                  <div
+                    className="room__beat-tab"
                     data-state={state}
+                    role="listitem"
                     key={beat.n}
-                    style={{ "--hf-local": local } as CSSProperties}
                   >
                     <span className="room__beat-n">{beat.n} / {beat.name.toUpperCase()}</span>
-                    <p>{beat.text}</p>
-                  </article>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="room__detail">
+              {BEATS.map((beat, index) => {
+                const { opacity, visibility } = detailVisibility(scaled, index);
+                return (
+                  <p
+                    className="room__detail-copy"
+                    key={beat.n}
+                    style={{ opacity, visibility } as CSSProperties}
+                    aria-hidden={visibility === "hidden"}
+                  >
+                    {beat.text}
+                  </p>
                 );
               })}
             </div>

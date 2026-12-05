@@ -100,7 +100,7 @@ export function MaterialPlates() {
         </p>
       </div>
 
-      <Parallax distance={70} className="plates__pull">
+      <Parallax distance={36} className="plates__pull">
         <p>Material is not applied at the end. It is the reason the room has a shape.</p>
       </Parallax>
 
