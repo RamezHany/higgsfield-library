@@ -4,17 +4,24 @@
  * the fold may remain data-state=hidden. Run against a static site root
  * (default: ./_site) that already includes the Pages artifact layout.
  *
+ * Showcase/docs assets are built with basePath `/higgsfield-library/...`.
+ * The smoke server maps that prefix onto SITE_ROOT so hydration JS resolves.
+ *
  * Usage:
  *   SITE_ROOT=_site node scripts/image-reveal-smoke.mjs
- *   SITE_ROOT=_site SMOKE_PATHS=/showcase/pen/,/showcase/watch/ node scripts/image-reveal-smoke.mjs
+ *   SITE_ROOT=_site SMOKE_PATHS=/higgsfield-library/showcase/pen/ node scripts/image-reveal-smoke.mjs
  */
 import { createServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 
 const siteRoot = process.env.SITE_ROOT || "_site";
+const basePath = (process.env.PAGES_BASE_PATH || "/higgsfield-library").replace(
+  /\/$/,
+  "",
+);
 const paths = (process.env.SMOKE_PATHS ||
-  "/showcase/pen/,/showcase/watch/,/showcase/car/,/showcase/eyewear/,/showcase/hotsauce/,/docs")
+  `${basePath}/showcase/pen/,${basePath}/showcase/watch/,${basePath}/showcase/car/,${basePath}/showcase/eyewear/,${basePath}/showcase/hotsauce/,${basePath}/docs`)
   .split(",")
   .map((p) => p.trim())
   .filter(Boolean);
@@ -35,10 +42,20 @@ const mime = {
 };
 
 function resolveFile(urlPath) {
-  const clean = normalize(decodeURIComponent(urlPath.split("?")[0])).replace(
+  let clean = normalize(decodeURIComponent(urlPath.split("?")[0])).replace(
     /^(\.\.[/\\])+/,
     "",
   );
+  if (clean.startsWith("/")) clean = clean.slice(1);
+
+  // Map GitHub Pages basePath onto the assembled _site root.
+  // e.g. higgsfield-library/showcase/watch/_next/... → showcase/watch/_next/...
+  const prefix = basePath.replace(/^\//, "");
+  if (clean === prefix) clean = "";
+  else if (clean.startsWith(`${prefix}/`)) {
+    clean = clean.slice(prefix.length + 1);
+  }
+
   const candidates = [
     join(siteRoot, clean),
     join(siteRoot, clean, "index.html"),
@@ -90,8 +107,16 @@ async function waitForNoHiddenAboveFold(page, label) {
   try {
     await page.waitForFunction(
       () => {
+        const nodes = document.querySelectorAll(".hf-image, .hf-reveal");
+        if (nodes.length === 0) return true;
+        // Hydration must have flipped at least one node; otherwise JS never loaded.
+        const anyVisible = [...nodes].some(
+          (el) => el.getAttribute("data-state") === "visible",
+        );
+        if (!anyVisible) return false;
+
         const vh = window.innerHeight;
-        const hidden = [
+        const hiddenAboveFold = [
           ...document.querySelectorAll(
             '.hf-image[data-state="hidden"], .hf-reveal[data-state="hidden"]',
           ),
@@ -104,9 +129,9 @@ async function waitForNoHiddenAboveFold(page, label) {
             rect.height > 0
           );
         });
-        return hidden.length === 0;
+        return hiddenAboveFold.length === 0;
       },
-      { timeout: 8000 },
+      { timeout: 10000 },
     );
   } catch {
     const hidden = await page.evaluate(() => {
@@ -126,28 +151,28 @@ async function waitForNoHiddenAboveFold(page, label) {
         reveals: pick('.hf-reveal[data-state="hidden"]').length,
         imageTotal: document.querySelectorAll(".hf-image").length,
         revealTotal: document.querySelectorAll(".hf-reveal").length,
-        imageHiddenAll: document.querySelectorAll(
-          '.hf-image[data-state="hidden"]',
+        imageVisible: document.querySelectorAll(
+          '.hf-image[data-state="visible"]',
         ).length,
-        revealHiddenAll: document.querySelectorAll(
-          '.hf-reveal[data-state="hidden"]',
+        revealVisible: document.querySelectorAll(
+          '.hf-reveal[data-state="visible"]',
         ).length,
       };
     });
-    return `${label}: still hidden above fold — images=${hidden.images}/${hidden.imageTotal} (all-hidden=${hidden.imageHiddenAll}) reveals=${hidden.reveals}/${hidden.revealTotal} (all-hidden=${hidden.revealHiddenAll})`;
+    return `${label}: still hidden above fold — images=${hidden.images}/${hidden.imageTotal} (visible=${hidden.imageVisible}) reveals=${hidden.reveals}/${hidden.revealTotal} (visible=${hidden.revealVisible})`;
   }
 
   const counts = await page.evaluate(() => ({
     imageTotal: document.querySelectorAll(".hf-image").length,
     revealTotal: document.querySelectorAll(".hf-reveal").length,
-    imageHiddenAll: document.querySelectorAll('.hf-image[data-state="hidden"]')
+    imageVisible: document.querySelectorAll('.hf-image[data-state="visible"]')
       .length,
-    revealHiddenAll: document.querySelectorAll(
-      '.hf-reveal[data-state="hidden"]',
+    revealVisible: document.querySelectorAll(
+      '.hf-reveal[data-state="visible"]',
     ).length,
   }));
   console.log(
-    `${label} images ${counts.imageTotal - counts.imageHiddenAll}/${counts.imageTotal} visible, reveals ${counts.revealTotal - counts.revealHiddenAll}/${counts.revealTotal} visible`,
+    `${label} images ${counts.imageVisible}/${counts.imageTotal} visible, reveals ${counts.revealVisible}/${counts.revealTotal} visible`,
   );
   return null;
 }
@@ -185,6 +210,10 @@ async function main() {
       const page = await browser.newPage({
         viewport: { width: 1440, height: 900 },
       });
+      let next404 = 0;
+      page.on("response", (res) => {
+        if (res.status() === 404 && res.url().includes("/_next/")) next404 += 1;
+      });
       const response = await page.goto(url, {
         waitUntil: "networkidle",
         timeout: 60000,
@@ -194,8 +223,14 @@ async function main() {
         await page.close();
         continue;
       }
+      if (next404 > 0) {
+        failures.push(
+          `${path}: ${next404} /_next/ assets 404 (basePath mapping broken)`,
+        );
+        await page.close();
+        continue;
+      }
 
-      // Let client islands hydrate and arm safety timers before scrubbing.
       await page.evaluate(() => new Promise((r) => setTimeout(r, 500)));
       await scrollPage(page, {
         stepRatio: 0.7,

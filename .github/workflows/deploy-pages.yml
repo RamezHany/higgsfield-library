@@ -52,7 +52,7 @@ jobs:
       - name: Smoke ImageReveal / Reveal visibility
         env:
           SITE_ROOT: _site
-          SMOKE_PATHS: /showcase/pen/,/showcase/watch/,/showcase/car/,/showcase/eyewear/,/showcase/hotsauce/,/docs
+          SMOKE_PATHS: /higgsfield-library/showcase/pen/,/higgsfield-library/showcase/watch/,/higgsfield-library/showcase/car/,/higgsfield-library/showcase/eyewear/,/higgsfield-library/showcase/hotsauce/,/higgsfield-library/docs
           PLAYWRIGHT_VERSION: 1.65.2
         run: node scripts/image-reveal-smoke.mjs
       - uses: actions/upload-pages-artifact@v3
