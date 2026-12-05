@@ -22,7 +22,7 @@ export default function Page() {
       <section className="spec" id="spec">
         <div className="spec__head">
           <p className="eyebrow">04 / Specification</p>
-          <Reveal variant="clip">
+          <Reveal variant="clip" threshold={0.08}>
             <h2>
               COLLECTION 03.
               <br />

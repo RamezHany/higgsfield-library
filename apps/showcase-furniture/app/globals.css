@@ -26,6 +26,12 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background: var(--canvas);
@@ -33,7 +39,6 @@ body {
   font-family: var(--text);
   font-size: 1rem;
   line-height: 1.6;
-  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -393,7 +398,7 @@ a {
 
 .craft {
   position: relative;
-  padding: clamp(5rem, 10vw, 10rem) var(--pad) clamp(4rem, 8vw, 8rem);
+  padding: clamp(3.5rem, 7vw, 7rem) var(--pad) clamp(3rem, 6vw, 5.5rem);
   border-bottom: 1px solid var(--rule);
   overflow-x: clip;
 }
@@ -488,6 +493,7 @@ a {
 
 .craft__registration {
   position: absolute;
+  z-index: 0;
   right: var(--pad);
   bottom: 2rem;
   font-family: var(--mono);
@@ -495,6 +501,8 @@ a {
   font-weight: 500;
   letter-spacing: 0.16em;
   color: var(--walnut);
+  pointer-events: none;
+  opacity: 0.7;
 }
 
 .plates {
@@ -503,7 +511,7 @@ a {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
-  margin-top: 3rem;
+  margin-top: 2.25rem;
   border: 1px solid var(--rule);
   background: var(--rule);
 }
@@ -513,14 +521,19 @@ a {
   background: var(--canvas);
 }
 
-.plate__reveal {
+.plate__reveal,
+.plate__reveal .hf-image,
+.plate__reveal .hf-image__clip {
   display: block;
+  width: 100%;
 }
 
 .plate__art {
   display: flex;
   align-items: center;
-  min-height: clamp(16rem, 26vw, 24rem);
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(14rem, 24vw, 20rem);
   padding: 1rem;
   border-bottom: 1px solid var(--rule);
   background: var(--plate);
@@ -565,11 +578,11 @@ a {
 /* 04 — Specification */
 
 .spec {
-  padding: clamp(5rem, 10vw, 10rem) var(--pad) 2rem;
+  padding: clamp(3.5rem, 7vw, 7rem) var(--pad) 2rem;
 }
 
 .spec__head {
-  padding-bottom: 2.5rem;
+  padding-bottom: 1.75rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -593,8 +606,8 @@ a {
 .spec__grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
-  gap: clamp(2rem, 8vw, 8rem);
-  padding: 3rem 0;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: 1.75rem 0;
 }
 
 .spec-table {
@@ -744,7 +757,12 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .craft__dim {
+  .plate__art {
+    min-height: 13rem;
+  }
+
+  .craft__dim,
+  .craft__registration {
     display: none;
   }
 
@@ -768,7 +786,12 @@ a {
   }
 
   .room__scene {
-    min-height: 300px;
+    min-height: 260px;
+  }
+
+  .plate__art {
+    min-height: 12rem;
+    padding: 0.75rem;
   }
 
   /* At phone widths the SVG scales below legible type size. The HTML phase
