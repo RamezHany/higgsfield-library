@@ -6,8 +6,14 @@ import { CarSide } from "./car-art";
 export function Hero() {
   return (
     <section className="hero" id="top">
+      <div className="hero__bleed" aria-hidden="true">
+        <CarSide />
+      </div>
+
       <div className="hero__top">
-        <span className="mark">VOLT<span className="mark__slash">/</span>01</span>
+        <span className="mark">
+          VOLT<span className="mark__slash">/</span>01
+        </span>
         <span className="hero__meta">Electric grand tourer · Series 01</span>
         <span className="hero__meta hero__meta--end">Dual motor · 480 hp</span>
       </div>
@@ -39,7 +45,9 @@ export function Hero() {
         </div>
 
         <div className="hero__art">
-          <CarSide />
+          <div className="hero__plate">
+            <CarSide />
+          </div>
           <div className="hero__art-rule">
             <span>Fig. 01 — Side elevation</span>
             <span>4,892 mm · 1,455 mm · 2,950 mm wheelbase</span>

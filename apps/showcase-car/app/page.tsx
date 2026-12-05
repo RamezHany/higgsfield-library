@@ -80,7 +80,14 @@ export default function Page() {
 
         <footer className="foot">
           <span>VOLT / 01 — Series 01</span>
-          <span>3.4 s · 620 km · 18 min · 480 hp</span>
+          <span className="foot__credit">
+            Original vector drawings —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index
+            </a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
           <span>One configuration, built to order</span>
         </footer>
       </section>

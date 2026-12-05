@@ -1,31 +1,53 @@
 :root {
   color-scheme: dark;
-  --canvas: #08090a;
-  --surface: #0d0f10;
-  --plate: #111314;
-  --ink: #e2e5df;
-  --ink-strong: #f5f7f2;
-  --muted: #7b817c;
-  --rule: #262a28;
+
+  /* Drafting ink on warm charcoal. Acid lime accent — no gradients, no glow. */
+  --canvas: #0c0e0c;
+  --surface: #141814;
+  --plate: #1a1e1a;
+  --chalk: #eef2ea;
+  --ink-strong: #f8faf6;
+  --muted: #b0b8b0;
+  --rule: #323832;
+  --art-rule: #3c443c;
   --accent: #d8ff3e;
   --pad: clamp(1.25rem, 4vw, 4rem);
-  --sans: Arial, Helvetica, "Helvetica Neue", sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
+
+  --font-display: var(--font-syne), Syne, "Arial Narrow", sans-serif;
+  --font-text: var(--font-sora), Sora, Arial, sans-serif;
+  --font-mono: var(--font-plex), "IBM Plex Mono", monospace;
+
+  /* Type scale: hero, h2, body >= 16px, labels >= 11px. */
+  --fs-label: 0.6875rem; /* 11px */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem; /* 16px */
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 2.1vw, 1.85rem);
+  --fs-h2: clamp(2.1rem, 5.2vw, 4.75rem);
+  --fs-display: clamp(3.1rem, 8.8vw, 8.5rem);
+  --fs-mega: clamp(4.75rem, 15vw, 13rem);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--canvas);
-  color: var(--ink);
-  font-family: var(--sans);
+  color: var(--chalk);
+  font-family: var(--font-text);
+  font-size: var(--fs-base);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -45,17 +67,25 @@ a {
   text-decoration: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .eyebrow {
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .mark {
-  font-size: 1rem;
-  font-weight: 900;
-  letter-spacing: 0.16em;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0.14em;
   color: var(--ink-strong);
 }
 
@@ -69,31 +99,269 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 3rem;
+  gap: 2.5rem;
   align-self: flex-start;
-  margin-top: 2.5rem;
-  padding: 1.05rem 1.35rem;
+  min-height: 48px;
+  margin-top: 2.25rem;
+  padding: 0.9rem 1.4rem;
   background: var(--accent);
   color: var(--canvas);
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .cta:hover,
 .cta:focus-visible {
-  background: var(--ink-strong);
+  background: var(--chalk);
 }
 
-/* 01 — Hero */
+/* ------------------------------------------------------------------ */
+/* Shared SVG drawing language                                         */
+/* ------------------------------------------------------------------ */
+
+.art-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.draw-body,
+.draw-glass,
+.draw-detail,
+.draw-rule,
+.draw-accent-stroke,
+.draw-tyre,
+.draw-rim,
+.draw-hub,
+.draw-tread,
+.draw-dim,
+.draw-dim__arrow,
+.draw-leader,
+.draw-reg,
+.draw-winding,
+.draw-cell,
+.draw-cooling,
+.draw-star,
+.draw-beam,
+.draw-tick,
+.draw-screen,
+.draw-plate,
+.draw-wheel path,
+.draw-wheel-small path {
+  vector-effect: non-scaling-stroke;
+}
+
+.draw-body {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.draw-glass {
+  fill: var(--canvas);
+  stroke: var(--chalk);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.draw-detail {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.draw-rule {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.draw-accent-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.draw-accent-fill {
+  fill: var(--accent);
+}
+
+.draw-accent-fill-dot {
+  fill: var(--accent);
+}
+
+.draw-tyre {
+  fill: var(--canvas);
+  stroke: var(--chalk);
+  stroke-width: 4;
+}
+
+.draw-rim {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 2.5;
+}
+
+.rotor {
+  stroke: var(--accent);
+}
+
+.draw-hub {
+  fill: var(--chalk);
+}
+
+.draw-tread {
+  stroke: var(--muted);
+  stroke-width: 2.5;
+}
+
+.draw-wheel path,
+.draw-wheel-small path {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 3;
+}
+
+.draw-dim,
+.draw-leader {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.draw-dim__arrow {
+  fill: var(--muted);
+  stroke: none;
+}
+
+.draw-dim text,
+.draw-leader text,
+.draw-text,
+.draw-big-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.09em;
+  fill: var(--muted);
+  stroke: none;
+}
+
+.draw-big-label {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: var(--accent);
+}
+
+.draw-leader circle {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.draw-reg {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+
+.draw-winding {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.draw-cell {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.draw-cell--hot {
+  fill: rgba(216, 255, 62, 0.09);
+  stroke: var(--accent);
+}
+
+.draw-cooling {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 1.5;
+  stroke-dasharray: 7 7;
+}
+
+.draw-star {
+  fill: var(--chalk);
+}
+
+.draw-beam {
+  fill: var(--accent);
+  opacity: 0.13;
+}
+
+.draw-tick {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.draw-tick--major {
+  stroke: var(--accent);
+}
+
+.draw-screen,
+.draw-plate {
+  fill: var(--canvas);
+  stroke: var(--chalk);
+  stroke-width: 2;
+}
+
+.draw-plate-text {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 2;
+}
+
+/* ------------------------------------------------------------------ */
+/* 01 — Hero                                                           */
+/* ------------------------------------------------------------------ */
 
 .hero {
+  position: relative;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   padding: var(--pad);
   border-bottom: 1px solid var(--rule);
+  overflow: clip;
+}
+
+/* Full-bleed cropped car behind type — distinctive layout moment. */
+.hero__bleed {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.hero__bleed svg {
+  position: absolute;
+  right: -18%;
+  bottom: -12%;
+  width: 138%;
+  height: auto;
+  opacity: 0.22;
+}
+
+.hero__top,
+.hero__foot,
+.hero__body {
+  position: relative;
+  z-index: 1;
 }
 
 .hero__top,
@@ -102,8 +370,9 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  font-size: 0.66rem;
-  letter-spacing: 0.15em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -130,8 +399,9 @@ a {
 
 .hero__title {
   margin: 1.6rem 0 2rem;
-  font-size: clamp(3.2rem, 8.6vw, 8.5rem);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 700;
   line-height: 0.86;
   letter-spacing: -0.075em;
   text-transform: uppercase;
@@ -140,14 +410,25 @@ a {
 
 .hero__sub {
   max-width: 38rem;
-  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  font-size: var(--fs-md);
   line-height: 1.55;
+  color: var(--chalk);
 }
 
 .hero__art {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.9rem;
+}
+
+.hero__plate {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  padding: clamp(0.6rem, 1.6vw, 1.25rem);
+}
+
+.hero__plate .art-svg {
+  aspect-ratio: 2.5;
 }
 
 .hero__art-rule {
@@ -156,77 +437,16 @@ a {
   gap: 1rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--rule);
-  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* CSS side elevation */
-
-.car-side {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 2.1;
-}
-
-.car-side__body {
-  position: absolute;
-  top: 24%;
-  left: 0;
-  right: 0;
-  height: 52%;
-  background: var(--ink);
-  clip-path: polygon(0 62%, 12% 58%, 30% 30%, 58% 26%, 74% 42%, 92% 48%, 100% 60%, 100% 82%, 0 82%);
-}
-
-.car-side__glass {
-  position: absolute;
-  top: 29%;
-  left: 28%;
-  right: 24%;
-  height: 24%;
-  background: var(--canvas);
-  clip-path: polygon(0 100%, 12% 12%, 58% 0, 78% 8%, 100% 100%);
-}
-
-.car-side__belt {
-  position: absolute;
-  top: 59%;
-  left: 10%;
-  right: 10%;
-  height: 1px;
-  background: var(--canvas);
-}
-
-.car-side__line {
-  position: absolute;
-  top: 66%;
-  left: 6%;
-  right: 6%;
-  height: 2px;
-  background: var(--accent);
-}
-
-.car-side__wheel {
-  position: absolute;
-  bottom: 6%;
-  width: 16%;
-  aspect-ratio: 1;
-  border: 6px solid #2d3230;
-  border-radius: 50%;
-  background: var(--canvas);
-}
-
-.car-side__wheel--front {
-  right: 8%;
-}
-
-.car-side__wheel--rear {
-  left: 10%;
-}
-
-/* 02 — Scroll-scrubbed figures */
+/* ------------------------------------------------------------------ */
+/* 02 — Scroll-scrubbed figures                                        */
+/* ------------------------------------------------------------------ */
 
 .drive {
   min-height: 100svh;
@@ -249,7 +469,8 @@ a {
 }
 
 .drive__head-note {
-  font-size: 0.64rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -267,25 +488,33 @@ a {
 .drive__readout {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .drive__value {
-  font-size: clamp(4.5rem, 15vw, 13rem);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--fs-mega);
+  font-weight: 800;
   line-height: 0.78;
   letter-spacing: -0.09em;
   color: var(--ink-strong);
   font-variant-numeric: tabular-nums;
 }
 
-.drive__readout--small .drive__value {
+.drive__readout--speed .drive__value {
+  font-size: clamp(5.5rem, 18vw, 15rem);
   color: var(--accent);
+}
+
+.drive__readout--small .drive__value {
+  color: var(--chalk);
 }
 
 .drive__unit {
   margin-top: 0.4rem;
-  font-size: clamp(1rem, 2vw, 1.6rem);
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: var(--fs-lg);
+  font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--accent);
 }
@@ -294,31 +523,28 @@ a {
   margin-top: 1.25rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--rule);
-  font-size: 0.64rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.drive__line {
+.drive__telemetry {
   position: relative;
-  height: 2px;
-  background: var(--rule);
+  height: 80px;
 }
 
-.drive__line-fill {
-  display: block;
+.drive__telemetry .art-svg {
   height: 100%;
-  width: calc(var(--p, 0) * 100%);
-  background: var(--accent);
 }
 
-.drive__line-marker {
+.drive__marker {
   position: absolute;
   top: 50%;
   left: calc(var(--p, 0) * 100%);
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   background: var(--accent);
   transform: translate(-50%, -50%);
 }
@@ -328,19 +554,22 @@ a {
   justify-content: space-between;
   gap: 2rem;
   padding-top: 1.5rem;
-  font-size: 0.78rem;
+  font-size: var(--fs-base);
   line-height: 1.5;
 }
 
 .drive__foot p:last-child {
   flex: none;
-  font-size: 0.64rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* 03 — Pinned chapters */
+/* ------------------------------------------------------------------ */
+/* 03 — Pinned chapters                                                */
+/* ------------------------------------------------------------------ */
 
 .chapters {
   border-bottom: 1px solid var(--rule);
@@ -360,12 +589,14 @@ a {
 .chapters__head {
   display: flex;
   justify-content: space-between;
+  gap: 1rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--rule);
 }
 
 .chapters__counter {
-  font-size: 0.66rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
   letter-spacing: 0.16em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -378,24 +609,55 @@ a {
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
   padding: 2rem 0;
+  min-height: 0;
 }
 
 .chapters__scene {
   position: relative;
-  height: min(66vh, 36rem);
+  height: min(64vh, 34rem);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  overflow: clip;
 }
 
-.scene {
+/* Persistent plan keeps the plate filled between hard art cuts. */
+.scene__backdrop {
   position: absolute;
   inset: 0;
-  will-change: transform, opacity;
+  opacity: 0.28;
+  pointer-events: none;
+  padding: 8%;
+}
+
+.scene__backdrop .art-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Hard cut — only one chapter drawing is on; no blank plate. */
+.art-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.art-layer.is-on {
+  opacity: 1;
+}
+
+.art-layer .art-svg {
+  width: 100%;
+  height: 100%;
 }
 
 .scene__name {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  font-size: 0.64rem;
+  bottom: 0.85rem;
+  left: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
@@ -414,9 +676,11 @@ a {
   gap: 1rem;
   padding: 0.8rem 0;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.74rem;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
   letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -425,7 +689,7 @@ a {
 }
 
 .chapters__num {
-  font-size: 0.62rem;
+  font-size: var(--fs-label);
   color: var(--muted);
 }
 
@@ -433,19 +697,32 @@ a {
   color: var(--accent);
 }
 
-.chapters__copy h2 {
-  font-family: var(--serif);
-  font-size: clamp(1.8rem, 4vw, 3.6rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+/* Text layers stacked: fade windows never overlap (see chapters.tsx). */
+.chapters__copy-stack {
+  position: relative;
+  min-height: 16rem;
+}
+
+.copy-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.copy-layer h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
   color: var(--ink-strong);
 }
 
-.chapters__copy p {
+.copy-layer p {
   max-width: 40rem;
   margin-top: 1.5rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   line-height: 1.6;
 }
 
@@ -455,168 +732,37 @@ a {
   gap: 1rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
-  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* City scene */
-
-.city {
-  position: relative;
-  height: 100%;
-}
-
-.city__skyline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 14%;
-  height: 76%;
-  display: flex;
-  align-items: flex-end;
-  gap: 1.5%;
-  border-bottom: 1px solid var(--rule);
-}
-
-.city__tower {
-  flex: 1;
-  background: #191c1a;
-  border-top: 1px solid #3a403c;
-}
-
-.city__window {
-  position: absolute;
-  left: 46%;
-  bottom: 38%;
-  width: 10px;
-  height: 10px;
-  background: var(--accent);
-}
-
-.city__road {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 8%;
-  height: 2px;
-  background: var(--accent);
-}
-
-/* Coast scene */
-
-.coast {
-  position: relative;
-  height: 100%;
-}
-
-.coast__sun {
-  position: absolute;
-  left: 28%;
-  top: 10%;
-  width: 44%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--ink);
-}
-
-.coast__horizon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 58%;
-  height: 2px;
-  background: var(--accent);
-}
-
-.coast__water {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  height: 1px;
-  background: #343a36;
-}
-
-.coast__water--a {
-  top: 68%;
-}
-
-.coast__water--b {
-  top: 78%;
-  left: 18%;
-  right: 18%;
-}
-
-.coast__water--c {
-  top: 88%;
-  left: 28%;
-  right: 28%;
-}
-
-/* Night scene */
-
-.night {
-  position: relative;
-  height: 100%;
-}
-
-.night__stars {
-  position: absolute;
-  inset: 0;
-}
-
-.night__star {
-  position: absolute;
-  background: var(--ink);
-}
-
-.night__road {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 0;
-  height: 64%;
-  background: #131614;
-  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-}
-
-.night__beam {
-  position: absolute;
-  left: 48%;
-  bottom: 0;
-  width: 4%;
-  height: 44%;
-  background: var(--accent);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-/* 04 — Product story plates */
+/* ------------------------------------------------------------------ */
+/* 04 — Product story plates                                           */
+/* ------------------------------------------------------------------ */
 
 .story {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   padding: clamp(6rem, 12vw, 12rem) var(--pad);
   border-bottom: 1px solid var(--rule);
 }
 
+/* Top-view plan behind plates — readable chalk, not a low-contrast ghost word. */
 .story__ghost {
   position: absolute;
-  top: 20%;
+  top: 26%;
   left: 0;
   right: 0;
-  display: flex;
-  justify-content: center;
   pointer-events: none;
+  opacity: 0.2;
 }
 
-.story__ghost span {
-  font-size: clamp(8rem, 28vw, 26rem);
-  font-weight: 900;
-  line-height: 0.8;
-  letter-spacing: -0.09em;
-  color: transparent;
-  -webkit-text-stroke: 1px #1d211e;
+.story__ghost .art-svg {
+  width: 100%;
+  height: auto;
 }
 
 .story__head {
@@ -631,10 +777,11 @@ a {
 .story__head h2 {
   grid-column: 2;
   margin-top: 1.5rem;
-  font-size: clamp(2.6rem, 6.5vw, 6.5rem);
-  font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.07em;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
   color: var(--ink-strong);
 }
 
@@ -642,6 +789,7 @@ a {
   grid-column: 2;
   max-width: 40rem;
   margin-top: 1.8rem;
+  font-size: var(--fs-base);
   line-height: 1.55;
 }
 
@@ -657,6 +805,7 @@ a {
 
 .plate {
   background: var(--canvas);
+  min-width: 0;
 }
 
 .plate__reveal {
@@ -667,147 +816,35 @@ a {
   display: grid;
   place-items: center;
   height: clamp(17rem, 29vw, 26rem);
-  padding: 1.5rem;
+  padding: clamp(0.75rem, 1.5vw, 1.5rem);
   background: var(--surface);
   border-bottom: 1px solid var(--rule);
 }
 
-.plate__canvas--car {
-  padding: 1rem;
+.plate__canvas .art-svg {
+  aspect-ratio: 5 / 3;
 }
 
 .plate figcaption {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   padding: 1rem 1.1rem;
-  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* Front fascia */
-
-.car-front {
-  position: relative;
-  width: min(100%, 26rem);
-  aspect-ratio: 1.7;
+.plate figcaption span:first-child {
+  color: var(--chalk);
 }
 
-.car-front__shell {
-  position: absolute;
-  inset: 12% 4%;
-  background: var(--ink);
-  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
-}
-
-.car-front__glass {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 17%;
-  height: 22%;
-  background: var(--canvas);
-  clip-path: polygon(8% 100%, 22% 0, 78% 0, 92% 100%);
-}
-
-.car-front__light {
-  position: absolute;
-  top: 48%;
-  width: 30%;
-  height: 3px;
-  background: var(--accent);
-}
-
-.car-front__light--left {
-  left: 7%;
-}
-
-.car-front__light--right {
-  right: 7%;
-}
-
-.car-front__intake {
-  position: absolute;
-  left: 23%;
-  right: 23%;
-  bottom: 16%;
-  height: 8%;
-  background: var(--canvas);
-  border-top: 1px solid #2d3230;
-}
-
-.car-front__plate {
-  position: absolute;
-  bottom: 18%;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.66rem;
-  font-weight: 900;
-  letter-spacing: 0.22em;
-  color: var(--canvas);
-}
-
-/* Cabin */
-
-.car-interior {
-  position: relative;
-  width: min(100%, 26rem);
-  aspect-ratio: 1.6;
-}
-
-.car-interior__dash {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  top: 40%;
-  height: 34%;
-  background: #151816;
-  border-top: 1px solid #3a403c;
-}
-
-.car-interior__screen {
-  position: absolute;
-  left: 10%;
-  top: 27%;
-  width: 36%;
-  height: 20%;
-  background: var(--canvas);
-  border: 1px solid #3a403c;
-}
-
-.car-interior__wheel {
-  position: absolute;
-  right: 9%;
-  top: 26%;
-  width: 34%;
-  aspect-ratio: 1;
-  border: 3px solid #8e948e;
-  border-radius: 50%;
-}
-
-.car-interior__hub {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 36%;
-  aspect-ratio: 1;
-  background: #2d3230;
-  transform: translate(-50%, -50%);
-}
-
-.car-interior__column {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 2px;
-  height: 60%;
-  background: #5b615c;
-  transform: translate(-50%, 0);
-}
-
-/* 05 — Specification */
+/* ------------------------------------------------------------------ */
+/* 05 — Specification                                                  */
+/* ------------------------------------------------------------------ */
 
 .spec {
   padding: clamp(6rem, 12vw, 12rem) var(--pad) 2rem;
@@ -820,16 +857,18 @@ a {
 
 .spec h2 {
   margin-top: 1.5rem;
-  font-size: clamp(2.8rem, 9vw, 8rem);
-  font-weight: 900;
-  line-height: 0.88;
-  letter-spacing: -0.075em;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
   color: var(--ink-strong);
 }
 
 .spec__intro {
   max-width: 42rem;
   margin-top: 2rem;
+  font-size: var(--fs-base);
   line-height: 1.55;
 }
 
@@ -850,7 +889,7 @@ a {
   padding: 1.35rem 0;
   border-bottom: 1px solid var(--rule);
   text-align: left;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   font-weight: 400;
   line-height: 1.4;
 }
@@ -858,27 +897,29 @@ a {
 .spec-table th {
   width: 30%;
   padding-right: 1rem;
-  font-size: 0.66rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--muted);
-}
-
-.spec-table td {
   color: var(--ink-strong);
 }
 
+.spec-table td {
+  color: var(--chalk);
+}
+
 .spec__notes h3 {
-  font-family: var(--serif);
-  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
-  font-weight: 400;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.04em;
   color: var(--ink-strong);
 }
 
 .spec__notes p {
   margin-top: 1rem;
   max-width: 34rem;
+  font-size: var(--fs-base);
   line-height: 1.55;
 }
 
@@ -896,50 +937,63 @@ a {
 }
 
 .spec__facts dt {
-  font-size: 0.64rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--chalk);
 }
 
 .spec__facts dd {
   text-align: right;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--ink-strong);
 }
 
 .cta--end {
   margin: 2rem 0 6rem;
-  font-size: 0.8rem;
 }
 
 .foot {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
-  font-size: 0.62rem;
-  letter-spacing: 0.13em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--chalk);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+}
+
+.foot a:hover,
+.foot a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive — recomposed, not just shrunk                            */
+/* ------------------------------------------------------------------ */
+
 @media (max-width: 900px) {
-  .hero__body {
-    grid-template-columns: 1fr;
-  }
-
-  .chapters__stage-body {
-    grid-template-columns: 1fr;
-  }
-
-  .chapters__scene {
-    height: 30vh;
-    min-height: 14rem;
-  }
-
-  .story__head {
+  .hero__body,
+  .chapters__stage-body,
+  .story__head,
+  .spec__grid {
     grid-template-columns: 1fr;
   }
 
@@ -956,8 +1010,12 @@ a {
     grid-template-columns: 1fr 1fr;
   }
 
-  .spec__grid {
-    grid-template-columns: 1fr;
+  .chapters__scene {
+    height: min(42vh, 26rem);
+  }
+
+  .chapters__copy-stack {
+    min-height: 14rem;
   }
 }
 
@@ -966,34 +1024,101 @@ a {
     display: none;
   }
 
-  .hero__art-rule {
+  .hero__bleed svg {
+    right: -62%;
+    bottom: -4%;
+    width: 210%;
+    opacity: 0.18;
+  }
+
+  .hero__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2.5rem 0;
+  }
+
+  .hero__art {
+    order: -1;
+  }
+
+  .chapters__stage-body {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+  }
+
+  .chapters__scene {
+    height: min(38vh, 18rem);
+  }
+
+  .chapters__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 1rem;
+    border-top: none;
+  }
+
+  .chapters__list li {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.65rem 0.35rem;
+    min-height: 44px;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--fs-label);
+  }
+
+  .cta,
+  .cta--end {
+    width: 100%;
+    min-height: 48px;
+    justify-content: space-between;
+  }
+
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .foot a {
+    min-height: 44px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.9rem, 12vw, 5rem);
+  }
+
+  .hero__sub {
+    font-size: var(--fs-base);
+  }
+
+  .hero__art-rule,
+  .drive__foot,
+  .chapters__foot {
     flex-direction: column;
     gap: 0.35rem;
   }
 
   .drive__readouts {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
-  .drive__value {
-    font-size: clamp(4rem, 26vw, 9rem);
+  .drive__value,
+  .drive__readout--speed .drive__value {
+    font-size: clamp(4.5rem, 26vw, 9rem);
   }
 
-  .drive__foot {
-    flex-direction: column;
-    gap: 0.75rem;
+  .chapters__copy-stack {
+    min-height: 17rem;
   }
 
-  .chapters__foot {
-    flex-direction: column;
+  .copy-layer h2 {
+    font-size: clamp(1.85rem, 8vw, 3rem);
   }
 
   .plate figcaption {
     flex-direction: column;
     gap: 0.35rem;
-  }
-
-  .foot {
-    flex-direction: column;
   }
 }

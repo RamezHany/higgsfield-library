@@ -2,6 +2,7 @@
 
 import { PinnedSection } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { BatteryDiagram, MotorDiagram, NightRoad, PlanDrawing } from "./car-art";
 
 const CHAPTERS = [
   {
@@ -9,31 +10,44 @@ const CHAPTERS = [
     name: "CITY",
     title: "Torque, instantly.",
     copy: "No wait for a gearbox. Dual motors put 480 hp on both axles from the first metre, then hand it back to regenerative braking when the light turns red.",
+    Art: MotorDiagram,
   },
   {
     id: "02",
     name: "COAST",
     title: "Six hundred kilometres. One charge.",
     copy: "A 92 kWh pack and a low, clean floor give the 01 a 620 km WLTP range. The route is the point, not the calculation.",
+    Art: BatteryDiagram,
   },
   {
     id: "03",
     name: "NIGHT",
     title: "The quiet arrives.",
     copy: "At speed the cabin holds 37 dB. No engine note to edit out — just tyre, air, and a thin line of light on the road ahead.",
+    Art: NightRoad,
   },
 ] as const;
 
-const BUILDINGS = [34, 58, 42, 76, 50, 88, 46, 66, 38, 54];
-const STARS = [
-  { left: "9%", top: "14%", size: 2 },
-  { left: "22%", top: "31%", size: 1 },
-  { left: "36%", top: "11%", size: 2 },
-  { left: "49%", top: "26%", size: 1 },
-  { left: "61%", top: "8%", size: 2 },
-  { left: "74%", top: "34%", size: 1 },
-  { left: "88%", top: "17%", size: 2 },
-] as const;
+/**
+ * Text layers: outgoing headline reaches 0 before the next rises, so two
+ * titles never share the frame. Art uses a hard cut on the active index so
+ * the plate never goes blank between chapters (backdrop stays drawn too).
+ */
+const FADE_IN = 0.1;
+const HOLD_END = 0.9;
+const FADE_OUT = 0.1;
+
+function textOpacity(progress: number, index: number, count: number) {
+  const u = progress * count;
+  const t = u - index;
+  if (t < 0) return 0;
+  const fadeIn = index === 0 ? 0 : FADE_IN;
+  if (t < fadeIn) return t / fadeIn;
+  if (index === count - 1) return 1;
+  if (t <= HOLD_END) return 1;
+  if (t >= HOLD_END + FADE_OUT) return 0;
+  return 1 - (t - HOLD_END) / FADE_OUT;
+}
 
 export function Chapters() {
   return (
@@ -58,65 +72,19 @@ export function Chapters() {
 
               <div className="chapters__stage-body">
                 <div className="chapters__scene">
+                  <div className="scene__backdrop" aria-hidden="true">
+                    <PlanDrawing />
+                  </div>
                   {CHAPTERS.map((chapter, i) => {
-                    const distance = Math.abs(scaled - (i + 0.5));
-                    const opacity = Math.max(0, 1 - distance * 1.4);
+                    const Art = chapter.Art;
+                    const on = i === active;
                     return (
                       <div
-                        className={`scene scene--${i}`}
+                        className={`art-layer${on ? " is-on" : ""}`}
                         key={chapter.id}
-                        style={
-                          {
-                            opacity,
-                            transform: `translate3d(${(scaled - (i + 0.5)) * -6}%, 0, 0)`,
-                          } as CSSProperties
-                        }
-                        aria-hidden="true"
+                        aria-hidden={!on}
                       >
-                        {i === 0 && (
-                          <div className="city">
-                            <div className="city__skyline">
-                              {BUILDINGS.map((height, j) => (
-                                <span
-                                  className="city__tower"
-                                  key={j}
-                                  style={{ height: `${height}%` }}
-                                />
-                              ))}
-                            </div>
-                            <span className="city__window" />
-                            <span className="city__road" />
-                          </div>
-                        )}
-                        {i === 1 && (
-                          <div className="coast">
-                            <span className="coast__sun" />
-                            <span className="coast__horizon" />
-                            <span className="coast__water coast__water--a" />
-                            <span className="coast__water coast__water--b" />
-                            <span className="coast__water coast__water--c" />
-                          </div>
-                        )}
-                        {i === 2 && (
-                          <div className="night">
-                            <div className="night__stars">
-                              {STARS.map((star, j) => (
-                                <span
-                                  className="night__star"
-                                  key={j}
-                                  style={{
-                                    left: star.left,
-                                    top: star.top,
-                                    width: star.size,
-                                    height: star.size,
-                                  }}
-                                />
-                              ))}
-                            </div>
-                            <span className="night__road" />
-                            <span className="night__beam" />
-                          </div>
-                        )}
+                        <Art />
                         <span className="scene__name">{chapter.name}</span>
                       </div>
                     );
@@ -129,19 +97,32 @@ export function Chapters() {
                       <li
                         key={chapter.id}
                         className={i === active ? "is-active" : undefined}
-                        style={
-                          {
-                            opacity: Math.max(0.35, 1 - Math.abs(scaled - i) * 0.7),
-                          } as CSSProperties
-                        }
                       >
                         <span className="chapters__num">{chapter.id}</span>
                         <span>{chapter.name}</span>
                       </li>
                     ))}
                   </ol>
-                  <h2 key={CHAPTERS[active].id}>{CHAPTERS[active].title}</h2>
-                  <p key={`${CHAPTERS[active].id}-copy`}>{CHAPTERS[active].copy}</p>
+
+                  <div className="chapters__copy-stack">
+                    {CHAPTERS.map((chapter, i) => {
+                      const opacity = textOpacity(p, i, CHAPTERS.length);
+                      return (
+                        <div
+                          className="copy-layer"
+                          key={chapter.id}
+                          style={{
+                            opacity,
+                            pointerEvents: opacity > 0 ? "auto" : "none",
+                          }}
+                          aria-hidden={opacity === 0}
+                        >
+                          <h2>{chapter.title}</h2>
+                          <p>{chapter.copy}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 

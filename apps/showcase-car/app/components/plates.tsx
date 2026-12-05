@@ -1,13 +1,13 @@
 "use client";
 
 import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
-import { CarFront, CarInterior, CarSide } from "./car-art";
+import { CarFront, CarInterior, CarSide, PlanDrawing } from "./car-art";
 
 export function Plates() {
   return (
     <section className="story" id="story">
       <Parallax distance={180} className="story__ghost">
-        <span aria-hidden="true">VOLT</span>
+        <PlanDrawing />
       </Parallax>
 
       <div className="story__head">
@@ -30,7 +30,7 @@ export function Plates() {
       <div className="plates">
         <figure className="plate">
           <ImageReveal direction="up" className="plate__reveal" duration={1000}>
-            <div className="plate__canvas plate__canvas--car">
+            <div className="plate__canvas">
               <CarSide />
             </div>
           </ImageReveal>

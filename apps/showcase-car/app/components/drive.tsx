@@ -2,6 +2,7 @@
 
 import { ScrollScrub } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { TelemetryStrip } from "./car-art";
 
 export function Drive() {
   return (
@@ -20,10 +21,12 @@ export function Drive() {
             </div>
 
             <div className="drive__readouts">
-              <div className="drive__readout">
-                <span className="drive__value">{speed}</span>
+              <div className="drive__readout drive__readout--speed">
+                <span className="drive__value" aria-live="off">
+                  {speed}
+                </span>
                 <span className="drive__unit">km/h</span>
-                <span className="drive__label">Top speed, governed</span>
+                <span className="drive__label">Governed top speed — scrub to climb</span>
               </div>
               <div className="drive__readout">
                 <span className="drive__value">{range}</span>
@@ -37,9 +40,9 @@ export function Drive() {
               </div>
             </div>
 
-            <div className="drive__line" aria-hidden="true">
-              <span className="drive__line-fill" />
-              <span className="drive__line-marker" />
+            <div className="drive__telemetry" aria-hidden="true">
+              <TelemetryStrip />
+              <span className="drive__marker" />
             </div>
 
             <div className="drive__foot">
