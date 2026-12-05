@@ -22,7 +22,8 @@ export function TrackTimeline() {
     <section className="tracks shell" id="tracks" aria-label="Side A running order">
       <ScrollScrub className="tracks__scroll" start="top" end="bottom">
         {(progress) => {
-          const elapsed = Math.round(progress * totalSeconds);
+          const p = Math.min(1, Math.max(0, progress));
+          const elapsed = Math.round(p * totalSeconds);
           let rest = elapsed;
           let activeIndex = 0;
 
@@ -35,70 +36,74 @@ export function TrackTimeline() {
           }
 
           return (
-            <div className="tracks__inner">
-              <div className="tracks__head">
-                <div>
-                  <span className="eyebrow">03 / Running order</span>
-                  <h2>Side A, start to finish.</h2>
+            <div className="tracks__stage">
+              <div className="tracks__inner">
+                <div className="tracks__head">
+                  <div>
+                    <span className="eyebrow">03 / Running order</span>
+                    <h2>Side A, start to finish.</h2>
+                  </div>
+                  <p>
+                    Four tracks, {formatTime(totalSeconds)}. The ruler follows the
+                    needle; orange marks what has already played. Track A3 is the
+                    long one, recorded in a single take with the microphones left
+                    open.
+                  </p>
                 </div>
-                <p>
-                  Four tracks, {formatTime(totalSeconds)}. The ruler follows the
-                  needle; orange marks what has already played. Track A3 is the
-                  long one, recorded in a single take with the microphones left
-                  open.
-                </p>
-              </div>
 
-              <div className="tracks__rail" aria-hidden="true">
-                <span style={{ width: `${progress * 100}%` }} />
-              </div>
+                <div className="tracks__rail" aria-hidden="true">
+                  <span style={{ width: `${p * 100}%` }} />
+                </div>
 
-              <div className="tracks__list">
-                {tracks.map((track, index) => {
-                  const fill =
-                    index < activeIndex
-                      ? 1
-                      : index === activeIndex
-                        ? rest / track.seconds
-                        : 0;
+                <div className="tracks__list">
+                  {tracks.map((track, index) => {
+                    const fill =
+                      index < activeIndex
+                        ? 1
+                        : index === activeIndex
+                          ? rest / track.seconds
+                          : 0;
 
-                  return (
-                    <div
-                      key={track.no}
-                      className={`tracks__row${
-                        index === activeIndex ? " is-active" : ""
-                      }`}
-                    >
-                      <span className="tracks__no">{track.no}</span>
-                      <div className="tracks__main">
-                        <span className="tracks__title">{track.title}</span>
-                        <div className="tracks__wave" aria-hidden="true">
-                          {Array.from({ length: 28 }, (_, bar) => {
-                            const height = 6 + ((bar * 11 + index * 5) % 15) * 2;
-                            return (
-                              <span
-                                key={bar}
-                                className={`tracks__bar${
-                                  bar < fill * 28 ? " is-played" : ""
-                                }`}
-                                style={{ height: `${height}px` }}
-                              />
-                            );
-                          })}
+                    return (
+                      <div
+                        key={track.no}
+                        className={`tracks__row${
+                          index === activeIndex ? " is-active" : ""
+                        }`}
+                      >
+                        <span className="tracks__no">{track.no}</span>
+                        <div className="tracks__main">
+                          <span className="tracks__title">{track.title}</span>
+                          <div className="tracks__wave" aria-hidden="true">
+                            {Array.from({ length: 28 }, (_, bar) => {
+                              const height = 6 + ((bar * 11 + index * 5) % 15) * 2;
+                              return (
+                                <span
+                                  key={bar}
+                                  className={`tracks__bar${
+                                    bar < fill * 28 ? " is-played" : ""
+                                  }`}
+                                  style={{ height: `${height}px` }}
+                                />
+                              );
+                            })}
+                          </div>
                         </div>
+                        <span className="tracks__time">{track.duration}</span>
                       </div>
-                      <span className="tracks__time">{track.duration}</span>
-                    </div>
-                  );
-                })}
-              </div>
+                    );
+                  })}
+                </div>
 
-              <div className="tracks__foot">
-                <span className="eyebrow">Needle position</span>
-                <span className="tracks__elapsed">{formatTime(elapsed)}</span>
-                <span className="eyebrow">
-                  {String(activeIndex + 1).padStart(2, "0")} / {tracks.length}
-                </span>
+                <div className="tracks__foot">
+                  <span className="eyebrow">Needle position</span>
+                  <span className="tracks__elapsed" aria-live="polite">
+                    {formatTime(elapsed)}
+                  </span>
+                  <span className="eyebrow">
+                    {String(activeIndex + 1).padStart(2, "0")} / {tracks.length}
+                  </span>
+                </div>
               </div>
             </div>
           );
