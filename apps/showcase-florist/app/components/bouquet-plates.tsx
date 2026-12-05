@@ -30,10 +30,10 @@ const plates: Plate[] = [
     note: "Low, wide, and cut short enough to see across.",
     direction: "up",
     sprigs: [
-      { left: "22%", height: "48%", rotate: -24, size: "30%", tone: "accent", petals: 7 },
-      { left: "38%", height: "64%", rotate: -8, size: "27%", tone: "paper", petals: 5 },
-      { left: "55%", height: "58%", rotate: 11, size: "25%", tone: "ink", petals: 6 },
-      { left: "71%", height: "44%", rotate: 26, size: "23%", tone: "outline", petals: 8 },
+      { left: "18%", height: "72%", rotate: -24, size: "34%", tone: "accent", petals: 7 },
+      { left: "36%", height: "88%", rotate: -8, size: "32%", tone: "paper", petals: 5 },
+      { left: "54%", height: "82%", rotate: 11, size: "30%", tone: "ink", petals: 6 },
+      { left: "70%", height: "68%", rotate: 26, size: "28%", tone: "outline", petals: 8 },
     ],
   },
   {
@@ -43,10 +43,10 @@ const plates: Plate[] = [
     note: "Tall enough to greet you before you are inside.",
     direction: "right",
     sprigs: [
-      { left: "29%", height: "72%", rotate: -12, size: "22%", tone: "ink", petals: 6 },
-      { left: "44%", height: "86%", rotate: -2, size: "25%", tone: "paper", petals: 6 },
-      { left: "59%", height: "77%", rotate: 9, size: "21%", tone: "accent", petals: 5 },
-      { left: "74%", height: "62%", rotate: 21, size: "19%", tone: "outline", petals: 8 },
+      { left: "22%", height: "84%", rotate: -12, size: "28%", tone: "ink", petals: 6 },
+      { left: "40%", height: "94%", rotate: -2, size: "32%", tone: "paper", petals: 6 },
+      { left: "56%", height: "88%", rotate: 9, size: "28%", tone: "accent", petals: 5 },
+      { left: "72%", height: "76%", rotate: 21, size: "26%", tone: "outline", petals: 8 },
     ],
   },
   {
@@ -56,10 +56,10 @@ const plates: Plate[] = [
     note: "Small, dense, and tied to carry in one hand.",
     direction: "up",
     sprigs: [
-      { left: "30%", height: "50%", rotate: -20, size: "26%", tone: "outline", petals: 8 },
-      { left: "45%", height: "66%", rotate: -5, size: "29%", tone: "accent", petals: 7 },
-      { left: "60%", height: "55%", rotate: 14, size: "27%", tone: "paper", petals: 5 },
-      { left: "72%", height: "42%", rotate: 28, size: "22%", tone: "ink", petals: 6 },
+      { left: "24%", height: "74%", rotate: -20, size: "32%", tone: "outline", petals: 8 },
+      { left: "42%", height: "90%", rotate: -5, size: "36%", tone: "accent", petals: 7 },
+      { left: "58%", height: "80%", rotate: 14, size: "34%", tone: "paper", petals: 5 },
+      { left: "72%", height: "66%", rotate: 28, size: "28%", tone: "ink", petals: 6 },
     ],
   },
 ];
@@ -82,8 +82,8 @@ function PlateScene({ plate }: { plate: Plate }) {
               } as CSSProperties
             }
           >
-            <Stem bend={sprig.rotate / 3} leaves={index % 2 === 0} />
             <Flower tone={sprig.tone} petals={sprig.petals} />
+            <Stem bend={sprig.rotate / 3} leaves={index % 2 === 0} />
           </span>
         ))}
         <span className="plate__wrap" />
