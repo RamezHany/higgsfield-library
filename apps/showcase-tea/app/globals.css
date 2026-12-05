@@ -334,6 +334,10 @@ ul {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
+.tins > .section-head {
+  padding: 4vh 0 3vh;
+}
+
 /* 03 — Pinned chapters: leaf / water / cup */
 
 .steeps__stage {
@@ -749,33 +753,13 @@ ul {
 /* 05 — Tin plates */
 
 .tins {
-  padding: 14vh 5vw 16vh;
+  padding: 6vh 5vw 12vh;
   overflow-x: clip;
   border-top: 2px solid var(--accent);
 }
 
 .tins__wrap {
   position: relative;
-}
-
-.tins__ghost {
-  position: absolute;
-  top: auto;
-  bottom: -4%;
-  right: 0;
-  z-index: 0;
-  opacity: 0.04;
-  pointer-events: none;
-}
-
-.tins__ghost span {
-  display: block;
-  color: var(--bronze);
-  font-family: var(--display);
-  font-size: clamp(8rem, 18vw, 18rem);
-  font-weight: 700;
-  letter-spacing: -0.09em;
-  line-height: 0.7;
 }
 
 .tins__rail {
@@ -1225,24 +1209,42 @@ ul {
   }
 }
 
-/* r2-tea */
-.tins .hf-image, .tin__reveal, .plates .hf-image {
+.tin-plate {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
   overflow: hidden;
 }
-.tins .hf-image__clip,
-.tins .hf-image__inner {
+
+.tin-plate__reveal {
+  position: relative;
   display: block;
   width: 100%;
-  height: 100%;
-}
-.tins__ghost {
-  z-index: 0;
-  opacity: 0.12;
-  max-width: 45%;
   overflow: hidden;
-  pointer-events: none;
 }
+
+.tin-plate__reveal.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 0.78;
+  overflow: hidden;
+}
+
+.tin-plate__reveal .hf-image__clip,
+.tin-plate__reveal .hf-image__inner {
+  position: absolute;
+  inset: 0;
+}
+
+.tin {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
 @media (max-width: 700px) {
   .chapters > .section-head {
     padding: 10vh 5vw 6vh;
@@ -1252,22 +1254,4 @@ ul {
   .eyebrow, .chapter__index, .chapter__note, .steeps__counter {
     font-size: max(0.6875rem, 11px);
   }
-}
-
-
-/* r2-tea-ir2 */
-.tin-plate__reveal {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  min-height: 280px;
-}
-.tin-plate__reveal .hf-image__clip,
-.tin-plate__reveal .hf-image__inner {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.tin {
-  min-height: 260px;
 }
