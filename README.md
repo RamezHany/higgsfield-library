@@ -1,6 +1,6 @@
 ![Motion Commons library banner](.github/assets/banner.svg)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-ff4b1f?style=flat-square)](https://opensource.org/licenses/MIT) [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square)](https://nextjs.org/) [![Live demo](https://img.shields.io/badge/live-demo-ff4b1f?style=flat-square)](https://ramezhany.github.io/motion-commons/) [![Star on GitHub](https://img.shields.io/github/stars/RamezHany/higgsfield-library?style=flat-square&color=ff4b1f)](https://github.com/RamezHany/higgsfield-library/stargazers) [![Sponsor](https://img.shields.io/badge/sponsor-support-ff4b1f?style=flat-square)](https://github.com/sponsors/RamezHany)
+[![License: MIT](https://img.shields.io/badge/license-MIT-ff4b1f?style=flat-square)](https://opensource.org/licenses/MIT) [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square)](https://nextjs.org/) [![Live demo](https://img.shields.io/badge/live-demo-ff4b1f?style=flat-square)](https://ramezhany.github.io/motion-commons/) [![Star on GitHub](https://img.shields.io/github/stars/RamezHany/motion-commons?style=flat-square&color=ff4b1f)](https://github.com/RamezHany/motion-commons/stargazers) [![Sponsor](https://img.shields.io/badge/sponsor-support-ff4b1f?style=flat-square)](https://github.com/sponsors/RamezHany)
 
 # Motion Commons
 
