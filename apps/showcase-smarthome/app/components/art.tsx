@@ -365,34 +365,41 @@ export const MESH_DEVICES = [
 export function MeshMap({ linked }: { linked: number }) {
   const nodes = MESH_DEVICES.slice(1).map((device, i) => {
     const angle = -Math.PI / 2 + (i * Math.PI * 2) / 11;
-    const radius = i < 5 ? 112 : 178;
+    const radius = i < 5 ? 100 : 158;
+    const x = 360 + Math.cos(angle) * radius * 1.25;
+    // Keep bottom nodes above the caption band.
+    const y = Math.min(200 + Math.sin(angle) * radius * 0.88, 318);
     return {
       ...device,
-      x: 360 + Math.cos(angle) * radius * 1.35,
-      y: 200 + Math.sin(angle) * radius * 0.95,
+      x,
+      y,
       index: i + 1,
+      // Place labels toward the hub when near the caption.
+      labelOut: y > 290 ? (x > 360 ? -1 : 1) : x > 360 ? 1 : -1,
     };
   });
 
   return (
-    <svg className="mesh__svg" viewBox="0 0 720 400" role="img" aria-label="Thread mesh topology showing the hub and twelve devices joining one by one">
+    <svg className="mesh__svg" viewBox="0 0 720 420" role="img" aria-label="Thread mesh topology showing the hub and twelve devices joining one by one">
       <g stroke={ink} strokeWidth="1.25" fill="none" strokeDasharray="4 5" opacity="0.45">
-        <circle cx="360" cy="200" r="112" />
-        <circle cx="360" cy="200" r="178" />
-        <circle cx="360" cy="200" r="240" opacity="0.7" />
+        <circle cx="360" cy="190" r="100" />
+        <circle cx="360" cy="190" r="158" />
+        <circle cx="360" cy="190" r="210" opacity="0.7" />
       </g>
       <g stroke={ink} strokeWidth="1" opacity="0.35">
-        <path d="M360 16v368M76 200h568" />
+        <path d="M360 16v340M76 190h568" />
       </g>
       <text x="12" y="24" style={label} fill={ink}>THREAD MESH / 2.4 GHZ</text>
       <text x="708" y="24" textAnchor="end" style={label} fill={accent}>{String(linked).padStart(2, "0")} / 12 NODES</text>
 
       {nodes.map((node) => {
         const on = node.index < linked;
+        const labelX = node.x + node.labelOut * 19;
+        const anchor = node.labelOut > 0 ? "start" : "end";
         return (
           <g key={`${node.label}-${node.room}`}>
             <path
-              d={`M360 200 L${node.x} ${node.y}`}
+              d={`M360 190 L${node.x} ${node.y}`}
               stroke={on ? accent : ink}
               strokeWidth={on ? 2.4 : 1.25}
               opacity={on ? 1 : 0.35}
@@ -408,18 +415,18 @@ export function MeshMap({ linked }: { linked: number }) {
             />
             <circle cx={node.x} cy={node.y} r="5" fill={on ? canvas : rule} />
             <text
-              x={node.x + (node.x > 360 ? 19 : -19)}
+              x={labelX}
               y={node.y + 4}
-              textAnchor={node.x > 360 ? "start" : "end"}
+              textAnchor={anchor}
               style={mono}
               fill={on ? accent : ink}
             >
               {node.label}
             </text>
             <text
-              x={node.x + (node.x > 360 ? 19 : -19)}
+              x={labelX}
               y={node.y + 18}
-              textAnchor={node.x > 360 ? "start" : "end"}
+              textAnchor={anchor}
               style={{ ...mono, fontSize: "10px" }}
               fill={on ? accent : rule}
             >
@@ -430,13 +437,13 @@ export function MeshMap({ linked }: { linked: number }) {
       })}
 
       <g>
-        <circle cx="360" cy="200" r="30" fill={canvas} stroke={ink} strokeWidth="2" />
-        <rect x="346" y="186" width="28" height="28" fill={linked > 0 ? accent : canvas} stroke={ink} strokeWidth="2" />
-        <path d="M350 186v-10M356 186v-14M362 186v-10M368 186v-14" stroke={ink} strokeWidth="1.5" />
-        <text x="360" y="250" textAnchor="middle" style={label} fill={ink}>BRIDGE</text>
-        <text x="360" y="270" textAnchor="middle" style={mono} fill={accent}>LOCAL / STUDY</text>
+        <circle cx="360" cy="190" r="30" fill={canvas} stroke={ink} strokeWidth="2" />
+        <rect x="346" y="176" width="28" height="28" fill={linked > 0 ? accent : canvas} stroke={ink} strokeWidth="2" />
+        <path d="M350 176v-10M356 176v-14M362 176v-10M368 176v-14" stroke={ink} strokeWidth="1.5" />
+        <text x="360" y="240" textAnchor="middle" style={label} fill={ink}>BRIDGE</text>
+        <text x="360" y="258" textAnchor="middle" style={mono} fill={accent}>LOCAL / STUDY</text>
       </g>
-      <text x="360" y="392" textAnchor="middle" style={label} fill={ink}>EVERY SCENE STAYS INSIDE THE HOUSE</text>
+      <text x="360" y="404" textAnchor="middle" style={label} fill={ink}>EVERY SCENE STAYS INSIDE THE HOUSE</text>
     </svg>
   );
 }

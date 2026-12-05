@@ -60,8 +60,8 @@ export function Signal() {
 
                 <div className="signal__readout">
                   <span className="signal__count">
-                    {String(linked).padStart(2, "0")}
-                    <small> / 12</small>
+                    <em>{String(linked).padStart(2, "0")}</em>
+                    <small>/ 12</small>
                   </span>
                   <span className="signal__state">
                     {linked === MESH_DEVICES.length

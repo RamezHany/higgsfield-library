@@ -404,7 +404,7 @@ a:focus-visible {
 .plates {
   position: relative;
   overflow-x: clip;
-  padding: clamp(4rem, 9vw, 8rem) var(--pad);
+  padding: clamp(5.5rem, 11vw, 9rem) var(--pad) clamp(4rem, 9vw, 8rem);
   border-bottom: 2px solid var(--ink);
 }
 
@@ -463,6 +463,19 @@ a:focus-visible {
   min-width: 0;
 }
 
+.plate__reveal {
+  display: block;
+  overflow: hidden;
+}
+
+/* #180 ImageReveal height chain */
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .plate__canvas {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -470,6 +483,7 @@ a:focus-visible {
   padding: 1rem;
   border: 2px solid var(--ink);
   background: var(--paper);
+  height: 100%;
 }
 
 .plate__label,
@@ -631,6 +645,9 @@ a:focus-visible {
 }
 
 .signal__count {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.55rem;
   color: var(--accent);
   font-family: var(--display);
   font-size: clamp(4.5rem, 9vw, 8rem);
@@ -640,9 +657,17 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.signal__count em {
+  font-style: normal;
+}
+
 .signal__count small {
+  position: relative;
+  bottom: 0.35em;
   color: var(--muted);
-  font-size: 0.3em;
+  font-size: 0.28em;
+  letter-spacing: 0.04em;
+  line-height: 1;
 }
 
 .signal__state {
