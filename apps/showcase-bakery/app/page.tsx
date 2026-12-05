@@ -111,9 +111,17 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <span>CRUMB / 06</span>
-        <span>ONE BAKE A DAY</span>
-        <span>© 2026</span>
+        <div className="footer__brand">
+          <span>CRUMB / 06 — One bake a day</span>
+          <span className="footer__credit">
+            Built with Higgsfield Motion ·{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">Back to index</a>
+          </span>
+        </div>
+        <nav className="footer__links" aria-label="Project links">
+          <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion</a>
+          <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+        </nav>
       </footer>
     </main>
   );

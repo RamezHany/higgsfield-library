@@ -1,4 +1,5 @@
 :root {
+  /* Warm flour-and-rust bakery — not black/orange index, no purple/glow. */
   --canvas: #f2ecdf;
   --canvas-deep: #e8dfcc;
   --ink: #201c17;
@@ -7,9 +8,16 @@
   --rust: #a5361f;
   --dough: #dcc7a5;
   --crumb: #e5cca3;
-  --display: Georgia, "Times New Roman", serif;
-  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-text: var(--font-source), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-plex), "Courier New", monospace;
+  --display: var(--font-display);
+  --sans: var(--font-text);
+  --mono: var(--font-mono);
+  --fs-hero: clamp(3.2rem, 10.2vw, 10rem);
+  --fs-h2: clamp(2.4rem, 5.2vw, 5rem);
+  --fs-body: 1.0625rem;
+  --fs-label: 0.6875rem;
   --gutter: clamp(1.25rem, 5vw, 5rem);
 }
 
@@ -25,9 +33,12 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--canvas);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -55,7 +66,9 @@ a {
 
 .kicker {
   margin-bottom: 1.1rem;
-  font: 0.68rem/1.4 var(--mono);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.4;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--rust);
@@ -65,9 +78,11 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 1.25rem;
+  min-height: 44px;
   padding: 1rem 1.5rem;
   border: 1px solid var(--ink);
-  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   transition: background-color 240ms ease, color 240ms ease;
@@ -93,8 +108,8 @@ a {
 }
 
 .topbar__brand {
-  font-family: var(--display);
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
   letter-spacing: 0.02em;
   text-transform: none;
 }
@@ -139,8 +154,8 @@ a {
 .hero__statement {
   margin: clamp(1.5rem, 4vh, 3rem) 0 0;
   max-width: 13ch;
-  font-family: var(--display);
-  font-size: clamp(3.2rem, 10.2vw, 10rem);
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: -0.055em;
@@ -179,7 +194,7 @@ a {
 .hero__lede {
   max-width: 52ch;
   margin: 0;
-  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-size: var(--fs-body);
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -220,7 +235,7 @@ a {
 /* ---------- scroll-scrubbed fold study ---------- */
 
 .fold__scroll {
-  height: 260vh;
+  height: 220vh;
 }
 
 .fold__stage {
@@ -331,8 +346,8 @@ a {
 
 .fold__copy {
   max-width: 38ch;
-  margin-bottom: clamp(2rem, 5vh, 4rem);
-  font-size: 0.95rem;
+  margin-bottom: clamp(1.25rem, 3vh, 2.5rem);
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -396,10 +411,12 @@ a {
 .process {
   background: var(--ink);
   color: var(--canvas);
+  margin: 0;
 }
 
 .process .hf-pin__stage {
   border-top: 1px solid rgba(242, 236, 223, 0.2);
+  border-bottom: 1px solid rgba(242, 236, 223, 0.2);
 }
 
 .process__grid {
@@ -579,7 +596,7 @@ a {
 /* ---------- loaf plates ---------- */
 
 .plates {
-  padding: clamp(4rem, 10vh, 8rem) var(--gutter);
+  padding: clamp(3rem, 7vh, 5.5rem) var(--gutter);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -599,8 +616,8 @@ a {
 
 .section-head__title {
   margin-bottom: 1.1rem;
-  font-family: var(--display);
-  font-size: clamp(2.4rem, 5.2vw, 5rem);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -609,7 +626,7 @@ a {
 .section-head__note {
   max-width: 48ch;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -634,6 +651,7 @@ a {
   margin-top: 1rem;
   border: 1px solid var(--rule);
   background: var(--canvas-deep);
+  overflow: hidden;
 }
 
 .plate__reveal .hf-image__inner {
@@ -645,117 +663,11 @@ a {
   height: 100%;
 }
 
-.loaf {
-  position: relative;
-  height: 112%;
-  margin-top: -6%;
-  display: grid;
-  place-items: center;
-}
-
-.loaf__body {
-  position: absolute;
+.loaf-svg {
   display: block;
-  border: 1px solid var(--ink);
-}
-
-.loaf__score {
-  position: absolute;
-  display: block;
-  height: 3px;
-  background: var(--crumb);
-}
-
-.loaf__speck {
-  position: absolute;
-  display: block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #7d4526;
-}
-
-.loaf__speck--a {
-  top: 30%;
-  left: 24%;
-}
-
-.loaf__speck--b {
-  bottom: 28%;
-  right: 25%;
-}
-
-.loaf__speck--c {
-  top: 58%;
-  left: 18%;
-}
-
-.loaf--boule .loaf__body {
-  width: 68%;
-  height: 66%;
-  border-radius: 48% 52% 46% 54% / 50% 46% 54% 50%;
-  background: #94512f;
-}
-
-.loaf--boule .loaf__score--a {
-  top: 40%;
-  left: 20%;
-  width: 32%;
-  transform: rotate(-24deg);
-}
-
-.loaf--boule .loaf__score--b {
-  top: 55%;
-  left: 44%;
-  width: 24%;
-  height: 2px;
-  transform: rotate(28deg);
-}
-
-.loaf--batard .loaf__body {
-  width: 82%;
-  height: 48%;
-  border-radius: 52% 48% 46% 54% / 52% 48% 48% 52%;
-  background: #a15b34;
-  transform: rotate(-6deg);
-}
-
-.loaf--batard .loaf__score--a {
-  top: 41%;
-  left: 18%;
-  width: 38%;
-  transform: rotate(-8deg);
-}
-
-.loaf--batard .loaf__score--b {
-  top: 55%;
-  left: 36%;
-  width: 30%;
-  height: 2px;
-  transform: rotate(-8deg);
-}
-
-.loaf--tin .loaf__body {
-  width: 72%;
-  height: 56%;
-  border-radius: 44% 44% 4% 4% / 32% 32% 2% 2%;
-  background: #8d4d2c;
-}
-
-.loaf--tin .loaf__body::before {
-  content: "";
-  position: absolute;
-  top: 14%;
-  left: 12%;
-  right: 12%;
-  border-top: 1px solid var(--crumb);
-}
-
-.loaf--tin .loaf__score--a {
-  top: 27%;
-  left: 27%;
-  width: 46%;
-  height: 2px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .plate__caption {
@@ -774,7 +686,7 @@ a {
 .plate__caption p {
   max-width: 34ch;
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -782,7 +694,7 @@ a {
 /* ---------- counter ---------- */
 
 .counter {
-  padding: clamp(4rem, 10vh, 8rem) var(--gutter) 0;
+  padding: clamp(3rem, 7vh, 5.5rem) var(--gutter) 0;
 }
 
 .counter__top {
@@ -859,12 +771,46 @@ a {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: 1rem;
   padding: 2rem var(--gutter);
   border-top: 1px solid var(--rule);
-  font: 0.68rem/1.4 var(--mono);
-  letter-spacing: 0.18em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer__credit {
+  color: var(--ink-soft);
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.footer__credit a,
+.footer__links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  min-height: 44px;
+  align-items: center;
+}
+
+.footer__links a:hover,
+.footer__credit a:hover {
+  color: var(--rust);
 }
 
 @media (max-width: 900px) {
@@ -890,26 +836,52 @@ a {
 
   .fold__stage {
     grid-template-columns: 1fr;
-    align-content: center;
-    gap: 1.5rem;
+    align-content: start;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
   }
 
   .fold__scene {
-    height: 34vh;
+    height: min(28vh, 220px);
   }
 
   .fold__copy {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .fold__title {
+    margin-bottom: 0.75rem;
+    font-size: clamp(2rem, 8vw, 3rem);
   }
 
   .fold__figure {
-    font-size: clamp(3.5rem, 12vw, 6rem);
+    font-size: clamp(3rem, 12vw, 5rem);
+  }
+
+  .fold__ticks {
+    margin-top: 1rem;
   }
 
   .process__grid {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
-    gap: 1.5rem;
+    gap: 0.85rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .process__chapter h3 {
+    font-size: clamp(3rem, 14vw, 5.5rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .process__chapter-lead {
+    margin-bottom: 1rem;
+  }
+
+  .process__lines li {
+    padding: 0.55rem 0;
   }
 
   .process__rail {
