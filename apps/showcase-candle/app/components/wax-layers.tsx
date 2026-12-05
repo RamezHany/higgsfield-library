@@ -38,13 +38,15 @@ export function WaxLayers() {
     <PinnedSection
       className="layers"
       stageClassName="layers__stage"
-      length="220vh"
+      length="150vh"
       start="top"
       end="bottom"
     >
       {(progress) => {
         const p = clamp(progress);
-        const active = p >= 0.66 ? 2 : p >= 0.33 ? 1 : 0;
+        const count = layers.length;
+        const scaled = p * count;
+        const active = Math.min(count - 1, Math.floor(scaled));
         const waxOn = 0.7 + layerProgress(p, 0) * 0.3;
         const wickOn = 0.7 + layerProgress(p, 1) * 0.3;
         const scentOn = 0.7 + layerProgress(p, 2) * 0.3;
@@ -68,6 +70,15 @@ export function WaxLayers() {
                 {layers.map((layer, index) => {
                   const local = layerProgress(p, index);
                   const barStyle = { width: `${local * 100}%` } as CSSProperties;
+                  const t = scaled - index;
+                  let detailOpacity = 0;
+                  if (index === active) {
+                    if (index === 0 && t < 0.1) detailOpacity = 1;
+                    else if (t < 0.12) detailOpacity = t / 0.12;
+                    else if (index === count - 1 || t <= 0.88) detailOpacity = 1;
+                    else detailOpacity = 1 - (t - 0.88) / 0.12;
+                    detailOpacity = Math.max(detailOpacity, 0.92);
+                  }
 
                   return (
                     <div
@@ -78,7 +89,20 @@ export function WaxLayers() {
                       <div className="layer__main">
                         <span className="layer__name">{layer.name}</span>
                         <span className="layer__label">{layer.label}</span>
-                        <span className="layer__detail">{layer.detail}</span>
+                        <span
+                          className="layer__detail"
+                          style={
+                            {
+                              opacity: detailOpacity,
+                              visibility: detailOpacity > 0.02 ? "visible" : "hidden",
+                              maxHeight: detailOpacity > 0.02 ? "12rem" : 0,
+                              overflow: "hidden",
+                              transform: `translate3d(0, ${(1 - detailOpacity) * 8}px, 0)`,
+                            } as CSSProperties
+                          }
+                        >
+                          {layer.detail}
+                        </span>
                       </div>
                       <span className="layer__bar" aria-hidden="true">
                         <span style={barStyle} />
