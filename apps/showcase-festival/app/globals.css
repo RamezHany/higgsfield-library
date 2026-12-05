@@ -26,6 +26,12 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background: var(--ink);
@@ -396,14 +402,7 @@ ul {
   gap: clamp(1rem, 3vw, 3rem);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 150ms linear;
-}
-
-/* Outgoing step is fully invisible before the incoming step starts to fade. */
-.stages__layer.is-active {
-  opacity: 1;
-  pointer-events: auto;
-  transition: opacity 170ms linear 150ms;
+  /* Opacity is driven by scroll progress inline — no CSS delay gaps. */
 }
 
 .stages__rail {
@@ -535,7 +534,7 @@ ul {
 /* Paper section: three headliner posters */
 
 .lineup {
-  padding: clamp(5rem, 12vh, 10rem) 0;
+  padding: clamp(3.5rem, 8vh, 6.5rem) 0;
   background: var(--paper);
   color: var(--ink);
 }
@@ -549,7 +548,7 @@ ul {
 
 .section-head {
   max-width: 900px;
-  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+  margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
 }
 
 .section-head--split {
@@ -600,7 +599,15 @@ ul {
   background: var(--paper);
 }
 
+.plate-wrap,
+.plate-wrap .hf-image,
+.plate-wrap .hf-image__clip {
+  display: block;
+  width: 100%;
+}
+
 .plate__art {
+  min-height: clamp(14rem, 28vw, 22rem);
   border-bottom: 2px solid var(--ink);
   background: var(--paper);
 }
@@ -612,7 +619,7 @@ ul {
 }
 
 .poster-art__tag {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--mono);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -668,7 +675,7 @@ ul {
 /* Running order */
 
 .schedule {
-  padding: clamp(5rem, 12vh, 10rem) 0 6rem;
+  padding: clamp(3.5rem, 8vh, 6.5rem) 0 4rem;
   border-top: 1px solid var(--rule);
 }
 
@@ -915,7 +922,16 @@ ul {
 
   .plate-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 20px;
+  }
+
+  .plate__art {
+    min-height: 12rem;
+  }
+
+  .lineup,
+  .schedule {
+    padding-block: clamp(3rem, 8vh, 4.5rem);
   }
 
   .section-head--split {

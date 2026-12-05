@@ -1,6 +1,28 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { Space_Grotesk, Space_Mono, Unbounded } from "next/font/google";
 import "@higgsfield/motion/styles.css";
 import "./globals.css";
+
+/* Risograph poster system: condensed display, geometric text, measured mono. */
+const display = Unbounded({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const text = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-text",
+  display: "swap",
+});
+
+const mono = Space_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "FREQUENCY 07 — 19 July 2026",
@@ -10,9 +32,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${display.variable} ${text.variable} ${mono.variable}`}
+    >
       <body>{children}</body>
     </html>
   );
