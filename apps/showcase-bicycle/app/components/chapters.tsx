@@ -2,7 +2,6 @@
 
 import { PinnedSection } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
-import { tubePolygon } from "./bike-art";
 
 const CHAPTERS = [
   {
@@ -28,50 +27,139 @@ const CHAPTERS = [
   },
 ] as const;
 
-const CASSETTE = [92, 79, 66, 53, 40, 27, 16] as const;
-const CONTOURS = [16, 30, 44, 58, 72, 86] as const;
+const COGS = [36, 54, 72, 90, 108, 126, 144, 162] as const;
+const TEETH_PER_COG = Array.from({ length: 24 }, (_, index) => index * 15);
+const CONTOURS = [
+  "M0 300 C 90 280, 150 240, 230 250 C 320 262, 370 190, 450 200 C 520 210, 550 150, 600 140",
+  "M0 268 C 90 248, 150 208, 230 218 C 320 230, 370 158, 450 168 C 520 178, 550 118, 600 108",
+  "M0 236 C 90 216, 150 176, 230 186 C 320 198, 370 126, 450 136 C 520 146, 550 86, 600 76",
+  "M0 204 C 90 184, 150 144, 230 154 C 320 166, 370 94, 450 104 C 520 114, 550 54, 600 44",
+  "M0 172 C 90 152, 150 112, 230 122 C 320 134, 370 62, 450 72 C 520 82, 550 22, 600 12",
+] as const;
+const ELEVATION = [28, 42, 34, 66, 58, 92, 74, 110, 86, 64, 48] as const;
 
 function FrameScene() {
   return (
-    <div className="frame-geo" aria-hidden="true">
-      <span className="frame-geo__tube" style={{ clipPath: tubePolygon(20, 82, 42, 28, 2.6) }} />
-      <span className="frame-geo__tube" style={{ clipPath: tubePolygon(42, 28, 76, 36, 2.4) }} />
-      <span className="frame-geo__tube" style={{ clipPath: tubePolygon(76, 36, 20, 82, 3.0) }} />
-      <span className="frame-geo__node frame-geo__node--seat" />
-      <span className="frame-geo__node frame-geo__node--head" />
-      <span className="frame-geo__angle">72.5°</span>
-      <span className="frame-geo__label">6061-T6</span>
-      <span className="frame-geo__base" />
-    </div>
+    <svg className="scene-svg" viewBox="0 0 600 380" aria-hidden="true">
+      <g className="scene-svg__grid">
+        {Array.from({ length: 9 }, (_, index) => (
+          <line key={`v${index}`} x1={index * 75} y1="20" x2={index * 75} y2="360" />
+        ))}
+        {Array.from({ length: 6 }, (_, index) => (
+          <line key={`h${index}`} x1="10" y1={30 + index * 66} x2="590" y2={30 + index * 66} />
+        ))}
+      </g>
+      <line className="scene-svg__tube" x1="90" y1="312" x2="238" y2="76" />
+      <line className="scene-svg__tube" x1="238" y1="76" x2="452" y2="106" />
+      <line className="scene-svg__tube" x1="238" y1="76" x2="268" y2="312" />
+      <line className="scene-svg__tube" x1="452" y1="106" x2="486" y2="176" />
+      <line className="scene-svg__tube-thin" x1="90" y1="312" x2="268" y2="312" />
+      <line className="scene-svg__tube-thin" x1="90" y1="312" x2="238" y2="76" />
+      <circle className="scene-svg__node" cx="238" cy="76" r="9" />
+      <circle className="scene-svg__node" cx="452" cy="106" r="9" />
+      <circle className="scene-svg__node" cx="268" cy="312" r="9" />
+      <circle className="scene-svg__node" cx="90" cy="312" r="9" />
+      <path className="scene-svg__angle" d="M410 106 A 42 42 0 0 1 444 140" />
+      <text className="scene-svg__label scene-svg__label--accent" x="404" y="94">
+        72.5°
+      </text>
+      <text className="scene-svg__label" x="280" y="118">
+        73.5° SEAT
+      </text>
+      <g className="scene-svg__measure">
+        <line x1="90" y1="348" x2="486" y2="348" />
+        <line x1="90" y1="340" x2="90" y2="356" />
+        <line x1="486" y1="340" x2="486" y2="356" />
+        <line x1="268" y1="342" x2="268" y2="354" />
+      </g>
+      <text className="scene-svg__label" x="288" y="345" textAnchor="middle">
+        1,012 MM
+      </text>
+      <text className="scene-svg__caption" x="16" y="32">
+        FIG. 01 — MAIN TRIANGLE / 6061-T6
+      </text>
+    </svg>
   );
 }
 
 function DriveScene() {
   return (
-    <div className="cassette" aria-hidden="true">
-      {CASSETTE.map((size, index) => (
-        <span
-          className={index === 4 ? "cassette__ring cassette__ring--active" : "cassette__ring"}
-          key={size}
-          style={{ width: `${size}%`, height: `${size}%` }}
-        />
-      ))}
-      <span className="cassette__label">2 × 11</span>
-      <span className="cassette__sub">22 speeds · 10–42 t</span>
-    </div>
+    <svg className="scene-svg" viewBox="0 0 600 380" aria-hidden="true">
+      <g className="scene-svg__grid">
+        <line x1="300" y1="26" x2="300" y2="350" />
+        <line x1="26" y1="188" x2="574" y2="188" />
+      </g>
+      <g transform="translate(300 188)">
+        {COGS.map((diameter, index) => (
+          <g key={diameter}>
+            <circle
+              className={
+                index === 5
+                  ? "scene-svg__cog scene-svg__cog--active"
+                  : "scene-svg__cog"
+              }
+              r={diameter}
+            />
+            {TEETH_PER_COG.map((angle) => {
+              const radians = (angle * Math.PI) / 180;
+              return (
+                <line
+                  key={angle}
+                  className={index === 5 ? "scene-svg__tooth scene-svg__tooth--active" : "scene-svg__tooth"}
+                  x1={Math.cos(radians) * (diameter - 5)}
+                  y1={Math.sin(radians) * (diameter - 5)}
+                  x2={Math.cos(radians) * (diameter + 3)}
+                  y2={Math.sin(radians) * (diameter + 3)}
+                />
+              );
+            })}
+          </g>
+        ))}
+        <circle className="scene-svg__cog-core" r="22" />
+        <text className="scene-svg__readout" x="0" y="9" textAnchor="middle">
+          22
+        </text>
+      </g>
+      <line className="scene-svg__chain" x1="460" y1="118" x2="560" y2="88" />
+      <line className="scene-svg__chain" x1="460" y1="258" x2="560" y2="288" />
+      <text className="scene-svg__caption" x="16" y="32">
+        FIG. 02 — CASSETTE / 10–42 T
+      </text>
+      <text className="scene-svg__label scene-svg__label--accent" x="16" y="354">
+        2 × 11 = 22 SPEEDS
+      </text>
+    </svg>
   );
 }
 
 function TrailScene() {
   return (
-    <div className="trail-geo" aria-hidden="true">
-      {CONTOURS.map((top) => (
-        <span className="trail-geo__contour" key={top} style={{ top: `${top}%` }} />
+    <svg className="scene-svg" viewBox="0 0 600 380" aria-hidden="true">
+      <g className="scene-svg__grid">
+        {Array.from({ length: 9 }, (_, index) => (
+          <line key={`v${index}`} x1={index * 75} y1="20" x2={index * 75} y2="340" />
+        ))}
+      </g>
+      {CONTOURS.map((path) => (
+        <path className="scene-svg__contour" key={path} d={path} />
       ))}
-      <span className="trail-geo__route" />
-      <span className="trail-geo__marker" />
-      <span className="trail-geo__label">11 kg · all of it useful</span>
-    </div>
+      <polyline
+        className="scene-svg__route"
+        points="10,318 100,270 180,286 260,208 340,236 420,150 500,172 590,96"
+      />
+      <circle className="scene-svg__marker" cx="420" cy="150" r="10" />
+      <g className="scene-svg__bars">
+        {ELEVATION.map((height, index) => (
+          <rect key={index} x={30 + index * 52} y={352 - height} width="26" height={height} />
+        ))}
+      </g>
+      <text className="scene-svg__caption" x="16" y="32">
+        FIG. 03 — ELEVATION / 700C × 32 MM
+      </text>
+      <text className="scene-svg__label scene-svg__label--accent" x="500" y="368" textAnchor="end">
+        11 KG COMPLETE
+      </text>
+    </svg>
   );
 }
 
@@ -101,15 +189,16 @@ export function Chapters() {
               <div className="chapters__body">
                 <div className="chapters__scene">
                   {SCENES.map((Scene, index) => {
-                    const distance = Math.abs(scaled - (index + 0.5));
+                    const isActive = index === active;
                     return (
                       <div
-                        className="scene"
+                        className={isActive ? "scene is-active" : "scene"}
                         key={CHAPTERS[index].id}
                         style={
                           {
-                            opacity: Math.max(0, 1 - distance * 1.5),
-                            transform: `translate3d(${(scaled - (index + 0.5)) * -7}%, 0, 0)`,
+                            opacity: isActive ? 1 : 0,
+                            visibility: isActive ? "visible" : "hidden",
+                            pointerEvents: isActive ? "auto" : "none",
                           } as CSSProperties
                         }
                       >
@@ -132,9 +221,11 @@ export function Chapters() {
                       </li>
                     ))}
                   </ol>
-                  <h2 key={CHAPTERS[active].id}>{CHAPTERS[active].title}</h2>
-                  <p key={`${CHAPTERS[active].id}-copy`}>{CHAPTERS[active].copy}</p>
-                  <span className="chapters__detail">{CHAPTERS[active].detail}</span>
+                  <div className="chapters__copy-swap" key={CHAPTERS[active].id}>
+                    <h2>{CHAPTERS[active].title}</h2>
+                    <p>{CHAPTERS[active].copy}</p>
+                    <span className="chapters__detail">{CHAPTERS[active].detail}</span>
+                  </div>
                 </div>
               </div>
 

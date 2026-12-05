@@ -3,6 +3,7 @@ import { Hero } from "./components/hero";
 import { WheelScrub } from "./components/wheel-scrub";
 import { Chapters } from "./components/chapters";
 import { Plates } from "./components/plates";
+import { GeometrySheet } from "./components/bike-art";
 
 const SPECIFICATION = [
   { label: "Frame", value: "6061-T6 aluminium · hand welded · 2026 geometry" },
@@ -53,6 +54,9 @@ export default function Page() {
           </table>
 
           <div className="spec__notes">
+            <div className="spec__sheet">
+              <GeometrySheet />
+            </div>
             <h3>Build slots</h3>
             <p>
               Frames are released in quarterly blocks. Each bicycle ships with
@@ -85,6 +89,19 @@ export default function Page() {
           <span>6061 · 11 kg · 22 speeds · 2026</span>
           <span>One specification, built to order</span>
         </footer>
+        <div className="credit">
+          <span>
+            Original art, copy and code — no borrowed assets. Built with Higgsfield
+            Motion.
+          </span>
+          <nav aria-label="Project links">
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index ↗
+            </a>
+            <a href="https://github.com/ramezhany/higgsfield-library">GitHub ↗</a>
+            <a href="https://github.com/sponsors/ramezhany">Sponsor ↗</a>
+          </nav>
+        </div>
       </section>
     </main>
   );
