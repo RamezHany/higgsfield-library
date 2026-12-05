@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { PinnedSection } from "@higgsfield/motion";
+import { ShieldDiagram } from "./shield-diagram";
 
 const LAYERS = [
   {
@@ -40,7 +41,6 @@ export function ShieldSequence() {
       >
         {(progress) => {
           const step = Math.min(2, Math.floor(progress * 3));
-          const layer = LAYERS[step];
           const local = Math.min(1, progress * 3 - step);
           const sceneStyle = {
             "--spin": `${(progress * 90).toFixed(2)}deg`,
@@ -77,56 +77,27 @@ export function ShieldSequence() {
                   })}
                 </div>
 
-                <div
-                  className="shield__scene"
-                  data-step={step}
-                  style={sceneStyle}
-                  aria-hidden="true"
-                >
-                  <span className="shield__axis shield__axis--x" />
-                  <span className="shield__axis shield__axis--y" />
-
-                  <div className="shield__orbit shield__orbit--outer">
-                    {Array.from({ length: 24 }, (_, index) => (
-                      <span
-                        className="shield__tick"
-                        key={index}
-                        style={{ transform: `rotate(${index * 15}deg)` }}
-                      />
-                    ))}
-                  </div>
-
-                  <div
-                    className={`shield__orbit shield__orbit--mid${step >= 1 ? " is-on" : ""}${step === 1 ? " is-live" : ""}`}
-                  />
-                  <div
-                    className={`shield__orbit shield__orbit--inner${step >= 2 ? " is-on" : ""}${step === 2 ? " is-live" : ""}`}
-                  />
-
-                  <div className="shield__core">
-                    <div className="shield__shell" />
-                    <div className="shield__face">
-                      <span className="shield__monogram">02</span>
-                      <span className="shield__keyhole" />
-                    </div>
-                  </div>
-
-                  <span className="shield__sweep" />
-                  <span className="shield__scene-label shield__scene-label--top">
-                    LOCK / ACTIVE
-                  </span>
-                  <span className="shield__scene-label shield__scene-label--bottom">
-                    LAYER {layer.number} OF 03
-                  </span>
+                <div className="shield__scene">
+                  <ShieldDiagram step={step} style={sceneStyle} />
                 </div>
 
-                <div className="shield__copy" key={layer.id}>
-                  <span className="eyebrow shield__eyebrow">
-                    {layer.label} / {layer.number} OF 03
-                  </span>
-                  <h2 id="shield-title">{layer.title}</h2>
-                  <p>{layer.body}</p>
-                  <div className="shield__stack">{layer.stack}</div>
+                <div className="shield__copies" aria-live="polite">
+                  {LAYERS.map((layer, index) => (
+                    <div
+                      key={layer.id}
+                      className={`shield__copy${index === step ? " is-active" : ""}`}
+                      aria-hidden={index !== step}
+                    >
+                      <span className="eyebrow shield__eyebrow">
+                        {layer.label} / {layer.number} OF 03
+                      </span>
+                      <h2 id={index === step ? "shield-title" : undefined}>
+                        {layer.title}
+                      </h2>
+                      <p>{layer.body}</p>
+                      <div className="shield__stack">{layer.stack}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
 

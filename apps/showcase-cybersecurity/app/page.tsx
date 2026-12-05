@@ -1,4 +1,7 @@
 import { ImageReveal, Parallax, Reveal, TextReveal } from "@higgsfield/motion";
+import { ChainMark } from "./components/chain-marks";
+import { HeroMark } from "./components/hero-mark";
+import { PlateArt } from "./components/plate-art";
 import { ShieldSequence } from "./components/shield-sequence";
 import { ThreatCounter } from "./components/threat-counter";
 
@@ -13,7 +16,7 @@ const PLATES = [
   {
     number: "01",
     title: "INGEST",
-    art: "ingest",
+    art: "ingest" as const,
     detail:
       "Endpoints, identities and cloud control planes arrive in one stream. Four million events an hour are normalised before a person sees any of them.",
     meta: "EDGE → COLLECTOR → QUEUE",
@@ -21,7 +24,7 @@ const PLATES = [
   {
     number: "02",
     title: "DECIDE",
-    art: "decide",
+    art: "decide" as const,
     detail:
       "Correlation reduces the queue to the few events that need judgement. An analyst owns each one inside ninety seconds, with the evidence attached.",
     meta: "CORRELATE → RANK → OWN",
@@ -29,7 +32,7 @@ const PLATES = [
   {
     number: "03",
     title: "MOVE",
-    art: "move",
+    art: "move" as const,
     detail:
       "A standing team isolates, contains and hands back. Every action is written into the client's own system of record, not a private report.",
     meta: "CONTAIN → VERIFY → RELEASE",
@@ -80,27 +83,33 @@ export default function Page() {
           <span className="eyebrow">Zurich · Singapore · since 2014</span>
         </div>
 
-        <TextReveal
-          as="h1"
-          className="hero__title"
-          text="NOTHING GETS THROUGH UNSEEN."
-          split="words"
-          mode="inView"
-          stagger={90}
-          duration={820}
-        />
+        <div className="hero__stage">
+          <TextReveal
+            as="h1"
+            className="hero__title"
+            text="NOTHING GETS THROUGH UNSEEN."
+            split="words"
+            mode="inView"
+            stagger={90}
+            duration={820}
+          />
 
-        <div className="hero__foot">
-          <Reveal as="p" className="hero__lead" variant="up" delay={240}>
-            LOCK / 02 runs monitoring and response for organisations in 140
-            countries. Two standing teams, one analyst on every alert, ninety
-            seconds to first triage.
+          <Reveal className="hero__art" variant="fade" delay={180} duration={900}>
+            <HeroMark />
           </Reveal>
-          <Reveal variant="up" delay={360}>
-            <a className="button" href="#shield">
-              Enter the shield <span aria-hidden="true">↓</span>
-            </a>
-          </Reveal>
+
+          <div className="hero__foot">
+            <Reveal as="p" className="hero__lead" variant="up" delay={240}>
+              LOCK / 02 runs monitoring and response for organisations in 140
+              countries. Two standing teams, one analyst on every alert, ninety
+              seconds to first triage.
+            </Reveal>
+            <Reveal variant="up" delay={360}>
+              <a className="button" href="#shield">
+                Enter the shield <span aria-hidden="true">↓</span>
+              </a>
+            </Reveal>
+          </div>
         </div>
 
         <div className="hero__cue">
@@ -135,9 +144,26 @@ export default function Page() {
           </div>
 
           <div className="desk__plates">
-            <Parallax className="desk__ghost" distance={180} axis="y" reverse>
+            <Parallax className="desk__watermark" distance={180} axis="y" reverse>
               <span>02</span>
             </Parallax>
+
+            <div className="chain" aria-hidden="true">
+              {PLATES.map((plate, index) => (
+                <div className="chain__step" key={plate.number}>
+                  <div className="chain__icon">
+                    <ChainMark kind={plate.art} />
+                  </div>
+                  <div className="chain__copy">
+                    <span className="eyebrow">{plate.number}</span>
+                    <span className="chain__name">{plate.title}</span>
+                  </div>
+                  {index < PLATES.length - 1 ? (
+                    <span className="chain__link" />
+                  ) : null}
+                </div>
+              ))}
+            </div>
 
             <div className="plate-grid">
               {PLATES.map((plate, index) => (
@@ -155,14 +181,8 @@ export default function Page() {
                       </span>
                       <span className="plate__dot" aria-hidden="true" />
                     </div>
-                    <div
-                      className="plate__art"
-                      data-art={plate.art}
-                      aria-hidden="true"
-                    >
-                      {Array.from({ length: 18 }, (_, i) => (
-                        <span key={i} />
-                      ))}
+                    <div className="plate__art" aria-hidden="true">
+                      <PlateArt kind={plate.art} />
                     </div>
                     <div className="plate__foot">
                       <p>{plate.detail}</p>
@@ -219,8 +239,20 @@ export default function Page() {
       </section>
 
       <footer className="site-footer shell">
-        <span>LOCK / 02 · Zurich · Singapore</span>
-        <span>Monitoring 24/7 · Response in 90 seconds</span>
+        <div className="site-footer__brand">
+          <span>LOCK / 02 · Zurich · Singapore</span>
+          <span>Monitoring 24/7 · Response in 90 seconds</span>
+        </div>
+        <div className="site-footer__credit">
+          <span>Original vector drawings</span>
+          <nav className="site-footer__links" aria-label="Library links">
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index
+            </a>
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </nav>
+        </div>
       </footer>
     </main>
   );
