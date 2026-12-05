@@ -1,4 +1,5 @@
 import { CodeBlock } from "@/components/code-block";
+import { DocsNav } from "@/components/docs-nav";
 import {
   FramesDemo,
   ImageDemo,
@@ -39,14 +40,7 @@ export default function DocsPage() {
       </div>
 
       <div className="docs__grid">
-        <aside className="docs__nav" aria-label="Effect reference">
-          <span className="docs__nav-label">Reference</span>
-          {nav.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>
-              {label}
-            </a>
-          ))}
-        </aside>
+        <DocsNav items={nav} />
 
         <div className="docs__content">
           <section className="docs-section" id="install">
