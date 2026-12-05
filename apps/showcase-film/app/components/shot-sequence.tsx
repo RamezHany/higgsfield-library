@@ -134,21 +134,13 @@ function CutArt({ progress }: { progress: number }) {
   );
 }
 
-/* Outgoing copy reaches 0 before the next fades in. */
-const FADE_IN = 0.12;
-const HOLD_END = 0.88;
-const FADE_OUT = 0.12;
-
-function textOpacity(progress: number, index: number, count: number) {
-  const u = progress * count;
-  const t = u - index;
-  if (t < 0 || t > 1) return 0;
-  const fadeIn = index === 0 ? 0 : FADE_IN;
-  if (t < fadeIn) return t / fadeIn;
-  if (index === count - 1) return 1;
-  if (t <= HOLD_END) return 1;
-  if (t >= 1) return 0;
-  return 1 - (t - HOLD_END) / FADE_OUT;
+/** Exclusive hard cut — active shot at full contrast, never a grey ghost. */
+function layerStyle(isActive: boolean): CSSProperties {
+  return {
+    opacity: isActive ? 1 : 0,
+    visibility: isActive ? "visible" : "hidden",
+    pointerEvents: isActive ? "auto" : "none",
+  };
 }
 
 export function ShotSequence() {
@@ -157,10 +149,15 @@ export function ShotSequence() {
       <PinnedSection
         className="shots__pin"
         stageClassName="shots__stage"
-        length="200vh"
+        length="90vh"
+        start="top"
+        end="bottom"
       >
         {(progress) => {
-          const step = Math.min(2, Math.floor(progress * 3));
+          const step = Math.min(
+            2,
+            Math.floor(Math.min(progress * 3, 2.999)),
+          );
           const local = Math.min(1, progress * 3 - step);
 
           return (
@@ -173,20 +170,19 @@ export function ShotSequence() {
               <div className="shots__body">
                 <div className="shots__scene">
                   {SHOTS.map((item, index) => {
-                    const opacity = textOpacity(progress, index, SHOTS.length);
                     const active = index === step;
                     return (
                       <div
                         className="shots__scene-layer"
                         data-active={active}
                         key={item.id}
-                        style={{ opacity } as CSSProperties}
-                        aria-hidden={opacity === 0}
+                        style={layerStyle(active)}
+                        aria-hidden={!active}
                       >
                         <div className="shots__art-in">
-                          {index === 0 ? <SlateArt local={index === step ? local : 1} /> : null}
+                          {index === 0 ? <SlateArt local={active ? local : 1} /> : null}
                           {index === 1 ? (
-                            <TakeArt progress={progress} local={index === step ? local : 0.5} />
+                            <TakeArt progress={progress} local={active ? local : 0.5} />
                           ) : null}
                           {index === 2 ? <CutArt progress={progress} /> : null}
                         </div>
@@ -197,18 +193,14 @@ export function ShotSequence() {
 
                 <div className="shots__copy">
                   {SHOTS.map((item, index) => {
-                    const opacity = textOpacity(progress, index, SHOTS.length);
-                    const active = opacity > 0.5;
+                    const active = index === step;
                     return (
                       <div
                         className="shots__copy-layer"
                         data-active={active}
                         key={item.id}
-                        style={{
-                          opacity,
-                          pointerEvents: opacity > 0 ? "auto" : "none",
-                        }}
-                        aria-hidden={opacity === 0}
+                        style={layerStyle(active)}
+                        aria-hidden={!active}
                       >
                         <span className="eyebrow shots__eyebrow">
                           {item.number} / {item.label}
