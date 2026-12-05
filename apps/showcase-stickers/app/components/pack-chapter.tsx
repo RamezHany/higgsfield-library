@@ -8,7 +8,7 @@ import { Glyph } from "./glyph";
 export function PackChapter() {
   return (
     <section id="pack" className="pack">
-      <PinnedSection length="400vh" stageClassName="pack__stage">
+      <PinnedSection length="220vh" stageClassName="pack__stage">
         {(progress) => {
           const index = Math.min(sheets.length - 1, Math.floor(progress * sheets.length));
           const sheet = sheets[index];
