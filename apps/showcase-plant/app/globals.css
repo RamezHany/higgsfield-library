@@ -1,12 +1,16 @@
 :root {
-  --canvas: #f4f1e9;
-  --paper: #eae6da;
+  --canvas: #e8ebe2;
+  --paper: #dde2d6;
   --ink: #161815;
   --accent: #23502f;
-  --rule: rgba(22, 24, 21, 0.22);
-  --sans: Arial, Helvetica, sans-serif;
-  --display: Georgia, "Times New Roman", serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --rule: rgba(22, 24, 21, 0.28);
+  --sans: var(--font-text), Arial, Helvetica, sans-serif;
+  --text: var(--font-text), Arial, Helvetica, sans-serif;
+  --display: var(--font-display), Georgia, "Times New Roman", serif;
+  --mono: var(--font-mono), ui-monospace, SFMono-Regular, Consolas, monospace;
+  --fs-label: 0.75rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: 1.1875rem;
 }
 
 * {
@@ -21,7 +25,10 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--text);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -39,22 +46,31 @@ ol {
   margin: 0;
 }
 
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .eyebrow,
 .hero__meta,
 .hero__foot,
 .potting__counter,
+.potting__axis,
 .potting__foot,
 .plate__index,
 .plate__stamp,
 .plate__caption-title,
 .plate__caption-note,
+.plate__dimension,
+.note__day,
 .care__index,
+.care__note,
 .particulars__label,
 .particulars__value,
 .footer {
   font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -64,10 +80,12 @@ ol {
   justify-content: space-between;
   gap: 3rem;
   min-width: 16rem;
+  min-height: 44px;
+  max-width: 100%;
   border: 1px solid var(--ink);
-  padding: 0.85rem 1.1rem;
+  padding: 0.8rem 1.1rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   transition: background-color 240ms ease, color 240ms ease;
@@ -96,12 +114,14 @@ ol {
   display: flex;
   flex-direction: column;
   padding: 1.4rem clamp(1.2rem, 4vw, 4.5rem) 1.5rem;
+  overflow-x: clip;
 }
 
 .hero__bar {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
   border-bottom: 1px solid var(--ink);
   padding-bottom: 1rem;
@@ -109,7 +129,7 @@ ol {
 
 .mark {
   font-family: var(--display);
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
@@ -130,10 +150,10 @@ ol {
 .hero__title {
   align-self: end;
   font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(3.4rem, 12.4vw, 12.5rem);
-  line-height: 0.8;
-  letter-spacing: -0.075em;
+  font-weight: 500;
+  font-size: clamp(3.4rem, 12vw, 12.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.07em;
 }
 
 .hero__line {
@@ -148,18 +168,20 @@ ol {
 
 .hero__side {
   padding-bottom: 0.4rem;
+  max-width: 100%;
 }
 
 .hero__lead {
   max-width: 34ch;
   margin-bottom: 2rem;
-  font-size: clamp(0.92rem, 1.2vw, 1.06rem);
-  line-height: 1.55;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
 }
 
 .hero__foot {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.2rem;
   border-top: 1px solid var(--rule);
   padding-top: 0.9rem;
@@ -167,49 +189,46 @@ ol {
 
 .hero__rule {
   flex: 1;
+  min-width: 2rem;
   height: 1px;
   background: var(--rule);
 }
 
-/* --- CSS-only leaf and pot --- */
+/* --- SVG leaves and pot --- */
 
 .leaf {
-  position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1.7;
+  height: auto;
+  overflow: visible;
 }
 
 .leaf__blade {
-  position: absolute;
-  inset: 0;
-  background: var(--leaf-fill);
-  clip-path: polygon(
-    50% 0%, 68% 10%, 84% 28%, 94% 50%, 91% 70%, 75% 88%,
-    50% 100%, 25% 88%, 9% 70%, 6% 50%, 16% 28%, 32% 10%
-  );
-}
-
-.leaf__vein {
-  position: absolute;
-  left: 50%;
-  top: 7%;
-  bottom: 8%;
-  width: 1px;
-  background: var(--ink);
-  opacity: 0.42;
-  transform: translateX(-50%);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
 }
 
 .leaf--pale .leaf__blade {
-  border: 1px solid var(--ink);
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  clip-path: none;
+  stroke-width: 2.2;
 }
 
-.leaf--pale .leaf__vein {
-  top: 13%;
-  bottom: 13%;
+.leaf--accent .leaf__blade {
+  stroke: var(--accent);
+}
+
+.leaf__rib {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-opacity: 0.65;
+}
+
+.leaf__veins path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-opacity: 0.45;
 }
 
 .hero__plant {
@@ -268,9 +287,11 @@ ol {
   transform-origin: 50% 100%;
 }
 
-.hero__sprig--1 { --t: -40deg; --c: 40deg; --h: 58%; --w: clamp(46px, 5vw, 74px); }
-.hero__sprig--2 { --t: 2deg; --c: -2deg; --h: 76%; --w: clamp(50px, 5.6vw, 82px); }
-.hero__sprig--3 { --t: 41deg; --c: -41deg; --h: 55%; --w: clamp(44px, 4.8vw, 68px); }
+.hero__sprig--1 { --t: -48deg; --c: 48deg; --h: 54%; --w: clamp(42px, 4.6vw, 68px); }
+.hero__sprig--2 { --t: -18deg; --c: 18deg; --h: 72%; --w: clamp(48px, 5.2vw, 78px); }
+.hero__sprig--3 { --t: 8deg; --c: -8deg; --h: 82%; --w: clamp(36px, 4.2vw, 62px); }
+.hero__sprig--4 { --t: 32deg; --c: -32deg; --h: 64%; --w: clamp(46px, 5vw, 72px); }
+.hero__sprig--5 { --t: 52deg; --c: -52deg; --h: 48%; --w: clamp(40px, 4.4vw, 64px); }
 
 /* --- Intro --- */
 
@@ -279,16 +300,18 @@ ol {
   grid-template-columns: minmax(8rem, 20%) minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 7rem);
   padding: clamp(5rem, 12vh, 11rem) clamp(1.2rem, 4vw, 4.5rem) 0;
+  overflow-x: clip;
 }
 
 .intro__body {
   max-width: 62rem;
+  min-width: 0;
 }
 
 .intro__heading {
   font-family: var(--display);
   font-size: clamp(2.2rem, 5vw, 5.6rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.045em;
 }
@@ -296,7 +319,7 @@ ol {
 .intro__copy {
   max-width: 48ch;
   margin-top: 2.2rem;
-  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-size: var(--fs-lead);
   line-height: 1.6;
 }
 
@@ -328,6 +351,7 @@ ol {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
@@ -343,13 +367,14 @@ ol {
   flex-direction: column;
   justify-content: center;
   min-height: 0;
+  min-width: 0;
 }
 
 .potting__heading {
   margin-bottom: 1.4rem;
   font-family: var(--display);
   font-size: clamp(2.3rem, 4.6vw, 5.4rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 0.96;
   letter-spacing: -0.05em;
 }
@@ -361,8 +386,8 @@ ol {
 
 .potting__body {
   max-width: 38ch;
-  font-size: clamp(0.85rem, 1.05vw, 1rem);
-  line-height: 1.55;
+  font-size: var(--fs-body);
+  line-height: 1.6;
 }
 
 .potting__ledger {
@@ -379,10 +404,10 @@ ol {
   border-bottom: 1px solid var(--rule);
   padding: 0.48rem 0;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.3;
+  opacity: 0.45;
   transition: opacity 320ms ease;
 }
 
@@ -395,6 +420,7 @@ ol {
   grid-column: 2;
   grid-row: 2;
   min-height: 0;
+  min-width: 0;
   border-left: 1px solid var(--rule);
 }
 
@@ -417,8 +443,17 @@ ol {
   height: 1px;
 }
 
+.potting__axis {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.8rem;
+  z-index: 2;
+  color: var(--accent);
+}
+
 .potting__sprig {
   position: absolute;
+  z-index: 1;
   left: 50%;
   bottom: 25%;
   width: 2px;
@@ -439,6 +474,7 @@ ol {
 
 .potting__pot {
   position: absolute;
+  z-index: 2;
   left: 50%;
   bottom: 7%;
   width: 27%;
@@ -467,6 +503,36 @@ ol {
   border: 1px solid var(--ink);
 }
 
+.potting__scale {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 7%;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.potting__scale span {
+  display: block;
+  width: 12px;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0.6;
+}
+
+.potting__scale span:nth-child(even) {
+  width: 20px;
+}
+
+.potting__scale small {
+  margin-top: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
 .potting__progress {
   position: absolute;
   right: 0;
@@ -487,10 +553,11 @@ ol {
   padding-top: 0.8rem;
 }
 
-/* --- Story and ImageReveal plates --- */
+/* --- Story and plate frames --- */
 
 .story {
-  padding: clamp(5rem, 12vh, 11rem) clamp(1.2rem, 4vw, 4.5rem) clamp(4rem, 10vh, 9rem);
+  padding: clamp(4rem, 10vh, 9rem) clamp(1.2rem, 4vw, 4.5rem) clamp(2.5rem, 6vh, 5rem);
+  overflow-x: clip;
 }
 
 .story__head {
@@ -503,13 +570,13 @@ ol {
 .story__title {
   font-family: var(--display);
   font-size: clamp(2.4rem, 5.5vw, 6.2rem);
-  font-weight: 400;
-  line-height: 0.96;
+  font-weight: 500;
+  line-height: 0.98;
   letter-spacing: -0.05em;
 }
 
 .story__head p {
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 
@@ -544,6 +611,10 @@ ol {
   gap: clamp(1rem, 2.5vw, 2.6rem);
 }
 
+.plate {
+  min-width: 0;
+}
+
 .plate__window {
   border: 1px solid var(--ink);
   aspect-ratio: 3 / 4;
@@ -558,14 +629,57 @@ ol {
   height: 100%;
   padding: 1rem;
   background: var(--paper);
+  overflow: hidden;
 }
 
 .plate__scene--02 {
   background: var(--canvas);
 }
 
+.plate__background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.plate__windowframe {
+  position: absolute;
+  top: 12%;
+  left: 16%;
+  width: 68%;
+  height: 56%;
+  border: 1px solid var(--rule);
+}
+
+.plate__windowframe::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.plate__lightmark {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  width: 22%;
+  border-top: 2px solid var(--accent);
+  transform: rotate(-24deg);
+}
+
+.plate__floorline {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  border-top: 1px solid var(--rule);
+  opacity: 0.6;
+}
+
 .plate__index,
-.plate__stamp {
+.plate__stamp,
+.plate__dimension {
   position: absolute;
   left: 1rem;
   z-index: 2;
@@ -577,6 +691,14 @@ ol {
 
 .plate__stamp {
   bottom: 1rem;
+}
+
+.plate__dimension {
+  right: 1rem;
+  bottom: 3rem;
+  color: var(--accent);
+  text-align: right;
+  font-size: 0.6875rem;
 }
 
 .plate__pot {
@@ -656,7 +778,7 @@ ol {
 
 .plate__caption p {
   font-family: var(--display);
-  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
   line-height: 1.2;
 }
 
@@ -664,11 +786,102 @@ ol {
   line-height: 1.5;
 }
 
+/* --- Field notes: the three hand-offs --- */
+
+.notes {
+  padding: clamp(3rem, 7vh, 6rem) clamp(1.2rem, 4vw, 4.5rem);
+  border-top: 1px solid var(--ink);
+  overflow-x: clip;
+}
+
+.notes__head {
+  display: grid;
+  grid-template-columns: minmax(8rem, 20%) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: end;
+}
+
+.notes__head h2 {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 4.6vw, 5rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.notes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2.6rem);
+  margin-top: clamp(2.5rem, 6vh, 5rem);
+}
+
+.note {
+  min-width: 0;
+  border-top: 1px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.note__day {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.note__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.2rem;
+}
+
+.note__frame {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.4;
+}
+
+.note__shape {
+  fill: var(--canvas);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+
+.note__hair {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-opacity: 0.5;
+}
+
+.note__accent {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.note__accent-fill {
+  fill: var(--accent);
+}
+
+.note h3 {
+  margin-top: 1.4rem;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.note p {
+  margin-top: 0.6rem;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+}
+
 /* --- Care cards --- */
 
 .care {
-  padding: clamp(4rem, 10vh, 9rem) clamp(1.2rem, 4vw, 4.5rem);
+  padding: clamp(3rem, 7vh, 6.5rem) clamp(1.2rem, 4vw, 4.5rem);
   border-top: 1px solid var(--ink);
+  overflow-x: clip;
 }
 
 .care__head {
@@ -681,7 +894,7 @@ ol {
 .care__head h2 {
   font-family: var(--display);
   font-size: clamp(2.4rem, 5vw, 5.8rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.05em;
 }
@@ -694,6 +907,7 @@ ol {
 }
 
 .care__card {
+  min-width: 0;
   border-top: 1px solid var(--ink);
   padding-top: 1rem;
 }
@@ -702,17 +916,63 @@ ol {
   color: var(--accent);
 }
 
+.care__icon {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.4rem;
+}
+
+.care__frame {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.care__shape {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.care__accent {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+
+.care__accent-fill {
+  fill: var(--accent);
+}
+
+.care__hair {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-opacity: 0.5;
+}
+
+.care__dot {
+  fill: var(--accent);
+  opacity: 0.8;
+}
+
 .care__card h3 {
-  margin: 2.6rem 0 0.8rem;
+  margin: 1.4rem 0 0.8rem;
   font-family: var(--display);
   font-size: clamp(1.6rem, 2.4vw, 2.6rem);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.04em;
 }
 
 .care__card p {
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
+}
+
+.care__note {
+  display: block;
+  margin-top: 1.2rem;
+  color: var(--accent);
 }
 
 /* --- Particulars and close --- */
@@ -720,6 +980,7 @@ ol {
 .particulars {
   padding: clamp(4rem, 10vh, 9rem) clamp(1.2rem, 4vw, 4.5rem) 1.5rem;
   background: var(--paper);
+  overflow-x: clip;
 }
 
 .particulars__head {
@@ -732,7 +993,7 @@ ol {
 .particulars__head h2 {
   font-family: var(--display);
   font-size: clamp(2.4rem, 5vw, 5.8rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.05em;
 }
@@ -760,8 +1021,8 @@ ol {
 }
 
 .particulars__detail {
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: var(--fs-body);
+  line-height: 1.6;
 }
 
 .endcap {
@@ -778,7 +1039,7 @@ ol {
   grid-column: 1;
   font-family: var(--display);
   font-size: clamp(2.2rem, 4.8vw, 5.4rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.05em;
 }
@@ -787,7 +1048,7 @@ ol {
   grid-column: 1;
   max-width: 46ch;
   margin-top: 1.2rem;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 
@@ -799,10 +1060,24 @@ ol {
 .footer {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
   margin-top: clamp(4rem, 10vh, 8rem);
   border-top: 1px solid var(--rule);
   padding-top: 1rem;
+}
+
+.footer__credit {
+  max-width: 100%;
+}
+
+.footer a {
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+}
+
+.footer a:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 1000px) {
@@ -817,6 +1092,7 @@ ol {
   .story__head,
   .intro,
   .care__head,
+  .notes__head,
   .particulars__head {
     grid-template-columns: 1fr;
   }
@@ -844,7 +1120,8 @@ ol {
     grid-template-columns: minmax(12rem, 38%) minmax(0, 1fr);
   }
 
-  .plates {
+  .plates,
+  .notes__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -862,6 +1139,14 @@ ol {
     display: none;
   }
 
+  .hero__body {
+    padding-top: 2rem;
+  }
+
+  .hero__title {
+    font-size: clamp(3rem, 13vw, 6rem);
+  }
+
   .hero__side {
     display: block;
   }
@@ -872,9 +1157,15 @@ ol {
     margin-bottom: 1.5rem;
   }
 
-  .hero__sprig--1 { --w: 36px; }
-  .hero__sprig--2 { --w: 40px; }
-  .hero__sprig--3 { --w: 34px; }
+  .hero__sprig--1 { --w: 32px; }
+  .hero__sprig--2 { --w: 36px; }
+  .hero__sprig--3 { --w: 28px; }
+  .hero__sprig--4 { --w: 34px; }
+  .hero__sprig--5 { --w: 30px; }
+
+  .hero__foot {
+    font-size: 0.6875rem;
+  }
 
   .potting__grid {
     grid-template-columns: 1fr;
@@ -898,7 +1189,8 @@ ol {
   }
 
   .potting__body,
-  .potting__ledger {
+  .potting__ledger,
+  .potting__scale {
     display: none;
   }
 
@@ -907,15 +1199,34 @@ ol {
   }
 
   .plates,
+  .notes__grid,
   .care__grid,
   .endcap {
     grid-template-columns: 1fr;
+  }
+
+  .plate__dimension {
+    display: none;
+  }
+
+  .particulars__list li {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .particulars__detail {
+    grid-column: 1;
   }
 
   .endcap .button {
     grid-column: 1;
     grid-row: auto;
     justify-self: start;
+    width: 100%;
+  }
+
+  .hero__side .button {
+    width: 100%;
   }
 
   .footer {

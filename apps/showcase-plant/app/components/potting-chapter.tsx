@@ -2,7 +2,7 @@
 
 import { PinnedSection } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
-import { Leaf, type LeafTone } from "./leaf";
+import { Leaf, type LeafShape, type LeafTone } from "./leaf";
 
 type Stem = {
   name: string;
@@ -11,17 +11,18 @@ type Stem = {
   length: string;
   size: string;
   tone: LeafTone;
+  shape: LeafShape;
   at: number;
 };
 
 const stems: Stem[] = [
-  { name: "FICUS", nursery: "Yard Gate", tilt: -46, length: "62%", size: "clamp(44px, 5.6vw, 86px)", tone: "accent", at: 0.1 },
-  { name: "MONSTERA", nursery: "Fern Hollow", tilt: -29, length: "78%", size: "clamp(48px, 6vw, 92px)", tone: "ink", at: 0.21 },
-  { name: "POTHOS", nursery: "North Row", tilt: -13, length: "68%", size: "clamp(42px, 5vw, 80px)", tone: "accent", at: 0.32 },
-  { name: "CALATHEA", nursery: "Quarry Green", tilt: 5, length: "84%", size: "clamp(46px, 5.8vw, 88px)", tone: "ink", at: 0.43 },
-  { name: "PHILODENDRON", nursery: "Fern Hollow", tilt: 23, length: "71%", size: "clamp(44px, 5.4vw, 84px)", tone: "accent", at: 0.54 },
-  { name: "SANSEVIERIA", nursery: "Yard Gate", tilt: 41, length: "59%", size: "clamp(40px, 5vw, 78px)", tone: "ink", at: 0.65 },
-  { name: "SPATHIPHYLLUM", nursery: "North Row", tilt: 57, length: "51%", size: "clamp(38px, 4.8vw, 74px)", tone: "accent", at: 0.76 },
+  { name: "FICUS", nursery: "Yard Gate", tilt: -46, length: "62%", size: "clamp(44px, 5.6vw, 86px)", tone: "accent", shape: "oval", at: 0.1 },
+  { name: "MONSTERA", nursery: "Fern Hollow", tilt: -29, length: "78%", size: "clamp(48px, 6vw, 92px)", tone: "ink", shape: "split", at: 0.21 },
+  { name: "POTHOS", nursery: "North Row", tilt: -13, length: "68%", size: "clamp(42px, 5vw, 80px)", tone: "accent", shape: "heart", at: 0.32 },
+  { name: "CALATHEA", nursery: "Quarry Green", tilt: 5, length: "84%", size: "clamp(46px, 5.8vw, 88px)", tone: "ink", shape: "lance", at: 0.43 },
+  { name: "PHILODENDRON", nursery: "Fern Hollow", tilt: 23, length: "71%", size: "clamp(44px, 5.4vw, 84px)", tone: "accent", shape: "round", at: 0.54 },
+  { name: "SANSEVIERIA", nursery: "Yard Gate", tilt: 41, length: "59%", size: "clamp(40px, 5vw, 78px)", tone: "ink", shape: "striped", at: 0.65 },
+  { name: "SPATHIPHYLLUM", nursery: "North Row", tilt: 57, length: "51%", size: "clamp(38px, 4.8vw, 74px)", tone: "accent", shape: "lance", at: 0.76 },
 ];
 
 function between(progress: number, start: number, end: number) {
@@ -80,6 +81,7 @@ export function PottingChapter() {
               <div className="potting__work" aria-hidden="true">
                 <span className="potting__rule potting__rule--v" />
                 <span className="potting__rule potting__rule--h" />
+                <span className="potting__axis">N ↑ / DISPLAY BENCH</span>
                 {stems.map((stem) => {
                   const lift = easeOut(between(progress, stem.at, stem.at + 0.17));
                   const style = {
@@ -93,7 +95,7 @@ export function PottingChapter() {
 
                   return (
                     <span className="potting__sprig" key={stem.name} style={style}>
-                      <Leaf tone={stem.tone} />
+                      <Leaf tone={stem.tone} shape={stem.shape} />
                     </span>
                   );
                 })}
@@ -101,6 +103,12 @@ export function PottingChapter() {
                   className="potting__pot"
                   style={{ "--pot-grow": 0.78 + pot * 0.22 } as CSSProperties}
                 />
+                <div className="potting__scale">
+                  {[0, 1, 2, 3, 4, 5, 6, 7].map((tick) => (
+                    <span key={tick} />
+                  ))}
+                  <small>0 — 30 CM / POT DEPTH</small>
+                </div>
                 <span className="potting__progress">
                   <span style={{ width: `${(progress * 100).toFixed(2)}%` }} />
                 </span>
