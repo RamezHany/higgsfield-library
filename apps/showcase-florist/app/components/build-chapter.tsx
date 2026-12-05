@@ -88,10 +88,15 @@ export function BuildChapter() {
       <PinnedSection
         className="build__pin"
         stageClassName="build__stage"
-        length="160vh"
+        length="110vh"
       >
         {(progress) => {
-          const placed = stems.filter((_, index) => progress > 0.08 + index * 0.13).length;
+          /* First three stems sit in the vase on entry; last two arrive on scroll. */
+          const seedCount = 3;
+          const placed = Math.max(
+            seedCount,
+            stems.filter((_, index) => progress > 0.05 + index * 0.14).length,
+          );
 
           return (
             <div className="build__grid">
@@ -114,7 +119,7 @@ export function BuildChapter() {
                 </p>
                 <ol className="build__ledger">
                   {stems.map((stem, index) => {
-                    const active = progress > 0.08 + index * 0.13;
+                    const active = index < seedCount || progress > 0.05 + index * 0.14;
                     return (
                       <li className={active ? "is-active" : undefined} key={stem.name}>
                         <span>{String(index + 1).padStart(2, "0")}</span>
@@ -130,9 +135,10 @@ export function BuildChapter() {
                 <span className="build__work-rule build__work-rule--v" />
                 <span className="build__work-rule build__work-rule--h" />
                 {stems.map((stem, index) => {
-                  const lift = easeOut(
-                    between(progress, 0.08 + index * 0.13, 0.34 + index * 0.13),
-                  );
+                  const seeded = index < seedCount;
+                  const lift = seeded
+                    ? 1
+                    : easeOut(between(progress, 0.12 + (index - seedCount) * 0.22, 0.42 + (index - seedCount) * 0.22));
                   const style = {
                     "--left": stem.left,
                     "--height": stem.height,
@@ -153,7 +159,7 @@ export function BuildChapter() {
                 })}
                 <div className="build__wrap" />
                 <span className="build__progress">
-                  <span style={{ width: `${progress * 100}%` }} />
+                  <span style={{ width: `${Math.max(0.45, progress) * 100}%` }} />
                 </span>
               </div>
 
