@@ -171,7 +171,7 @@ export default function Page() {
         </div>
         <ul className="facts__list">
           {facts.map((fact) => (
-            <Reveal as="li" className="fact" key={fact.number} variant="up">
+            <Reveal as="li" className="fact" key={fact.number} variant="up" threshold={0.08}>
               <span className="fact__number">{fact.number}</span>
               <span className="fact__name">{fact.name}</span>
               <span className="fact__detail">{fact.detail}</span>
