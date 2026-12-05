@@ -37,7 +37,7 @@ export function ShieldSequence() {
       <PinnedSection
         className="shield__pin"
         stageClassName="shield__stage"
-        length="180vh"
+        length="145vh"
       >
         {(progress) => {
           const step = Math.min(2, Math.floor(progress * 3));
