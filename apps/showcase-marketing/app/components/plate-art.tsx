@@ -80,18 +80,18 @@ export function CampaignArt() {
       <text x="22" y="34" style={micro}>CAMPAIGN / SABLE SPORTS</text>
       <text x="398" y="34" textAnchor="end" style={micro}>240 CUTS</text>
 
-      <rect x="22" y="48" width="376" height="222" fill="var(--accent)" />
-      <path d="M22 48 L398 168 L398 196 L22 76 Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="1" />
-      <path d="M22 222 L398 102 L398 130 L22 250 Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="1" />
-      <text x="34" y="236" style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 84, letterSpacing: "-0.06em", fill: "var(--ink)" }}>
+      <rect x="22" y="56" width="376" height="214" fill="var(--accent)" />
+      <path d="M22 56 L398 176 L398 204 L22 84 Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="1" />
+      <path d="M22 230 L398 110 L398 138 L22 258 Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="1" />
+      <text x="34" y="252" style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 72, letterSpacing: "-0.06em", fill: "var(--ink)" }}>
         MOVE
       </text>
       <g stroke="var(--ink)" strokeWidth="1">
-        <path d="M14 40 H36 M25 29 V51 M384 40 H406 M395 29 V51 M14 278 H36 M25 267 V289 M384 278 H406 M395 267 V289" />
+        <path d="M14 48 H36 M25 37 V59 M384 48 H406 M395 37 V59 M14 278 H36 M25 267 V289 M384 278 H406 M395 267 V289" />
       </g>
       <g fill="var(--ink)">
         {Array.from({ length: 12 }, (_, index) => (
-          <rect key={index} x={22 + index * 31.3} y="48" width="12" height="5" />
+          <rect key={index} x={22 + index * 31.3} y="56" width="12" height="5" />
         ))}
       </g>
 

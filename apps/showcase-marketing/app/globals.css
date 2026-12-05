@@ -438,7 +438,8 @@ a {
 
 .work__ghost {
   position: absolute;
-  top: 12%;
+  top: auto;
+  bottom: 8%;
   left: 0;
   right: 0;
   display: flex;
@@ -449,14 +450,14 @@ a {
 
 .work__ghost span {
   font-family: var(--display);
-  font-size: clamp(3rem, 12vw, 10rem);
+  font-size: clamp(2.4rem, 9vw, 7rem);
   font-weight: 800;
   letter-spacing: -0.08em;
   line-height: 1;
   white-space: nowrap;
   color: transparent;
   -webkit-text-stroke: 1px var(--rule);
-  opacity: 0.55;
+  opacity: 0.18;
 }
 
 .work__head {
@@ -510,18 +511,22 @@ a {
   overflow: hidden;
 }
 
-/* #180: clip lives on inner shell — both shells fill the plate. */
+/* #180 ImageReveal height chain */
+.plate__reveal.hf-image,
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .plate__canvas {
   min-height: clamp(14rem, 24vw, 22rem);
+  padding-top: 0.35rem;
   border-bottom: 1px solid var(--rule);
   background: var(--paper);
+  overflow: visible;
 }
 
 .plate-art__svg {
@@ -701,6 +706,21 @@ a {
 }
 
 @media (max-width: 700px) {
+  .plate__canvas {
+    min-height: 16rem;
+    padding-top: 0.75rem;
+  }
+
+  .plate-art__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .work__ghost {
+    display: none;
+  }
+
   .hero__meta {
     display: none;
   }
