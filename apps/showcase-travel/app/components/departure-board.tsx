@@ -32,14 +32,16 @@ export function DepartureBoard() {
             <ul className="departures__list">
               {departures.map((departure, index) => {
                 const isActive = index === active;
+                const reached = index <= active;
                 return (
                   <li
                     className={isActive ? "departure is-on" : "departure"}
                     key={departure.city}
                     style={
                       {
-                        opacity: isActive ? 1 : 0.42,
-                        transform: `translate3d(${isActive ? 0 : 6}px, 0, 0)`,
+                        /* Full contrast once reached — never washed-out grey rows. */
+                        opacity: reached ? 1 : 0.28,
+                        transform: `translate3d(${isActive ? 0 : 4}px, 0, 0)`,
                       } as CSSProperties
                     }
                   >

@@ -40,19 +40,15 @@ export function RoutePin() {
     <PinnedSection
       className="route"
       stageClassName="route__stage"
-      length="190vh"
+      length="90vh"
       start="top"
       end="bottom"
     >
       {(progress) => {
         const p = clamp01(progress);
-        /* Three equal chapters with hard hand-offs — outgoing fully gone first. */
+        /* Three equal chapters — hard hand-offs, never a blank sticky stage. */
         const segment = p * 3;
-        const active = Math.min(2, Math.floor(segment + 0.001));
-        const local = segment - active;
-        const chapterOpacity = local > 0.82 || (active > 0 && local < 0.08) ? 0 : 1;
-        /* Fade the pinned title before the next section takes the viewport. */
-        const titleOpacity = p > 0.88 ? Math.max(0, 1 - (p - 0.88) / 0.08) : 1;
+        const active = Math.min(2, Math.floor(Math.min(segment, 2.999)));
 
         return (
           <div className="route__inner">
@@ -61,10 +57,7 @@ export function RoutePin() {
               <span className="route__legend">Three chapters / one line</span>
             </div>
 
-            <h2
-              className="route__title"
-              style={{ opacity: titleOpacity }}
-            >
+            <h2 className="route__title">
               Three stops.
               <br />
               One line.
@@ -76,16 +69,17 @@ export function RoutePin() {
 
             <div className="route__chapters">
               {chapters.map((chapter, index) => {
-                const isActive = index === active && chapterOpacity > 0;
+                const isActive = index === active;
                 return (
                   <article
                     className={isActive ? "route__chapter is-active" : "route__chapter"}
                     key={chapter.number}
                     aria-hidden={!isActive}
                     style={
-                      index === active
-                        ? ({ opacity: chapterOpacity } as CSSProperties)
-                        : undefined
+                      {
+                        opacity: isActive ? 1 : 0,
+                        visibility: isActive ? "visible" : "hidden",
+                      } as CSSProperties
                     }
                   >
                     <div className="route__chapter-art">
