@@ -107,12 +107,14 @@ export default function Page() {
         </header>
 
         <div className="story__quote">
-          <Parallax distance={130}>
-            <span aria-hidden="true">“</span>
-            <p>
-              A press is not a blender. Nothing spins, nothing heats, and nothing is
-              hidden by a scoop of ice.
-            </p>
+          <Parallax distance={48} className="story__quote-block">
+            <blockquote>
+              <span aria-hidden="true">“</span>
+              <p>
+                A press is not a blender. Nothing spins, nothing heats, and nothing is
+                hidden by a scoop of ice.
+              </p>
+            </blockquote>
           </Parallax>
         </div>
 

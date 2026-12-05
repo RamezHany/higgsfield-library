@@ -100,33 +100,32 @@ export function BottleArt({ number, name, subtitle, kind, tone }: BottleArtProps
       <rect x="116" y="138" width="68" height="124" fill="var(--label)" stroke="var(--ink)" strokeWidth="2" />
       <g fill="var(--label-ink)" stroke="var(--label-ink)">
         {kind === "citrus" && (
-          <g transform="translate(150 188)">
-            <circle r="18" fill="none" strokeWidth="2" />
+          <g transform="translate(150 188)" fill="none" strokeWidth="2">
+            <circle r="18" />
             {Array.from({ length: 8 }, (_, index) => (
               <path
                 key={index}
-                d="M0 0 L0 -16"
+                d="M0 0 L0 -15"
                 strokeWidth="1.5"
                 transform={`rotate(${index * 45})`}
               />
             ))}
-            <circle r="3" />
+            <circle r="3" fill="currentColor" stroke="none" />
           </g>
         )}
         {kind === "ginger" && (
-          <g transform="translate(150 188)">
-            <path d="M-20 6 Q-22 -8 -8 -12 Q-2 -22 8 -14 Q22 -12 20 2 Q22 14 6 14 Q-6 18 -20 6 Z" fill="none" strokeWidth="2" />
-            <circle cx="-10" cy="-10" r="5" fill="none" strokeWidth="1.5" />
-            <circle cx="9" cy="-12" r="6" fill="none" strokeWidth="1.5" />
-            <circle cx="13" cy="7" r="4" fill="none" strokeWidth="1.5" />
+          <g transform="translate(150 188)" fill="none" strokeWidth="2">
+            <path d="M-22 8 C-28 -4 -14 -18 -2 -12 C4 -24 18 -16 20 -4 C30 -2 28 14 14 16 C4 24 -14 22 -22 8 Z" />
+            <path d="M-10 -4 C-4 -10 6 -8 10 0" strokeWidth="1.5" />
+            <path d="M2 8 C8 4 16 8 18 14" strokeWidth="1.5" />
           </g>
         )}
         {kind === "green" && (
           <g transform="translate(150 188)" fill="none" strokeWidth="2">
-            <path d="M0 -20 V18" />
-            <path d="M0 -6 Q-20 -16 -18 -2 Q-16 8 0 -6 Z" />
-            <path d="M0 2 Q20 -8 18 6 Q16 14 0 2 Z" />
-            <path d="M0 10 Q-14 18 -10 24 Q-4 26 0 10 Z" />
+            <path d="M0 -22 V20" />
+            <path d="M0 -10 C-18 -18 -24 -2 -10 4 C-2 8 0 -2 0 -10 Z" />
+            <path d="M0 2 C18 -6 24 10 10 14 C2 16 0 8 0 2 Z" />
+            <path d="M0 12 C-12 18 -8 28 0 22 Z" />
           </g>
         )}
       </g>

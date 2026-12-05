@@ -41,7 +41,7 @@ export function BlendChapters() {
       <PinnedSection
         className="chapters__pin"
         stageClassName="chapters__stage"
-        length="220vh"
+        length="160vh"
       >
         {(rawProgress) => {
           const progress = Math.min(1, Math.max(0, rawProgress));
