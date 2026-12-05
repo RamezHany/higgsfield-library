@@ -233,8 +233,9 @@ ul {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
   gap: clamp(1.5rem, 5vw, 5vw);
-  min-height: min(72vh, 640px);
-  padding: clamp(5rem, 14vh, 14vh) var(--pad-x);
+  min-height: auto;
+  padding: clamp(3.5rem, 8vh, 7vh) var(--pad-x);
+  margin-bottom: clamp(1.5rem, 4vh, 3rem);
   background: var(--ink);
   color: var(--paper);
   border-bottom: 4px solid var(--accent);
@@ -289,7 +290,14 @@ h2 {
 }
 
 .route-scrub {
-  height: 170vh;
+  height: 130vh;
+}
+
+.chapter#route {
+  margin-top: 0;
+  padding-top: clamp(1rem, 3vh, 2rem);
+  background: var(--paper);
+  isolation: isolate;
 }
 
 .route-scrub__stage {
@@ -663,11 +671,70 @@ h2 {
   opacity: 0.85;
 }
 
+.line__manifest {
+  width: min(92%, 36rem);
+  margin: 0 auto 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.line__manifest-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: max(0.6875rem, 11px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.line__manifest-grid {
+  display: grid;
+  gap: 0;
+}
+
+.line__manifest-row {
+  display: grid;
+  grid-template-columns: 2rem 3.5rem 4.5rem 1fr;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: max(0.6875rem, 11px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.35;
+}
+
+.line__manifest-row:last-child {
+  border-bottom: 0;
+}
+
+.line__manifest-row.is-on {
+  opacity: 1;
+  background: rgba(232, 72, 36, 0.06);
+}
+
+.line__manifest-row strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.line__manifest-row em {
+  font-style: normal;
+  color: var(--accent);
+}
+
 .line__rail {
   position: relative;
   width: 84%;
   height: 4px;
-  margin: 5.2rem auto;
+  margin: 1.4rem auto 0.8rem;
 }
 
 .line__base,
@@ -870,11 +937,13 @@ h2 {
 }
 
 /* #180: clip lives on inner shell — keep both shells filling the plate. */
+.document__visual.hf-image,
 .document__visual .hf-image__clip,
 .document__visual .hf-image__inner {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .doc {
