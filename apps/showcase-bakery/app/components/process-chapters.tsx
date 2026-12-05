@@ -44,9 +44,7 @@ const chapters = [
   },
 ] as const;
 
-const centers = [0.08, 0.5, 0.92];
-
-/** Scroll choreography for the three movements of the bake. */
+/** Exclusive chapter fades — outgoing copy fully hidden before the next appears. */
 export function ProcessChapters() {
   const reduced = useReducedMotion();
 
@@ -54,11 +52,14 @@ export function ProcessChapters() {
     <PinnedSection
       className="process"
       stageClassName="process__stage"
-      length="170vh"
+      length="150vh"
     >
       {(progress) => {
         const p = reduced ? 0.92 : clamp01(progress);
         const active = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
+        const local = (p * 3) % 1;
+        // Hold fully opaque in the middle of each third; fade only at edges so no ghosts.
+        const hold = local < 0.12 ? local / 0.12 : local > 0.88 ? (1 - local) / 0.12 : 1;
 
         if (reduced) {
           return (
@@ -103,17 +104,19 @@ export function ProcessChapters() {
 
             <div className="process__panels">
               {chapters.map((chapter, index) => {
-                const offset = p - centers[index];
-                const opacity = clamp01(1 - Math.abs(offset) * 3.4);
-                const shift = Math.max(-40, Math.min(40, -offset * 36));
+                const visible = index === active;
                 const style = {
-                  opacity,
-                  transform: `translate3d(0, ${shift}px, 0)`,
+                  opacity: visible ? hold : 0,
+                  visibility: visible && hold > 0.02 ? "visible" : "hidden",
+                  transform: `translate3d(0, ${visible ? (1 - hold) * 12 : 0}px, 0)`,
+                  pointerEvents: visible ? "auto" : "none",
                 } as CSSProperties;
 
                 return (
                   <article className="process__chapter" key={chapter.number} style={style}>
-                    <span className="kicker">{chapter.number} / {chapter.name}</span>
+                    <span className="kicker">
+                      {chapter.number} / {chapter.name}
+                    </span>
                     <h3>{chapter.name}</h3>
                     <p className="process__chapter-lead">{chapter.lead}</p>
                     <ul className="process__lines">
