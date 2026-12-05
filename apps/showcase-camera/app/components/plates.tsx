@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@higgsfield/motion";
 
 /** Original bench drawings. Every plate is authored as vector geometry. */
 function SensorStack() {
@@ -172,12 +172,7 @@ const PLATES = [
 
 export function Plates() {
   return (
-    <section className="plates" id="plates">
-      <Parallax className="plates__ghost" distance={180} axis="y">
-        <span aria-hidden="true">35</span>
-      </Parallax>
-
-      <div className="plates__head">
+    <section className="plates" id="plates"><div className="plates__head">
         <Reveal variant="clip">
           <span className="eyebrow">04 / The make</span>
           <h2>Three plates from the bench.</h2>
