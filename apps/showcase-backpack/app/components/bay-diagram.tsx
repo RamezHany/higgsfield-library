@@ -7,25 +7,32 @@ export function BayDiagram({ kind }: { kind: number }) {
 
         {kind === 0 && (
           <>
-            <path className="bd-line" d="M34 26h252v76H34Z" />
-            <path className="bd-dash" d="M160 26v76" />
-            {/* jacket */}
-            <path className="bd-fill" d="M52 40c10-8 18-8 24 0l18 10-4 38H50l-6-38Z" />
-            <path className="bd-line" d="M64 40v46M46 62l20 6M82 62l-18 6" />
-            {/* camera body and lens */}
-            <rect className="bd-fill" x="116" y="48" width="38" height="28" />
-            <circle className="bd-accent-line" cx="135" cy="62" r="10" />
-            <circle className="bd-line" cx="135" cy="62" r="5" />
-            <path className="bd-line" d="M122 48v-6h12v6" />
-            {/* ration pack */}
-            <path className="bd-fill" d="M188 42h64v48h-64Z" />
-            <path className="bd-dash" d="M188 54h64M188 78h64" />
-            <text className="bd-text" x="220" y="70" textAnchor="middle">
-              RATIONS
+            <path className="bd-line" d="M28 22h264v88H28Z" />
+            {/* clamshell split */}
+            <path className="bd-dash" d="M160 22v88" />
+            {/* left: organiser panel with sleeves */}
+            <path className="bd-fill" d="M40 34h108v64H40Z" />
+            <path className="bd-line" d="M48 42h92M48 58h92M48 74h92" />
+            <path className="bd-accent-line" d="M48 42v48M92 42v48" />
+            <text className="bd-text" x="86" y="54" textAnchor="middle">
+              ORGANISER
             </text>
-            <path className="bd-dim" d="M34 116h252M34 110v12M286 110v12" />
+            <text className="bd-text" x="86" y="70" textAnchor="middle">
+              6 SLOTS
+            </text>
+            {/* right: laptop sleeve suspended */}
+            <rect className="bd-fill" x="176" y="40" width="100" height="52" rx="3" />
+            <path className="bd-line" d="M184 48h84v36h-84Z" />
+            {Array.from({ length: 7 }, (_, i) => (
+              <path className="bd-hatch" key={i} d={`M${190 + i * 11} 80l8-28`} />
+            ))}
+            <path className="bd-accent-line" d="M176 96h100M176 90v12M276 90v12" />
+            <text className="bd-text bd-text--accent" x="226" y="36" textAnchor="middle">
+              LAPTOP SLEEVE
+            </text>
+            <path className="bd-dim" d="M28 118h264M28 112v12M292 112v12" />
             <text className="bd-text" x="160" y="128" textAnchor="middle">
-              MAIN / 16 L / CLAMSHELL OPENS FLAT
+              MAIN / 16 L / SLEEVE + ORGANISER
             </text>
           </>
         )}
