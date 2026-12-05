@@ -98,44 +98,44 @@ export function HeadphoneHeroArt() {
 export function ChamberLayerArt({ layer }: { layer: 0 | 1 | 2 }) {
   if (layer === 0) {
     return (
-      <svg className="layer-svg" viewBox="0 0 280 160" aria-hidden="true">
-        <rect className="layer-svg__frame" x="8" y="18" width="264" height="124" rx="8" />
-        <path className="layer-svg__shell" d="M 40 40 H 240 V 120 H 40 Z" />
-        <path className="layer-svg__shell-thick" d="M 40 40 H 240 V 52 H 52 V 108 H 240 V 120 H 40 Z" />
-        <line className="layer-svg__rule" x1="40" y1="80" x2="240" y2="80" />
-        <text className="layer-svg__label" x="56" y="74">1.2 mm ALUMINIUM</text>
-        <text className="layer-svg__label" x="56" y="98">ONE SEAM · NO BRACE</text>
+      <svg className="layer-svg" viewBox="0 0 280 180" aria-hidden="true">
+        <rect className="layer-svg__frame" x="6" y="10" width="268" height="160" rx="6" />
+        <path className="layer-svg__shell" d="M 28 34 H 252 V 146 H 28 Z" />
+        <path className="layer-svg__shell-thick" d="M 28 34 H 252 V 52 H 46 V 128 H 252 V 146 H 28 Z" />
+        <line className="layer-svg__rule" x1="28" y1="90" x2="252" y2="90" />
+        <text className="layer-svg__label" x="54" y="78">1.2 mm ALUMINIUM</text>
+        <text className="layer-svg__label" x="54" y="112">ONE SEAM · NO BRACE</text>
       </svg>
     );
   }
 
   if (layer === 1) {
     return (
-      <svg className="layer-svg" viewBox="0 0 280 160" aria-hidden="true">
-        <rect className="layer-svg__frame" x="8" y="18" width="264" height="124" rx="8" />
-        <ellipse className="layer-svg__chamber" cx="140" cy="80" rx="78" ry="48" />
-        <ellipse className="layer-svg__chamber-inner" cx="140" cy="80" rx="52" ry="30" />
-        <circle className="layer-svg__driver-dot" cx="140" cy="80" r="14" />
-        <circle className="layer-svg__driver-core" cx="140" cy="80" r="5" />
-        <text className="layer-svg__label" x="28" y="40">SEALED REAR</text>
-        <text className="layer-svg__label" x="176" y="140">DECAY 14 ms @ 1 kHz</text>
+      <svg className="layer-svg" viewBox="0 0 280 180" aria-hidden="true">
+        <rect className="layer-svg__frame" x="6" y="10" width="268" height="160" rx="6" />
+        <ellipse className="layer-svg__chamber" cx="140" cy="90" rx="92" ry="56" />
+        <ellipse className="layer-svg__chamber-inner" cx="140" cy="90" rx="60" ry="34" />
+        <circle className="layer-svg__driver-dot" cx="140" cy="90" r="18" />
+        <circle className="layer-svg__driver-core" cx="140" cy="90" r="7" />
+        <text className="layer-svg__label" x="20" y="36">SEALED REAR</text>
+        <text className="layer-svg__label" x="148" y="158">DECAY 14 ms @ 1 kHz</text>
       </svg>
     );
   }
 
   return (
-    <svg className="layer-svg" viewBox="0 0 280 160" aria-hidden="true">
-      <rect className="layer-svg__frame" x="8" y="18" width="264" height="124" rx="8" />
+    <svg className="layer-svg" viewBox="0 0 280 180" aria-hidden="true">
+      <rect className="layer-svg__frame" x="6" y="10" width="268" height="160" rx="6" />
       <path
         className="layer-svg__pad-body"
-        d="M 70 46 C 48 46, 36 64, 36 86 C 36 118, 56 136, 140 136 C 224 136, 244 118, 244 86 C 244 64, 232 46, 210 46 C 190 70, 90 70, 70 46 Z"
+        d="M 62 40 C 36 40, 22 62, 22 88 C 22 128, 50 152, 140 152 C 230 152, 258 128, 258 88 C 258 62, 244 40, 218 40 C 194 70, 86 70, 62 40 Z"
       />
       <path
         className="layer-svg__pad-hole"
-        d="M 96 74 C 96 112, 112 120, 140 120 C 168 120, 184 112, 184 74 C 168 86, 112 86, 96 74 Z"
+        d="M 88 72 C 88 118, 110 128, 140 128 C 170 128, 192 118, 192 72 C 172 88, 108 88, 88 72 Z"
       />
-      <text className="layer-svg__label" x="28" y="40">18 mm FOAM</text>
-      <text className="layer-svg__label" x="168" y="40">FLAT LEATHER FACE</text>
+      <text className="layer-svg__label" x="20" y="36">18 mm FOAM</text>
+      <text className="layer-svg__label" x="150" y="36">FLAT LEATHER FACE</text>
     </svg>
   );
 }

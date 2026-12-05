@@ -49,14 +49,20 @@ export function Spectrum() {
                 </div>
 
                 <div className="spectrum__plot">
+                  <div className="spectrum__yaxis" aria-hidden="true">
+                    <span>0</span>
+                    <span>−16</span>
+                    <span>−32</span>
+                    <span className="spectrum__yaxis-unit">dB</span>
+                  </div>
                   <div className="spectrum__chart" aria-hidden="true">
                     {BANDS.map((band, index) => {
-                      const local = clamp(0.22 + p * 1.15 - index * 0.04);
-                      const height = Math.max(14, band.level * easeOutCubic(local));
+                      const local = clamp(0.45 + p * 0.9 - index * 0.03);
+                      const height = Math.max(28, band.level * (0.55 + 0.45 * easeOutCubic(local)));
                       return (
                         <div className="spectrum__band" key={band.label}>
                           <span
-                            className={local > 0.85 ? "spectrum__bar is-lit" : "spectrum__bar"}
+                            className={local > 0.7 ? "spectrum__bar is-lit" : "spectrum__bar"}
                             style={{ height: `${height}%` }}
                           />
                           <span className="spectrum__hz">{band.label}</span>
@@ -65,9 +71,9 @@ export function Spectrum() {
                     })}
                   </div>
                   <div className="spectrum__scale" aria-hidden="true">
-                    <span>0 dB</span>
-                    <span>-16 dB</span>
-                    <span>-32 dB</span>
+                    <span>Hz →</span>
+                    <span>attenuation at ear</span>
+                    <span>ANC target −32 dB</span>
                   </div>
                 </div>
               </div>
