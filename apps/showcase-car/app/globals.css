@@ -449,8 +449,9 @@ a {
 /* ------------------------------------------------------------------ */
 
 .drive {
-  min-height: 100svh;
-  padding: clamp(5rem, 10vw, 10rem) var(--pad);
+  /* Compact scrub — next block arrives before an empty dark viewport. */
+  min-height: 70svh;
+  padding: clamp(3.5rem, 7vw, 6rem) var(--pad) clamp(2.5rem, 5vw, 4rem);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -461,7 +462,7 @@ a {
 .drive__inner {
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - clamp(10rem, 20vw, 20rem));
+  min-height: calc(70svh - clamp(6rem, 12vw, 10rem));
 }
 
 .drive__head {
@@ -483,15 +484,15 @@ a {
 .drive__readouts {
   flex: 1;
   display: grid;
-  /* Fixed-width cells so scrubbed numerals never collide across columns. */
-  grid-template-columns:
-    minmax(0, 1.2fr)
-    minmax(0, 1fr)
-    minmax(0, 0.55fr);
+  /* Equal fixed cells — all three counters stay inside the 1440 container. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end;
-  column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  column-gap: clamp(1rem, 2.5vw, 2.5rem);
   row-gap: 2rem;
-  padding: 3rem 0;
+  padding: 2.25rem 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .drive__readout {
@@ -508,7 +509,7 @@ a {
   max-width: 100%;
   overflow: hidden;
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 9vw, 9.5rem);
+  font-size: clamp(2.75rem, 6.5vw, 7rem);
   font-weight: 800;
   line-height: 0.85;
   letter-spacing: -0.04em;
@@ -516,6 +517,7 @@ a {
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
   white-space: nowrap;
+  font-kerning: none;
 }
 
 .drive__readout--speed {
@@ -523,13 +525,13 @@ a {
 }
 
 .drive__readout--speed .drive__value {
-  font-size: clamp(4rem, 11vw, 10.5rem);
+  font-size: clamp(3rem, 7vw, 7.5rem);
   color: var(--accent);
 }
 
 .drive__readout--range .drive__value,
 .drive__readout--charge .drive__value {
-  font-size: clamp(3.25rem, 8vw, 8rem);
+  font-size: clamp(2.75rem, 6.5vw, 7rem);
 }
 
 .drive__readout--charge .drive__value {
@@ -776,14 +778,15 @@ a {
   border-bottom: 1px solid var(--rule);
 }
 
-/* Top-view plan behind plates — chalk wireframe must read at mid-scroll. */
+/* Top-view plan behind plates — stay under the text lane, never on the headline. */
 .story__ghost {
   position: absolute;
-  top: 18%;
+  top: 42%;
   left: 4%;
   right: 4%;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0.42;
+  opacity: 0.14;
 }
 
 .story__ghost .art-svg {
@@ -793,11 +796,13 @@ a {
 
 .story__head {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 1rem 2rem;
   padding-bottom: 3rem;
   border-bottom: 1px solid var(--rule);
+  background: var(--canvas);
 }
 
 .story__head h2 {
@@ -821,6 +826,7 @@ a {
 
 .plates {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
@@ -838,20 +844,25 @@ a {
   display: block;
   position: relative;
   overflow: hidden;
+  height: clamp(17rem, 29vw, 26rem);
 }
 
 /* #180: clip lives on inner shell — keep both shells filling the plate. */
+.plate__reveal.hf-image,
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .plate__canvas {
   display: grid;
   place-items: center;
-  height: clamp(17rem, 29vw, 26rem);
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
   padding: clamp(0.75rem, 1.5vw, 1.5rem);
   background: var(--surface);
   border-bottom: 1px solid var(--rule);

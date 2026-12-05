@@ -54,7 +54,7 @@ export function Chapters() {
   return (
     <section className="chapters" id="chapters">
       <PinnedSection
-        length="170vh"
+        length="135vh"
         className="chapters__pin"
         stageClassName="chapters__stage"
       >
