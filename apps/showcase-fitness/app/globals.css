@@ -335,9 +335,12 @@ ul {
 }
 
 .counter__inner {
-  width: 100%;
+  /* Keep shell gutters — do not override .shell width to 100%. */
+  width: min(100% - 9vw, 1480px);
   max-width: 100%;
+  margin-inline: auto;
   padding-block: 4vh;
+  padding-inline: 0;
 }
 
 .counter__head {
@@ -351,6 +354,8 @@ ul {
 .counter__head h2 {
   max-width: 20ch;
   margin-top: 1rem;
+  margin-inline: 0;
+  padding-inline: 0;
   font-family: var(--font-display), Impact, sans-serif;
   font-size: clamp(2.2rem, 4.6vw, 5rem);
   font-weight: 400;
@@ -527,9 +532,12 @@ ul {
 }
 
 .sets__inner {
-  width: 100%;
+  /* Keep shell gutters — do not override .shell width to 100%. */
+  width: min(100% - 9vw, 1480px);
   max-width: 100%;
-  padding-block: 4vh;
+  margin-inline: auto;
+  padding-block: 3vh;
+  padding-inline: 0;
 }
 
 .sets__head {
@@ -791,13 +799,28 @@ ul {
 }
 
 .floor__wrap {
+  position: relative;
+  display: block;
   min-width: 0;
+  aspect-ratio: 1 / 1.12;
+  overflow: hidden;
+}
+
+.floor__wrap.hf-image,
+.floor__wrap .hf-image__clip,
+.floor__wrap .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
 }
 
 .floor-plate {
   position: relative;
   display: flex;
-  aspect-ratio: 1 / 1.12;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
@@ -1007,7 +1030,7 @@ ul {
     grid-template-columns: 1fr;
   }
 
-  .floor-plate {
+  .floor__wrap {
     aspect-ratio: 16 / 10;
   }
 
@@ -1017,7 +1040,9 @@ ul {
 }
 
 @media (max-width: 700px) {
-  .shell {
+  .shell,
+  .counter__inner,
+  .sets__inner {
     width: calc(100% - 2.5rem);
     max-width: 100%;
   }
@@ -1156,7 +1181,7 @@ ul {
     gap: 3px;
   }
 
-  .floor-plate {
+  .floor__wrap {
     aspect-ratio: 4 / 3;
   }
 
