@@ -44,7 +44,10 @@ const chapters = [
   },
 ] as const;
 
-/** Exclusive chapter fades — outgoing copy fully hidden before the next appears. */
+/**
+ * Exclusive chapter fades — outgoing copy fully hidden before the next appears.
+ * Short pin so every scroll position shows real MIX / FOLD / BAKE content.
+ */
 export function ProcessChapters() {
   const reduced = useReducedMotion();
 
@@ -52,14 +55,13 @@ export function ProcessChapters() {
     <PinnedSection
       className="process"
       stageClassName="process__stage"
-      length="150vh"
+      length="110vh"
     >
       {(progress) => {
         const p = reduced ? 0.92 : clamp01(progress);
-        const active = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
-        const local = (p * 3) % 1;
-        // Hold fully opaque in the middle of each third; fade only at edges so no ghosts.
-        const hold = local < 0.12 ? local / 0.12 : local > 0.88 ? (1 - local) / 0.12 : 1;
+        const count = chapters.length;
+        const scaled = p * count;
+        const active = Math.min(count - 1, Math.floor(scaled));
 
         if (reduced) {
           return (
@@ -104,12 +106,23 @@ export function ProcessChapters() {
 
             <div className="process__panels">
               {chapters.map((chapter, index) => {
-                const visible = index === active;
+                const t = scaled - index;
+                let opacity = 0;
+                if (t >= 0 && t <= 1) {
+                  if (index === 0 && t < 0.1) opacity = 1;
+                  else if (t < 0.12) opacity = t / 0.12;
+                  else if (index === count - 1 || t <= 0.88) opacity = 1;
+                  else opacity = 1 - (t - 0.88) / 0.12;
+                }
+                // Hard exclusivity: only the active slot can be interactive / above threshold.
+                if (index !== active) opacity = 0;
+                else opacity = Math.max(opacity, 0.92);
+
                 const style = {
-                  opacity: visible ? hold : 0,
-                  visibility: visible && hold > 0.02 ? "visible" : "hidden",
-                  transform: `translate3d(0, ${visible ? (1 - hold) * 12 : 0}px, 0)`,
-                  pointerEvents: visible ? "auto" : "none",
+                  opacity,
+                  visibility: opacity > 0.02 ? "visible" : "hidden",
+                  transform: `translate3d(0, ${(1 - opacity) * 10}px, 0)`,
+                  pointerEvents: opacity > 0.5 ? "auto" : "none",
                 } as CSSProperties;
 
                 return (

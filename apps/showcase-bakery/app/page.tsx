@@ -37,11 +37,11 @@ export default function Home() {
           </div>
         </div>
         <div className="hero__foot">
-          <Reveal as="p" className="hero__lede" variant="up" delay={180}>
+          <Reveal as="p" className="hero__lede" variant="up" delay={180} threshold={0.08}>
             We keep one starter, bake once, and sell what we baked. If you arrive late, there is no
             second batch waiting in the back.
           </Reveal>
-          <Reveal className="hero__cta-wrap" variant="right" delay={280}>
+          <Reveal className="hero__cta-wrap" variant="right" delay={280} threshold={0.08}>
             <a className="button" href="#counter">
               Reserve a loaf <span aria-hidden="true">↗</span>
             </a>
@@ -62,7 +62,7 @@ export default function Home() {
       <section className="plates" id="bread" aria-labelledby="bread-title">
         <div className="section-head">
           <p className="section-head__index">04 / THE LOAVES</p>
-          <Reveal variant="up" className="section-head__body">
+          <Reveal variant="up" className="section-head__body" threshold={0.08}>
             <h2 className="section-head__title" id="bread-title">
               Three shapes. Same dough.
             </h2>
@@ -83,7 +83,7 @@ export default function Home() {
               Come early. Leave with bread.
             </h2>
           </div>
-          <Reveal variant="clip" className="counter__cta-wrap">
+          <Reveal variant="clip" className="counter__cta-wrap" threshold={0.08}>
             <a className="button" href="mailto:loaves@crumb06.example">
               Write to the bakery <span aria-hidden="true">↗</span>
             </a>
