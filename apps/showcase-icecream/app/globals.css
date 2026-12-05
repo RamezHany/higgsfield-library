@@ -365,7 +365,8 @@ ul {
   position: relative;
   min-height: 0;
   min-width: 0;
-  overflow: hidden;
+  overflow: clip;
+  contain: paint;
 }
 
 .stack__cone {
