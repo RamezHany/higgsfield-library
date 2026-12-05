@@ -49,11 +49,22 @@ export function FormulaBalance() {
                     >
                       <i
                         className={
-                          index / 24 <= p ? "balance__tick-bar is-on" : "balance__tick-bar"
+                          index / 24 <= p
+                            ? index % 6 === 0
+                              ? "balance__tick-bar balance__tick-bar--major is-on"
+                              : "balance__tick-bar is-on"
+                            : index % 6 === 0
+                              ? "balance__tick-bar balance__tick-bar--major"
+                              : "balance__tick-bar"
                         }
                       />
                     </span>
                   ))}
+                  <span className="balance__scale balance__scale--low">0</span>
+                  <span className="balance__scale balance__scale--mid">50</span>
+                  <span className="balance__scale balance__scale--high">100</span>
+                  <span className="balance__scale-label balance__scale-label--low">DRY</span>
+                  <span className="balance__scale-label balance__scale-label--high">SEALED</span>
                   <span className="balance__needle" style={needle} />
                   <span className="balance__hub" />
                 </div>
