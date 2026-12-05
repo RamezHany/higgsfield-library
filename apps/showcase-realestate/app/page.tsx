@@ -80,7 +80,8 @@ export default function Page() {
           </h2>
           <p>
             Site, section, elevation. Each plate is drawn to scale from survey data taken on the
-            building, not from an impression of it.
+            building, not from an impression of it. Dimension lines and clear heights stay on the
+            sheet.
           </p>
         </header>
         <PlanPlates />
@@ -103,7 +104,14 @@ export default function Page() {
         </Reveal>
         <footer className="footer">
           <span>PLAN / 01 — Real estate studio</span>
-          <span>Measured plans · Retained structure · 2026 handovers</span>
+          <span className="footer__credit">
+            Original drawings &amp; code · Built with Higgsfield Motion ·{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">Index</a>
+            {" · "}
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            {" · "}
+            <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
+          </span>
         </footer>
       </section>
     </main>
