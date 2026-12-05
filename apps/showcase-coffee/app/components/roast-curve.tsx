@@ -65,6 +65,9 @@ export function RoastCurve() {
             </div>
 
             <div className="roast__chart" aria-hidden="true">
+              {[25, 50, 75].map((at) => (
+                <span className="roast__gridline" key={at} style={{ bottom: `${at}%` }} />
+              ))}
               {bars.map((height, index) => (
                 <span
                   key={index}
@@ -73,6 +76,14 @@ export function RoastCurve() {
                 />
               ))}
               <span className="roast__needle" style={{ left: `${p * 100}%` }} />
+            </div>
+
+            <div className="roast__axis" aria-label="Elapsed time axis">
+              <span>0:00</span>
+              <span>3:00</span>
+              <span>6:00</span>
+              <span>9:00</span>
+              <span>11:30</span>
             </div>
 
             <div className="roast__phases">
