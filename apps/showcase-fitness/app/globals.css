@@ -325,7 +325,29 @@ ul {
 /* 03 — Rep count (pinned so the board counts while on screen) */
 
 .counter {
+  overflow-x: clip;
   border-bottom: 1px solid var(--rule);
+}
+
+/* Keep the counting stage tied to its content on small screens: no dead scroll
+   distance and no fixed-height stage for the digits to spill out of. */
+@media (max-width: 700px) {
+  .counter.hf-pin,
+  .counter__pin.hf-pin {
+    height: auto;
+  }
+
+  .counter .hf-pin__stage,
+  .counter__pin .hf-pin__stage {
+    position: relative;
+    height: auto;
+    min-height: 0;
+  }
+
+  .counter__digits {
+    font-size: clamp(3.4rem, 17vw, 7rem);
+    letter-spacing: -0.05em;
+  }
 }
 
 .counter__stage {
