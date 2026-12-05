@@ -408,7 +408,8 @@ ul {
   display: grid;
   place-items: center;
   max-width: 100%;
-  animation: shot-art-in 220ms ease both;
+  /* No intro fade — SLATE must read at full contrast on pin entry. */
+  opacity: 1;
 }
 
 .shots__copy {
@@ -431,6 +432,8 @@ ul {
   line-height: 0.86;
   letter-spacing: -0.05em;
   text-transform: uppercase;
+  color: var(--ivory);
+  opacity: 1;
 }
 
 .shots__copy p {
