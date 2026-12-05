@@ -295,7 +295,7 @@ ol {
 
 .heat__scrub {
   display: flex;
-  min-height: 120vh;
+  min-height: 90vh;
 }
 
 .heat__grid {
@@ -368,6 +368,77 @@ ol {
 .heat__tick-shu {
   opacity: 0.85;
   font-variant-numeric: tabular-nums;
+}
+
+.heat__bands {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.heat__band {
+  position: absolute;
+  left: 0.55rem;
+  right: 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transform: translateY(50%);
+  opacity: 0.4;
+}
+
+.heat__band.is-on {
+  opacity: 1;
+}
+
+.heat__band-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: 1px solid var(--cream);
+  background: var(--paper);
+  flex-shrink: 0;
+}
+
+.heat__band.is-on .heat__band-dot {
+  background: var(--accent);
+  border-color: var(--cream);
+}
+
+.heat__band-name {
+  font-family: var(--mono);
+  font-size: max(0.6875rem, 11px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.heat__band-shu {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: max(0.625rem, 11px);
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  opacity: 0.75;
+}
+
+.heat__ruler {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.35rem;
+  bottom: 0.5rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: var(--mono);
+  font-size: max(0.625rem, 11px);
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  opacity: 0.7;
+  pointer-events: none;
 }
 
 .heat__track {
@@ -504,15 +575,29 @@ ol {
   background: var(--accent);
 }
 
-.heat__meter-end {
+.heat__meter-end,
+.heat__meter-mid,
+.heat__meter-zero {
   position: absolute;
-  right: 0;
   top: calc(100% + 0.35rem);
   font-family: var(--mono);
-  font-size: 0.625rem;
+  font-size: max(0.625rem, 11px);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.65;
+}
+
+.heat__meter-end {
+  right: 0;
+}
+
+.heat__meter-mid {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.heat__meter-zero {
+  left: 0;
 }
 
 .heat__current {
@@ -774,7 +859,8 @@ ol {
   height: 100%;
 }
 
-/* #180: clip lives on .hf-image__clip — keep both shells filling the plate. */
+/* #180 ImageReveal height chain */
+.blend__reveal.hf-image,
 .blend__reveal .hf-image__clip,
 .blend__reveal .hf-image__inner {
   display: flex;
@@ -782,6 +868,7 @@ ol {
   justify-content: center;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .blend__reveal .ill--bottle {
@@ -1066,9 +1153,14 @@ ol {
     font-size: 0.6875rem;
   }
 
+  .heat__band-name,
+  .heat__band-shu,
+  .heat__ruler,
   .heat__mark em,
   .heat__track-caption,
-  .heat__meter-end {
+  .heat__meter-end,
+  .heat__meter-mid,
+  .heat__meter-zero {
     font-size: 0.6875rem;
   }
 

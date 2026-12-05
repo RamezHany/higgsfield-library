@@ -1,16 +1,22 @@
 import { ImageReveal, Reveal } from "@higgsfield/motion";
-import { SauceBottle } from "./css-visuals";
+import { SauceBottle, type BottleVariant } from "./css-visuals";
 
-/** The eight shelf blends, drawn as a clean 4 x 2 grid of contained bottles. */
-const blends = [
-  { number: "01", name: "GARDEN", shu: "12,000", detail: "Carrot · yellow onion · cayenne" },
-  { number: "02", name: "SMOKED", shu: "48,000", detail: "Chipotle · tomato · black vinegar" },
-  { number: "03", name: "CITRUS", shu: "110,000", detail: "Habanero · orange zest · coriander" },
-  { number: "04", name: "FERMENT", shu: "220,000", detail: "Red jalapeño · garlic · 14 days" },
-  { number: "05", name: "GREEN", shu: "350,000", detail: "Serrano · tomatillo · lime leaf" },
-  { number: "06", name: "BIRD", shu: "520,000", detail: "Bird's eye · ginger · rice vinegar" },
-  { number: "07", name: "GHOST", shu: "700,000", detail: "Ghost pepper · black garlic" },
-  { number: "08", name: "REAPER", shu: "1,000,000", detail: "Carolina reaper · no extracts" },
+/** The eight shelf blends — each bottle colour and motif is unique. */
+const blends: {
+  number: string;
+  name: string;
+  shu: string;
+  detail: string;
+  variant: BottleVariant;
+}[] = [
+  { number: "01", name: "GARDEN", shu: "12,000", detail: "Carrot · yellow onion · cayenne", variant: "garden" },
+  { number: "02", name: "SMOKED", shu: "48,000", detail: "Chipotle · tomato · black vinegar", variant: "smoked" },
+  { number: "03", name: "CITRUS", shu: "110,000", detail: "Habanero · orange zest · coriander", variant: "citrus" },
+  { number: "04", name: "FERMENT", shu: "220,000", detail: "Red jalapeño · garlic · 14 days", variant: "ferment" },
+  { number: "05", name: "GREEN", shu: "350,000", detail: "Serrano · tomatillo · lime leaf", variant: "green" },
+  { number: "06", name: "BIRD", shu: "520,000", detail: "Bird's eye · ginger · rice vinegar", variant: "bird" },
+  { number: "07", name: "GHOST", shu: "700,000", detail: "Ghost pepper · black garlic", variant: "ghost" },
+  { number: "08", name: "REAPER", shu: "1,000,000", detail: "Carolina reaper · no extracts", variant: "reaper" },
 ];
 
 export function LabelPlates() {
@@ -40,6 +46,7 @@ export function LabelPlates() {
                 name={blend.name}
                 shu={blend.shu}
                 lot={`LOT ${blend.number}`}
+                variant={blend.variant}
               />
             </ImageReveal>
           </div>
