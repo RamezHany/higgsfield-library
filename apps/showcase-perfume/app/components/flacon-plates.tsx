@@ -1,6 +1,7 @@
 "use client";
 
 import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { PlateArt, type PlateKind } from "./drawings";
 
 const plates = [
   {
@@ -8,9 +9,9 @@ const plates = [
     label: "THE FLACON",
     title: "Held, not hidden.",
     copy:
-      "Fifty millilitres of concentrate in heavy clear glass. The cap is turned from a single block and weighted so the bottle sits flat on a desk.",
+      "Fifty millilitres of concentrate in heavy clear glass. The cap is turned from a single block, the sprayer is brass, and the bottle sits flat on a desk.",
     meta: ["50 ML", "CLEAR GLASS", "BATCH 07"],
-    art: "bottle",
+    art: "bottle" as PlateKind,
   },
   {
     index: "02",
@@ -19,7 +20,7 @@ const plates = [
     copy:
       "Bergamot opens cold and bitter. Iris takes the middle four hours. Cedar and labdanum hold the last eight. One concentration, no lighter version.",
     meta: ["22%", "EAU DE PARFUM", "MACERATED 6 WEEKS"],
-    art: "formula",
+    art: "formula" as PlateKind,
   },
   {
     index: "03",
@@ -28,11 +29,11 @@ const plates = [
     copy:
       "Seven runs a year, 200 bottles each. Batch 07 is stamped on the neck and recorded on the card folded inside the box.",
     meta: ["BATCH 07", "200 BOTTLES", "FILLED BY HAND"],
-    art: "seal",
+    art: "seal" as PlateKind,
   },
 ];
 
-/** Three CSS-only product plates, uncovered as they enter the viewport. */
+/** Three measured product plates, uncovered as they enter the viewport. */
 export function FlaconPlates() {
   return (
     <div className="plates">
@@ -59,38 +60,8 @@ export function FlaconPlates() {
                   <span>NOIR / 07</span>
                 </div>
 
-                <div className="plate__art" aria-hidden="true">
-                  {plate.art === "bottle" && (
-                    <div className="solid-bottle">
-                      <span className="solid-bottle__cap" />
-                      <span className="solid-bottle__neck" />
-                      <span className="solid-bottle__body">
-                        <span className="solid-bottle__band">07</span>
-                      </span>
-                    </div>
-                  )}
-
-                  {plate.art === "formula" && (
-                    <div className="formula-art">
-                      <span className="formula-art__number">22</span>
-                      <span className="formula-art__unit">% / EAU DE PARFUM</span>
-                      <span className="formula-art__bars">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                    </div>
-                  )}
-
-                  {plate.art === "seal" && (
-                    <div className="seal-art">
-                      <span>
-                        BATCH
-                        <strong>07</strong>
-                        SEALED
-                      </span>
-                    </div>
-                  )}
+                <div className="plate__art" aria-hidden="false">
+                  <PlateArt kind={plate.art} />
                 </div>
 
                 <div className="plate__meta">
