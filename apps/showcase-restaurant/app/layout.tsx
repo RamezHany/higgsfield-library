@@ -1,7 +1,29 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Cormorant_Garamond, IBM_Plex_Mono, Outfit } from "next/font/google";
 import "@higgsfield/motion/styles.css";
 import "./globals.css";
+
+const display = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const text = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-text",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "TABLE / NINE — A Nine Course Tasting Room",
@@ -11,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );
