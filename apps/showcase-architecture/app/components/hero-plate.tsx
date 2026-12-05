@@ -111,18 +111,18 @@ export function HeroPlate() {
             strokeWidth="0.9"
           />
         ))}
-        <text x="0" y="22" fill="var(--concrete)" fontSize="9" fontFamily="var(--font-mono)" opacity="0.8">0</text>
-        <text x="108" y="22" fill="var(--concrete)" fontSize="9" fontFamily="var(--font-mono)" opacity="0.8">4 M</text>
+        <text x="0" y="22" fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" opacity="0.8">0</text>
+        <text x="108" y="22" fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" opacity="0.8">4 M</text>
       </g>
 
       {/* labels */}
-      <g fill="var(--concrete)" fontSize="9.5" fontFamily="var(--font-mono)" letterSpacing="0.8" opacity="0.85">
+      <g fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" letterSpacing="0.8" opacity="0.85">
         <text x="30" y="110">SECTION AA</text>
         <text x="30" y="352">EXISTING BRICK / 1912</text>
         <text x="300" y="58" textAnchor="middle">RETAINED FABRIC</text>
         <text x="472" y="290">NEW INSERT</text>
       </g>
-      <g fill="var(--amber)" fontSize="9.5" fontFamily="var(--font-mono)" letterSpacing="0.8">
+      <g fill="var(--amber)" fontSize="11" fontFamily="var(--font-mono)" letterSpacing="0.8">
         <text x="292" y="80">NEW ROOF LIGHT</text>
         <text x="150" y="320">±0.00</text>
       </g>
@@ -131,7 +131,7 @@ export function HeroPlate() {
       <g transform="translate(552 44)" stroke="var(--concrete)" strokeWidth="1" fill="none">
         <circle r="13" opacity="0.7" />
         <path d="M0 -9L4 6L0 2L-4 6Z" fill="var(--amber)" stroke="none" />
-        <text x="0" y="-17" textAnchor="middle" fill="var(--concrete)" fontSize="9" fontFamily="var(--font-mono)" stroke="none">N</text>
+        <text x="0" y="-17" textAnchor="middle" fill="var(--concrete)" fontSize="11" fontFamily="var(--font-mono)" stroke="none">N</text>
       </g>
     </svg>
   );
