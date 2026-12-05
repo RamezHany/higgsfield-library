@@ -227,16 +227,18 @@ ul {
   background: var(--rule);
 }
 
-/* 02 — Intro: high-contrast ink band early in the scroll */
+/* 02 — Intro: deliberate full-bleed ink band (not a stray top bar) */
 
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
   gap: clamp(1.5rem, 5vw, 5vw);
-  padding: clamp(4rem, 12vh, 13vh) var(--pad-x);
+  min-height: min(72vh, 640px);
+  padding: clamp(5rem, 14vh, 14vh) var(--pad-x);
   background: var(--ink);
   color: var(--paper);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 4px solid var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .intro .eyebrow {
@@ -287,7 +289,7 @@ h2 {
 }
 
 .route-scrub {
-  height: 230vh;
+  height: 170vh;
 }
 
 .route-scrub__stage {
@@ -299,6 +301,7 @@ h2 {
   gap: clamp(0.7rem, 2vh, 1.5rem);
   padding: 3vh var(--pad-x);
   overflow: hidden;
+  background: var(--paper);
 }
 
 .map__head {
@@ -858,13 +861,19 @@ h2 {
 }
 
 .document__visual {
+  display: block;
+  position: relative;
   height: clamp(240px, 34vh, 420px);
   border: 1px solid var(--ink);
   background: #f7f7f5;
   overflow: hidden;
 }
 
+/* #180: clip lives on inner shell — keep both shells filling the plate. */
+.document__visual .hf-image__clip,
 .document__visual .hf-image__inner {
+  display: block;
+  width: 100%;
   height: 100%;
 }
 
@@ -1182,6 +1191,23 @@ h2 {
 @media (max-width: 600px) {
   :root {
     --pad-x: 1rem;
+  }
+
+  .button,
+  a.button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .eyebrow,
+  .hero__meta,
+  .hero__cue,
+  .document__meta,
+  .fact__index,
+  .fact__label,
+  .footer {
+    font-size: max(0.6875rem, 11px);
   }
 
   .hero__title {

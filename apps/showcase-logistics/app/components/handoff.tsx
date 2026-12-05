@@ -43,7 +43,7 @@ export function Handoff() {
     <PinnedSection
       className="handoff"
       stageClassName="handoff__stage"
-      length="240vh"
+      length="160vh"
       start="top"
       end="bottom"
     >
@@ -54,6 +54,8 @@ export function Handoff() {
         const hub = active === 0 ? local : 1;
         const line = active === 1 ? local : active > 1 ? 1 : 0;
         const mile = active === 2 ? local : 0;
+        /* Hard cut: only the active phase card body is readable. */
+        const cardOpacity = (index: number) => (index === active ? 1 : index < active ? 0.35 : 0.2);
 
         return (
           <div className="handoff__inner">
@@ -68,7 +70,9 @@ export function Handoff() {
                 <br />
                 One manifest.
               </h2>
-              <span className="handoff__phase">{PHASES[active].name} / {PHASES[active].code}</span>
+              <span className="handoff__phase" key={PHASES[active].code}>
+                {PHASES[active].name} / {PHASES[active].code}
+              </span>
             </div>
 
             <div className="handoff__scene" aria-hidden="true">
@@ -136,11 +140,18 @@ export function Handoff() {
                     className="handoff__phase-card"
                     data-state={state}
                     key={phase.code}
-                    style={{ "--hf-local": clamp01((p - index / 3) * 3) } as CSSProperties}
+                    style={
+                      {
+                        "--hf-local": clamp01((p - index / 3) * 3),
+                        opacity: cardOpacity(index),
+                      } as CSSProperties
+                    }
                   >
                     <span className="handoff__phase-code">{phase.code}</span>
                     <h3>{phase.name}</h3>
-                    <p>{phase.text}</p>
+                    <p style={{ opacity: index === active ? 1 : 0, maxHeight: index === active ? "none" : 0, overflow: "hidden" }}>
+                      {phase.text}
+                    </p>
                   </article>
                 );
               })}

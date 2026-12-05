@@ -33,11 +33,11 @@ export default function Page() {
       <Hero />
 
       <section className="intro" id="approach">
-        <Reveal variant="up">
+        <Reveal variant="up" threshold={0.08}>
           <p className="eyebrow">01 / The network</p>
         </Reveal>
         <div className="intro__body">
-          <Reveal variant="clip">
+          <Reveal variant="clip" threshold={0.08}>
             <h2>
               One line.
               <br />
