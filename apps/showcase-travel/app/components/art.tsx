@@ -339,26 +339,34 @@ export function RouteMapArt({ progress, className }: { progress: number; classNa
         ))}
       </g>
 
-      {/* stylised landmasses */}
+      {/* Recognisable coastlines: Iceland, Iberia, Japan — not abstract blobs */}
       <g fill={C.cream} stroke={C.rule} strokeWidth={1.5}>
-        <path d="M60 92 L156 70 L226 92 L252 132 L214 172 L150 182 L92 158 Z" />
-        <path d="M226 176 L320 156 L396 180 L436 240 L394 296 L300 284 L242 238 Z" />
-        <path d="M676 100 L784 72 L900 96 L986 78 L1088 112 L1128 182 L1040 232 L924 210 L824 250 L724 206 Z" />
+        {/* Iceland — lobed island with fjords on the north and west */}
+        <path d="M78 118 C92 96 118 86 148 84 C176 82 198 90 214 104 C232 98 248 108 252 124 C248 142 236 152 214 158 C198 168 176 172 152 168 C128 174 104 164 90 148 C78 138 72 128 78 118 Z" />
+        <path d="M118 92 C126 86 138 88 144 96 M168 88 C176 82 188 86 192 96 M210 118 C218 112 228 118 226 128" fill="none" stroke={C.rule} strokeWidth={1} opacity={0.7} />
+        {/* Iberian peninsula — Spain/Portugal silhouette pointing southwest */}
+        <path d="M268 168 C292 152 318 148 348 152 C378 148 404 158 422 176 C436 194 440 218 432 242 C420 268 396 286 368 290 C340 296 312 286 292 268 C274 250 262 228 258 204 C254 186 258 176 268 168 Z" />
+        <path d="M286 210 C300 198 318 204 322 220 M350 176 C362 168 378 174 384 190 M400 230 C412 222 424 232 418 248" fill="none" stroke={C.accent} strokeWidth={1} opacity={0.5} />
+        {/* Japan archipelago — Honshu arc with Hokkaido and Kyushu hints */}
+        <path d="M780 96 C804 78 836 74 868 82 C900 78 936 90 962 108 C948 128 920 138 892 134 C864 142 834 136 812 120 C792 112 780 106 780 96 Z" />
+        <path d="M900 134 C928 128 958 140 978 162 C994 184 1002 214 988 236 C968 252 940 248 920 232 C900 214 888 186 892 162 C894 148 896 140 900 134 Z" />
+        <path d="M968 248 C986 242 1010 252 1024 272 C1032 290 1024 308 1002 312 C980 314 960 300 954 280 C950 262 956 252 968 248 Z" />
+        <path d="M1048 118 C1072 108 1100 116 1116 136 C1124 154 1112 172 1090 176 C1068 178 1048 164 1044 144 C1042 130 1044 122 1048 118 Z" />
       </g>
       <g fill="none" stroke={C.accent} strokeWidth={1} opacity={0.45}>
-        <path d="M70 104 L150 88 L220 108 M246 196 L330 178 L404 202 M694 122 L800 98 L910 118" />
+        <path d="M96 120 C130 100 170 98 210 118 M290 190 C330 170 380 178 418 210 M820 112 C880 100 940 120 980 170 M990 210 C1020 230 1040 270 1010 300" />
       </g>
 
       {/* route: base dashed line, accent line drawn by scroll */}
       <path
-        d="M150 122 Q232 268 316 250 Q560 176 1016 168"
+        d="M158 126 Q250 250 340 228 Q620 170 960 176"
         fill="none"
         stroke={C.rule}
         strokeWidth={3}
         strokeDasharray="6 10"
       />
       <path
-        d="M150 122 Q232 268 316 250 Q560 176 1016 168"
+        d="M158 126 Q250 250 340 228 Q620 170 960 176"
         fill="none"
         stroke={C.accent}
         strokeWidth={4}
@@ -368,9 +376,9 @@ export function RouteMapArt({ progress, className }: { progress: number; classNa
       />
 
       {[
-        { x: 150, y: 122 },
-        { x: 316, y: 250 },
-        { x: 1016, y: 168 },
+        { x: 158, y: 126 },
+        { x: 340, y: 228 },
+        { x: 960, y: 176 },
       ].map((pin, i) => (
         <g key={i}>
           <circle cx={pin.x} cy={pin.y} r={17} fill={C.paper} stroke={C.ink} strokeWidth={2} />
