@@ -1,9 +1,19 @@
 :root {
+  /* Warm paper + rust — editorial coffee desk, not black/orange index. */
   --paper: #f3ecdf;
   --ink: #1e1510;
   --muted: #7a6d5e;
   --rule: #cdbfa9;
   --accent: #b33c1e;
+
+  --font-display: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font-text: var(--font-barlow), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-space), "Courier New", monospace;
+
+  --fs-hero: clamp(3.6rem, 12vw, 12rem);
+  --fs-h2: clamp(2.6rem, 6.2vw, 6.4rem);
+  --fs-body: 1.0625rem;
+  --fs-label: 0.6875rem;
 }
 
 *,
@@ -18,9 +28,12 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -53,6 +66,7 @@ ul {
 .roast__top,
 .roast__phase,
 .roast__phases,
+.roast__axis,
 .plate-heading,
 .bag__brand,
 .bag__origin,
@@ -64,8 +78,10 @@ ul {
 .note__origin,
 .note__roast,
 .data,
-.footer {
-  font-size: 0.68rem;
+.footer,
+.bridge__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   font-weight: 700;
   letter-spacing: 0.15em;
   line-height: 1.3;
@@ -94,9 +110,10 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .mark__glyph {
@@ -114,15 +131,34 @@ ul {
   flex: 1;
   flex-direction: column;
   justify-content: center;
-  padding: 8vh 0 6vh;
+  padding: 5vh 0 4vh;
+}
+
+.hero__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(140px, 0.55fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.hero__art {
+  justify-self: end;
+  width: min(100%, 240px);
+}
+
+.hero__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .hero__title {
-  font-size: clamp(3.6rem, 12vw, 12rem);
-  font-weight: 800;
-  letter-spacing: -0.08em;
-  line-height: 0.82;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+  text-transform: none;
 }
 
 .hero__line {
@@ -145,8 +181,8 @@ ul {
 
 .hero__lead {
   max-width: 50ch;
-  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
-  line-height: 1.5;
+  font-size: var(--fs-body);
+  line-height: 1.55;
 }
 
 .button {
@@ -154,11 +190,13 @@ ul {
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
+  min-height: 44px;
   padding: 0.95rem 1.25rem;
   border: 1px solid var(--accent);
   color: var(--accent);
-  font-size: 0.7rem;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -198,7 +236,7 @@ ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 4vw;
-  padding: 14vh 5vw;
+  padding: 10vh 5vw;
   border-top: 1px solid var(--ink);
 }
 
@@ -213,28 +251,31 @@ ul {
 .roast-section__head h2,
 .lots__head h2,
 .notes__head h2,
-.endcap h2 {
-  font-size: clamp(2.6rem, 6.2vw, 6.4rem);
-  font-weight: 800;
-  letter-spacing: -0.065em;
-  line-height: 0.9;
-  text-transform: uppercase;
+.endcap h2,
+.bridge__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-transform: none;
 }
 
 .intro p,
 .roast-section__head p,
-.lots__head p {
+.lots__head p,
+.bridge__note {
   max-width: 42ch;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.55;
 }
 
 /* 03 — Scroll-scrubbed roast curve */
 
 .roast-section {
-  padding: 12vh 5vw 0;
+  padding: 8vh 5vw 0;
   border-top: 1px solid var(--rule);
 }
 
@@ -243,7 +284,7 @@ ul {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 4vw;
   align-items: start;
-  padding-bottom: 10vh;
+  padding-bottom: 4vh;
 }
 
 .roast {
@@ -285,10 +326,11 @@ ul {
 
 .roast__temp {
   color: var(--accent);
+  font-family: var(--font-display);
   font-size: clamp(5rem, 15vw, 14rem);
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.09em;
+  letter-spacing: -0.06em;
   line-height: 0.78;
 }
 
@@ -306,10 +348,18 @@ ul {
 .roast__chart {
   position: relative;
   display: flex;
-  height: 30vh;
+  height: 28vh;
   align-items: flex-end;
   gap: 3px;
   border-bottom: 1px solid var(--ink);
+}
+
+.roast__gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--rule);
+  pointer-events: none;
 }
 
 .roast__bar {
@@ -329,11 +379,24 @@ ul {
   background: var(--ink);
 }
 
+.roast__axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
 .roast__phases {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .roast__phases .is-active {
@@ -354,7 +417,7 @@ ul {
 /* 04 — Bag labels */
 
 .lots {
-  padding: 12vh 5vw 14vh;
+  padding: 6vh 5vw 8vh;
 }
 
 .lots__head {
@@ -362,7 +425,7 @@ ul {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 4vw;
   align-items: start;
-  padding-bottom: 8vh;
+  padding-bottom: 5vh;
 }
 
 .lots__grid {
@@ -437,6 +500,23 @@ ul {
   background: #cbbb9f;
 }
 
+.bag__art {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 42%;
+  z-index: 0;
+  opacity: 0.7;
+  color: inherit;
+  pointer-events: none;
+}
+
+.bag__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .bag__label {
   position: relative;
   z-index: 1;
@@ -452,10 +532,11 @@ ul {
 
 .bag__name {
   margin-top: 0.6rem;
+  font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.6rem);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.9;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
 }
 
 .bag__origin {
@@ -489,10 +570,31 @@ ul {
   color: var(--muted);
 }
 
+/* Bridge — bean to cup */
+
+.bridge {
+  padding: 4vh 5vw 6vh;
+  border-top: 1px solid var(--rule);
+}
+
+.bridge__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding: 3vh 0;
+}
+
+.bridge__figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* 05 — Tasting notes and contact */
 
 .notes {
-  padding: 12vh 5vw 3vh;
+  padding: 6vh 5vw 3vh;
   border-top: 1px solid var(--ink);
 }
 
@@ -518,10 +620,11 @@ ul {
 }
 
 .note__name {
+  font-family: var(--font-display);
   font-size: clamp(1.4rem, 2.8vw, 2.2rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: none;
 }
 
 .note__origin,
@@ -554,7 +657,7 @@ ul {
   align-items: end;
   justify-content: space-between;
   gap: 3rem;
-  padding: 12vh 0;
+  padding: 8vh 0;
 }
 
 .endcap h2 {
@@ -564,10 +667,29 @@ ul {
 .footer {
   display: flex;
   justify-content: space-between;
-  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.25rem;
   padding-top: 1.3rem;
   border-top: 1px solid var(--ink);
   color: var(--muted);
+}
+
+.footer__credit {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  max-width: 48ch;
+  line-height: 1.5;
+}
+
+.footer__credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__credit a:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 900px) {
@@ -575,13 +697,29 @@ ul {
     flex-wrap: wrap;
   }
 
+  .hero__copy {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__art {
+    justify-self: start;
+    max-width: 180px;
+  }
+
   .hero__foot,
   .intro,
   .roast-section__head,
   .lots__head,
+  .bridge__inner,
   .endcap,
   .footer {
     grid-template-columns: 1fr;
+  }
+
+  .hero__foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .lots__grid {
@@ -603,9 +741,13 @@ ul {
     gap: 0.6rem;
   }
 
+  .roast__axis {
+    font-size: 0.7rem;
+  }
+
   .roast__phases {
     flex-wrap: wrap;
-    font-size: 0.6rem;
+    font-size: 0.65rem;
   }
 
   .note {
@@ -625,5 +767,26 @@ ul {
 
   .footer {
     flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 2vh 5vw 2vh;
+  }
+
+  .hero__meta:last-child {
+    display: none;
+  }
+
+  .bag {
+    min-height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
