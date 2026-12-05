@@ -226,24 +226,21 @@ export function FrameProfile() {
       </defs>
       <rect width="800" height="320" fill={`url(#grid-${uid})`} opacity="0.5" />
 
-      {/* Lens seen edge-on: thick rim, thin lens. */}
-      <ellipse className="draw-rim" cx="270" cy="150" rx="24" ry="92" />
-      <ellipse className="draw-glass-edge" cx="270" cy="150" rx="10" ry="78" />
+      {/* Larger profile fills the board: edge-on lens, hinge, long temple. */}
+      <ellipse className="draw-rim" cx="180" cy="148" rx="38" ry="110" />
+      <ellipse className="draw-glass-edge" cx="180" cy="148" rx="14" ry="94" />
 
-      {/* Bridge nub, hinge with brass pin. */}
-      <path className="draw-rim" d="M294 106 C318 100 336 108 348 124" />
-      <Hinge x={294} y={146} />
+      <path className="draw-rim" d="M218 88 C258 78 290 92 308 118" />
+      <Hinge x={218} y={144} />
 
-      {/* Temple: acetate body, steel core line, then the ear curve. */}
-      <path className="draw-rim" d="M314 146 C420 150 552 154 680 164 C730 168 762 190 766 220" />
-      <path className="draw-core" d="M330 152 C440 156 560 160 680 170" />
-      <path className="draw-accent-stroke" d="M744 190 l16 10" />
+      <path className="draw-rim" d="M238 144 C380 150 540 158 690 172 C740 178 772 204 776 240" />
+      <path className="draw-core" d="M258 152 C400 158 550 166 690 180" />
+      <path className="draw-accent-stroke" d="M748 204 l22 14" />
 
-      {/* Nose pad. */}
-      <path className="draw-detail" d="M252 236 l-14 22 18 4" />
+      <path className="draw-detail" d="M152 250 l-18 28 24 5" />
 
-      <HDim x1={314} x2={766} y={288} label="145 MM TEMPLE" />
-      <Leader x1={304} y1={146} x2={368} y2={62} label="HINGE / BRASS PIN" />
+      <HDim x1={238} x2={776} y={292} label="145 MM TEMPLE" />
+      <Leader x1={228} y1={144} x2={320} y2={48} label="HINGE / BRASS PIN" />
       <Reg x={32} y={32} />
     </svg>
   );

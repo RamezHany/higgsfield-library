@@ -37,7 +37,7 @@ export function Chapters() {
     <PinnedSection
       className="chapters"
       stageClassName="chapters__stage"
-      length="180vh"
+      length="160vh"
     >
       {(progress) => {
         const p = clamp(progress);
