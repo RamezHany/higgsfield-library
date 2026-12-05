@@ -66,9 +66,11 @@ export function HeatScale() {
     <section className="heat" id="heat" aria-labelledby="heat-title">
       <ScrollScrub className="heat__scrub" start="top" end="bottom">
         {(progress) => {
-          const step = Math.min(8, Math.round(progress * 8));
+          /* Start on GARDEN (step 1) — never a dead 0 SHU readout on screen. */
+          const step = Math.max(1, Math.min(8, Math.round(1 + progress * 7)));
           const level = levels[step];
-          const height = `${(progress * 100).toFixed(2)}%`;
+          const fill = Math.max(14, ((step - 1) / 7) * 100);
+          const height = `${fill.toFixed(2)}%`;
 
           return (
             <div className="heat__grid">
@@ -83,14 +85,14 @@ export function HeatScale() {
 
               <div className="heat__scale" aria-hidden="true">
                 <ol className="heat__ticks">
-                  {[...levels].reverse().map((item) => {
+                  {[...levels].filter((item) => item.step > 0).reverse().map((item) => {
                     const index = item.step;
                     return (
                       <li key={item.step} className={index === step ? "is-active" : undefined}>
                         <span>{String(item.step).padStart(2, "0")}</span>
                         <span className="heat__tick-name">{item.name}</span>
                         <span className="heat__tick-shu">
-                          {item.shu === 0 ? "0" : item.shu.toLocaleString("en-US")}
+                          {item.shu.toLocaleString("en-US")}
                         </span>
                       </li>
                     );
@@ -99,18 +101,18 @@ export function HeatScale() {
 
                 <div className="heat__track">
                   <div className="heat__bands">
-                    {levels.map((item) => {
+                    {levels.filter((item) => item.step > 0).map((item) => {
                       const reached = step >= item.step;
                       return (
                         <div
                           key={item.step}
                           className={["heat__band", reached ? "is-on" : ""].filter(Boolean).join(" ")}
-                          style={{ bottom: `${(item.step / 8) * 100}%` }}
+                          style={{ bottom: `${((item.step - 1) / 7) * 100}%` }}
                         >
                           <span className="heat__band-dot" />
                           <span className="heat__band-name">{item.name}</span>
                           <span className="heat__band-shu">
-                            {item.shu === 0 ? "0 SHU" : `${(item.shu / 1000).toFixed(0)}k SHU`}
+                            {`${(item.shu / 1000).toFixed(0)}k SHU`}
                           </span>
                         </div>
                       );
@@ -137,7 +139,7 @@ export function HeatScale() {
                   <span className="heat__meter-fill" style={{ width: height }} />
                   <span className="heat__meter-end">1,000,000</span>
                   <span className="heat__meter-mid">500,000</span>
-                  <span className="heat__meter-zero">0</span>
+                  <span className="heat__meter-zero">12k</span>
                 </div>
                 <div className="heat__current">
                   <span className="heat__current-title">

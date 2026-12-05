@@ -295,7 +295,7 @@ ol {
 
 .heat__scrub {
   display: flex;
-  min-height: 90vh;
+  min-height: 72vh;
 }
 
 .heat__grid {
@@ -330,7 +330,7 @@ ol {
   display: grid;
   grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr);
   gap: clamp(0.75rem, 2vw, 1.5rem);
-  min-height: 26rem;
+  min-height: 22rem;
   min-width: 0;
   align-self: stretch;
 }
