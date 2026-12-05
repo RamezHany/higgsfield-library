@@ -367,6 +367,7 @@ a {
   display: flex;
   flex-direction: column;
   padding: var(--pad);
+  padding-bottom: max(var(--pad), 1.25rem);
   overflow: hidden;
 }
 
@@ -427,7 +428,8 @@ a {
 .angles__stack {
   position: relative;
   z-index: 1;
-  width: min(100%, 52rem);
+  width: min(100%, 56rem);
+  max-height: min(42vh, 22rem);
   aspect-ratio: 800 / 320;
 }
 
@@ -445,11 +447,12 @@ a {
 }
 
 .angles__foot {
+  flex-shrink: 0;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-top: 1.2rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--rule);
 }
 
@@ -473,8 +476,8 @@ a {
 
 .angles__angle {
   font-family: var(--display);
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
-  line-height: 0.85;
+  font-size: clamp(1.85rem, 4vw, 3.5rem);
+  line-height: 0.9;
   letter-spacing: -0.04em;
   color: var(--accent);
   text-transform: none;
@@ -492,8 +495,9 @@ a {
 }
 
 .angles__rail {
+  flex-shrink: 0;
   height: 2px;
-  margin-top: 1.2rem;
+  margin-top: 0.85rem;
   background: var(--rule);
 }
 
@@ -675,13 +679,13 @@ a {
 .temples {
   position: relative;
   overflow: hidden;
-  padding: clamp(3.5rem, 7vw, 7rem) var(--pad);
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--pad);
   border-bottom: 1px solid var(--rule);
 }
 
 .temples__ghost {
   position: absolute;
-  top: 58%;
+  top: 72%;
   left: 0;
   right: 0;
   z-index: 0;
@@ -747,18 +751,23 @@ a {
 
 .plate__reveal {
   display: block;
+  height: clamp(15rem, 26vw, 22rem);
 }
 
 .plate__canvas {
-  height: clamp(15rem, 26vw, 22rem);
+  height: 100%;
+  min-height: 100%;
   border-bottom: 1px solid var(--rule);
 }
 
-.plate__reveal,
-.plate__reveal .hf-image,
-.plate__reveal .hf-image__clip {
+/* #180 ImageReveal height chain */
+.plate__reveal.hf-image,
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
   display: block;
   width: 100%;
+  height: 100%;
+  min-height: inherit;
 }
 
 .plate figcaption {
@@ -804,7 +813,7 @@ a {
 /* ------------------------------------------------------------------ */
 
 .spec {
-  padding: clamp(3.5rem, 7vw, 7rem) var(--pad) 2rem;
+  padding: clamp(2.5rem, 5vw, 5rem) var(--pad) 2rem;
 }
 
 .spec__head {
