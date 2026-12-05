@@ -132,7 +132,7 @@ function DocumentArt({ document }: { document: Document }) {
               </g>
             );
           })}
-          <text className="doc__k" x="28" y="340">
+          <text className="doc__k" x="140" y="340" textAnchor="middle">
             CLOSED AT SEAL · NO EDITS DOWNSTREAM
           </text>
         </svg>
