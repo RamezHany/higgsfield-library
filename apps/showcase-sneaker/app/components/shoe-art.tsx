@@ -125,31 +125,67 @@ function HeelDrawing() {
       role="img"
       aria-label="Technical rear drawing of the GW/01 with numbered heel tab, heel counter seams and vulcanized outsole"
     >
-      <path d="M186 216 L172 232 Q360 252 548 232 L534 216 Z" className="sh-art-fill" />
-      <path d="M186 216 L172 232 Q360 252 548 232 L534 216 Z" className="sh-art-line" />
-      {Array.from({ length: 17 }, (_, i) => (
-        <rect key={i} x={184 + i * 21} y="226" width="12" height="9" className="sh-art-lug" />
+      {/* Ground plane + outsole wrap */}
+      <path d="M140 248 Q360 268 580 248" className="sh-art-fine" />
+      <path d="M168 210 C150 224 148 238 162 248 Q360 272 558 248 C572 238 570 224 552 210 Z" className="sh-art-fill" />
+      <path d="M168 210 C150 224 148 238 162 248 Q360 272 558 248 C572 238 570 224 552 210 Z" className="sh-art-line" />
+      {Array.from({ length: 15 }, (_, i) => (
+        <path
+          key={i}
+          d={`M${190 + i * 24} 248 Q${198 + i * 24} 258 ${206 + i * 24} 248`}
+          className="sh-art-lug"
+        />
       ))}
-      <path d="M210 216 L228 100 Q360 74 492 100 L510 216 Q360 236 210 216 Z" className="sh-art-fill" />
-      <path d="M210 216 L228 100 Q360 74 492 100 L510 216 Q360 236 210 216 Z" className="sh-art-line-strong" />
-      <path d="M258 102 Q360 80 462 102 L438 130 Q360 112 282 130 Z" className="sh-art-canvas" />
-      <path d="M228 100 L210 216 Q248 226 278 228 L268 112 Z" className="sh-art-panel" />
-      <path d="M492 100 L510 216 Q472 226 442 228 L452 112 Z" className="sh-art-panel" />
-      <path d="M278 228 L268 112 M442 228 L452 112" className="sh-art-dash" />
-      <path d="M300 150 Q360 162 420 150" className="sh-art-accent-line" />
-      <text x="360" y="146" textAnchor="middle" className="sh-art-label-accent">
-        GW/01
-      </text>
-      <rect x="344" y="48" width="32" height="46" className="sh-art-accent-fill" />
-      <text x="360" y="78" textAnchor="middle" className="sh-art-label-invert">
+      <path d="M176 214 Q360 236 544 214" className="sh-art-accent-line" />
+
+      {/* Heel counter shell */}
+      <path
+        d="M204 214 C196 168 208 108 248 78 C292 48 428 48 472 78 C512 108 524 168 516 214 C470 236 250 236 204 214 Z"
+        className="sh-art-fill"
+      />
+      <path
+        d="M204 214 C196 168 208 108 248 78 C292 48 428 48 472 78 C512 108 524 168 516 214 C470 236 250 236 204 214 Z"
+        className="sh-art-line-strong"
+      />
+
+      {/* Collar + pull tab */}
+      <path d="M262 70 C318 48 402 48 458 70 L446 96 C400 78 320 78 274 96 Z" className="sh-art-canvas" />
+      <path d="M262 70 C318 48 402 48 458 70 L446 96 C400 78 320 78 274 96 Z" className="sh-art-line" />
+      <rect x="342" y="28" width="36" height="52" rx="4" className="sh-art-accent-fill" />
+      <path d="M348 34 H372 M348 44 H372 M348 54 H372" className="sh-art-fine" />
+      <text x="360" y="64" textAnchor="middle" className="sh-art-label-invert">
         001
       </text>
-      <text x="360" y="196" textAnchor="middle" className="sh-art-label">
+
+      {/* Side panels + Achilles stitch */}
+      <path d="M214 120 C228 96 248 86 270 92 L258 210 C236 214 218 190 214 120 Z" className="sh-art-panel" />
+      <path d="M506 120 C492 96 472 86 450 92 L462 210 C484 214 502 190 506 120 Z" className="sh-art-panel" />
+      <path d="M214 120 C228 96 248 86 270 92 L258 210 C236 214 218 190 214 120 Z" className="sh-art-line" />
+      <path d="M506 120 C492 96 472 86 450 92 L462 210 C484 214 502 190 506 120 Z" className="sh-art-line" />
+      <path d="M360 88 V210" className="sh-art-dash" />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+        <path key={i} d={`M348 ${100 + i * 16} H372`} className="sh-art-fine" />
+      ))}
+
+      {/* Heel foxing + brand */}
+      <path d="M248 168 Q360 188 472 168" className="sh-art-accent-line" />
+      <path d="M268 148 Q360 166 452 148" className="sh-art-dash" />
+      <text x="360" y="142" textAnchor="middle" className="sh-art-label-accent">
+        GW/01
+      </text>
+      <text x="360" y="198" textAnchor="middle" className="sh-art-label">
         PAIR 001 — 300 / BATCH 03
       </text>
-      <line x1="120" y1="276" x2="600" y2="276" className="sh-art-fine" />
+
+      {/* Dimension callouts */}
+      <line x1="120" y1="78" x2="120" y2="248" className="sh-art-fine" />
+      <path d="M115 84 L120 76 L125 84 M115 242 L120 250 L125 242" className="sh-art-fine" />
+      <text x="108" y="168" textAnchor="middle" className="sh-art-label" transform="rotate(-90 108 168)">
+        112 MM
+      </text>
+      <line x1="180" y1="276" x2="540" y2="276" className="sh-art-fine" />
       <text x="360" y="292" textAnchor="middle" className="sh-art-label">
-        HEEL / REAR
+        HEEL / REAR · 225°
       </text>
     </svg>
   );
