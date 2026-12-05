@@ -506,7 +506,8 @@ ul {
 }
 
 .balance {
-  height: 130vh;
+  /* Short scrub travel — hand off before the 100 index clips under the next block. */
+  height: 120vh;
   background: var(--surface);
 }
 
@@ -516,6 +517,7 @@ ul {
   display: flex;
   height: 100svh;
   flex-direction: column;
+  overflow: hidden;
   overflow: clip;
   padding: 3vh 5vw 4vh;
 }
@@ -756,7 +758,9 @@ ul {
 /* 04 — Product plates */
 
 .story {
-  padding: 9vh 5vw;
+  /* Clean hand-off after the balance scrub — heading enters as a full block. */
+  padding: clamp(5rem, 11vh, 8rem) 5vw 9vh;
+  background: var(--canvas);
 }
 
 .plates {
@@ -768,6 +772,7 @@ ul {
 
 .plate {
   position: relative;
+  height: auto;
   min-width: 0;
 }
 
@@ -805,7 +810,8 @@ ul {
 
 .plate__card {
   display: flex;
-  min-height: clamp(340px, 40vw, 500px);
+  height: auto;
+  min-height: 0;
   flex-direction: column;
   padding: 1.25rem;
   border: 1px solid var(--rule);
@@ -1172,7 +1178,7 @@ ul {
   z-index: 1;
 }
 @media (max-width: 700px) {
-  .balance { height: 145vh; }
+  .balance { height: 115vh; }
   .balance__index { font-size: clamp(2.75rem, 18vw, 4.5rem); }
   .balance__readout { padding-bottom: 0.75rem; }
   .plates { grid-template-columns: 1fr; gap: 1rem; }
