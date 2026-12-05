@@ -405,8 +405,8 @@ export function FacetLight() {
 
       <path d="M210 200v28 M204 224l6 6 6 -6" className="draw-ray" />
       <text className="draw-label" x="210" y="226" textAnchor="middle">RETURN / 0.82 CT</text>
-      <Leader x1={104} y1={78} x2={46} y2={132} label="INCIDENT" anchor="end" />
-      <Leader x1={258} y1={158} x2={346} y2={178} label="TOTAL REFLECTION" />
+      <Leader x1={104} y1={78} x2={96} y2={132} label="INCIDENT" anchor="end" />
+      <Leader x1={258} y1={158} x2={210} y2={178} label="TOTAL REFLECTION" anchor="end" />
       <HMeasure x1={88} x2={332} y={236} below label="57 FACETS / CROWN 16° / PAVILION 41°" />
     </svg>
   );
