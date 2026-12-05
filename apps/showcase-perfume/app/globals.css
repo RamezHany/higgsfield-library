@@ -686,12 +686,23 @@ dt {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.06em;
-  opacity: 0.12;
+  opacity: 0.07;
+  pointer-events: none;
 }
 
 .plate__reveal {
   position: relative;
   z-index: 1;
+  display: block;
+  overflow: hidden;
+}
+
+/* #180: clip lives on inner shell — keep both shells filling the plate. */
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .plate__card {
@@ -890,11 +901,34 @@ dt {
 
   .tier {
     grid-template-columns: 1.8rem 1fr;
+    padding: 1.1rem 0;
   }
 
   .tier__window,
   .tier__bar {
     grid-column: 2;
+  }
+
+  /* Keep the clock off the BASE heading — foot sits below tiers only. */
+  .pyramid__foot {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .pyramid__clock {
+    order: -1;
+    width: 100%;
+    font-size: 1.35rem;
+  }
+
+  .tier__detail {
+    font-size: 0.95rem;
+  }
+
+  .button,
+  a.button {
+    min-height: 44px;
   }
 
   .footer {

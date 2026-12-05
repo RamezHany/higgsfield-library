@@ -47,7 +47,7 @@ export function ScentPyramid() {
     <PinnedSection
       className="pyramid"
       stageClassName="pyramid__stage"
-      length="200vh"
+      length="155vh"
       start="top"
       end="bottom"
     >
@@ -69,27 +69,36 @@ export function ScentPyramid() {
 
               <div className="pyramid__tiers">
                 {tiers.map((tier, index) => {
-                  const local = clamp((p - index * 0.33) / 0.34);
-                  const style: CSSProperties = {
-                    transform: `translate3d(${(1 - local) * -12}px, 0, 0)`,
+                  const isActive = index === active;
+                  /* Outgoing detail fully gone before next opens — no stacked copy. */
+                  const detailStyle: CSSProperties = {
+                    opacity: isActive ? 1 : 0,
+                    maxHeight: isActive ? "6rem" : 0,
+                    overflow: "hidden",
+                    margin: isActive ? undefined : 0,
+                    pointerEvents: isActive ? "auto" : "none",
                   };
 
                   return (
                     <div
-                      className={index === active ? "tier is-active" : "tier"}
+                      className={isActive ? "tier is-active" : "tier"}
                       key={tier.index}
-                      data-active={index === active ? "true" : "false"}
-                      style={style}
+                      data-active={isActive ? "true" : "false"}
+                      aria-hidden={!isActive}
                     >
                       <span className="tier__index">{tier.index}</span>
                       <div className="tier__main">
                         <span className="tier__name">{tier.name}</span>
                         <span className="tier__notes">{tier.notes}</span>
-                        <span className="tier__detail">{tier.detail}</span>
+                        <span className="tier__detail" style={detailStyle}>
+                          {tier.detail}
+                        </span>
                       </div>
-                      <span className="tier__window">{tier.window}</span>
+                      <span className="tier__window" style={{ opacity: isActive ? 1 : 0.35 }}>
+                        {tier.window}
+                      </span>
                       <span className="tier__bar" aria-hidden="true">
-                        <span style={{ width: `${local * 100}%` }} />
+                        <span style={{ width: isActive ? "100%" : index < active ? "100%" : "0%" }} />
                       </span>
                     </div>
                   );
@@ -98,7 +107,9 @@ export function ScentPyramid() {
             </div>
 
             <div className="pyramid__foot">
-              <span className="pyramid__clock">{elapsed(p)} / 12:00</span>
+              <span className="pyramid__clock" aria-hidden="true">
+                {elapsed(p)} / 12:00
+              </span>
               <p>
                 Scroll to move through the dry-down. Twenty-two percent concentrate changes
                 shape for twelve hours on skin.
