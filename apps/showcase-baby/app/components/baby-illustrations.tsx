@@ -108,7 +108,7 @@ export function OnesieArt({ stage }: { stage: Stage }) {
   return (
     <svg
       className="ill ill-baby ill-onesie"
-      viewBox="0 0 400 400"
+      viewBox="50 70 320 300"
       role="img"
       aria-label={`Technical drawing of the ${stage} onesie with seams, snaps and topstitching`}
     >
@@ -226,7 +226,7 @@ export function OnesieArt({ stage }: { stage: Stage }) {
       <text className="ill-label-small" x="336" y={(96 + hem) / 2} textAnchor="end">
         {measure}
       </text>
-      <text className="ill-label-small" x="20" y="382">
+      <text className="ill-label-small" x="64" y="360">
         ONE NECKLINE · ONE SNAP PITCH · THREE LENGTHS
       </text>
     </svg>

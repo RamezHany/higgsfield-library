@@ -483,8 +483,8 @@ ul {
 
 .grow-art.ill-onesie,
 .grow-art .ill-onesie {
-  width: min(100%, 62vh);
-  max-height: 58vh;
+  width: min(100%, 74vh);
+  max-height: 68vh;
 }
 
 .growth__measure {
@@ -822,8 +822,8 @@ ul {
   }
 
   .grow-art {
-    width: min(72vw, 38vh);
-    max-height: 38vh;
+    width: min(86vw, 46vh);
+    max-height: 46vh;
   }
 
   .growth__measure {
