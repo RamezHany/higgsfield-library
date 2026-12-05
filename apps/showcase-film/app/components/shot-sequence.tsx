@@ -134,13 +134,30 @@ function CutArt({ progress }: { progress: number }) {
   );
 }
 
+/* Outgoing copy reaches 0 before the next fades in. */
+const FADE_IN = 0.12;
+const HOLD_END = 0.88;
+const FADE_OUT = 0.12;
+
+function textOpacity(progress: number, index: number, count: number) {
+  const u = progress * count;
+  const t = u - index;
+  if (t < 0 || t > 1) return 0;
+  const fadeIn = index === 0 ? 0 : FADE_IN;
+  if (t < fadeIn) return t / fadeIn;
+  if (index === count - 1) return 1;
+  if (t <= HOLD_END) return 1;
+  if (t >= 1) return 0;
+  return 1 - (t - HOLD_END) / FADE_OUT;
+}
+
 export function ShotSequence() {
   return (
     <section className="shots" id="sequence" aria-labelledby="shot-title">
       <PinnedSection
         className="shots__pin"
         stageClassName="shots__stage"
-        length="260vh"
+        length="170vh"
       >
         {(progress) => {
           const step = Math.min(2, Math.floor(progress * 3));
@@ -180,13 +197,18 @@ export function ShotSequence() {
 
                 <div className="shots__copy">
                   {SHOTS.map((item, index) => {
-                    const active = index === step;
+                    const opacity = textOpacity(progress, index, SHOTS.length);
+                    const active = opacity > 0.5;
                     return (
                       <div
                         className="shots__copy-layer"
                         data-active={active}
                         key={item.id}
-                        style={{ opacity: active ? 1 : 0 } as CSSProperties}
+                        style={{
+                          opacity,
+                          pointerEvents: opacity > 0 ? "auto" : "none",
+                        }}
+                        aria-hidden={opacity === 0}
                       >
                         <span className="eyebrow shots__eyebrow">
                           {item.number} / {item.label}
