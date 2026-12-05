@@ -815,3 +815,33 @@ h3 {
     will-change: auto;
   }
 }
+
+
+/* r4 realestate plates */
+.sheets {
+  padding-bottom: clamp(5rem, 10vh, 8rem);
+  overflow: visible;
+}
+.sheet,
+article.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  overflow: hidden;
+}
+.sheet__reveal.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.sheet__reveal .hf-image__clip,
+.sheet__reveal .hf-image__inner {
+  position: absolute;
+  inset: 0;
+}
+.sheet__ghost { display: none !important; }
+
