@@ -49,34 +49,53 @@ function FrameScene() {
           <line key={`h${index}`} x1="10" y1={30 + index * 66} x2="590" y2={30 + index * 66} />
         ))}
       </g>
-      <line className="scene-svg__tube" x1="90" y1="312" x2="238" y2="76" />
-      <line className="scene-svg__tube" x1="238" y1="76" x2="452" y2="106" />
-      <line className="scene-svg__tube" x1="238" y1="76" x2="268" y2="312" />
-      <line className="scene-svg__tube" x1="452" y1="106" x2="486" y2="176" />
-      <line className="scene-svg__tube-thin" x1="90" y1="312" x2="268" y2="312" />
-      <line className="scene-svg__tube-thin" x1="90" y1="312" x2="238" y2="76" />
-      <circle className="scene-svg__node" cx="238" cy="76" r="9" />
-      <circle className="scene-svg__node" cx="452" cy="106" r="9" />
+      {/* slender tubes with joint clusters + fork */}
+      <polygon className="scene-svg__tube-fill" points="94,308 246,80 254,88 102,316" />
+      <polygon className="scene-svg__tube-fill" points="250,80 448,108 444,118 246,90" />
+      <polygon className="scene-svg__tube-fill" points="250,88 272,308 262,314 240,94" />
+      <polygon className="scene-svg__tube-fill" points="96,308 268,308 268,316 96,316" />
+      <polygon className="scene-svg__tube-fill" points="440,112 470,178 460,184 430,118" />
+      {/* fork blades to front hub */}
+      <polygon className="scene-svg__tube-fill scene-svg__tube-fill--fork" points="466,176 540,300 532,306 456,184" />
+      <polygon className="scene-svg__tube-fill scene-svg__tube-fill--fork" points="472,182 546,304 538,310 462,190" />
+      <circle className="scene-svg__hub-front" cx="540" cy="304" r="14" />
+      <circle className="scene-svg__hub-front" cx="540" cy="304" r="5" />
+      {/* TIG joints */}
+      <circle className="scene-svg__node" cx="250" cy="84" r="8" />
+      <circle className="scene-svg__node" cx="446" cy="112" r="8" />
       <circle className="scene-svg__node" cx="268" cy="312" r="9" />
-      <circle className="scene-svg__node" cx="90" cy="312" r="9" />
-      <path className="scene-svg__angle" d="M410 106 A 42 42 0 0 1 444 140" />
-      <text className="scene-svg__label scene-svg__label--accent" x="404" y="94">
-        72.5°
+      <circle className="scene-svg__node" cx="96" cy="312" r="8" />
+      <circle className="scene-svg__node" cx="466" cy="180" r="7" />
+      <path className="scene-svg__angle" d="M410 112 A 40 40 0 0 1 444 148" />
+      <text className="scene-svg__label scene-svg__label--accent" x="392" y="98">
+        72.5° HEAD
       </text>
-      <text className="scene-svg__label" x="280" y="118">
+      <text className="scene-svg__label" x="276" y="118">
         73.5° SEAT
       </text>
+      <text className="scene-svg__label" x="478" y="168">
+        FORK
+      </text>
+      <text className="scene-svg__label" x="278" y="280">
+        BB
+      </text>
       <g className="scene-svg__measure">
-        <line x1="90" y1="348" x2="486" y2="348" />
-        <line x1="90" y1="340" x2="90" y2="356" />
-        <line x1="486" y1="340" x2="486" y2="356" />
+        <line x1="96" y1="348" x2="540" y2="348" />
+        <line x1="96" y1="340" x2="96" y2="356" />
+        <line x1="540" y1="340" x2="540" y2="356" />
         <line x1="268" y1="342" x2="268" y2="354" />
+        <line x1="236" y1="60" x2="264" y2="60" />
+        <line x1="236" y1="54" x2="236" y2="66" />
+        <line x1="264" y1="54" x2="264" y2="66" />
       </g>
-      <text className="scene-svg__label" x="288" y="345" textAnchor="middle">
-        1,012 MM
+      <text className="scene-svg__label" x="318" y="345" textAnchor="middle">
+        1,012 MM WHEELBASE
+      </text>
+      <text className="scene-svg__label scene-svg__label--accent" x="250" y="52" textAnchor="middle">
+        Ø 31.8
       </text>
       <text className="scene-svg__caption" x="16" y="32">
-        FIG. 01 — MAIN TRIANGLE / 6061-T6
+        FIG. 01 — MAIN TRIANGLE + FORK / 6061-T6
       </text>
     </svg>
   );
@@ -169,14 +188,24 @@ export function Chapters() {
   return (
     <section className="chapters" id="chapters">
       <PinnedSection
-        length="240vh"
+        length="160vh"
         className="chapters__pin"
         stageClassName="chapters__stage"
       >
         {(progress) => {
           const p = Math.min(1, Math.max(0, progress));
-          const scaled = p * CHAPTERS.length;
-          const active = Math.min(CHAPTERS.length - 1, Math.floor(scaled));
+          const count = CHAPTERS.length;
+          const scaled = p * count;
+          const active = Math.min(count - 1, Math.floor(scaled));
+          const t = scaled - active;
+          const hold =
+            active === 0 && t < 0.1
+              ? 1
+              : t < 0.12
+                ? t / 0.12
+                : active === count - 1 || t <= 0.88
+                  ? 1
+                  : 1 - (t - 0.88) / 0.12;
           const counter = String(Math.round(p * 100)).padStart(3, "0");
 
           return (
@@ -221,7 +250,17 @@ export function Chapters() {
                       </li>
                     ))}
                   </ol>
-                  <div className="chapters__copy-swap" key={CHAPTERS[active].id}>
+                  <div
+                    className="chapters__copy-swap"
+                    key={CHAPTERS[active].id}
+                    style={
+                      {
+                        opacity: Math.max(hold, 0.92),
+                        visibility: hold > 0.02 ? "visible" : "hidden",
+                        transform: `translate3d(0, ${(1 - hold) * 12}px, 0)`,
+                      } as CSSProperties
+                    }
+                  >
                     <h2>{CHAPTERS[active].title}</h2>
                     <p>{CHAPTERS[active].copy}</p>
                     <span className="chapters__detail">{CHAPTERS[active].detail}</span>
