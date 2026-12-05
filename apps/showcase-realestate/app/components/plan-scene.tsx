@@ -39,15 +39,19 @@ function phase(progress: number, start: number, end: number) {
 /** Sheets uncover one at a time while the viewport is held in place. */
 export function PlanScene() {
   return (
-    <PinnedSection className="drawing" stageClassName="drawing__stage" length="220vh">
+    <PinnedSection className="drawing" stageClassName="drawing__stage" length="155vh">
       {(progress) => {
         const p = clamp(progress);
-        const site = phase(p, 0, 0.34);
+        /* First sheet starts visible — never an empty frame at pin entry. */
+        const site = Math.max(0.42, phase(p, 0, 0.34));
         const section = phase(p, 0.3, 0.68);
         const elevation = phase(p, 0.64, 1);
         const active = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
         const chapter = chapters[active];
         const reveals = [site, section, elevation];
+        const local = active === 0 ? p / 0.34 : active === 1 ? (p - 0.34) / 0.34 : (p - 0.68) / 0.32;
+        const copyOpacity =
+          local < 0.1 ? local / 0.1 : local > 0.9 && active < 2 ? (1 - local) / 0.1 : 1;
 
         return (
           <div className="drawing__frame">
@@ -96,7 +100,7 @@ export function PlanScene() {
                 className="drawing__note"
                 key={active}
                 style={{
-                  opacity: 1,
+                  opacity: copyOpacity,
                 }}
               >
                 <span className="eyebrow">{chapter.note}</span>
