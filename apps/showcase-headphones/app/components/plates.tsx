@@ -1,14 +1,10 @@
 "use client";
 
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@higgsfield/motion";
 
 export function Plates() {
   return (
     <section className="drivers" id="drivers">
-      <Parallax className="drivers__ghost" distance={160} axis="y">
-        <span aria-hidden="true">9</span>
-      </Parallax>
-
       <div className="drivers__head">
         <span className="eyebrow">04 / The driver</span>
         <h2>Small cone. Long hours.</h2>
