@@ -92,30 +92,44 @@ export function RevealDemo() {
     >
       <div className="demo-compare" key={key}>
         <div className="demo-compare__pane" data-state="before">
-          <span
-            className="demo-word"
-            style={{
-              opacity: 0.22,
-              transform: `translateY(${(1 - scrub) * 18 + 18}px)`,
-            }}
-          >
-            RISE
-          </span>
+          <div className="demo-stage-frame" aria-hidden="true">
+            <span className="demo-stage-frame__rule" />
+            <span
+              className="demo-word"
+              style={{
+                opacity: 0.22,
+                transform: `translateY(${(1 - scrub) * 18 + 18}px)`,
+              }}
+            >
+              RISE
+            </span>
+            <span
+              className="demo-stage-frame__meter"
+              style={{ transform: `scaleX(${0.12 + (1 - scrub) * 0.2})` }}
+            />
+          </div>
           <span className="demo__caption">BEFORE · hidden / translated</span>
         </div>
         <div className="demo-compare__pane" data-state="after">
-          <span
-            className="demo-word"
-            style={{
-              opacity: Math.max(0.15, scrub),
-              transform: `translateY(${(1 - scrub) * 28}px)`,
-            }}
-          >
-            RISE
-          </span>
-          <Reveal variant="clip" delay={80} threshold={0.05}>
-            <span className="demo-word demo-word--outline">INTO PLACE</span>
-          </Reveal>
+          <div className="demo-stage-frame" aria-hidden="true">
+            <span className="demo-stage-frame__rule" />
+            <span
+              className="demo-word"
+              style={{
+                opacity: Math.max(0.15, scrub),
+                transform: `translateY(${(1 - scrub) * 28}px)`,
+              }}
+            >
+              RISE
+            </span>
+            <Reveal variant="clip" delay={80} threshold={0.05}>
+              <span className="demo-word demo-word--outline">INTO PLACE</span>
+            </Reveal>
+            <span
+              className="demo-stage-frame__meter"
+              style={{ transform: `scaleX(${Math.max(0.15, scrub)})` }}
+            />
+          </div>
           <span className="demo__caption">AFTER · variant=&quot;up&quot; · {scrub.toFixed(2)}</span>
         </div>
       </div>
@@ -183,15 +197,26 @@ export function PinDemo() {
               </div>
               <div className="demo-compare demo-compare--pin">
                 <div className="demo-compare__pane" data-state="before">
-                  <span className="demo-pin__title-outline" style={{ opacity: 0.35 }}>
-                    HOLD
-                  </span>
+                  <div className="demo-stage-frame demo-stage-frame--pin" aria-hidden="true">
+                    <span className="demo-stage-frame__rule" />
+                    <span className="demo-pin__title-outline" style={{ opacity: 0.35 }}>
+                      HOLD
+                    </span>
+                    <span className="demo-stage-frame__meter" style={{ transform: "scaleX(0.08)" }} />
+                  </div>
                   <span className="demo__caption">BEFORE · progress 0</span>
                 </div>
                 <div className="demo-compare__pane" data-state="after">
-                  <div className="demo-pin__title" style={{ opacity: 0.35 + use * 0.65 }}>
-                    <span>HOLD THE</span>
-                    <span className="demo-pin__title-outline">FRAME</span>
+                  <div className="demo-stage-frame demo-stage-frame--pin" aria-hidden="true">
+                    <span className="demo-stage-frame__rule" />
+                    <div className="demo-pin__title" style={{ opacity: 0.35 + use * 0.65 }}>
+                      <span>HOLD THE</span>
+                      <span className="demo-pin__title-outline">FRAME</span>
+                    </div>
+                    <span
+                      className="demo-stage-frame__meter"
+                      style={{ transform: `scaleX(${Math.max(0.08, use)})` }}
+                    />
                   </div>
                   <span className="demo__caption">AFTER · progress {use.toFixed(2)}</span>
                 </div>
@@ -233,17 +258,17 @@ export function PinDemo() {
 const textCode = `<TextReveal
   as="h3"
   text="MAKE THE SCROLL COUNT"
-  split="chars"
-  stagger={26}
+  split="words"
+  stagger={80}
 />`;
 
 export function TextDemo() {
   const [key, setKey] = useState(0);
   const [scrub, setScrub] = useState(1);
-  const letters = "MAKE THE SCROLL COUNT".split("");
+  const words = ["MAKE", "THE", "SCROLL", "COUNT"];
   return (
     <DemoFrame
-      label="TextReveal — characters"
+      label="TextReveal — words"
       note="SCRUB BEFORE → AFTER"
       code={textCode}
       action={<ReplayButton onClick={() => setKey((value) => value + 1)} />}
@@ -255,19 +280,20 @@ export function TextDemo() {
         </div>
         <div className="demo-compare__pane" data-state="after">
           <span className="demo-headline demo-headline--scrub" aria-hidden="true">
-            {letters.map((ch, i) => {
-              const t = letters.length <= 1 ? 1 : i / (letters.length - 1);
+            {words.map((word, i) => {
+              const t = words.length <= 1 ? 1 : i / (words.length - 1);
               const on = scrub >= t * 0.92;
               return (
-                <i
-                  key={`${ch}-${i}`}
+                <span
+                  className="demo-headline__word"
+                  key={`${word}-${i}`}
                   style={{
-                    opacity: on ? 1 : 0.15,
+                    opacity: on ? 1 : 0.18,
                     transform: `translateY(${on ? 0 : 14}px)`,
                   }}
                 >
-                  {ch === " " ? "\u00a0" : ch}
-                </i>
+                  {word}
+                </span>
               );
             })}
           </span>
@@ -275,10 +301,10 @@ export function TextDemo() {
             as="h3"
             className="demo-headline demo-headline--live"
             text="MAKE THE SCROLL COUNT"
-            split="chars"
-            stagger={26}
+            split="words"
+            stagger={80}
           />
-          <span className="demo__caption">AFTER · split=&quot;chars&quot; · {scrub.toFixed(2)}</span>
+          <span className="demo__caption">AFTER · split=&quot;words&quot; · {scrub.toFixed(2)}</span>
         </div>
       </div>
       <label className="demo-scrubber">

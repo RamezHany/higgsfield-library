@@ -134,15 +134,17 @@ function SiteArt({ slug, p }: { slug: string; p: Palette }) {
           <path d="M335 150 H365" stroke={fg} strokeWidth="3" />
         </g>
       );
-    case "perfume": // NOIR — flacon
+    case "perfume": // NOIR — flacon + scent pyramid tiers (not a bottle twin of DISTIL)
       return (
         <g>
-          <rect x="170" y="20" width="60" height="28" fill={fg} />
-          <path d="M185 48 V78 Q160 95 160 130 V270 H240 V130 Q240 95 215 78 V48 Z" fill={accent} />
-          <rect x="160" y="150" width="80" height="50" fill={bg} opacity="0.25" />
-          <path d="M175 170 H225 M175 185 H215" stroke={fg} strokeWidth="2" />
-          <circle cx="200" cy="34" r="6" fill={bg} />
-          <path d="M120 260 Q200 300 280 260" fill="none" stroke={fg} strokeWidth="2" opacity="0.4" />
+          <path d="M110 250 L200 70 L290 250 Z" fill="none" stroke={fg} strokeWidth="3" />
+          <path d="M140 210 H260" stroke={accent} strokeWidth="8" />
+          <path d="M155 170 H245" stroke={accent} strokeWidth="8" />
+          <path d="M170 130 H230" stroke={accent} strokeWidth="8" />
+          <rect x="186" y="48" width="28" height="22" fill={fg} />
+          <circle cx="200" cy="40" r="8" fill={accent} />
+          <path d="M200 70 V48" stroke={fg} strokeWidth="3" />
+          <path d="M90 260 H310" stroke={fg} strokeWidth="2" opacity="0.45" />
         </g>
       );
     case "skincare": // SKIN — jar + dropper
@@ -398,15 +400,19 @@ function SiteArt({ slug, p }: { slug: string; p: Palette }) {
           <circle cx="200" cy="230" r="14" fill={accent} />
         </g>
       );
-    case "spirits": // DISTIL — copper still
+    case "spirits": // DISTIL — pot still + oak cask (distinct from NOIR pyramid)
       return (
         <g>
-          <ellipse cx="160" cy="200" rx="70" ry="50" fill={accent} />
-          <path d="M160 150 Q160 70 220 60 Q280 70 280 140" fill="none" stroke={fg} strokeWidth="10" />
-          <rect x="260" y="130" width="70" height="100" rx="8" fill={fg} opacity="0.85" />
-          <path d="M90 220 H230" stroke={bg} strokeWidth="3" opacity="0.4" />
-          <circle cx="295" cy="160" r="10" fill={accent} />
-          <path d="M160 100 H200" stroke={accent} strokeWidth="4" />
+          <path d="M70 210 Q70 120 140 110 Q210 120 210 210 Z" fill={accent} />
+          <path d="M140 110 V58 Q140 40 168 40 H230 Q255 40 255 68 V150" fill="none" stroke={fg} strokeWidth="8" />
+          <rect x="240" y="150" width="90" height="90" rx="6" fill={fg} opacity="0.9" />
+          <path d="M250 178 H320 M250 206 H320" stroke={accent} strokeWidth="5" />
+          <ellipse cx="285" cy="150" rx="45" ry="14" fill={bg} opacity="0.35" />
+          <circle cx="140" cy="160" r="10" fill={bg} />
+          <path d="M60 230 H220" stroke={fg} strokeWidth="3" opacity="0.5" />
+          <text x="255" y="212" style={{ fontFamily: "var(--font-mono), monospace" }} fontSize="14" fill={bg} opacity="0.8">
+            08
+          </text>
         </g>
       );
     case "backpack": // CARRY — pack
