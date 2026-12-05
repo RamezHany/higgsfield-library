@@ -2,6 +2,7 @@
 
 import { PinnedSection, clamp } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { CupArt, LeafArt, WaterArt } from "./steep-art";
 
 const chapters = [
   {
@@ -51,9 +52,6 @@ export function SteepChapters() {
         const active = p >= 0.68 ? 2 : p >= 0.34 ? 1 : 0;
         const chapter = chapters[active];
 
-        const ghostStyle: CSSProperties = {
-          transform: `translate3d(0, ${(0.5 - p) * 7}vh, 0)`,
-        };
         const trackStyle: CSSProperties = { width: `${p * 100}%` };
 
         return (
@@ -65,45 +63,13 @@ export function SteepChapters() {
 
             <div className="steeps__body">
               <div className="steeps__art" aria-hidden="true">
-                <span className="steeps__ghost" style={ghostStyle}>
-                  {chapter.number}
-                </span>
+                <span className="steeps__ghost">{chapter.name}</span>
 
-                {active === 0 && (
-                  <div className="art art--leaf" key="leaf">
-                    <span className="art-leaf__stem" />
-                    <span className="art-leaf__leaf art-leaf__leaf--one" />
-                    <span className="art-leaf__leaf art-leaf__leaf--two" />
-                    <span className="art-leaf__leaf art-leaf__leaf--three" />
-                    <span className="art-leaf__leaf art-leaf__leaf--four" />
-                    <span className="art__caption">PICKED BY HAND / SORTED TWICE</span>
-                  </div>
-                )}
-
-                {active === 1 && (
-                  <div className="art art--water" key="water">
-                    <div className="art-water__vessel">
-                      <span className="art-water__fill" style={{ height: `${18 + p * 74}%` }} />
-                      <span className="art-water__rim" />
-                    </div>
-                    <div className="art-water__gauge">
-                      <span className="art-water__gauge-fill" style={{ height: `${clamp(p / 0.34) * 100}%` }} />
-                      <span className="art-water__gauge-mark">80</span>
-                    </div>
-                    <span className="art__caption">BOILED / RESTED FOUR MINUTES</span>
-                  </div>
-                )}
-
-                {active === 2 && (
-                  <div className="art art--cup" key="cup">
-                    <span className="art-cup__steam" style={{ opacity: 0.25 + clamp((p - 0.68) / 0.32) * 0.75 }} />
-                    <span className="art-cup__bowl">
-                      <span className="art-cup__tea" />
-                    </span>
-                    <span className="art-cup__saucer" />
-                    <span className="art__caption">POUR EVERYTHING / 03:00</span>
-                  </div>
-                )}
+                <div className="art" key={chapter.name}>
+                  {active === 0 && <LeafArt />}
+                  {active === 1 && <WaterArt />}
+                  {active === 2 && <CupArt />}
+                </div>
               </div>
 
               <div className="steeps__panels">

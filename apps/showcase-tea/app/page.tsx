@@ -2,6 +2,7 @@ import { Reveal, TextReveal } from "@higgsfield/motion";
 import { SteepChapters } from "./components/steep-chapters";
 import { SteepTimer } from "./components/steep-timer";
 import { TinPlates } from "./components/tin-plates";
+import { SealArt } from "./components/steep-art";
 
 const ledger = [
   { value: "12", label: "BLENDS / SINGLE-ESTATE LOTS" },
@@ -36,6 +37,10 @@ export default function Page() {
               stagger={45}
             />
           </h1>
+
+          <div className="hero__seal">
+            <SealArt />
+          </div>
 
           <div className="hero__foot">
             <p className="hero__lead">
@@ -103,6 +108,13 @@ export default function Page() {
             came from and when it was picked. The card inside tells you how we brewed it.
           </p>
         </div>
+        <div className="tins__rail" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, index) => (
+            <span className={index < 3 ? "is-lit" : undefined} key={index}>
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          ))}
+        </div>
         <TinPlates />
       </section>
 
@@ -155,6 +167,14 @@ export default function Page() {
         <footer className="footer">
           <span>STEEP / 12 — TEA, TIMED</span>
           <span>Edinburgh · Twelve blends · One cup at a time</span>
+          <span className="footer__credit">
+            Original vector artwork —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index
+            </a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+            <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
         </footer>
       </section>
     </main>
