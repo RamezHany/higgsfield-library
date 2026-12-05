@@ -396,19 +396,7 @@ dt {
 
 /* Ghost mark kept off the vessel labels — bottom-left, very faint. */
 .brew__ghost {
-  position: absolute;
-  top: auto;
-  bottom: -6%;
-  left: -4vw;
-  z-index: 0;
-  color: var(--ink);
-  font-size: clamp(8rem, 18vw, 16rem);
-  font-weight: 800;
-  line-height: 0.7;
-  letter-spacing: -0.1em;
-  opacity: 0.025;
-  pointer-events: none;
-  user-select: none;
+  display: none;
 }
 
 .brew__vessels {
@@ -1171,3 +1159,38 @@ dt {
     scroll-behavior: auto;
   }
 }
+
+
+/* r4 brewery */
+.vessel:not(.is-active) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.vessel.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: scale(1.05);
+}
+.brew__vessels {
+  display: grid !important;
+  place-items: center;
+}
+.story {
+  padding-bottom: clamp(4rem, 9vh, 7rem);
+  overflow: visible;
+}
+.can__reveal.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+.can__reveal .hf-image__clip,
+.can__reveal .hf-image__inner {
+  position: absolute;
+  inset: 0;
+}
+

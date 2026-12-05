@@ -34,19 +34,17 @@ function stageFill(progress: number, index: number): number {
   return clamp((progress - index / stages.length) * stages.length);
 }
 
-/** Exclusive copy: outgoing stage fully hidden before the next appears. */
+/** Hard swap: only the active stage is visible — no faded hand-off overlap. */
 function stageVisibility(scaled: number, index: number) {
   const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
   if (index !== active) {
-    return { opacity: 0, visibility: "hidden" as const };
+    return { opacity: 0, visibility: "hidden" as const, local: 0 };
   }
   const local = scaled - active;
-  const hold = local < 0.1 ? local / 0.1 : local > 0.9 ? (1 - local) / 0.1 : 1;
-  const clamped = Math.min(1, Math.max(0, hold));
-  const visible = clamped > 0.04;
   return {
-    opacity: visible ? clamped : 0,
-    visibility: visible ? ("visible" as const) : ("hidden" as const),
+    opacity: 1,
+    visibility: "visible" as const,
+    local,
   };
 }
 
@@ -74,10 +72,6 @@ export function BrewStages() {
             </div>
 
             <div className="brew__scene">
-              <span className="brew__ghost" aria-hidden="true">
-                /
-              </span>
-
               <div className="brew__vessels" aria-hidden="true">
                 {stages.map((item, index) => (
                   <div
