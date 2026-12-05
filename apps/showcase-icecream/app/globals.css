@@ -897,3 +897,44 @@ ul {
     min-width: 0;
   }
 }
+
+/* r4 icecream */
+.stack__scene {
+  min-height: min(62vh, 560px);
+}
+.stack__cone {
+  width: clamp(9rem, 22vw, 14rem);
+  bottom: 1rem;
+}
+.stack__layer {
+  width: clamp(7.5rem, 16vw, 11rem);
+}
+.stack__grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  column-gap: clamp(2rem, 5vw, 5rem);
+}
+.stack__readout {
+  align-self: stretch;
+  border-left: 1px solid var(--ink);
+  padding-left: clamp(1rem, 3vw, 2rem);
+}
+.tub__label, .carton__label, .tub span, .label-card {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  .stack__grid {
+    grid-template-columns: 1fr;
+  }
+  .stack__readout {
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+    padding-left: 0;
+    padding-top: 1rem;
+  }
+  .tub, .carton, .tub-labels {
+    overflow: hidden;
+  }
+}
