@@ -5,35 +5,66 @@ import { ScrollScrub } from "@higgsfield/motion";
 type Cell = {
   col: number;
   row: number;
-  kind: "start" | "room" | "path" | "accent" | "exit" | "corridor";
+  kind: "start" | "room" | "path" | "accent" | "exit" | "corridor" | "fill";
   label?: string;
   sector?: string;
 };
 
-/* Traversal order is the route through the game: quarry → hollow → spire. */
+/* Dense level: quarry basin → hollow tunnels → spire ascent. */
 const cells: Cell[] = [
-  { col: 1, row: 3, kind: "start", label: "IN", sector: "Q" },
-  { col: 2, row: 3, kind: "corridor" },
-  { col: 3, row: 3, kind: "room", label: "01", sector: "Q" },
-  { col: 4, row: 3, kind: "corridor" },
-  { col: 5, row: 3, kind: "room", label: "02", sector: "Q" },
-  { col: 5, row: 4, kind: "path" },
-  { col: 5, row: 5, kind: "accent", label: "↓", sector: "H" },
-  { col: 4, row: 5, kind: "corridor" },
-  { col: 3, row: 5, kind: "room", label: "03", sector: "H" },
-  { col: 6, row: 5, kind: "corridor" },
-  { col: 7, row: 5, kind: "room", label: "04", sector: "H" },
-  { col: 8, row: 5, kind: "corridor" },
-  { col: 9, row: 5, kind: "room", label: "05", sector: "H" },
+  /* Quarry floor */
+  { col: 1, row: 4, kind: "start", label: "IN", sector: "Q" },
+  { col: 2, row: 4, kind: "corridor" },
+  { col: 3, row: 4, kind: "room", label: "01", sector: "Q" },
+  { col: 3, row: 3, kind: "fill", sector: "Q" },
+  { col: 3, row: 5, kind: "fill", sector: "Q" },
+  { col: 4, row: 4, kind: "corridor" },
+  { col: 4, row: 3, kind: "path" },
+  { col: 4, row: 5, kind: "path" },
+  { col: 5, row: 4, kind: "room", label: "02", sector: "Q" },
+  { col: 5, row: 2, kind: "fill", sector: "Q" },
+  { col: 5, row: 3, kind: "room", label: "Q3", sector: "Q" },
+  { col: 5, row: 5, kind: "path" },
+  { col: 5, row: 6, kind: "accent", label: "↓", sector: "H" },
+  { col: 6, row: 3, kind: "corridor" },
+  { col: 6, row: 4, kind: "fill", sector: "Q" },
+  { col: 7, row: 3, kind: "room", label: "Q4", sector: "Q" },
+  { col: 7, row: 4, kind: "path" },
+
+  /* Hollow tunnels */
+  { col: 4, row: 6, kind: "corridor" },
+  { col: 3, row: 6, kind: "room", label: "03", sector: "H" },
+  { col: 2, row: 6, kind: "fill", sector: "H" },
+  { col: 3, row: 7, kind: "path" },
+  { col: 3, row: 8, kind: "room", label: "H2", sector: "H" },
+  { col: 4, row: 8, kind: "corridor" },
+  { col: 5, row: 8, kind: "fill", sector: "H" },
+  { col: 6, row: 6, kind: "corridor" },
+  { col: 7, row: 6, kind: "room", label: "04", sector: "H" },
+  { col: 7, row: 5, kind: "path" },
+  { col: 7, row: 7, kind: "room", label: "H3", sector: "H" },
+  { col: 8, row: 6, kind: "corridor" },
+  { col: 8, row: 7, kind: "fill", sector: "H" },
+  { col: 9, row: 6, kind: "room", label: "05", sector: "H" },
+  { col: 9, row: 5, kind: "path" },
   { col: 9, row: 4, kind: "path" },
-  { col: 9, row: 3, kind: "path" },
-  { col: 9, row: 2, kind: "accent", label: "↑", sector: "S" },
-  { col: 10, row: 2, kind: "corridor" },
-  { col: 11, row: 2, kind: "room", label: "06", sector: "S" },
-  { col: 12, row: 2, kind: "corridor" },
-  { col: 13, row: 2, kind: "exit", label: "OUT", sector: "S" },
-  { col: 7, row: 7, kind: "room", label: "··", sector: "H" },
   { col: 9, row: 7, kind: "room", label: "··", sector: "H" },
+  { col: 10, row: 7, kind: "corridor" },
+  { col: 11, row: 7, kind: "room", label: "H4", sector: "H" },
+  { col: 9, row: 3, kind: "accent", label: "↑", sector: "S" },
+
+  /* Spire ascent */
+  { col: 10, row: 3, kind: "corridor" },
+  { col: 10, row: 2, kind: "path" },
+  { col: 11, row: 3, kind: "room", label: "06", sector: "S" },
+  { col: 11, row: 2, kind: "room", label: "S2", sector: "S" },
+  { col: 11, row: 1, kind: "fill", sector: "S" },
+  { col: 12, row: 2, kind: "corridor" },
+  { col: 12, row: 1, kind: "path" },
+  { col: 13, row: 2, kind: "room", label: "S3", sector: "S" },
+  { col: 13, row: 1, kind: "exit", label: "OUT", sector: "S" },
+  { col: 12, row: 3, kind: "fill", sector: "S" },
+  { col: 13, row: 3, kind: "path" },
 ];
 
 function clamp01(value: number) {
@@ -56,9 +87,9 @@ export function LevelMap() {
                   <h2>Drawn as you descend.</h2>
                 </div>
                 <p>
-                  One run of HOLLOW SIGNAL in twenty-two nodes. Quarry floor to
-                  hollow tunnels to the spire — a single route, doors opening as
-                  you go.
+                  One run of HOLLOW SIGNAL in {cells.length} nodes. Quarry floor
+                  to hollow tunnels to the spire — a single route, doors opening
+                  as you go.
                 </p>
               </div>
 
@@ -91,8 +122,8 @@ export function LevelMap() {
                         style={{
                           gridColumn: cell.col,
                           gridRow: cell.row,
-                          opacity: 0.18 + local * 0.82,
-                          transform: `scale(${0.72 + local * 0.28})`,
+                          opacity: 0.22 + local * 0.78,
+                          transform: `scale(${0.78 + local * 0.22})`,
                         }}
                       />
                     );
