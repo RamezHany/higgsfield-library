@@ -1,5 +1,6 @@
 import { ImageReveal, Parallax, Reveal, TextReveal } from "@higgsfield/motion";
 import { FilmStrip, Sprockets } from "./components/film-strip";
+import { FormatStoryboard } from "./components/format-storyboards";
 import { ShotSequence } from "./components/shot-sequence";
 
 const FACTS = [
@@ -184,18 +185,8 @@ export default function Page() {
                       <span className="plate__mark" aria-hidden="true" />
                     </div>
 
-                    <div className="frame-art" data-art={format.art} aria-hidden="true">
-                      <span className="frame-art__bar frame-art__bar--top" />
-                      <span className="frame-art__sun" />
-                      <span className="frame-art__shape frame-art__shape--a" />
-                      <span className="frame-art__shape frame-art__shape--b" />
-                      <span className="frame-art__rule" />
-                      <span className="frame-art__ticks">
-                        {Array.from({ length: 24 }, (_, i) => (
-                          <span key={i} />
-                        ))}
-                      </span>
-                      <span className="frame-art__bar frame-art__bar--bottom" />
+                    <div className="frame-art">
+                      <FormatStoryboard art={format.art as "doc" | "narrative" | "branded"} />
                     </div>
 
                     <div className="plate__foot">

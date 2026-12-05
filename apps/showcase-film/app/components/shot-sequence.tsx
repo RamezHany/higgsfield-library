@@ -157,7 +157,7 @@ export function ShotSequence() {
       <PinnedSection
         className="shots__pin"
         stageClassName="shots__stage"
-        length="170vh"
+        length="200vh"
       >
         {(progress) => {
           const step = Math.min(2, Math.floor(progress * 3));
@@ -173,23 +173,23 @@ export function ShotSequence() {
               <div className="shots__body">
                 <div className="shots__scene">
                   {SHOTS.map((item, index) => {
+                    const opacity = textOpacity(progress, index, SHOTS.length);
                     const active = index === step;
                     return (
                       <div
                         className="shots__scene-layer"
                         data-active={active}
                         key={item.id}
-                        style={{ opacity: active ? 1 : 0 } as CSSProperties}
+                        style={{ opacity } as CSSProperties}
+                        aria-hidden={opacity === 0}
                       >
-                        {active ? (
-                          <div className="shots__art-in" key={step}>
-                            {index === 0 ? <SlateArt local={local} /> : null}
-                            {index === 1 ? (
-                              <TakeArt progress={progress} local={local} />
-                            ) : null}
-                            {index === 2 ? <CutArt progress={progress} /> : null}
-                          </div>
-                        ) : null}
+                        <div className="shots__art-in">
+                          {index === 0 ? <SlateArt local={index === step ? local : 1} /> : null}
+                          {index === 1 ? (
+                            <TakeArt progress={progress} local={index === step ? local : 0.5} />
+                          ) : null}
+                          {index === 2 ? <CutArt progress={progress} /> : null}
+                        </div>
                       </div>
                     );
                   })}
