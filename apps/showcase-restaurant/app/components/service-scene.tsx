@@ -83,7 +83,7 @@ const TOTAL = courses.length;
 /** One service, held in place while nine course plates replace one another. */
 export function ServiceScene() {
   return (
-    <PinnedSection className="service" stageClassName="service__stage" length="270vh">
+    <PinnedSection className="service" stageClassName="service__stage" length="220vh">
       {(progress) => {
         const p = clamp(progress);
         const active = Math.min(TOTAL - 1, Math.floor(p * TOTAL));
