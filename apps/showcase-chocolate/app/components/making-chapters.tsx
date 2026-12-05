@@ -53,36 +53,69 @@ function RoastScene({ local }: { local: number }) {
 }
 
 function GrindScene({ local }: { local: number }) {
+  const spin = easeOut(local) * 220;
   return (
     <div className="scene scene--grind">
-      <span className="scene__tag">MILL / 400 MICRONS</span>
-      <div className="hopper" />
-      <div className="hopper__scale" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, index) => (
-          <span key={index} />
-        ))}
-      </div>
-      <div className="mill__rollers" aria-hidden="true">
-        <span className="mill__roller" />
-        <span className="mill__roller" />
-      </div>
-      {Array.from({ length: 18 }, (_, index) => {
-        const fall = (easeOut(local) * 240 + index * 13) % 240;
-        return (
-          <span
-            className="grind__grit"
-            key={index}
-            style={
-              {
-                left: `${16 + ((index * 37) % 68)}%`,
-                transform: `translate3d(0, ${fall}px, 0)`,
-                opacity: local > 0.02 ? 0.9 : 0,
-              } as CSSProperties
-            }
-          />
-        );
-      })}
-      <div className="grind__bed" />
+      <span className="scene__tag">MELANGER / 400 MICRONS</span>
+      <svg className="melanger" viewBox="0 0 320 280" aria-hidden="true">
+        {/* stone bowl */}
+        <ellipse cx="160" cy="210" rx="118" ry="28" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.45" />
+        <path
+          d="M48 150 C48 210, 272 210, 272 150 L248 88 C248 58, 72 58, 72 88 Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+        />
+        <path
+          d="M72 88 C72 118, 248 118, 248 88"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          opacity="0.55"
+        />
+        {/* hopper funnel */}
+        <path d="M118 28h84l28 52H90Z" fill="currentColor" opacity="0.18" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M132 28v-12h56v12" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        {/* twin granite wheels */}
+        <g transform={`rotate(${spin} 160 150)`}>
+          <ellipse cx="112" cy="150" rx="34" ry="48" fill="none" stroke="currentColor" strokeWidth="2" />
+          <ellipse cx="208" cy="150" rx="34" ry="48" fill="none" stroke="currentColor" strokeWidth="2" />
+          <line x1="112" y1="110" x2="112" y2="190" stroke="currentColor" strokeWidth="1.2" opacity="0.5" />
+          <line x1="208" y1="110" x2="208" y2="190" stroke="currentColor" strokeWidth="1.2" opacity="0.5" />
+          <line x1="78" y1="150" x2="242" y2="150" stroke="currentColor" strokeWidth="3" />
+          <circle cx="160" cy="150" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
+        </g>
+        {/* grit trail */}
+        {Array.from({ length: 10 }, (_, index) => {
+          const y = 70 + ((easeOut(local) * 120 + index * 11) % 110);
+          return (
+            <circle
+              key={index}
+              cx={96 + ((index * 29) % 128)}
+              cy={y}
+              r={index % 2 ? 2.4 : 1.6}
+              fill="currentColor"
+              opacity={0.35 + (index % 3) * 0.15}
+            />
+          );
+        })}
+        {/* dimension callouts */}
+        <text x="16" y="24" fill="currentColor" style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.12em" }}>
+          9 ROLLS · STONE WHEEL
+        </text>
+        <line x1="286" y1="88" x2="286" y2="210" stroke="currentColor" strokeWidth="1" />
+        <line x1="280" y1="88" x2="292" y2="88" />
+        <line x1="280" y1="210" x2="292" y2="210" />
+        <text
+          x="300"
+          y="156"
+          fill="currentColor"
+          transform="rotate(90 300 156)"
+          style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.1em" }}
+        >
+          Ø 420
+        </text>
+      </svg>
       <span className="scene__reading">09 ROLLS / 400 MICRONS / 72 HOURS</span>
     </div>
   );
@@ -122,7 +155,7 @@ export function MakingChapters() {
       <PinnedSection
         className="making__pin"
         stageClassName="making__stage"
-        length="260vh"
+        length="170vh"
       >
         {(progress) => {
           const active = Math.min(2, Math.floor(progress * 3));
