@@ -32,9 +32,15 @@ export default function Page() {
       <Hero />
 
       <section className="intro" id="approach">
-        <Reveal variant="up">
-          <p className="eyebrow">01 / The studio</p>
-        </Reveal>
+        <div className="intro__aside">
+          <Reveal variant="up">
+            <p className="eyebrow">01 / The studio</p>
+          </Reveal>
+          <span className="intro__figure" aria-hidden="true">
+            07
+          </span>
+          <p className="intro__aside-note">Seven rooms · four-week concept · local makers</p>
+        </div>
         <div className="intro__body">
           <Reveal variant="clip">
             <h2>
@@ -43,12 +49,18 @@ export default function Page() {
               Longer held.
             </h2>
           </Reveal>
-          <p>
-            We work in plane and proportion before we work in objects. A room is
-            drawn once, at full scale, then built with people we know by name.
-            Seven a year is not a limit we advertise — it is the number we can
-            stand behind.
-          </p>
+          <div className="intro__copy">
+            <p>
+              We work in plane and proportion before we work in objects. A room is
+              drawn once, at full scale, then built with people we know by name.
+              Seven a year is not a limit we advertise — it is the number we can
+              stand behind.
+            </p>
+            <p>
+              The first week is measured lines. The second is material. By week
+              four the sheet is fixed — and the makers already know their cut list.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -101,7 +113,14 @@ export default function Page() {
 
       <footer className="footer">
         <span>ROOM / 07 — Interior studio, Copenhagen</span>
-        <span>07 rooms · 4-week concept · local makers · 2026 portfolio</span>
+        <span className="footer__credit">
+          Original plane studies —{" "}
+          <a href="https://ramezhany.github.io/higgsfield-library/">
+            Higgsfield Motion index
+          </a>{" "}
+          · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+          · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+        </span>
       </footer>
     </main>
   );
