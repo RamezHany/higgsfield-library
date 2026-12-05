@@ -280,7 +280,7 @@ const nodes = [
   { city: "LISBON", x: 110, y: 128, label: "38°43′N / 9°08′W" },
   { city: "ROTTERDAM", x: 310, y: 58, label: "51°55′N / 4°29′E" },
   { city: "MEXICO CITY", x: 78, y: 248, label: "19°26′N / 99°08′W" },
-  { city: "OSAKA", x: 690, y: 156, label: "34°41′N / 135°30′E" },
+  { city: "OSAKA", x: 620, y: 156, label: "34°41′N / 135°30′E" },
 ] as const;
 
 export function RouteDiagram() {
@@ -296,13 +296,13 @@ export function RouteDiagram() {
       {[0, 1, 2, 3, 4].map((index) => (
         <path key={index} d={`M40 ${52 + index * 50}H760`} className="m-thin" opacity="0.4" />
       ))}
-      <path d="M110 128L310 58 M110 128L78 248 M310 58L690 156 M78 248L690 156" className="m-route" />
+      <path d="M110 128L310 58 M110 128L78 248 M310 58L620 156 M78 248L620 156" className="m-route" />
       {nodes.map((node) => (
         <g key={node.city}>
           <circle cx={node.x} cy={node.y} r="6" className="m-node" />
           <path d={`M${node.x - 14} ${node.y}h8 M${node.x + 6} ${node.y}h8 M${node.x} ${node.y - 14}v8 M${node.x} ${node.y + 6}v8`} className="m-line" />
-          <text className="m-city" x={node.x + 14} y={node.y - 8}>{node.city}</text>
-          <text className="m-label" x={node.x + 14} y={node.y + 10}>{node.label}</text>
+          <text className="m-city" x={node.x > 500 ? node.x - 14 : node.x + 14} y={node.y - 8} textAnchor={node.x > 500 ? "end" : "start"}>{node.city}</text>
+          <text className="m-label" x={node.x > 500 ? node.x - 14 : node.x + 14} y={node.y + 10} textAnchor={node.x > 500 ? "end" : "start"}>{node.label}</text>
         </g>
       ))}
       <text className="m-caption" x="40" y="286">FIG. 04 / CORRESPONDENTS — FILED WITH THE MEASURED DRAWING</text>
