@@ -49,21 +49,23 @@ export function Produce({ kind, className, style }: ProduceProps) {
 
         {kind === "ginger" && (
           <g stroke="var(--ink)" strokeWidth="2" fill="none">
-            <path
-              d="M48 118
-                 C40 92 58 72 78 78
-                 C86 52 118 48 128 74
-                 C152 66 172 86 164 108
-                 C178 128 164 152 138 148
-                 C118 164 86 158 74 138
-                 C56 146 42 136 48 118 Z"
-              fill="var(--paper)"
-            />
-            <path d="M78 96 C86 88 98 90 104 100" strokeWidth="1.5" />
-            <path d="M118 92 C126 86 140 92 144 104" strokeWidth="1.5" />
-            <path d="M96 128 C108 122 122 128 128 138" strokeWidth="1.5" />
-            <circle cx="86" cy="86" r="4" fill="var(--accent)" stroke="none" />
-            <path d="M42 156 H158 M42 152 V160 M158 152 V160" strokeWidth="1" />
+            {/* Cross-section rhizome: one flat fill, press-diagram line weight. */}
+            <ellipse cx="100" cy="102" rx="68" ry="46" fill="var(--accent)" />
+            <ellipse cx="100" cy="102" rx="68" ry="46" />
+            <ellipse cx="100" cy="102" rx="38" ry="24" fill="var(--cream)" strokeWidth="1.5" />
+            <circle cx="100" cy="102" r="10" fill="var(--paper)" />
+            <circle cx="100" cy="102" r="10" />
+            {[0, 60, 120, 180, 240, 300].map((deg) => (
+              <path
+                key={deg}
+                d="M100 102 L100 58"
+                transform={`rotate(${deg} 100 102)`}
+                strokeWidth="1.25"
+                strokeOpacity="0.55"
+              />
+            ))}
+            <path d="M32 102 H168" strokeWidth="1" strokeOpacity="0.35" />
+            <path d="M42 148 H158 M42 144 V152 M158 144 V152" strokeWidth="1" />
             <text
               x="100"
               y="174"
@@ -75,36 +77,52 @@ export function Produce({ kind, className, style }: ProduceProps) {
                 fill: "var(--ink)",
               }}
             >
-              ROOT / CUT FRESH
+              RHIZOME / CROSS-CUT
             </text>
           </g>
         )}
 
         {kind === "green" && (
           <g stroke="var(--ink)" strokeWidth="2" fill="none">
-            <path d="M100 28 V168" />
-            <path
-              d="M100 52
-                 C72 40 48 58 52 78
-                 C56 98 78 102 100 88 Z"
-              fill="#c5d4a8"
-            />
-            <path
-              d="M100 88
-                 C128 74 156 92 150 112
-                 C144 132 122 134 100 118 Z"
-              fill="#c5d4a8"
-            />
-            <path
-              d="M100 122
-                 C76 134 58 154 70 166
-                 C82 176 96 168 100 152 Z"
-              fill="#c5d4a8"
-            />
-            <path d="M100 52 C86 62 78 78 82 90" strokeWidth="1.5" />
-            <path d="M100 88 C114 98 128 110 136 120" strokeWidth="1.5" />
-            <path d="M100 122 C90 136 82 148 84 158" strokeWidth="1.5" />
-            <circle cx="100" cy="28" r="4" fill="var(--accent)" stroke="none" />
+            {/* Cucumber section: flat fill + seed ring, same register marks as citrus. */}
+            <ellipse cx="100" cy="96" rx="70" ry="54" fill="#c5d4a8" />
+            <ellipse cx="100" cy="96" rx="70" ry="54" />
+            <ellipse cx="100" cy="96" rx="42" ry="30" fill="var(--cream)" strokeWidth="1.5" />
+            {[
+              [100, 78],
+              [118, 90],
+              [118, 108],
+              [100, 118],
+              [82, 108],
+              [82, 90],
+            ].map(([cx, cy], index) => (
+              <ellipse
+                key={index}
+                cx={cx}
+                cy={cy}
+                rx="5"
+                ry="3.5"
+                fill="var(--accent)"
+                stroke="var(--ink)"
+                strokeWidth="1.25"
+                transform={`rotate(${index * 30} ${cx} ${cy})`}
+              />
+            ))}
+            <path d="M30 96 H170 M100 42 V150" strokeWidth="1" strokeOpacity="0.3" />
+            <path d="M42 160 H158 M42 156 V164 M158 156 V164" strokeWidth="1" />
+            <text
+              x="100"
+              y="180"
+              textAnchor="middle"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: 9,
+                letterSpacing: "0.1em",
+                fill: "var(--ink)",
+              }}
+            >
+              CUCUMBER / SECTION
+            </text>
           </g>
         )}
       </svg>
