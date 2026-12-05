@@ -69,8 +69,9 @@ export default function Home() {
       <div className="lead-strip">
         <span className="lead-strip__index">01 / THE PRACTICE</span>
         <p>No stock sizes. No duplicates. One drawing, one stone, one maker.</p>
-        <span className="lead-strip__mark" aria-hidden="true">
-          14
+        <span className="lead-strip__mark">
+          <strong>14</strong>
+          <small>DAYS TO FINISH</small>
         </span>
       </div>
 
