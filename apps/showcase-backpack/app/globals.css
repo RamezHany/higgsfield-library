@@ -189,7 +189,7 @@ ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(340px, 42vw);
   gap: clamp(2rem, 4vw, 4.5rem);
-  align-items: end;
+  align-items: center;
   margin-top: auto;
   padding-top: 2.2rem;
 }
@@ -244,16 +244,18 @@ ul {
 /* Blueprint elevation */
 
 .pack-figure {
-  justify-self: end;
+  justify-self: center;
   width: 100%;
   min-width: 0;
-  max-width: 520px;
+  max-width: 480px;
 }
 
 .pack-figure__frame {
   padding: 0.9rem;
   border: 1px solid var(--rule);
   background: var(--panel);
+  display: grid;
+  place-items: center;
 }
 
 .pack-blueprint {
@@ -379,7 +381,7 @@ ul {
 /* 02 — Compartments */
 
 .bays__stage {
-  background: var(--canvas);
+  background: var(--surface);
 }
 
 .bays__inner {
@@ -399,24 +401,25 @@ ul {
 
 .bays__body {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(2rem, 5vw, 6rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: stretch;
   flex: 1;
   min-height: 0;
   padding-block: clamp(1.2rem, 3vh, 2.4rem);
 }
 
+/* Full-bleed exploded bay view — distinct from the hero blueprint panel. */
 .bays__scene {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   height: 100%;
-  max-height: 560px;
+  max-height: none;
   min-height: 0;
-  padding: 1.4rem;
-  border: 1px solid var(--rule);
-  background: var(--panel);
+  padding: clamp(0.5rem, 1.5vw, 1rem) 0;
+  border: 0;
+  background: transparent;
 }
 
 .bays__scene-top,
@@ -678,10 +681,19 @@ ul {
 
 /* 03 — Carry modes */
 
+/* Horizontal strip of figure studies — third composition, not another navy card. */
 .modes {
   padding-block: clamp(3.2rem, 7vh, 5.5rem);
   border-top: 1px solid var(--rule);
-  background: var(--surface);
+  background:
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent 11px,
+      rgba(125, 211, 252, 0.03) 11px,
+      rgba(125, 211, 252, 0.03) 12px
+    ),
+    var(--canvas);
   overflow-x: clip;
 }
 
@@ -710,7 +722,7 @@ ul {
 .mode {
   min-width: 0;
   padding: 1.2rem;
-  background: var(--panel);
+  background: transparent;
 }
 
 .mode svg {
@@ -782,8 +794,7 @@ ul {
 .plates {
   padding-block: clamp(2.5rem, 6vh, 4.5rem);
   overflow-x: clip;
-  background:
-    linear-gradient(180deg, var(--canvas) 0%, var(--surface) 100%);
+  background: var(--canvas);
 }
 
 .plates__head {
@@ -811,10 +822,10 @@ ul {
 .plates__ghost {
   position: absolute;
   top: auto;
-  bottom: 0;
+  bottom: -0.5rem;
   right: 0;
   z-index: 0;
-  opacity: 0.05;
+  opacity: 0.04;
   pointer-events: none;
 }
 
@@ -822,48 +833,61 @@ ul {
   display: block;
   color: var(--soft);
   font-family: var(--display);
-  font-size: clamp(4rem, 10vw, 8rem);
+  font-size: clamp(3rem, 8vw, 6rem);
   letter-spacing: 0.01em;
   line-height: 0.8;
 }
 
+/* 1:1 scale strip — not the same bordered navy panel as the bays. */
 .plates__grid {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .plates__wrap {
   position: relative;
   display: block;
   min-width: 0;
+  aspect-ratio: 1;
   overflow: hidden;
+  border-right: 1px solid var(--rule);
+}
+
+.plates__wrap:last-child {
+  border-right: 0;
 }
 
 /* #180: clip lives on inner shell — keep both shells filling the plate. */
+.plates__wrap.hf-image,
 .plates__wrap .hf-image__clip,
 .plates__wrap .hf-image__inner {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .plate-art {
   display: block;
-  width: min(100%, 240px);
+  width: 100%;
   height: auto;
   aspect-ratio: 1;
-  margin: auto;
+  margin: 0;
 }
 
 .plate {
   display: flex;
   flex-direction: column;
-  min-height: 400px;
-  padding: 1.2rem;
-  border: 1px solid var(--rule);
+  justify-content: space-between;
+  height: 100%;
+  min-height: 100%;
+  padding: 1rem;
+  border: 0;
   background: var(--panel);
 }
 
