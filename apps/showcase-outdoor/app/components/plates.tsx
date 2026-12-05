@@ -1,47 +1,12 @@
 "use client";
 
 import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
-
-function PackPlate() {
-  return (
-    <div className="gear gear--pack" aria-hidden="true">
-      <span className="gear__pack-body" />
-      <span className="gear__pack-lid" />
-      <span className="gear__strap gear__strap--left" />
-      <span className="gear__strap gear__strap--right" />
-      <span className="gear__buckle" />
-      <span className="gear__label">40 L</span>
-    </div>
-  );
-}
-
-function ShelterPlate() {
-  return (
-    <div className="gear gear--shelter" aria-hidden="true">
-      <span className="gear__fly" />
-      <span className="gear__door" />
-      <span className="gear__guy" />
-      <span className="gear__label">2-PERSON</span>
-    </div>
-  );
-}
-
-function RepairPlate() {
-  return (
-    <div className="gear gear--repair" aria-hidden="true">
-      <span className="gear__roll" />
-      <span className="gear__roll-band" />
-      <span className="gear__needle" />
-      <span className="gear__patch" />
-      <span className="gear__label">REPAIR ROLL</span>
-    </div>
-  );
-}
+import { PackArt, RepairArt, ShelterArt } from "./gear-art";
 
 export function Plates() {
   return (
     <section className="story" id="story">
-      <Parallax distance={180} className="story__ghost">
+      <Parallax distance={140} className="story__ghost">
         <span aria-hidden="true">FIELD</span>
       </Parallax>
 
@@ -65,7 +30,7 @@ export function Plates() {
         <figure className="plate">
           <ImageReveal direction="up" duration={1000} className="plate__reveal">
             <div className="plate__canvas">
-              <PackPlate />
+              <PackArt />
             </div>
           </ImageReveal>
           <figcaption>
@@ -77,7 +42,7 @@ export function Plates() {
         <figure className="plate">
           <ImageReveal direction="right" duration={1000} delay={120} className="plate__reveal">
             <div className="plate__canvas">
-              <ShelterPlate />
+              <ShelterArt />
             </div>
           </ImageReveal>
           <figcaption>
@@ -89,7 +54,7 @@ export function Plates() {
         <figure className="plate">
           <ImageReveal direction="down" duration={1000} delay={240} className="plate__reveal">
             <div className="plate__canvas">
-              <RepairPlate />
+              <RepairArt />
             </div>
           </ImageReveal>
           <figcaption>
