@@ -35,7 +35,7 @@ const chapters = [
 export function ColourChapters() {
   return (
     <PinnedSection
-      length="260vh"
+      length="170vh"
       className="method__pin"
       stageClassName="method__stage"
     >
@@ -44,6 +44,10 @@ export function ColourChapters() {
         const scaled = p * chapters.length;
         const active = Math.min(chapters.length - 1, Math.floor(scaled));
         const chapter = chapters[active];
+        const localProg = scaled - active;
+        /* Outgoing copy reaches 0 before the next fades in. */
+        const copyOpacity =
+          localProg < 0.1 ? localProg / 0.1 : localProg > 0.9 && active < chapters.length - 1 ? (1 - localProg) / 0.1 : 1;
 
         const local = (index: number) => clamp(scaled - index);
 
@@ -68,7 +72,7 @@ export function ColourChapters() {
                   ))}
                 </ol>
 
-                <div className="method__copy" key={chapter.id}>
+                <div className="method__copy" key={chapter.id} style={{ opacity: copyOpacity }}>
                   <span className="method__spec">{chapter.spec}</span>
                   <h3>{chapter.title}</h3>
                   <p>{chapter.copy}</p>
