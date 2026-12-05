@@ -2,6 +2,7 @@ import { Reveal, TextReveal } from "@higgsfield/motion";
 import { ShadeStrip } from "./components/shade-strip";
 import { ColourChapters } from "./components/colour-chapters";
 import { CompactPlates } from "./components/compact-plates";
+import { PanStudyArt, ShadeCardSvg } from "./components/illustrations";
 
 const facts = [
   {
@@ -112,6 +113,10 @@ export default function Page() {
             </Reveal>
           </div>
         </div>
+        <Reveal as="figure" className="intro__art" variant="right" delay={120}>
+          <PanStudyArt />
+          <figcaption>Pan 07 / pressed, numbered, refillable.</figcaption>
+        </Reveal>
       </section>
 
       <section className="spectrum" id="spectrum">
@@ -210,6 +215,7 @@ export default function Page() {
             Keep the shell.
           </h2>
           <div className="endcap__side">
+            <ShadeCardSvg className="endcap__card" />
             <p>
               Shade cards are mailed flat, with all twenty-four pans and both finishes, so
               the number you pick is the number you receive.
@@ -223,6 +229,12 @@ export default function Page() {
         <footer className="footer">
           <span>PIGMENT — Colour system No. 02</span>
           <span>24 shades · 6 formulas · 02 finishes · refillable compacts</span>
+          <span className="footer__credit">
+            Original vector artwork —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+            <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
         </footer>
       </section>
     </main>
