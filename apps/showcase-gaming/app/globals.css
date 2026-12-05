@@ -1024,3 +1024,15 @@ figure {
     width: 100% !important;
   }
 }
+
+
+/* r4 gaming handoff */
+.worlds, .levels {
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+}
+.close {
+  padding-top: clamp(4rem, 9vh, 7rem);
+}
+.story__ghost { display: none !important; }
+.roster svg { width: 100%; height: auto; }
+

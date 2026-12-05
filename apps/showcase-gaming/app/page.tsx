@@ -1,6 +1,5 @@
 import {
   ImageReveal,
-  Parallax,
   Reveal,
   TextReveal,
 } from "@higgsfield/motion";
@@ -82,12 +81,7 @@ export default function Page() {
             </p>
           </div>
 
-          <div className="story__plates">
-            <Parallax className="story__ghost" distance={180} axis="y" reverse>
-              <span aria-hidden="true">FORGE</span>
-            </Parallax>
-
-            <div className="plate-grid">
+          <div className="story__plates"><div className="plate-grid">
               <ImageReveal className="plate-wrap" direction="up" duration={900}>
                 <article className="plate plate--one">
                   <div className="plate__top">
