@@ -1,6 +1,37 @@
 "use client";
 
 import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ChairStudyArt, PosterStudyArt, SystemStudyArt } from "./illustrations";
+
+const PLATES = [
+  {
+    id: "I",
+    type: "Form",
+    glyph: "04",
+    caption: "Chair no. 04 · accession 1956.04",
+    micro: "BENT PLYWOOD / 1956",
+    Study: ChairStudyArt,
+    direction: "up" as const,
+  },
+  {
+    id: "II",
+    type: "Sign",
+    glyph: "Aa",
+    caption: "Alphabet poster · accession 1968.09",
+    micro: "SCREENPRINT / 1968",
+    Study: PosterStudyArt,
+    direction: "right" as const,
+  },
+  {
+    id: "III",
+    type: "System",
+    glyph: "12",
+    caption: "Modular kit · accession 1974.12",
+    micro: "PACKAGING KIT / 1974",
+    Study: SystemStudyArt,
+    direction: "up" as const,
+  },
+] as const;
 
 export function ArtefactPlates() {
   return (
@@ -23,79 +54,33 @@ export function ArtefactPlates() {
       </div>
 
       <div className="plates__grid">
-        <figure className="plate">
-          <ImageReveal
-            className="plate__window"
-            direction="up"
-            mode="scroll"
-            start="enter"
-            end="center"
-          >
-            <div className="plate__art plate__art--form" aria-hidden="true">
-              <span className="plate__glyph">04</span>
-              <span className="plate__rule plate__rule--top" />
-              <span className="plate__rule plate__rule--mid" />
-              <span className="plate__stack">STACK</span>
-              <span className="plate__micro">PLYWOOD / 1956</span>
-              <span className="plate__measure" />
-            </div>
-          </ImageReveal>
-          <figcaption className="plate__caption">
-            <span>Plate I / Form</span>
-            <span>Chair no. 04 · accession 1956.04</span>
-          </figcaption>
-        </figure>
-
-        <figure className="plate">
-          <ImageReveal
-            className="plate__window"
-            direction="right"
-            mode="scroll"
-            start="enter"
-            end="center"
-          >
-            <div className="plate__art plate__art--sign" aria-hidden="true">
-              <span className="plate__glyph plate__glyph--serif">Aa</span>
-              <span className="plate__rule plate__rule--top" />
-              <span className="plate__rule plate__rule--mid" />
-              <span className="plate__columns">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="plate__micro">SCREENPRINT / 1968</span>
-            </div>
-          </ImageReveal>
-          <figcaption className="plate__caption">
-            <span>Plate II / Sign</span>
-            <span>Alphabet poster · accession 1968.09</span>
-          </figcaption>
-        </figure>
-
-        <figure className="plate">
-          <ImageReveal
-            className="plate__window"
-            direction="up"
-            mode="scroll"
-            start="enter"
-            end="center"
-          >
-            <div className="plate__art plate__art--system" aria-hidden="true">
-              <span className="plate__glyph">12</span>
-              <span className="plate__rule plate__rule--top" />
-              <span className="plate__modules">
-                {Array.from({ length: 12 }, (_, cell) => (
-                  <i key={cell} className={cell === 4 ? "is-accent" : undefined} />
-                ))}
-              </span>
-              <span className="plate__micro">PACKAGING KIT / 1974</span>
-            </div>
-          </ImageReveal>
-          <figcaption className="plate__caption">
-            <span>Plate III / System</span>
-            <span>Modular kit · accession 1974.12</span>
-          </figcaption>
-        </figure>
+        {PLATES.map((plate, index) => {
+          const Study = plate.Study;
+          return (
+            <figure className="plate" key={plate.id}>
+              <ImageReveal
+                className="plate__window"
+                direction={plate.direction}
+                mode="scroll"
+                start="enter"
+                end="center"
+                delay={index * 110}
+              >
+                <div className="plate__art">
+                  <span className="plate__glyph" aria-hidden="true">
+                    {plate.glyph}
+                  </span>
+                  <Study />
+                  <span className="plate__micro">{plate.micro}</span>
+                </div>
+              </ImageReveal>
+              <figcaption className="plate__caption">
+                <span>Plate {plate.id} / {plate.type}</span>
+                <span>{plate.caption}</span>
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
     </section>
   );

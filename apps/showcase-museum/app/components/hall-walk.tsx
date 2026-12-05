@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { PinnedSection } from "@higgsfield/motion";
+import { ChairStudyArt, PosterStudyArt, SystemStudyArt } from "./illustrations";
 
 const HALLS = [
   {
@@ -10,6 +11,7 @@ const HALLS = [
     copy: "Chairs, tools and vessels — the objects a hand remembers.",
     count: "68 objects",
     spec: "Bent plywood · cast iron · glazed clay",
+    Study: ChairStudyArt,
   },
   {
     number: "02",
@@ -17,6 +19,7 @@ const HALLS = [
     copy: "Type, posters and wayfinding. The moment instruction becomes image.",
     count: "74 objects",
     spec: "Screenprint · enamel · painted steel",
+    Study: PosterStudyArt,
   },
   {
     number: "03",
@@ -24,44 +27,9 @@ const HALLS = [
     copy: "Kits, packaging and interfaces. Design as an agreement you never read.",
     count: "78 objects",
     spec: "Board · injection mould · printed grid",
+    Study: SystemStudyArt,
   },
 ] as const;
-
-function ObjectStudy({ index }: { index: number }) {
-  if (index === 0) {
-    return (
-      <div className="study study--chair" aria-hidden="true">
-        <span className="study__back" />
-        <span className="study__seat" />
-        <span className="study__leg study__leg--left" />
-        <span className="study__leg study__leg--right" />
-        <span className="study__accent" />
-      </div>
-    );
-  }
-
-  if (index === 1) {
-    return (
-      <div className="study study--poster" aria-hidden="true">
-        <span className="study__letter">A</span>
-        <span className="study__rule study__rule--one" />
-        <span className="study__rule study__rule--two" />
-        <span className="study__accent" />
-      </div>
-    );
-  }
-
-  return (
-    <div className="study study--grid" aria-hidden="true">
-      {Array.from({ length: 12 }, (_, cell) => (
-        <span
-          key={cell}
-          className={cell === 5 ? "study__cell study__cell--accent" : "study__cell"}
-        />
-      ))}
-    </div>
-  );
-}
 
 export function HallWalk() {
   return (
@@ -75,6 +43,9 @@ export function HallWalk() {
           const position = progress * (HALLS.length - 1);
           const active = Math.min(HALLS.length - 1, Math.floor(position + 0.001));
           const hall = HALLS[active];
+          const local = position - active;
+          /* Keep titles fully on-screen: hide bay copy while the bay is sliding. */
+          const copySettled = local < 0.08 || active === HALLS.length - 1;
           const trackStyle: CSSProperties = {
             transform: `translate3d(${(-position * 100).toFixed(3)}vw, 0, 0)`,
           };
@@ -118,36 +89,50 @@ export function HallWalk() {
               </div>
 
               <div className="walk__track" style={trackStyle}>
-                {HALLS.map((room, index) => (
-                  <article className="walk__bay" key={room.number}>
-                    <span className="walk__numeral" aria-hidden="true">
-                      {room.number}
-                    </span>
-                    <div className="walk__bay-top">
-                      <span className="label">Gallery {room.number} / 03</span>
-                      <span className="label">{room.spec}</span>
-                    </div>
-                    <div className="walk__bay-copy">
-                      <h2 className="walk__bay-title">{room.name}</h2>
-                      <p className="walk__bay-line">{room.copy}</p>
-                      <span className="label">{room.count}</span>
-                    </div>
-                    <div className="walk__plinth">
-                      <ObjectStudy index={index} />
-                      <span className="walk__plinth-label label">
-                        Study {room.number} / Archive
+                {HALLS.map((room, index) => {
+                  const Study = room.Study;
+                  const showCopy = index === active && copySettled;
+                  return (
+                    <article
+                      className={showCopy ? "walk__bay is-active" : "walk__bay"}
+                      key={room.number}
+                    >
+                      <span className="walk__numeral" aria-hidden="true">
+                        {room.number}
                       </span>
-                    </div>
-                  </article>
-                ))}
+                      <div className="walk__bay-top">
+                        <span className="label">Gallery {room.number} / 03</span>
+                        <span className="label walk__bay-spec">{room.spec}</span>
+                      </div>
+                      <div
+                        className="walk__bay-copy"
+                        aria-hidden={!showCopy}
+                      >
+                        <h2 className="walk__bay-title">{room.name}</h2>
+                        <p className="walk__bay-line">{room.copy}</p>
+                        <span className="label">{room.count}</span>
+                      </div>
+                      <div className="walk__plinth">
+                        <Study />
+                        <span className="walk__plinth-label label">
+                          Study {room.number} / Archive
+                        </span>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
 
               <div className="walk__hud">
-                <span className="label">
+                <span className="label walk__hud-side">
                   Walking / Hall {hall.number} of 03
                 </span>
-                <span className="walk__hud-title">{hall.name}</span>
-                <span className="label">{hall.count}</span>
+                <span className="walk__hud-title" key={hall.number}>
+                  {hall.name}
+                </span>
+                <span className="label walk__hud-side walk__hud-side--end">
+                  {hall.count}
+                </span>
               </div>
               <div className="walk__rail" aria-hidden="true">
                 <span style={{ width: `${(progress * 100).toFixed(2)}%` }} />
