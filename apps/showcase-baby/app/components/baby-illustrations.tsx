@@ -1,29 +1,56 @@
 /**
  * Original garment drawings for SMALL / 01.
  *
- * All geometry is written here: shapes, seams, snaps, topstitching and dimension
- * lines. No photographs, traced images, emoji or borrowed illustrations.
+ * All geometry is written here: shapes, seams, snaps, topstitching, rib bands
+ * and dimension lines. No photographs, traced images, emoji or borrowed art.
  */
 
 type Stage = "newborn" | "moving" | "walking";
 
-const STITCH = "5 5";
+const STITCH = "4 4";
 
 function TextureLines({ y0, y1, x0, x1 }: { y0: number; y1: number; x0: number; x1: number }) {
   return (
-    <g className="ill-texture">
-      {Array.from({ length: 9 }, (_, i) => {
-        const y = y0 + ((y1 - y0) * i) / 8;
+    <g className="ill-texture" aria-hidden="true">
+      {Array.from({ length: 7 }, (_, i) => {
+        const y = y0 + ((y1 - y0) * i) / 6;
         return (
           <line
             key={i}
-            x1={x0 + (i % 2 ? 10 : 0)}
+            x1={x0 + (i % 2 ? 8 : 0)}
             y1={y}
-            x2={x1 - (i % 2 ? 0 : 10)}
-            y2={y - 6}
+            x2={x1 - (i % 2 ? 0 : 8)}
+            y2={y - 5}
           />
         );
       })}
+    </g>
+  );
+}
+
+function Snap({ cx, cy, r = 4 }: { cx: number; cy: number; r?: number }) {
+  return (
+    <g className="ill-snap-group">
+      <circle className="ill-snap" cx={cx} cy={cy} r={r} />
+      <circle className="ill-snap-core" cx={cx} cy={cy} r={r * 0.35} />
+    </g>
+  );
+}
+
+function RibBand({ x, y, w, rows = 4 }: { x: number; y: number; w: number; rows?: number }) {
+  return (
+    <g className="cloth-rib-band">
+      <rect className="cloth-rib-fill" x={x} y={y} width={w} height={rows * 5 + 2} />
+      {Array.from({ length: rows }, (_, i) => (
+        <line
+          key={i}
+          className="cloth-rib"
+          x1={x + 2}
+          y1={y + 3 + i * 5}
+          x2={x + w - 2}
+          y2={y + 3 + i * 5}
+        />
+      ))}
     </g>
   );
 }
@@ -32,14 +59,24 @@ function TextureLines({ y0, y1, x0, x1 }: { y0: number; y1: number; x0: number; 
 
 export function FoldedClothArt() {
   return (
-    <svg className="ill ill-baby" viewBox="0 0 320 340" role="img" aria-label="A folded stack of organic cotton cloth with a size label">
+    <svg
+      className="ill ill-baby"
+      viewBox="0 0 320 340"
+      role="img"
+      aria-label="A folded stack of organic cotton cloth with a size label"
+    >
       <rect className="cloth-fold" x="52" y="218" width="216" height="74" rx="6" />
       <rect className="cloth-shadow" x="60" y="226" width="200" height="14" />
       <rect className="cloth-fold" x="48" y="148" width="224" height="78" rx="6" />
       <rect className="cloth-shadow" x="56" y="156" width="208" height="14" />
       <rect className="cloth-fold" x="44" y="76" width="232" height="80" rx="6" />
       <path className="cloth-crease" d="M 44 118 Q 160 138 276 118" fill="none" />
-      <path className="cloth-stitch" d="M 56 88 H 264 M 56 146 H 264 M 60 216 H 260" fill="none" strokeDasharray={STITCH} />
+      <path
+        className="cloth-stitch"
+        d="M 56 88 H 264 M 56 146 H 264 M 60 216 H 260"
+        fill="none"
+        strokeDasharray={STITCH}
+      />
       <rect className="cloth-label" x="128" y="88" width="64" height="30" />
       <text className="ill-label" x="160" y="107" textAnchor="middle">
         01
@@ -53,73 +90,143 @@ export function FoldedClothArt() {
       <line className="ill-dim" x1="20" y1="76" x2="20" y2="292" />
       <line className="ill-dim" x1="14" y1="76" x2="26" y2="76" />
       <line className="ill-dim" x1="14" y1="292" x2="26" y2="292" />
-      <text className="ill-label-small" x="8" y="190">
+      <text className="ill-label-small" x="8" y="190" transform="rotate(-90 8 190)">
         FOLDED
       </text>
     </svg>
   );
 }
 
-/* Pinned stage: the same garment cut at three lengths. */
+/* Pinned stage: the same garment cut at three lengths — readable technical flat. */
 
 export function OnesieArt({ stage }: { stage: Stage }) {
-  const hem = stage === "newborn" ? 300 : stage === "moving" ? 320 : 338;
+  const hem = stage === "newborn" ? 292 : stage === "moving" ? 318 : 342;
   const patch = stage !== "newborn";
   const measure = stage === "newborn" ? "50 CM" : stage === "moving" ? "68 CM" : "86 CM";
+  const sleeveDrop = stage === "newborn" ? 0 : stage === "moving" ? 6 : 12;
 
   return (
-    <svg className="ill ill-baby ill-onesie" viewBox="0 0 400 400" role="img" aria-label={`Technical drawing of the ${stage} onesie with seams, snaps and topstitching`}>
+    <svg
+      className="ill ill-baby ill-onesie"
+      viewBox="0 0 400 400"
+      role="img"
+      aria-label={`Technical drawing of the ${stage} onesie with seams, snaps and topstitching`}
+    >
+      {/* Outer silhouette */}
       <path
         className="cloth-fold"
-        d={`M 150 112 L 250 112 L 268 134 L 306 168 L 284 192 L 256 166 L 262 244 L 254 ${hem} L 214 ${hem} L 200 ${hem - 52} L 186 ${hem} L 146 ${hem} L 138 244 L 144 166 L 116 192 L 94 168 L 132 134 Z`}
+        d={`
+          M 148 96
+          L 252 96
+          L 274 ${134 + sleeveDrop}
+          L 318 ${168 + sleeveDrop}
+          L 292 ${196 + sleeveDrop}
+          L 262 ${168 + sleeveDrop}
+          L 268 236
+          L 258 ${hem}
+          L 222 ${hem}
+          L 200 ${hem - 58}
+          L 178 ${hem}
+          L 142 ${hem}
+          L 132 236
+          L 138 ${168 + sleeveDrop}
+          L 108 ${196 + sleeveDrop}
+          L 82 ${168 + sleeveDrop}
+          L 126 ${134 + sleeveDrop}
+          Z
+        `}
       />
-      <TextureLines y0={160} y1={238} x0={152} x1={248} />
+      <TextureLines y0={150} y1={230} x0={148} x1={252} />
 
-      {/* neck opening and shoulder placket */}
-      <ellipse className="cloth-cut" cx="200" cy="112" rx="39" ry="14" />
-      <path className="cloth-crease" d="M 150 116 L 172 108 L 178 132 L 148 138 Z" fill="none" />
-      <path className="cloth-stitch" d="M 154 118 L 172 112 M 156 128 L 174 122" fill="none" strokeDasharray="3 3" />
-      <circle className="ill-snap" cx="163" cy="118" r="4" />
-      <circle className="ill-snap" cx="163" cy="130" r="4" />
+      {/* Neck rib + opening */}
+      <RibBand x={161} y={86} w={78} rows={3} />
+      <ellipse className="cloth-cut" cx="200" cy="100" rx="36" ry="12" />
 
-      {/* armholes and shoulder seams */}
-      <path className="cloth-seam" d="M 150 114 L 144 166 M 250 114 L 256 166" fill="none" />
-      <path className="cloth-stitch" d="M 146 170 L 262 170" fill="none" strokeDasharray={STITCH} />
-      <path className="cloth-seam" d="M 116 192 L 94 168 M 306 168 L 284 192" fill="none" />
+      {/* Shoulder placket with snaps */}
+      <path className="cloth-crease" d="M 148 102 L 174 94 L 180 128 L 146 134 Z" fill="none" />
+      <path
+        className="cloth-stitch"
+        d="M 152 104 L 172 98 M 154 116 L 174 110 M 156 128 L 176 122"
+        fill="none"
+        strokeDasharray="3 3"
+      />
+      <Snap cx={162} cy={106} />
+      <Snap cx={162} cy={120} />
 
-      {/* side seams and centre placket */}
-      <path className="cloth-seam" d="M 138 244 L 146 ${hem - 12} M 262 244 L 254 ${hem - 12}" fill="none" />
-      <path className="cloth-stitch" d="M 200 138 L 200 ${hem - 56}" fill="none" strokeDasharray={STITCH} />
-      {Array.from({ length: 4 }, (_, i) => (
-        <circle key={i} className="ill-snap" cx="200" cy={152 + i * 24} r="3.5" />
+      {/* Shoulder + armhole seams */}
+      <path
+        className="cloth-seam"
+        d={`M 148 100 L 138 ${168 + sleeveDrop} M 252 100 L 262 ${168 + sleeveDrop}`}
+        fill="none"
+      />
+      <path
+        className="cloth-stitch"
+        d={`M 140 ${174 + sleeveDrop} L 260 ${174 + sleeveDrop}`}
+        fill="none"
+        strokeDasharray={STITCH}
+      />
+      <path
+        className="cloth-seam"
+        d={`M 108 ${196 + sleeveDrop} L 82 ${168 + sleeveDrop} M 318 ${168 + sleeveDrop} L 292 ${196 + sleeveDrop}`}
+        fill="none"
+      />
+
+      {/* Sleeve cuff ribs */}
+      <RibBand x={86} y={188 + sleeveDrop} w={28} rows={3} />
+      <RibBand x={286} y={188 + sleeveDrop} w={28} rows={3} />
+
+      {/* Side seams + centre snap placket */}
+      <path
+        className="cloth-seam"
+        d={`M 132 236 L 142 ${hem - 14} M 268 236 L 258 ${hem - 14}`}
+        fill="none"
+      />
+      <path
+        className="cloth-stitch"
+        d={`M 200 132 L 200 ${hem - 62}`}
+        fill="none"
+        strokeDasharray={STITCH}
+      />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <Snap key={i} cx={200} cy={146 + i * 22} r={3.8} />
       ))}
 
+      {/* Knee patches (moving + walking) */}
       {patch && (
         <g>
-          <rect className="cloth-patch" x="154" y={hem - 78} width="36" height="34" rx="8" />
-          <rect className="cloth-patch" x="210" y={hem - 78} width="36" height="34" rx="8" />
-          <path className="cloth-stitch" d={`M 158 ${hem - 74} H 186 M 214 ${hem - 74} H 242`} fill="none" strokeDasharray="3 3" />
+          <rect className="cloth-patch" x="148" y={hem - 88} width="40" height="38" rx="8" />
+          <rect className="cloth-patch" x="212" y={hem - 88} width="40" height="38" rx="8" />
+          <path
+            className="cloth-stitch"
+            d={`M 152 ${hem - 84} H 184 M 216 ${hem - 84} H 248 M 152 ${hem - 70} H 184 M 216 ${hem - 70} H 248`}
+            fill="none"
+            strokeDasharray="3 3"
+          />
         </g>
       )}
 
-      {/* gusset and leg openings */}
-      <path className="cloth-seam" d={`M 200 ${hem - 52} L 186 ${hem} M 200 ${hem - 52} L 214 ${hem}`} fill="none" />
-      <path className="cloth-rib" d={`M 146 ${hem - 16} H 186 M 214 ${hem - 16} H 254`} fill="none" />
-      <path className="cloth-stitch" d={`M 146 ${hem - 10} H 186 M 214 ${hem - 10} H 254`} fill="none" strokeDasharray="3 3" />
-      {[152, 166, 180, 220, 234, 248].map((x) => (
-        <circle key={x} className="ill-snap" cx={x} cy={hem - 6} r="2.6" />
+      {/* Gusset + leg openings with rib + snaps */}
+      <path
+        className="cloth-seam"
+        d={`M 200 ${hem - 58} L 178 ${hem} M 200 ${hem - 58} L 222 ${hem}`}
+        fill="none"
+      />
+      <RibBand x={142} y={hem - 22} w={36} rows={3} />
+      <RibBand x={222} y={hem - 22} w={36} rows={3} />
+      {[148, 162, 176, 224, 238, 252].map((x) => (
+        <Snap key={x} cx={x} cy={hem - 4} r={2.8} />
       ))}
 
-      <text className="ill-label" x="200" y="222" textAnchor="middle">
+      <text className="ill-label" x="200" y="214" textAnchor="middle">
         SMALL / 01
       </text>
-      <line className="ill-dim" x1="340" y1="112" x2="340" y2={hem} />
-      <line className="ill-dim" x1="334" y1="112" x2="346" y2="112" />
-      <line className="ill-dim" x1="334" y1={hem} x2="346" y2={hem} />
-      <text className="ill-label-small" x="316" y={(112 + hem) / 2} textAnchor="end">
+      <line className="ill-dim" x1="348" y1="96" x2="348" y2={hem} />
+      <line className="ill-dim" x1="342" y1="96" x2="354" y2="96" />
+      <line className="ill-dim" x1="342" y1={hem} x2="354" y2={hem} />
+      <text className="ill-label-small" x="336" y={(96 + hem) / 2} textAnchor="end">
         {measure}
       </text>
-      <text className="ill-label-small" x="20" y="376">
+      <text className="ill-label-small" x="20" y="382">
         ONE NECKLINE · ONE SNAP PITCH · THREE LENGTHS
       </text>
     </svg>
@@ -130,29 +237,48 @@ export function OnesieArt({ stage }: { stage: Stage }) {
 
 export function WrapShirtArt() {
   return (
-    <svg className="ill ill-baby" viewBox="0 0 400 460" role="img" aria-label="Wrap shirt drawing with flat opening, shoulder snaps and side tie">
-      <path className="cloth-fold" d="M 140 92 L 260 92 L 306 126 L 330 168 L 298 188 L 272 152 L 278 350 L 122 350 L 128 152 L 102 188 L 70 168 L 94 126 Z" />
-      <TextureLines y0={150} y1={320} x0={138} x1={262} />
-      <ellipse className="cloth-cut" cx="200" cy="94" rx="42" ry="13" />
-      <path className="cloth-seam" d="M 140 96 L 128 152 M 260 96 L 272 152" fill="none" />
-      <path className="cloth-seam" d="M 200 106 L 200 348" fill="none" />
-      <path className="cloth-stitch" d="M 140 344 H 260 M 104 176 H 132 M 268 176 H 296" fill="none" strokeDasharray={STITCH} />
-      <path className="cloth-crease" d="M 200 106 L 152 142 L 164 306 L 200 348 Z" fill="none" />
-      {[0, 1, 2].map((i) => (
-        <circle key={i} className="ill-snap" cx="163" cy={220 + i * 34} r="4" />
-      ))}
-      <path className="ill-accent-line" d="M 122 250 L 278 250" />
-      <path className="ill-accent-line" d="M 278 250 q 22 12 0 24" fill="none" />
-      <text className="ill-label" x="200" y="200" textAnchor="middle">
+    <svg
+      className="ill ill-baby"
+      viewBox="0 0 400 460"
+      role="img"
+      aria-label="Wrap shirt drawing with flat opening, shoulder snaps and side tie"
+    >
+      <path
+        className="cloth-fold"
+        d="M 132 88 L 268 88 L 318 128 L 344 176 L 308 198 L 278 154 L 284 348 L 116 348 L 122 154 L 92 198 L 56 176 L 82 128 Z"
+      />
+      <TextureLines y0={150} y1={310} x0={130} x1={270} />
+      <RibBand x={158} y={78} w={84} rows={3} />
+      <ellipse className="cloth-cut" cx="200" cy="92" rx="40" ry="12" />
+      <path className="cloth-seam" d="M 132 94 L 122 154 M 268 94 L 278 154" fill="none" />
+      <path className="cloth-seam" d="M 200 106 L 200 346" fill="none" />
+      <path
+        className="cloth-crease"
+        d="M 200 106 L 148 148 L 160 300 L 200 346 Z"
+        fill="none"
+      />
+      <path
+        className="cloth-stitch"
+        d="M 126 342 H 274 M 96 184 H 130 M 270 184 H 304"
+        fill="none"
+        strokeDasharray={STITCH}
+      />
+      <Snap cx={160} cy={210} />
+      <Snap cx={160} cy={244} />
+      <Snap cx={160} cy={278} />
+      <path className="ill-accent-line" d="M 116 248 L 284 248" />
+      <path className="ill-accent-line" d="M 284 248 q 24 14 0 28" fill="none" />
+      <circle className="ill-snap" cx="284" cy="262" r="3.5" />
+      <text className="ill-label" x="200" y="196" textAnchor="middle">
         190 GSM
       </text>
-      <text className="ill-label-small" x="200" y="382" textAnchor="middle">
+      <text className="ill-label-small" x="200" y="388" textAnchor="middle">
         WRAP OPENING · FLATLOCKED SEAMS
       </text>
-      <line className="ill-dim" x1="122" y1="416" x2="278" y2="416" />
-      <line className="ill-dim" x1="122" y1="410" x2="122" y2="422" />
-      <line className="ill-dim" x1="278" y1="410" x2="278" y2="422" />
-      <text className="ill-label-small" x="200" y="408" textAnchor="middle">
+      <line className="ill-dim" x1="116" y1="420" x2="284" y2="420" />
+      <line className="ill-dim" x1="116" y1="414" x2="116" y2="426" />
+      <line className="ill-dim" x1="284" y1="414" x2="284" y2="426" />
+      <text className="ill-label-small" x="200" y="412" textAnchor="middle">
         01 / CHEST
       </text>
     </svg>
@@ -163,22 +289,44 @@ export function WrapShirtArt() {
 
 export function TrouserArt() {
   return (
-    <svg className="ill ill-baby" viewBox="0 0 400 460" role="img" aria-label="Footed trouser drawing with gusset, reinforced knees and integrated feet">
-      <path className="cloth-fold" d="M 128 96 L 272 96 L 286 176 L 278 268 L 284 356 Q 284 388 250 390 L 218 390 Q 210 346 200 320 Q 190 346 182 390 L 150 390 Q 116 388 116 356 L 122 268 L 114 176 Z" />
-      <TextureLines y0={140} y1={300} x0={136} x1={264} />
-      <path className="cloth-rib" d="M 128 96 H 272 M 128 112 H 272" fill="none" />
-      <path className="cloth-stitch" d="M 128 122 H 272" fill="none" strokeDasharray={STITCH} />
-      <path className="cloth-seam" d="M 200 148 L 186 206 L 200 236 L 214 206 Z" fill="none" />
-      <path className="cloth-seam" d="M 122 268 L 116 356 M 278 268 L 284 356" fill="none" />
-      <rect className="cloth-patch" x="134" y="248" width="44" height="40" rx="10" />
-      <rect className="cloth-patch" x="222" y="248" width="44" height="40" rx="10" />
-      <path className="cloth-stitch" d="M 138 254 H 174 M 226 254 H 262" fill="none" strokeDasharray="3 3" />
-      <path className="cloth-crease" d="M 150 344 Q 166 358 182 344 M 218 344 Q 234 358 250 344" fill="none" />
-      <path className="cloth-stitch" d="M 132 366 Q 166 380 180 366 M 220 366 Q 234 380 268 366" fill="none" strokeDasharray="3 3" />
+    <svg
+      className="ill ill-baby"
+      viewBox="0 0 400 460"
+      role="img"
+      aria-label="Footed trouser drawing with gusset, reinforced knees and integrated feet"
+    >
+      <path
+        className="cloth-fold"
+        d="M 124 92 L 276 92 L 290 172 L 282 262 L 288 352 Q 288 388 252 392 L 216 392 Q 208 348 200 318 Q 192 348 184 392 L 148 392 Q 112 388 112 352 L 118 262 L 110 172 Z"
+      />
+      <TextureLines y0={140} y1={290} x0={132} x1={268} />
+      <RibBand x={124} y={92} w={152} rows={4} />
+      <path className="cloth-stitch" d="M 124 118 H 276" fill="none" strokeDasharray={STITCH} />
+      <path className="cloth-seam" d="M 200 148 L 184 210 L 200 242 L 216 210 Z" fill="none" />
+      <path className="cloth-seam" d="M 118 262 L 112 352 M 282 262 L 288 352" fill="none" />
+      <rect className="cloth-patch" x="130" y="244" width="48" height="44" rx="10" />
+      <rect className="cloth-patch" x="222" y="244" width="48" height="44" rx="10" />
+      <path
+        className="cloth-stitch"
+        d="M 134 250 H 174 M 134 266 H 174 M 226 250 H 266 M 226 266 H 266"
+        fill="none"
+        strokeDasharray="3 3"
+      />
+      <path
+        className="cloth-crease"
+        d="M 148 340 Q 166 356 184 340 M 216 340 Q 234 356 252 340"
+        fill="none"
+      />
+      <path
+        className="cloth-stitch"
+        d="M 128 364 Q 166 380 180 364 M 220 364 Q 234 380 272 364"
+        fill="none"
+        strokeDasharray="3 3"
+      />
       <text className="ill-label" x="200" y="180" textAnchor="middle">
         GUSSET 02
       </text>
-      <text className="ill-label-small" x="200" y="428" textAnchor="middle">
+      <text className="ill-label-small" x="200" y="432" textAnchor="middle">
         REINFORCED KNEES · 2×2 RIB ANKLE
       </text>
     </svg>
@@ -189,23 +337,45 @@ export function TrouserArt() {
 
 export function SleepSackArt() {
   return (
-    <svg className="ill ill-baby" viewBox="0 0 400 460" role="img" aria-label="Sleep sack drawing with two-way zip, quilt lines and a woven label">
-      <path className="cloth-fold" d="M 136 92 Q 200 70 264 92 L 292 172 L 310 382 Q 200 404 90 382 L 108 172 Z" />
-      <TextureLines y0={180} y1={360} x0={120} x1={280} />
-      <path className="cloth-cut" d="M 136 92 Q 200 70 264 92" fill="none" />
-      <path className="cloth-seam" d="M 136 92 L 108 172 M 264 92 L 292 172" fill="none" />
-      <path className="cloth-stitch" d="M 126 122 H 274 M 118 156 H 282" fill="none" strokeDasharray={STITCH} />
-      {[196, 234, 272, 310, 348].map((y) => (
-        <path key={y} className="cloth-seam" d={`M ${112 + (y - 196) * 0.05} ${y} H ${288 - (y - 196) * 0.05}`} fill="none" />
+    <svg
+      className="ill ill-baby"
+      viewBox="0 0 400 460"
+      role="img"
+      aria-label="Sleep sack drawing with two-way zip, quilt lines and a woven label"
+    >
+      <path
+        className="cloth-fold"
+        d="M 132 88 Q 200 64 268 88 L 298 170 L 316 378 Q 200 404 84 378 L 102 170 Z"
+      />
+      <TextureLines y0={180} y1={350} x0={118} x1={282} />
+      <RibBand x={152} y={78} w={96} rows={3} />
+      <path className="cloth-cut" d="M 132 88 Q 200 64 268 88" fill="none" />
+      <path className="cloth-seam" d="M 132 88 L 102 170 M 268 88 L 298 170" fill="none" />
+      <path
+        className="cloth-stitch"
+        d="M 120 120 H 280 M 112 156 H 288"
+        fill="none"
+        strokeDasharray={STITCH}
+      />
+      {[190, 228, 266, 304, 342].map((y) => (
+        <path
+          key={y}
+          className="cloth-seam"
+          d={`M ${108 + (y - 190) * 0.04} ${y} H ${292 - (y - 190) * 0.04}`}
+          fill="none"
+        />
       ))}
-      <path className="ill-accent-line" d="M 200 102 L 200 388" />
-      <rect className="cloth-patch" x="194" y="206" width="12" height="24" />
-      <circle className="ill-snap" cx="200" cy="342" r="4" />
-      <rect className="cloth-label" x="218" y="128" width="48" height="22" />
-      <text className="ill-label-small" x="242" y="143" textAnchor="middle">
+      <path className="ill-accent-line" d="M 200 100 L 200 386" />
+      {[130, 170, 210, 250, 290, 330].map((y) => (
+        <rect key={y} className="cloth-zip-tooth" x="196" y={y} width="8" height="6" rx="1" />
+      ))}
+      <rect className="cloth-patch" x="192" y="204" width="16" height="28" rx="2" />
+      <Snap cx={200} cy={348} />
+      <rect className="cloth-label" x="220" y="126" width="52" height="24" />
+      <text className="ill-label-small" x="246" y="142" textAnchor="middle">
         2.5 TOG
       </text>
-      <text className="ill-label-small" x="200" y="428" textAnchor="middle">
+      <text className="ill-label-small" x="200" y="432" textAnchor="middle">
         TWO-WAY ZIP · ORGANIC COTTON FILL
       </text>
     </svg>
@@ -216,32 +386,42 @@ export function SleepSackArt() {
 
 export function BlanketArt() {
   return (
-    <svg className="ill ill-baby" viewBox="0 0 400 460" role="img" aria-label="Folded blanket drawing with bound edge, quilt grid and woven label">
-      <rect className="cloth-fold" x="70" y="128" width="260" height="212" rx="3" />
-      <rect className="cloth-shadow" x="78" y="136" width="244" height="196" />
-      <path className="cloth-fold" d="M 78 136 L 200 136 L 200 208 L 78 208 Z" />
-      <path className="cloth-crease" d="M 78 208 H 322" fill="none" />
-      <path className="cloth-stitch" d="M 84 142 H 316 M 84 326 H 316 M 84 142 V 326 M 316 142 V 326" fill="none" strokeDasharray={STITCH} />
+    <svg
+      className="ill ill-baby"
+      viewBox="0 0 400 460"
+      role="img"
+      aria-label="Folded blanket drawing with bound edge, quilt grid and woven label"
+    >
+      <rect className="cloth-fold" x="66" y="124" width="268" height="220" rx="3" />
+      <rect className="cloth-shadow" x="74" y="132" width="252" height="204" />
+      <path className="cloth-fold" d="M 74 132 L 200 132 L 200 210 L 74 210 Z" />
+      <path className="cloth-crease" d="M 74 210 H 326" fill="none" />
+      <path
+        className="cloth-stitch"
+        d="M 80 138 H 320 M 80 332 H 320 M 80 138 V 332 M 320 138 V 332"
+        fill="none"
+        strokeDasharray={STITCH}
+      />
       {Array.from({ length: 7 }, (_, i) => (
-        <line key={`v${i}`} className="cloth-seam" x1={108 + i * 32} y1="216" x2={108 + i * 32} y2="322" />
+        <line key={`v${i}`} className="cloth-seam" x1={104 + i * 32} y1="218" x2={104 + i * 32} y2="328" />
       ))}
       {Array.from({ length: 3 }, (_, i) => (
-        <line key={`h${i}`} className="cloth-seam" x1="84" y1={240 + i * 28} x2="316" y2={240 + i * 28} />
+        <line key={`h${i}`} className="cloth-seam" x1="80" y1={244 + i * 28} x2="320" y2={244 + i * 28} />
       ))}
-      <rect className="cloth-label" x="238" y="286" width="58" height="24" />
-      <text className="ill-label-small" x="267" y="301" textAnchor="middle">
+      <rect className="cloth-label" x="240" y="286" width="60" height="26" />
+      <text className="ill-label-small" x="270" y="303" textAnchor="middle">
         SMALL / 01
       </text>
-      <text className="ill-label" x="200" y="180" textAnchor="middle">
+      <text className="ill-label" x="200" y="178" textAnchor="middle">
         70 × 90
       </text>
-      <text className="ill-label-small" x="200" y="382" textAnchor="middle">
+      <text className="ill-label-small" x="200" y="386" textAnchor="middle">
         BOUND EDGE · ONE LAYER OF JERSEY
       </text>
-      <line className="ill-dim" x1="70" y1="414" x2="330" y2="414" />
-      <line className="ill-dim" x1="70" y1="408" x2="70" y2="420" />
-      <line className="ill-dim" x1="330" y1="408" x2="330" y2="420" />
-      <text className="ill-label-small" x="200" y="406" textAnchor="middle">
+      <line className="ill-dim" x1="66" y1="418" x2="334" y2="418" />
+      <line className="ill-dim" x1="66" y1="412" x2="66" y2="424" />
+      <line className="ill-dim" x1="334" y1="412" x2="334" y2="424" />
+      <text className="ill-label-small" x="200" y="410" textAnchor="middle">
         90 CM
       </text>
     </svg>
@@ -252,12 +432,22 @@ export function BlanketArt() {
 
 export function FabricBoltArt() {
   return (
-    <svg className="ill ill-baby" viewBox="0 0 320 260" role="img" aria-label="A rolled bolt of organic cotton with a certification stamp">
+    <svg
+      className="ill ill-baby"
+      viewBox="0 0 320 260"
+      role="img"
+      aria-label="A rolled bolt of organic cotton with a certification stamp"
+    >
       <rect className="cloth-fold" x="52" y="70" width="216" height="120" rx="8" />
       <path className="cloth-crease" d="M 52 106 H 268 M 52 154 H 268" fill="none" />
       <ellipse className="cloth-cut" cx="52" cy="130" rx="24" ry="60" />
       <path className="cloth-seam" d="M 52 76 Q 34 130 52 184 M 52 90 Q 40 130 52 170" fill="none" />
-      <path className="cloth-stitch" d="M 76 82 H 258 M 76 178 H 258" fill="none" strokeDasharray={STITCH} />
+      <path
+        className="cloth-stitch"
+        d="M 76 82 H 258 M 76 178 H 258"
+        fill="none"
+        strokeDasharray={STITCH}
+      />
       <circle className="ill-stamp" cx="232" cy="130" r="30" />
       <text className="ill-label-small" x="232" y="126" textAnchor="middle">
         GOTS

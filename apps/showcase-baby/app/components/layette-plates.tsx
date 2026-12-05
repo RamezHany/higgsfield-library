@@ -1,35 +1,41 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@higgsfield/motion";
+import {
+  BlanketArt,
+  SleepSackArt,
+  TrouserArt,
+  WrapShirtArt,
+} from "./baby-illustrations";
 
 const PLATES = [
   {
     no: "01",
     name: "The Wrap Shirt",
     note: "Opens flat at the side. 190 gsm organic interlock, flatlocked seams, shoulder snaps.",
-    art: "wrap",
+    Art: WrapShirtArt,
     direction: "up" as const,
   },
   {
     no: "02",
     name: "The Footed Trouser",
     note: "Wider gusset, integrated feet, reinforced knees. Organic jersey, 2×2 rib at the ankle.",
-    art: "trouser",
-    direction: "left" as const,
+    Art: TrouserArt,
+    direction: "up" as const,
   },
   {
     no: "03",
     name: "The Sleep Sack",
     note: "2.5 TOG organic cotton fill with a two-way zip for changes that cannot wait.",
-    art: "sack",
+    Art: SleepSackArt,
     direction: "up" as const,
   },
   {
     no: "04",
     name: "The Folded Blanket",
     note: "One layer of organic cotton jersey, bound edge, 70 × 90 cm. It gets softer with every wash.",
-    art: "blanket",
-    direction: "right" as const,
+    Art: BlanketArt,
+    direction: "up" as const,
   },
 ];
 
@@ -43,33 +49,32 @@ export function LayettePlates() {
         </div>
 
         <div className="layette__grid">
-          {PLATES.map((plate, index) => (
-            <Parallax
-              className="layette__cell"
-              key={plate.no}
-              distance={index % 2 === 0 ? 80 : 120}
-              reverse={index % 2 === 1}
-            >
-              <ImageReveal
-                className="plate"
-                direction={plate.direction}
-                duration={1000}
-                delay={(index % 2) * 110}
-              >
-                <figure className="plate__inner">
-                  <div className={`plate__art plate__art--${plate.art}`} aria-hidden="true">
-                    <span className="plate__index">{plate.no} / 04</span>
-                    <span className="plate__shape" />
-                    <span className="plate__seal" />
-                  </div>
-                  <figcaption className="plate__meta">
-                    <h3>{plate.name}</h3>
-                    <p>{plate.note}</p>
-                  </figcaption>
-                </figure>
-              </ImageReveal>
-            </Parallax>
-          ))}
+          {PLATES.map((plate, index) => {
+            const Art = plate.Art;
+            return (
+              <article className="layette__cell" key={plate.no}>
+                <ImageReveal
+                  className="plate"
+                  direction={plate.direction}
+                  duration={1000}
+                  delay={(index % 2) * 90}
+                >
+                  <figure className="plate__inner">
+                    <div className="plate__art">
+                      <span className="plate__index">
+                        {plate.no} / 04
+                      </span>
+                      <Art />
+                    </div>
+                  </figure>
+                </ImageReveal>
+                <Reveal className="plate__meta" delay={120 + index * 40}>
+                  <h3>{plate.name}</h3>
+                  <p>{plate.note}</p>
+                </Reveal>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

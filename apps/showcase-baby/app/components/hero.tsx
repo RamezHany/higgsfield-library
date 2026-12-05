@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal, TextReveal } from "@higgsfield/motion";
+import { FoldedClothArt } from "./baby-illustrations";
 
 export function Hero() {
   return (
@@ -42,12 +43,7 @@ export function Hero() {
           </div>
 
           <Reveal className="hero__mark" variant="scale" delay={240} duration={1000}>
-            <div className="fold" aria-hidden="true">
-              <span className="fold__sheet fold__sheet--a" />
-              <span className="fold__sheet fold__sheet--b" />
-              <span className="fold__sheet fold__sheet--c" />
-              <span className="fold__label">01</span>
-            </div>
+            <FoldedClothArt />
           </Reveal>
         </div>
 
