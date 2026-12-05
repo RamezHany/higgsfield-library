@@ -101,13 +101,13 @@ export function ChairDrawing() {
         <text className="drawing-label" x="24" y="268">
           02 / SEAT — ONE BOARD
         </text>
-        <text className="drawing-label" x="392" y="306">
-          04 / WALNUT PIN
+        <text className="drawing-label" x="400" y="306" textAnchor="end">
+          04 / WALNUT
         </text>
       </g>
       <g className="drawing-walnut">
-        <text className="drawing-label" x="392" y="350">
-          03 / TENON — 12 MM
+        <text className="drawing-label" x="400" y="350" textAnchor="end">
+          03 / TENON
         </text>
       </g>
       <g className="drawing-walnut">
