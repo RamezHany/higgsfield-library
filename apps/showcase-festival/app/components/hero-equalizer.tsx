@@ -2,55 +2,107 @@
 
 import { ScrollScrub } from "@higgsfield/motion";
 
-const BAR_COUNT = 44;
-const TICKS = ["18:00", "20:00", "22:00", "00:00", "02:00", "04:00"];
-
 /**
- * Full-width signal readout. Bar heights are a deterministic function of
- * scroll progress, so the rhythm advances with the page instead of looping
- * independently. No gradients, no canvas, no external assets.
+ * Set-time grid for the three stages — not a generic equaliser.
+ * Rows = Main / Concrete / Pier. Columns = hours from 18:00 to 04:00.
+ * A playhead advances with scroll.
  */
+
+const HOURS = ["18", "19", "20", "21", "22", "23", "00", "01", "02", "03", "04"] as const;
+
+type Block = {
+  start: number; // index into HOURS
+  span: number; // columns
+  label: string;
+  tone: "vermilion" | "cobalt" | "paper";
+};
+
+const STAGES: { name: string; blocks: Block[] }[] = [
+  {
+    name: "MAIN",
+    blocks: [
+      { start: 5, span: 2, label: "AURAL STATE", tone: "vermilion" },
+      { start: 7, span: 2, label: "LOW ORBIT", tone: "cobalt" },
+    ],
+  },
+  {
+    name: "CONCRETE",
+    blocks: [
+      { start: 2, span: 1, label: "KANT", tone: "paper" },
+      { start: 3, span: 2, label: "DRIFT INDEX", tone: "vermilion" },
+    ],
+  },
+  {
+    name: "PIER",
+    blocks: [
+      { start: 0, span: 1, label: "GATES", tone: "paper" },
+      { start: 1, span: 1, label: "SLOW SIGNAL", tone: "cobalt" },
+    ],
+  },
+];
+
 export function HeroEqualizer() {
   return (
     <ScrollScrub className="equalizer" start="enter" end="exit">
-      {(progress) => (
-        <>
-          <div className="equalizer__head">
-            <span className="eyebrow">Signal / 18:00 — 04:00</span>
-            <span className="eyebrow">Scroll to modulate</span>
-          </div>
+      {(progress) => {
+        const hourIndex = Math.min(HOURS.length - 1, Math.floor(progress * (HOURS.length - 1)));
 
-          <div className="equalizer__chart" aria-hidden="true">
-            <span className="equalizer__baseline" />
-            {Array.from({ length: BAR_COUNT }, (_, i) => {
-              const wave =
-                Math.abs(Math.sin(i * 0.41 + progress * 9.5)) * 0.52 +
-                Math.abs(Math.sin(i * 0.17 - progress * 5.5)) * 0.33 +
-                0.15;
-              const height = 10 + Math.min(90, wave * 90);
-              return (
-                <span
-                  key={i}
-                  className={`equalizer__bar${
-                    i % 8 === 0 ? " equalizer__bar--cobalt" : ""
-                  }`}
-                  style={{ height: `${height}%` }}
-                />
-              );
-            })}
-            <span
-              className="equalizer__playhead"
-              style={{ left: `${progress * 100}%` }}
-            />
-          </div>
+        return (
+          <>
+            <div className="equalizer__head">
+              <span className="eyebrow">Set times / three stages</span>
+              <span className="eyebrow">
+                Playhead · {HOURS[hourIndex]}:00
+              </span>
+            </div>
 
-          <div className="equalizer__axis" aria-hidden="true">
-            {TICKS.map((tick) => (
-              <span key={tick}>{tick}</span>
-            ))}
-          </div>
-        </>
-      )}
+            <div
+              className="equalizer__grid"
+              role="img"
+              aria-label="Running order grid for Main, Concrete and Pier stages from 18:00 to 04:00"
+            >
+              <div className="equalizer__hours" aria-hidden="true">
+                <span className="equalizer__hours-spacer" />
+                {HOURS.map((hour) => (
+                  <span key={hour}>{hour}</span>
+                ))}
+              </div>
+
+              {STAGES.map((stage) => (
+                <div className="equalizer__row" key={stage.name}>
+                  <span className="equalizer__stage">{stage.name}</span>
+                  <div className="equalizer__track">
+                    {Array.from({ length: HOURS.length }, (_, i) => (
+                      <span className="equalizer__slot" key={i} />
+                    ))}
+                    {stage.blocks.map((block) => (
+                      <span
+                        key={block.label}
+                        className={`equalizer__block equalizer__block--${block.tone}`}
+                        style={{
+                          gridColumn: `${block.start + 1} / span ${block.span}`,
+                        }}
+                      >
+                        {block.label}
+                      </span>
+                    ))}
+                    <span
+                      className="equalizer__playhead"
+                      style={{ left: `${progress * 100}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="equalizer__axis" aria-hidden="true">
+              <span>18:00 gates</span>
+              <span>23:40 headline</span>
+              <span>04:00 curfew</span>
+            </div>
+          </>
+        );
+      }}
     </ScrollScrub>
   );
 }

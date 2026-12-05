@@ -16,6 +16,7 @@ export function PosterArt({ variant }: PosterArtProps) {
     <svg
       className="poster-art"
       viewBox="0 0 400 440"
+      preserveAspectRatio="xMidYMid slice"
       role="img"
       aria-label={
         variant === 0
