@@ -457,9 +457,31 @@ ul {
 .bay--2 { flex: 1; }
 .bay--3 { flex: 0.8; }
 
+/* The active compartment inverts to a solid cobalt plate with dark line work.
+   This is the exploded 1:1 drawing moment, distinct from the blueprint hero. */
 .bay[data-active="true"] {
   border-color: var(--accent);
-  background: #24304a;
+  background: var(--accent);
+}
+
+.bay[data-active="true"] .bd-line,
+.bay[data-active="true"] .bd-accent-line,
+.bay[data-active="true"] .bd-hatch {
+  stroke: #0c0d10;
+}
+
+.bay[data-active="true"] .bd-fill {
+  fill: rgba(12, 13, 16, 0.14);
+  stroke: #0c0d10;
+}
+
+.bay[data-active="true"] .bd-text,
+.bay[data-active="true"] .bd-text--accent {
+  fill: #0c0d10;
+}
+
+.bay[data-active="true"] .bay__name {
+  color: #0c0d10;
 }
 
 .bay__inside {

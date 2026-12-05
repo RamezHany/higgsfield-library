@@ -49,7 +49,7 @@ export function CompartmentStudy() {
       >
         {(progress) => {
           const opens = [
-            clamp01(progress / 0.32),
+            clamp01(0.4 + progress / 0.32),
             clamp01((progress - 0.31) / 0.34),
             clamp01((progress - 0.65) / 0.35),
           ];
