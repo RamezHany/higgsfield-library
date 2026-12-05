@@ -101,9 +101,9 @@ function wrapWords(text: string, maxChars: number): string[] {
 }
 
 function PintArt({ tub }: { tub: Tub }) {
-  const nameLines = wrapWords(tub.name, 10);
-  const detailLines = wrapWords(tub.detail, 16);
-  const titleSize = nameLines.some((line) => line.length > 9) ? 16 : 19;
+  const nameLines = wrapWords(tub.name, 9);
+  const detailLines = wrapWords(tub.detail, 14);
+  const titleSize = nameLines.some((line) => line.length > 8) ? 14 : 17;
   const nameStart = 156 - ((nameLines.length - 1) * (titleSize + 3)) / 2;
 
   return (
