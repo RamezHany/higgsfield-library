@@ -179,30 +179,36 @@ function PlaneArt({ id }: { id: (typeof chapters)[number]["id"] }) {
  */
 export function ApproachScene() {
   return (
-    <PinnedSection className="approach" stageClassName="approach__stage" length="130vh">
+    <PinnedSection
+      className="approach"
+      stageClassName="approach__stage"
+      length="70vh"
+      start="top"
+      end="bottom"
+    >
       {(progress) => {
         const p = clamp(progress);
-        const active = Math.min(chapters.length - 1, Math.floor(p * chapters.length));
-        const local = clamp(p * chapters.length - active);
-        // Hold fully opaque mid-slot; fade only at edges so copy never overlaps.
-        const hold =
-          local < 0.12 ? local / 0.12 : local > 0.88 ? (1 - local) / 0.12 : 1;
+        /* First drawing is on screen at pin entry; hard exclusive hand-offs. */
+        const active = Math.min(
+          chapters.length - 1,
+          Math.floor(Math.min(p * chapters.length, chapters.length - 0.001)),
+        );
+        const countVal = Math.max(1, Math.round(p * 100));
 
         return (
           <div className="scene">
             <div className="scene__top">
               <span className="scene__eyebrow">AXIS / SECTION AA — MOVEMENT STUDY</span>
-              <span className="scene__counter">{String(Math.round(p * 100)).padStart(3, "0")}</span>
+              <span className="scene__counter">{String(countVal).padStart(3, "0")}</span>
             </div>
 
             <div className="scene__grid">
               <div className="scene__drawings" aria-hidden="true">
                 {chapters.map((chapter, index) => {
                   const isActive = index === active;
-                  const opacity = isActive ? hold : 0;
                   const style: CSSProperties = {
-                    opacity,
-                    visibility: isActive && hold > 0.02 ? "visible" : "hidden",
+                    opacity: isActive ? 1 : 0,
+                    visibility: isActive ? "visible" : "hidden",
                     pointerEvents: isActive ? "auto" : "none",
                   };
                   return (
@@ -221,12 +227,10 @@ export function ApproachScene() {
               <div className="scene__copy" aria-live="polite">
                 {chapters.map((chapter, index) => {
                   const isActive = index === active;
-                  const opacity = isActive ? hold : 0;
                   const style: CSSProperties = {
-                    opacity,
-                    visibility: isActive && hold > 0.02 ? "visible" : "hidden",
+                    opacity: isActive ? 1 : 0,
+                    visibility: isActive ? "visible" : "hidden",
                     pointerEvents: isActive ? "auto" : "none",
-                    transform: `translate3d(0, ${(1 - opacity) * 14}px, 0)`,
                   };
                   return (
                     <article className="scene__panel" key={chapter.id} style={style} aria-hidden={!isActive}>
