@@ -1,6 +1,6 @@
 import { ImageReveal, Reveal } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
-import { Flower } from "./flower";
+import { Flower, Stem } from "./flower";
 
 type Tone = "paper" | "ink" | "accent" | "outline";
 
@@ -82,6 +82,7 @@ function PlateScene({ plate }: { plate: Plate }) {
               } as CSSProperties
             }
           >
+            <Stem bend={sprig.rotate / 3} leaves={index % 2 === 0} />
             <Flower tone={sprig.tone} petals={sprig.petals} />
           </span>
         ))}

@@ -2,6 +2,7 @@ import { Parallax, Reveal, TextReveal } from "@higgsfield/motion";
 import { BouquetPlates } from "./components/bouquet-plates";
 import { BuildChapter } from "./components/build-chapter";
 import { Flower } from "./components/flower";
+import { ParticularsArt } from "./components/particulars-art";
 
 const particulars = [
   ["05", "ARRANGEMENTS DAILY", "Five built each morning. When they are gone, they are gone."],
@@ -27,21 +28,21 @@ export default function Page() {
             <TextReveal
               as="span"
               className="hero__line"
-              text="FLOWERS,"
+              text="Flowers,"
               split="chars"
               stagger={44}
             />
             <TextReveal
               as="span"
               className="hero__line"
-              text="WITH AN"
+              text="with an"
               split="chars"
               stagger={40}
             />
             <TextReveal
               as="span"
               className="hero__line hero__line--accent"
-              text="ARGUMENT."
+              text="argument."
               split="chars"
               stagger={44}
             />
@@ -128,6 +129,8 @@ export default function Page() {
           </Reveal>
         </div>
 
+        <ParticularsArt />
+
         <ul className="particulars__list">
           {particulars.map(([value, label, detail], index) => (
             <Reveal as="li" key={label} variant="up" delay={index * 70}>
@@ -152,8 +155,18 @@ export default function Page() {
         </div>
 
         <footer className="footer">
-          <span>STEM / 05 · FLOWERS, CUT TO ORDER</span>
-          <span>PORTLAND, OREGON · DELIVERY BEFORE 11:00</span>
+          <div className="footer__row">
+            <span>STEM / 05 · FLOWERS, CUT TO ORDER</span>
+            <span>PORTLAND, OREGON · DELIVERY BEFORE 11:00</span>
+          </div>
+          <div className="footer__credit">
+            <span>Original art and code · Built with Higgsfield Motion.</span>
+            <nav className="footer__links" aria-label="Project links">
+              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+            </nav>
+          </div>
         </footer>
       </section>
     </main>
