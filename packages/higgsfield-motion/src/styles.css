@@ -29,11 +29,17 @@
   filter: none;
 }
 
-.hf-reveal--clip[data-state="hidden"] {
+/* Clip lives on an inner shell so the observed node stays measurable. */
+.hf-reveal--clip .hf-reveal__clip {
+  display: block;
+  transition: clip-path var(--hf-duration, 700ms) var(--hf-ease) var(--hf-delay, 0ms);
+}
+
+.hf-reveal--clip[data-state="hidden"] .hf-reveal__clip {
   clip-path: inset(0 0 100% 0);
 }
 
-.hf-reveal--clip[data-state="visible"] {
+.hf-reveal--clip[data-state="visible"] .hf-reveal__clip {
   clip-path: inset(0 0 0 0);
 }
 
@@ -105,19 +111,26 @@
   border: 0;
 }
 
+/*
+  Observe `.hf-image` (unclipped). Apply clip-path on `.hf-image__clip` so
+  Chromium IntersectionObserver can still report intersection while hidden.
+*/
 .hf-image {
   position: relative;
   overflow: hidden;
+}
+
+.hf-image__clip {
   clip-path: var(--hf-clip-visible, inset(0 0 0 0));
   transition: clip-path var(--hf-duration, 900ms) var(--hf-ease, cubic-bezier(0.22, 1, 0.36, 1))
     var(--hf-delay, 0ms);
 }
 
-.hf-image[data-state="hidden"] {
+.hf-image[data-state="hidden"] .hf-image__clip {
   clip-path: var(--hf-clip-hidden, inset(0 0 100% 0));
 }
 
-.hf-image[data-state="visible"] {
+.hf-image[data-state="visible"] .hf-image__clip {
   clip-path: var(--hf-clip-visible, inset(0 0 0 0));
 }
 
@@ -162,7 +175,8 @@
     filter: none;
   }
 
-  .hf-image[data-state="hidden"] {
+  .hf-image[data-state="hidden"] .hf-image__clip,
+  .hf-reveal--clip[data-state="hidden"] .hf-reveal__clip {
     clip-path: var(--hf-clip-visible, inset(0 0 0 0));
   }
 

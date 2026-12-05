@@ -43,15 +43,21 @@ export function Reveal({
   const classes = ["hf-reveal", variant === "clip" && "hf-reveal--clip", className]
     .filter(Boolean)
     .join(" ");
+  const visible = reduced || inView;
 
   return (
     <Tag
       ref={ref}
       className={classes}
-      data-state={reduced || inView ? "visible" : "hidden"}
+      data-state={visible ? "visible" : "hidden"}
       style={{ ...revealVars(variant, distance, delay, duration), ...style }}
     >
-      {children}
+      {/*
+        Clip-path must not sit on the observed node (Chromium IntersectionObserver
+        treats a fully clipped target as non-intersecting). Apply clip on an inner
+        shell for the clip variant only.
+      */}
+      {variant === "clip" ? <span className="hf-reveal__clip">{children}</span> : children}
     </Tag>
   );
 }

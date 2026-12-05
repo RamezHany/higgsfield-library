@@ -23,7 +23,13 @@ export interface ImageRevealProps {
   style?: CSSProperties;
 }
 
-/** Uncovers an image with a moving clip edge. */
+/**
+ * Uncovers an image with a moving clip edge.
+ *
+ * The IntersectionObserver target is the unclipped outer `.hf-image` shell.
+ * Clip-path lives on the inner `.hf-image__clip` so Chromium can still report
+ * intersection while the art is visually hidden.
+ */
 export function ImageReveal({
   children,
   direction = "up",
@@ -44,12 +50,13 @@ export function ImageReveal({
   const scrollMode = mode === "scroll" && !reduced;
   const ref = scrollMode ? scrollRef : viewRef;
   const localProgress = scrollMode ? progress : inView || reduced ? 1 : 0;
+  const visible = reduced || inView || scrollMode;
 
   return (
     <div
       ref={ref}
       className={["hf-image", className].filter(Boolean).join(" ")}
-      data-state={reduced || inView ? "visible" : "hidden"}
+      data-state={visible ? "visible" : "hidden"}
       style={
         {
           ...style,
@@ -58,11 +65,19 @@ export function ImageReveal({
           "--hf-clip-hidden": clipInset(direction, 0),
           "--hf-clip-visible": clipInset(direction, 1),
           "--hf-image-scale": scrollMode ? 1 + (1 - progress) * 0.08 : undefined,
-          clipPath: scrollMode ? clipInset(direction, localProgress) : undefined,
         } as CSSProperties
       }
     >
-      <div className="hf-image__inner">{children}</div>
+      <div
+        className="hf-image__clip"
+        style={
+          scrollMode
+            ? ({ clipPath: clipInset(direction, localProgress) } as CSSProperties)
+            : undefined
+        }
+      >
+        <div className="hf-image__inner">{children}</div>
+      </div>
     </div>
   );
 }
