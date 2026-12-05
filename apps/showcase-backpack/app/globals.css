@@ -445,17 +445,16 @@ ul {
 .bay {
   position: relative;
   display: flex;
+  height: auto;
+  min-height: 0;
+  flex: 0 0 auto;
   align-items: center;
-  overflow: hidden;
-  min-height: 88px;
-  padding-inline: 1.2rem;
+  /* Never clip the drawing or its caption — the panel grows with content. */
+  overflow: visible;
+  padding: 0.5rem 1.2rem 2.15rem;
   border: 1px solid #6d7588;
   background: #1f2430;
 }
-
-.bay--1 { flex: 1.35; }
-.bay--2 { flex: 1; }
-.bay--3 { flex: 0.8; }
 
 /* Active bay: accent frame + readable line art on navy — never a solid blue block. */
 .bay[data-active="true"] {
@@ -489,12 +488,10 @@ ul {
 }
 
 .bay__inside {
-  position: absolute;
-  /* Leave a clear band for bay__name so corner labels are never struck. */
-  inset: 18px 0 2.15rem;
+  position: relative;
   display: flex;
+  width: 100%;
   align-items: center;
-  padding-inline: 1.2rem;
   will-change: opacity, transform;
 }
 
@@ -504,9 +501,10 @@ ul {
 
 .bay-diagram svg {
   display: block;
-  width: 100%;
+  width: min(100%, 28rem);
   height: auto;
-  max-height: 100%;
+  max-height: none;
+  margin-inline: auto;
 }
 
 .bd-dash {
@@ -1173,7 +1171,8 @@ ul {
   }
 
   .bay__inside {
-    inset: 16px 0 2.35rem;
+    position: relative;
+    inset: auto;
   }
 
   .bay__name {
@@ -1185,7 +1184,8 @@ ul {
   }
 
   .bay-diagram svg {
-    max-height: calc(100% - 0.15rem);
+    max-height: none;
+    width: 100%;
   }
 
   .modes__grid {

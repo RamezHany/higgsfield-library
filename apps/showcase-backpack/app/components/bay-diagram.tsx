@@ -4,7 +4,7 @@ export function BayDiagram({ kind }: { kind: number }) {
     <div className="bay-diagram" aria-hidden="true">
       {kind === 0 && (
         /* Main bay — clamshell exploded: organiser left, suspended sleeve right */
-        <svg viewBox="0 0 320 150" focusable="false">
+        <svg viewBox="0 -6 320 162" focusable="false">
           <path className="bd-dash" d="M8 14h304M8 110h304" />
           {/* Outer bay frame stops above the corner name lane */}
           <path className="bd-line" d="M24 20h272v82H24Z" />
@@ -53,7 +53,7 @@ export function BayDiagram({ kind }: { kind: number }) {
 
       {kind === 1 && (
         /* Laptop bay — full-bleed 1:1 scale strip (distinct composition) */
-        <svg className="bay-diagram--strip" viewBox="0 0 320 150" focusable="false">
+        <svg className="bay-diagram--strip" viewBox="0 -6 320 162" focusable="false">
           <path className="bd-dash" d="M4 60h312" />
           {/* Side elevation — frame stops clear of corner bay__name labels */}
           <path className="bd-line" d="M16 28h288v64H16Z" />
@@ -81,7 +81,7 @@ export function BayDiagram({ kind }: { kind: number }) {
 
       {kind === 2 && (
         /* Pocket — tool board with key loop, coin sleeve, pen slots */
-        <svg viewBox="0 0 320 150" focusable="false">
+        <svg viewBox="0 -6 320 162" focusable="false">
           <path className="bd-dash" d="M8 16h304M8 128h304" />
           {/* Pocket frame ends above the KEY/COIN/PEN lane */}
           <path className="bd-line" d="M40 24h240v72H40Z" />
