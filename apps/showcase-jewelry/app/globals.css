@@ -357,11 +357,28 @@ a {
 
 .lead-strip__mark {
   justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--rule);
+  background: var(--canvas-lift);
+}
+
+.lead-strip__mark strong {
   font-family: var(--display);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 500;
   line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--rule);
+  letter-spacing: -0.04em;
+  color: var(--brass);
+}
+
+.lead-strip__mark small {
+  font: 500 0.68rem/1.3 var(--mono);
+  letter-spacing: 0.16em;
+  color: var(--ivory-dim);
 }
 
 /* ---------- pinned setting assembly ---------- */
@@ -561,6 +578,16 @@ a {
   gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
+/* Contain ImageReveal — never let absolute shells escape to the page. */
+.plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
+}
+
 .plate__meta {
   display: flex;
   justify-content: space-between;
@@ -571,6 +598,9 @@ a {
 }
 
 .plate__reveal {
+  position: relative;
+  display: block;
+  width: 100%;
   aspect-ratio: 4 / 5;
   margin-top: 1rem;
   border: 1px solid var(--rule);
@@ -578,10 +608,22 @@ a {
   overflow: hidden;
 }
 
-/* Keep clip shell sized — absolute inners alone collapse .hf-image__clip to 0. */
+/*
+  #180 / #408: keep the observed .hf-image shell in normal flow with aspect-ratio.
+  Only the inner clip layers are absolutely filled — never the outer shell.
+*/
+.plate__reveal.hf-image {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
@@ -785,8 +827,8 @@ a {
 
   .assembly__grid {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 1.25rem;
   }
 
   .assembly__rail {
@@ -807,14 +849,21 @@ a {
     column-gap: 1rem;
   }
 
-  .assembly__scene {
-    min-height: 22rem;
+  .assembly__metric {
+    position: relative;
+    top: auto;
+    right: auto;
+    order: 2;
+    align-items: flex-start;
+    text-align: left;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
   }
 
-  .assembly__metric {
-    top: auto;
-    bottom: 3.5rem;
-    right: 1.25rem;
+  .assembly__scene {
+    order: 3;
+    min-height: 18rem;
   }
 
   .section-head,

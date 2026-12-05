@@ -46,18 +46,18 @@ export function RingAssembly() {
               </ol>
             </aside>
 
-            <div className="assembly__scene">
-              <RingStudy progress={p} reduced={reduced} />
-              <p className="assembly__scene-note">
-                LAYER {String(active + 1).padStart(2, "0")} / 04
-              </p>
-            </div>
-
             <div className="assembly__metric">
               <span className="assembly__metric-value">
                 0.82<small>CT</small>
               </span>
               <span className="kicker">SOLITAIRE / G / VS1</span>
+            </div>
+
+            <div className="assembly__scene">
+              <RingStudy progress={p} reduced={reduced} />
+              <p className="assembly__scene-note">
+                LAYER {String(active + 1).padStart(2, "0")} / 04
+              </p>
             </div>
           </div>
         );
