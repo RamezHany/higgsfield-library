@@ -5,34 +5,35 @@ import { ScrollScrub } from "@higgsfield/motion";
 type Cell = {
   col: number;
   row: number;
-  kind: "start" | "room" | "path" | "accent" | "exit";
+  kind: "start" | "room" | "path" | "accent" | "exit" | "corridor";
   label?: string;
+  sector?: string;
 };
 
-/* Traversal order is the route through the game: quarry, hollow, spire. */
+/* Traversal order is the route through the game: quarry → hollow → spire. */
 const cells: Cell[] = [
-  { col: 1, row: 2, kind: "start", label: "IN" },
-  { col: 2, row: 2, kind: "room" },
-  { col: 3, row: 2, kind: "room" },
-  { col: 4, row: 2, kind: "accent" },
-  { col: 4, row: 3, kind: "path" },
-  { col: 4, row: 4, kind: "path" },
-  { col: 2, row: 4, kind: "room" },
-  { col: 3, row: 4, kind: "room" },
-  { col: 4, row: 5, kind: "room" },
-  { col: 5, row: 5, kind: "room" },
-  { col: 6, row: 5, kind: "accent" },
-  { col: 7, row: 5, kind: "room" },
-  { col: 8, row: 5, kind: "room" },
-  { col: 8, row: 4, kind: "path" },
-  { col: 8, row: 3, kind: "path" },
-  { col: 8, row: 2, kind: "room" },
-  { col: 9, row: 2, kind: "room" },
-  { col: 10, row: 2, kind: "accent" },
-  { col: 11, row: 2, kind: "room" },
-  { col: 12, row: 2, kind: "exit", label: "OUT" },
-  { col: 7, row: 7, kind: "room" },
-  { col: 9, row: 7, kind: "room" },
+  { col: 1, row: 3, kind: "start", label: "IN", sector: "Q" },
+  { col: 2, row: 3, kind: "corridor" },
+  { col: 3, row: 3, kind: "room", label: "01", sector: "Q" },
+  { col: 4, row: 3, kind: "corridor" },
+  { col: 5, row: 3, kind: "room", label: "02", sector: "Q" },
+  { col: 5, row: 4, kind: "path" },
+  { col: 5, row: 5, kind: "accent", label: "↓", sector: "H" },
+  { col: 4, row: 5, kind: "corridor" },
+  { col: 3, row: 5, kind: "room", label: "03", sector: "H" },
+  { col: 6, row: 5, kind: "corridor" },
+  { col: 7, row: 5, kind: "room", label: "04", sector: "H" },
+  { col: 8, row: 5, kind: "corridor" },
+  { col: 9, row: 5, kind: "room", label: "05", sector: "H" },
+  { col: 9, row: 4, kind: "path" },
+  { col: 9, row: 3, kind: "path" },
+  { col: 9, row: 2, kind: "accent", label: "↑", sector: "S" },
+  { col: 10, row: 2, kind: "corridor" },
+  { col: 11, row: 2, kind: "room", label: "06", sector: "S" },
+  { col: 12, row: 2, kind: "corridor" },
+  { col: 13, row: 2, kind: "exit", label: "OUT", sector: "S" },
+  { col: 7, row: 7, kind: "room", label: "··", sector: "H" },
+  { col: 9, row: 7, kind: "room", label: "··", sector: "H" },
 ];
 
 function clamp01(value: number) {
@@ -55,30 +56,49 @@ export function LevelMap() {
                   <h2>Drawn as you descend.</h2>
                 </div>
                 <p>
-                  One run of HOLLOW SIGNAL in twenty-two nodes. The route is
-                  fixed; which doors are already open is not.
+                  One run of HOLLOW SIGNAL in twenty-two nodes. Quarry floor to
+                  hollow tunnels to the spire — a single route, doors opening as
+                  you go.
                 </p>
               </div>
 
-              <div className="map__grid" aria-hidden="true">
-                {cells.map((cell, index) => {
-                  const local = clamp01(p * cells.length - index);
-                  return (
-                    <span
-                      key={index}
-                      className="map__cell"
-                      data-kind={cell.kind}
-                      data-label={cell.label}
-                      style={{
-                        gridColumn: cell.col,
-                        gridRow: cell.row,
-                        opacity: 0.12 + local * 0.88,
-                        transform: `scale(${0.68 + local * 0.32})`,
-                      }}
-                    />
-                  );
-                })}
-                <span className="map__scan" style={{ left: `${p * 100}%` }} />
+              <div className="map__board">
+                <div className="map__legend" aria-hidden="true">
+                  <span>
+                    <i data-kind="room" /> Room
+                  </span>
+                  <span>
+                    <i data-kind="path" /> Shaft
+                  </span>
+                  <span>
+                    <i data-kind="accent" /> Gate
+                  </span>
+                  <span className="map__legend-sectors">
+                    Q Quarry · H Hollow · S Spire
+                  </span>
+                </div>
+
+                <div className="map__grid" aria-hidden="true">
+                  {cells.map((cell, index) => {
+                    const local = clamp01(p * cells.length - index);
+                    return (
+                      <span
+                        key={index}
+                        className="map__cell"
+                        data-kind={cell.kind}
+                        data-label={cell.label}
+                        data-sector={cell.sector}
+                        style={{
+                          gridColumn: cell.col,
+                          gridRow: cell.row,
+                          opacity: 0.18 + local * 0.82,
+                          transform: `scale(${0.72 + local * 0.28})`,
+                        }}
+                      />
+                    );
+                  })}
+                  <span className="map__scan" style={{ left: `${p * 100}%` }} />
+                </div>
               </div>
 
               <div className="map__foot">
