@@ -2,6 +2,7 @@
 
 import { PinnedSection, clamp } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { BrushPanArt, FinishArt, PansArt } from "./illustrations";
 
 const chapters = [
   {
@@ -30,8 +31,6 @@ const chapters = [
   },
 ] as const;
 
-const pigment = ["#e5c9ad", "#cfab8c", "#be9474", "#a94d38", "#6e3b4b"] as const;
-
 /** Pinned three-chapter walk through the application system. */
 export function ColourChapters() {
   return (
@@ -46,8 +45,6 @@ export function ColourChapters() {
         const active = Math.min(chapters.length - 1, Math.floor(scaled));
         const chapter = chapters[active];
 
-        const visibility = (index: number) =>
-          Math.max(0, 1 - Math.abs(scaled - (index + 0.5)) * 1.5);
         const local = (index: number) => clamp(scaled - index);
 
         return (
@@ -64,7 +61,6 @@ export function ColourChapters() {
                     <li
                       className={index === active ? "is-active" : undefined}
                       key={item.id}
-                      style={{ opacity: Math.max(0.4, 1 - Math.abs(scaled - index) * 0.55) }}
                     >
                       <span className="method__num">{item.id}</span>
                       <span>{item.name}</span>
@@ -79,48 +75,24 @@ export function ColourChapters() {
                 </div>
               </div>
 
-              <div className="method__scene" aria-hidden="true">
-                <div className="method__art" style={{ opacity: visibility(0) }}>
-                  <span className="base-art__panel" />
-                  <span className="base-art__film" style={{ width: `${20 + p * 64}%` }} />
-                  <span className="base-art__rule base-art__rule--a" />
-                  <span className="base-art__rule base-art__rule--b" />
-                  <span className="base-art__rule base-art__rule--c" />
-                  <span className="base-art__label">BASE / 06 FORMULAS</span>
+              <div className="method__scene">
+                <div
+                  className={active === 0 ? "method__art is-active" : "method__art"}
+                  aria-hidden={active !== 0}
+                >
+                  <BrushPanArt progress={local(0)} />
                 </div>
-
-                <div className="method__art" style={{ opacity: visibility(1) }}>
-                  <div className="colour-art__bars">
-                    {pigment.map((hex, index) => (
-                      <span
-                        className="colour-art__bar"
-                        key={hex}
-                        style={{
-                          backgroundColor: hex,
-                          transform: `scaleY(${0.28 + local(1) * (0.52 + index * 0.05)})`,
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <span className="base-art__label">COLOUR / 24 PANS</span>
+                <div
+                  className={active === 1 ? "method__art is-active" : "method__art"}
+                  aria-hidden={active !== 1}
+                >
+                  <PansArt progress={local(1)} />
                 </div>
-
-                <div className="method__art" style={{ opacity: visibility(2) }}>
-                  <div className="finish-art__tiles">
-                    <span className="finish-art__tile finish-art__tile--matte">
-                      <em>MATTE</em>
-                    </span>
-                    <span className="finish-art__tile finish-art__tile--satin">
-                      {[0, 1, 2, 3, 4].map((line) => (
-                        <i
-                          key={line}
-                          style={{ width: `${18 + local(2) * (30 + line * 11)}%` }}
-                        />
-                      ))}
-                      <em>SATIN</em>
-                    </span>
-                  </div>
-                  <span className="base-art__label">FINISH / 02 OPTIONS</span>
+                <div
+                  className={active === 2 ? "method__art is-active" : "method__art"}
+                  aria-hidden={active !== 2}
+                >
+                  <FinishArt progress={local(2)} />
                 </div>
               </div>
             </div>
