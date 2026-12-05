@@ -380,11 +380,13 @@ a {
   display: grid;
   place-items: center;
   perspective: 1200px;
+  overflow: hidden;
 }
 
 .deck {
   position: relative;
-  width: clamp(200px, 28vw, 360px);
+  width: clamp(140px, 18vw, 240px);
+  max-height: min(58vh, 420px);
   aspect-ratio: 220 / 470;
   transform-style: preserve-3d;
 }

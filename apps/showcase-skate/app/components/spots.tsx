@@ -45,7 +45,7 @@ function spotVisibility(progress: number, index: number) {
 
 export function Spots() {
   return (
-    <PinnedSection className="spots" stageClassName="spots__stage" length="165vh">
+    <PinnedSection className="spots" stageClassName="spots__stage" length="130vh">
       {(progress) => {
         const index = Math.min(2, Math.floor(progress * 3));
         const spot = SPOTS[index];
