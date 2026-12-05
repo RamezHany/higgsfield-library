@@ -125,6 +125,10 @@ export default function Page() {
           </div>
         </div>
         <Postcards />
+        <div className="postcards__bridge" aria-hidden="true">
+          <span>Reykjavík → Lisbon → Kyoto</span>
+          <span>Then the board · twelve dated seats</span>
+        </div>
       </section>
 
       <section className="departures" id="departures">
