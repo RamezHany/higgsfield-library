@@ -12,13 +12,24 @@ function viewFor(angle: number) {
   return "TOE / FOREFOOT";
 }
 
+function shoeView(angle: number): "lateral" | "threeQuarter" | "toe" | "heel" | "medial" {
+  if (angle < 30 || angle >= 330) return "lateral";
+  if (angle < 75) return "threeQuarter";
+  if (angle < 120) return "toe";
+  if (angle < 165) return "medial";
+  if (angle < 240) return "heel";
+  if (angle < 300) return "threeQuarter";
+  return "toe";
+}
+
 export function Turntable() {
   return (
     <section className="turntable" id="turntable">
       <ScrollScrub className="turntable__scroll" start="top" end="bottom">
         {(progress) => {
           const angle = Math.round(progress * 360);
-          const showBack = angle > 90 && angle < 270;
+          const view = shoeView(angle);
+          const tilt = Math.sin((angle * Math.PI) / 180) * 8;
 
           return (
             <div className="turntable__stage">
@@ -35,24 +46,25 @@ export function Turntable() {
 
               <div className="turntable__scene">
                 <div className="turntable__orbit" aria-hidden="true">
-                  <span />
+                  <span
+                    style={{
+                      transform: `rotate(${angle}deg) translateY(calc(-1 * min(29vw, 240px)))`,
+                    }}
+                  />
                 </div>
                 <div
-                  className="shoe"
-                  style={{ transform: `rotateY(${angle}deg)` }}
+                  className="shoe shoe--flat"
+                  style={{ transform: `rotateZ(${tilt}deg)` }}
                   role="img"
                   aria-label={`GW/01 Field Runner at ${angle} degrees, ${viewFor(angle)} view`}
                 >
-                  <div className="shoe__face">
-                    <ShoeDrawing />
-                  </div>
-                  <div className="shoe__face shoe__face--back">
-                    <ShoeDrawing back />
+                  <div className="shoe__face shoe__face--single" key={view}>
+                    <ShoeDrawing view={view} />
                   </div>
                 </div>
                 <div className="turntable__floor" aria-hidden="true" />
                 <span className="turntable__ghost" aria-hidden="true">
-                  {showBack ? "01" : "GW"}
+                  {view === "heel" ? "01" : "GW"}
                 </span>
               </div>
 

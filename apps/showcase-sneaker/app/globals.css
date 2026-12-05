@@ -462,12 +462,14 @@ ul {
 
 .turntable__orbit span {
   position: absolute;
-  top: -4px;
+  top: 50%;
   left: 50%;
   width: 8px;
   height: 8px;
-  margin-left: -4px;
+  margin: -4px 0 0 -4px;
   background: var(--accent);
+  border-radius: 50%;
+  transform-origin: center;
 }
 
 .turntable__floor {
@@ -502,11 +504,22 @@ ul {
   transform-style: preserve-3d;
 }
 
+.shoe--flat {
+  transform-style: flat;
+}
+
 .shoe__face {
   position: absolute;
   inset: 0;
   transform: translateZ(10px);
   backface-visibility: hidden;
+}
+
+.shoe__face--single {
+  position: relative;
+  inset: auto;
+  transform: none;
+  backface-visibility: visible;
 }
 
 .shoe__face--back {
@@ -696,6 +709,24 @@ ul {
   fill: none;
   stroke: var(--paper);
   stroke-width: 2;
+}
+
+.plate-svg__piece {
+  fill: rgba(10, 10, 10, 0.06);
+  stroke: #1a1a1a;
+  stroke-width: 1.6;
+}
+
+.plate-svg__piece--accent {
+  fill: rgba(214, 90, 42, 0.12);
+  stroke: var(--accent);
+}
+
+.plate-svg__stitch {
+  fill: none;
+  stroke: rgba(10, 10, 10, 0.45);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
 }
 
 .plate-svg__dash {

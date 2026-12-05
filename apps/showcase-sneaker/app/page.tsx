@@ -114,18 +114,47 @@ export default function Page() {
                   <span className="plate__index">01 / Upper</span>
                   <div className="plate__art plate__art--upper" aria-hidden="true">
                     <svg className="plate-svg" viewBox="0 0 280 160">
+                      {/* Flat pattern pieces: vamp, quarter, tongue, toe cap */}
                       <path
-                        d="M20 130 C20 80 48 52 96 44 L150 36 C176 34 196 18 230 18 L250 18 C262 40 268 70 268 110 L268 130 Z"
-                        className="plate-svg__fill"
+                        d="M18 118 L18 70 L78 48 L118 48 L118 118 Z"
+                        className="plate-svg__piece"
                       />
                       <path
-                        d="M20 130 C20 80 48 52 96 44 L150 36 C176 34 196 18 230 18 L250 18 C262 40 268 70 268 110 L268 130 Z"
-                        className="plate-svg__line"
+                        d="M126 118 L126 42 L198 28 L230 48 L230 118 Z"
+                        className="plate-svg__piece"
                       />
-                      <path d="M96 44 L70 130 M150 36 L140 130 M230 18 L210 130" className="plate-svg__dash" />
-                      <rect x="168" y="54" width="64" height="36" className="plate-svg__panel" />
-                      <path d="M172 86 L228 58 M172 58 L228 86" className="plate-svg__dash" />
-                      <text x="20" y="152" className="plate-svg__label">
+                      <path
+                        d="M98 40 L118 18 L168 18 L188 40 L168 58 L118 58 Z"
+                        className="plate-svg__piece plate-svg__piece--accent"
+                      />
+                      <path
+                        d="M238 118 L238 62 L262 78 L262 118 Z"
+                        className="plate-svg__piece"
+                      />
+                      {/* Stitch / bond marks */}
+                      <path d="M78 48 L78 118 M118 48 L118 118 M198 28 L198 118 M230 48 L230 118" className="plate-svg__dash" />
+                      <path d="M28 78 H108 M136 70 H220 M108 30 H178" className="plate-svg__stitch" />
+                      {/* Ripstop hatch on quarter */}
+                      {[0, 1, 2, 3].map((i) => (
+                        <path
+                          key={i}
+                          d={`M${140 + i * 16} 110 L${156 + i * 16} 52`}
+                          className="plate-svg__dash"
+                        />
+                      ))}
+                      <text x="28" y="138" className="plate-svg__label">
+                        VAMP
+                      </text>
+                      <text x="150" y="138" className="plate-svg__label">
+                        QUARTER
+                      </text>
+                      <text x="118" y="14" className="plate-svg__label">
+                        TONGUE
+                      </text>
+                      <text x="236" y="138" className="plate-svg__label">
+                        TOE
+                      </text>
+                      <text x="18" y="154" className="plate-svg__label">
                         4 PANELS / BONDED SEAMS
                       </text>
                     </svg>

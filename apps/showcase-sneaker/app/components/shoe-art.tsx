@@ -19,9 +19,17 @@ const bottomEyelets = [
   [426, 186],
 ];
 
-/** Detailed lateral drawing of the GW/01: panels, eyestay, ripstop, lugs and dimensions. */
-export function ShoeDrawing({ back = false }: { back?: boolean } & ArtProps) {
-  if (back) return <HeelDrawing />;
+type ShoeView = "lateral" | "threeQuarter" | "toe" | "heel" | "medial";
+
+/** Detailed shoe drawings for the turntable — distinct art per quarter. */
+export function ShoeDrawing({
+  back = false,
+  view,
+}: { back?: boolean; view?: ShoeView } & ArtProps) {
+  if (back || view === "heel") return <HeelDrawing />;
+  if (view === "toe") return <ToeDrawing />;
+  if (view === "threeQuarter") return <ThreeQuarterDrawing />;
+  if (view === "medial") return <MedialDrawing />;
 
   return (
     <svg
@@ -112,6 +120,113 @@ export function ShoeDrawing({ back = false }: { back?: boolean } & ArtProps) {
       </text>
       <text x="365" y="286" textAnchor="middle" className="sh-art-label">
         42 LUGS / 4 MM / VULCANIZED
+      </text>
+    </svg>
+  );
+}
+
+function ToeDrawing() {
+  return (
+    <svg
+      className="sh-art"
+      viewBox="0 0 720 300"
+      role="img"
+      aria-label="Technical toe-on drawing of the GW/01 showing the doubled toe cap, vamp seams and forefoot lugs"
+    >
+      <path d="M180 248 Q360 268 540 248" className="sh-art-fine" />
+      <path
+        d="M220 220 C200 200 210 120 300 90 C360 70 420 90 500 120 C530 160 540 210 500 230 C420 250 300 250 220 220 Z"
+        className="sh-art-fill"
+      />
+      <path
+        d="M220 220 C200 200 210 120 300 90 C360 70 420 90 500 120 C530 160 540 210 500 230 C420 250 300 250 220 220 Z"
+        className="sh-art-line-strong"
+      />
+      <path d="M260 200 C300 150 420 150 460 200" className="sh-art-dash" />
+      <path d="M280 130 C340 108 400 108 440 130" className="sh-art-accent-line" />
+      <rect x="310" y="148" width="100" height="48" className="sh-art-panel" />
+      <rect x="310" y="148" width="100" height="48" className="sh-art-line" />
+      {[0, 1, 2, 3].map((i) => (
+        <line key={i} x1={318 + i * 20} y1="196" x2={338 + i * 20} y2="148" className="sh-art-fine" />
+      ))}
+      {Array.from({ length: 9 }, (_, i) => (
+        <rect key={i} x={250 + i * 24} y="248" width="14" height="10" className="sh-art-lug" />
+      ))}
+      <text x="360" y="80" textAnchor="middle" className="sh-art-label-accent">
+        TOE / 000°
+      </text>
+      <text x="360" y="286" textAnchor="middle" className="sh-art-label">
+        DOUBLED TOE CAP · FOREFOOT LUGS
+      </text>
+    </svg>
+  );
+}
+
+function ThreeQuarterDrawing() {
+  return (
+    <svg
+      className="sh-art"
+      viewBox="0 0 720 300"
+      role="img"
+      aria-label="Three-quarter front drawing of the GW/01 with foreshortened toe box and visible medial eyestay"
+    >
+      <path d="M80 230 Q360 260 640 220" className="sh-art-fine" />
+      <path
+        d="M90 220 C90 160 140 120 220 100 L360 70 C440 58 520 90 580 140 L640 210 L600 230 C480 250 260 250 120 230 Z"
+        className="sh-art-fill"
+      />
+      <path
+        d="M90 220 C90 160 140 120 220 100 L360 70 C440 58 520 90 580 140 L640 210 L600 230 C480 250 260 250 120 230 Z"
+        className="sh-art-line-strong"
+      />
+      <path d="M220 100 L200 220 M360 70 L340 230 M520 90 L500 220" className="sh-art-dash" />
+      <path d="M280 96 L420 110 L400 170 L270 156 Z" className="sh-art-canvas" />
+      <path d="M280 96 L420 110 L400 170 L270 156 Z" className="sh-art-line" />
+      {[300, 330, 360, 390].map((x, i) => (
+        <circle key={x} cx={x} cy={118 + i * 4} r="4" className="sh-art-eyelet" />
+      ))}
+      <path d="M560 130 C600 160 630 190 640 210 L590 220 C580 180 570 150 560 130 Z" className="sh-art-panel" />
+      <text x="360" y="48" textAnchor="middle" className="sh-art-label-accent">
+        FRONT 3/4 · 045°
+      </text>
+      <text x="360" y="286" textAnchor="middle" className="sh-art-label">
+        TOE BOX FORESHORTENED · EYESTAY OPEN
+      </text>
+    </svg>
+  );
+}
+
+function MedialDrawing() {
+  return (
+    <svg
+      className="sh-art"
+      viewBox="0 0 720 300"
+      role="img"
+      aria-label="Medial inside drawing of the GW/01 with mirrored panels and inside lace line"
+    >
+      <path d="M676 214 Q660 232 674 248 L628 258 L100 258 Q44 258 34 240 Q28 226 46 214 Z" className="sh-art-fill" />
+      <path d="M676 214 Q660 232 674 248 L628 258 L100 258 Q44 258 34 240 Q28 226 46 214 Z" className="sh-art-line" />
+      {Array.from({ length: 21 }, (_, i) => (
+        <rect key={i} x={647 - i * 29} y="248" width="15" height="10" className="sh-art-lug" />
+      ))}
+      <path
+        d="M664 214 C664 164 636 138 588 128 L506 116 C472 112 448 90 404 84 L316 84 C274 84 248 104 226 126 C172 134 124 166 82 200 L48 214 Z"
+        className="sh-art-fill"
+      />
+      <path
+        d="M664 214 C664 164 636 138 588 128 L506 116 C472 112 448 90 404 84 L316 84 C274 84 248 104 226 126 C172 134 124 166 82 200 L48 214 Z"
+        className="sh-art-line-strong"
+      />
+      <path d="M424 112 L276 142 L292 192 L434 162 Z" className="sh-art-canvas" />
+      {[414, 388, 362, 336, 310, 284].map((x, i) => (
+        <circle key={x} cx={x} cy={126 + i * 6} r="4.5" className="sh-art-eyelet" />
+      ))}
+      <path d="M160 140 C112 158 82 184 48 214 L112 216 C128 184 142 160 160 140 Z" className="sh-art-panel" />
+      <text x="360" y="40" textAnchor="middle" className="sh-art-label-accent">
+        MEDIAL / INSIDE · 135°
+      </text>
+      <text x="360" y="286" textAnchor="middle" className="sh-art-label">
+        MIRROR LATERAL · INSIDE LACE LINE
       </text>
     </svg>
   );
