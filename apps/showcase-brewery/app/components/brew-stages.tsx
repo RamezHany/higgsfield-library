@@ -56,7 +56,7 @@ export function BrewStages() {
     <PinnedSection
       className="brew"
       stageClassName="brew__stage"
-      length="180vh"
+      length="120vh"
       start="top"
       end="bottom"
     >
@@ -65,9 +65,6 @@ export function BrewStages() {
         const scaled = p * 3;
         const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
         const stage = stages[active];
-        const ghostStyle: CSSProperties = {
-          transform: `translate3d(0, ${(0.5 - p) * 6}vh, 0)`,
-        };
 
         return (
           <div className="brew__inner">
@@ -77,14 +74,17 @@ export function BrewStages() {
             </div>
 
             <div className="brew__scene">
-              <span className="brew__ghost" aria-hidden="true" style={ghostStyle}>
-                4
+              <span className="brew__ghost" aria-hidden="true">
+                /
               </span>
 
               <div className="brew__vessels" aria-hidden="true">
                 {stages.map((item, index) => (
                   <div
-                    className={index === active ? "vessel is-active" : "vessel"}
+                    className={
+                      index === active ? "vessel is-active" : "vessel"
+                    }
+                    data-active={index === active ? "true" : "false"}
                     key={item.code}
                   >
                     <span className="vessel__dome">

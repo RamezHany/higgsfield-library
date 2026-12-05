@@ -355,6 +355,11 @@ dt {
   line-height: 1.65;
 }
 
+.story__head h2 {
+  overflow: visible;
+  padding-block: 0.06em;
+}
+
 .brew__stage {
   background: var(--surface);
 }
@@ -389,17 +394,19 @@ dt {
   min-height: 0;
 }
 
+/* Ghost mark kept off the vessel labels — bottom-left, very faint. */
 .brew__ghost {
   position: absolute;
-  top: 8%;
-  left: -2vw;
+  top: auto;
+  bottom: -6%;
+  left: -4vw;
   z-index: 0;
   color: var(--ink);
-  font-size: clamp(14rem, 40vw, 40rem);
+  font-size: clamp(8rem, 18vw, 16rem);
   font-weight: 800;
   line-height: 0.7;
   letter-spacing: -0.1em;
-  opacity: 0.035;
+  opacity: 0.025;
   pointer-events: none;
   user-select: none;
 }
@@ -709,10 +716,11 @@ dt {
   background: var(--amber);
 }
 
-/* 04 — Can plates */
+/* 04 — Can plates — heading clears the brew pin before the fold. */
 
 .story {
-  padding: 14vh 5vw;
+  scroll-margin-top: 10vh;
+  padding: clamp(8vh, 14vh, 16vh) 5vw;
 }
 
 .cans {
@@ -750,19 +758,25 @@ dt {
   position: relative;
   z-index: 1;
   overflow: hidden;
+  aspect-ratio: 3 / 5;
+  min-height: 280px;
 }
 
 /* #180: clip lives on inner shell — keep both shells filling the plate. */
+.can__reveal.hf-image,
 .can__reveal .hf-image__clip,
 .can__reveal .hf-image__inner {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .can-label {
   display: flex;
-  min-height: clamp(360px, 42vw, 500px);
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
   flex-direction: column;
   border: 1px solid var(--ink);
   background: var(--paper);
@@ -1045,15 +1059,37 @@ dt {
   .brew__scene {
     grid-template-columns: 1fr;
     align-content: center;
-    gap: 4vh;
+    gap: 2.5vh;
   }
 
   .brew__ghost {
-    font-size: 60vw;
+    display: none;
+  }
+
+  /* One tank per frame on mobile — active vessel fills the row. */
+  .brew__vessels {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    min-height: 42vh;
+  }
+
+  .vessel {
+    display: none;
+    width: min(72%, 220px);
+  }
+
+  .vessel[data-active="true"],
+  .vessel.is-active {
+    display: flex;
+  }
+
+  .vessel__body {
+    width: 100%;
+    min-height: 28vh;
   }
 
   .brew__notes {
-    min-height: 16rem;
+    min-height: 12rem;
   }
 
   .brew__notes h3 {
