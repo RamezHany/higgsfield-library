@@ -42,7 +42,7 @@ export function TextReveal({
   className,
   style,
 }: TextRevealProps) {
-  const { ref: viewRef, inView } = useInView<HTMLElement>({ threshold: 0.25 });
+  const { ref: viewRef, inView } = useInView<HTMLElement>({ threshold: 0 });
   const { ref: scrollRef, progress } = useScrollProgress<HTMLElement>({ start, end });
   const reduced = useReducedMotion();
   const words = splitText(text);

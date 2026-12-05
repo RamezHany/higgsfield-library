@@ -33,7 +33,7 @@ export function Reveal({
   delay = 0,
   duration = 700,
   once = true,
-  threshold = 0.2,
+  threshold = 0,
   as: Tag = "div",
   className,
   style,

@@ -117,10 +117,10 @@
 */
 .hf-image {
   position: relative;
-  overflow: hidden;
 }
 
 .hf-image__clip {
+  overflow: hidden;
   clip-path: var(--hf-clip-visible, inset(0 0 0 0));
   transition: clip-path var(--hf-duration, 900ms) var(--hf-ease, cubic-bezier(0.22, 1, 0.36, 1))
     var(--hf-delay, 0ms);
