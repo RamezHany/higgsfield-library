@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { PinnedSection } from "@higgsfield/motion";
 
 const phases = [
@@ -35,24 +36,38 @@ const phases = [
   },
 ] as const;
 
+/** Outgoing copy drops instantly; incoming fades in after. No overlap. */
+function swapStyle(isActive: boolean): CSSProperties {
+  return {
+    opacity: isActive ? 1 : 0,
+    pointerEvents: isActive ? "auto" : "none",
+    transition: isActive
+      ? "opacity 220ms ease 120ms"
+      : "opacity 0ms linear 0ms",
+  };
+}
+
 export function SetSequence() {
   return (
     <section className="sets" id="sets" aria-label="The forty-five minute session">
       <PinnedSection
         className="sets__pin"
         stageClassName="sets__stage"
-        length="200vh"
+        length="160vh"
         start="top"
         end="bottom"
       >
         {(progress) => {
-          const elapsed = progress * 45;
-          const minutes = Math.floor(elapsed / 60);
-          const seconds = Math.floor(elapsed % 60);
+          const p = Math.min(1, Math.max(0, progress));
+          // Map pin progress onto a 45:00 session clock (MM:SS).
+          const totalSeconds = Math.round(p * 45 * 60);
+          const minutes = Math.floor(totalSeconds / 60);
+          const seconds = totalSeconds % 60;
+          const elapsedMin = p * 45;
 
           let phaseIndex = phases.length - 1;
           for (let index = 0; index < phases.length; index += 1) {
-            if (elapsed < phases[index].end) {
+            if (elapsedMin < phases[index].end) {
               phaseIndex = index;
               break;
             }
@@ -79,21 +94,32 @@ export function SetSequence() {
                     {Array.from({ length: 9 }, (_, tick) => (
                       <span
                         key={tick}
-                        className={progress >= (tick + 1) / 9 ? "is-on" : ""}
+                        className={p >= (tick + 1) / 9 ? "is-on" : ""}
                       />
                     ))}
                   </div>
                 </div>
 
                 <div className="sets__detail">
-                  <span className="sets__window">{phase.window}</span>
-                  <h2>{phase.title}</h2>
-                  <p>{phase.detail}</p>
-                  <ul className="sets__items">
-                    {phase.items.map((item) => (
-                      <li key={item}>{item}</li>
+                  <div className="sets__copy-stack">
+                    {phases.map((entry, index) => (
+                      <div
+                        key={entry.key}
+                        className="sets__copy"
+                        style={swapStyle(index === phaseIndex)}
+                        aria-hidden={index !== phaseIndex}
+                      >
+                        <span className="sets__window">{entry.window}</span>
+                        <h2>{entry.title}</h2>
+                        <p>{entry.detail}</p>
+                        <ul className="sets__items">
+                          {entry.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
 
                   <div className="sets__phases">
                     {phases.map((entry, index) => (
@@ -112,6 +138,10 @@ export function SetSequence() {
                   </div>
                 </div>
               </div>
+
+              <span className="hf-sr-only" aria-live="polite">
+                {phase.key}: {phase.title}
+              </span>
             </div>
           );
         }}

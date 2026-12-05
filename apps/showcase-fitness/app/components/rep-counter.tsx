@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollScrub } from "@higgsfield/motion";
+import { PinnedSection } from "@higgsfield/motion";
 
 const stations = [
   { no: "01", name: "Sled push", load: "12 m × 4", icon: "sled" },
@@ -15,126 +15,140 @@ const stations = [
 
 const totalReps = 96;
 
-/** Filled exercise pictograms — readable before and after the bay turns orange. */
+/** Equipment drawings sized to read as gear, not emoji. */
 function StationIcon({ kind }: { kind: (typeof stations)[number]["icon"] }) {
   const common = {
-    viewBox: "0 0 48 48",
-    className: "floor-svg",
+    viewBox: "0 0 64 64",
+    className: "station-icon",
     "aria-hidden": true,
   } as const;
 
   if (kind === "sled") {
     return (
       <svg {...common}>
-        <rect className="icon-plate" x="2" y="2" width="44" height="44" rx="2" />
-        <path className="icon-body" d="M10 30h26l-3.5 8H13.5z" />
-        <path className="icon-body" d="M14 30v-6h11v6z" />
-        <path className="icon-hot" d="M25 24l6-7h5v3h-3.5l-5 5.5z" />
-        <rect className="icon-hot" x="9" y="37" width="4" height="5" />
-        <rect className="icon-hot" x="35" y="37" width="4" height="5" />
+        <rect className="icon-plate" x="2" y="2" width="60" height="60" rx="3" />
+        <path className="icon-body" d="M10 40h42l-5 12H15z" />
+        <path className="icon-body" d="M16 40V28h18v12z" />
+        <path className="icon-hot" d="M34 28l10-12h8v5h-5l-7 9z" />
+        <rect className="icon-hot" x="10" y="50" width="6" height="7" />
+        <rect className="icon-hot" x="48" y="50" width="6" height="7" />
+        <path className="icon-body" d="M14 28h4v-6h12v6" fill="none" stroke="currentColor" strokeWidth="1.5" />
       </svg>
     );
   }
   if (kind === "barbell") {
     return (
       <svg {...common}>
-        <rect className="icon-plate" x="2" y="2" width="44" height="44" rx="2" />
-        <rect className="icon-body" x="8" y="22" width="32" height="4" rx="1" />
-        <rect className="icon-body" x="10" y="16" width="4" height="16" />
-        <rect className="icon-body" x="15" y="17" width="3" height="14" />
-        <rect className="icon-body" x="30" y="17" width="3" height="14" />
-        <rect className="icon-body" x="34" y="16" width="4" height="16" />
-        <path className="icon-hot" d="M22 8h4v8h-4z" />
+        <rect className="icon-plate" x="2" y="2" width="60" height="60" rx="3" />
+        <rect className="icon-body" x="8" y="30" width="48" height="5" rx="1" />
+        <rect className="icon-body" x="10" y="20" width="6" height="24" />
+        <rect className="icon-body" x="18" y="22" width="5" height="20" />
+        <rect className="icon-body" x="41" y="22" width="5" height="20" />
+        <rect className="icon-body" x="48" y="20" width="6" height="24" />
+        <path className="icon-hot" d="M28 10h8v12h-8z" />
+        <circle className="icon-hot" cx="32" cy="32" r="3" />
       </svg>
     );
   }
   if (kind === "kettlebell") {
     return (
       <svg {...common}>
-        <rect className="icon-plate" x="2" y="2" width="44" height="44" rx="2" />
+        <rect className="icon-plate" x="2" y="2" width="60" height="60" rx="3" />
         <path
           className="icon-body"
-          d="M17 20c0-5 3.5-8 7-8s7 3 7 8v2h2.5c2 0 3.5 1.5 4 3.5l2 12c.6 3.5-1.8 6.5-5.4 6.5H15c-3.6 0-6-3-5.4-6.5l2-12c.5-2 2-3.5 4-3.5H17z"
+          d="M20 26c0-7 5-11 12-11s12 4 12 11v3h4c3 0 5 2 6 5l3 16c1 5-2 9-7 9H20c-5 0-8-4-7-9l3-16c1-3 3-5 6-5h4z"
         />
-        <path className="icon-hot" d="M19 20a5 5 0 0 1 10 0v1H19z" />
+        <path className="icon-hot" d="M24 26a8 8 0 0 1 16 0v2H24z" />
+        <circle className="icon-hot" cx="32" cy="44" r="4" />
       </svg>
     );
   }
   if (kind === "rower") {
     return (
       <svg {...common}>
-        <rect className="icon-plate" x="2" y="2" width="44" height="44" rx="2" />
-        <circle className="icon-body" cx="12" cy="30" r="7" />
-        <circle className="icon-hot" cx="12" cy="30" r="2.5" />
-        <rect className="icon-body" x="18" y="28" width="20" height="4" rx="1" />
-        <path className="icon-hot" d="M22 28l5-9h8v3h-5.5l-4 6z" />
-        <rect className="icon-body" x="34" y="19" width="3" height="8" />
+        <rect className="icon-plate" x="2" y="2" width="60" height="60" rx="3" />
+        <circle className="icon-body" cx="14" cy="40" r="10" />
+        <circle className="icon-hot" cx="14" cy="40" r="3.5" />
+        <rect className="icon-body" x="22" y="37" width="30" height="5" rx="1" />
+        <path className="icon-hot" d="M28 37l8-14h12v4H39l-6 10z" />
+        <rect className="icon-body" x="48" y="22" width="4" height="12" />
+        <path className="icon-body" d="M10 50h44" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.4" />
       </svg>
     );
   }
   if (kind === "rim") {
     return (
       <svg {...common}>
-        <rect className="icon-plate" x="2" y="2" width="44" height="44" rx="2" />
-        <circle className="icon-body" cx="24" cy="26" r="12" />
-        <circle className="icon-plate" cx="24" cy="26" r="7" />
-        <rect className="icon-hot" x="17" y="8" width="3" height="8" />
-        <rect className="icon-hot" x="28" y="8" width="3" height="8" />
-        <rect className="icon-body" x="16" y="8" width="16" height="3" />
-        <path className="icon-hot" d="M22 38h4v6h-4z" />
+        <rect className="icon-plate" x="2" y="2" width="60" height="60" rx="3" />
+        <circle className="icon-body" cx="32" cy="34" r="16" />
+        <circle className="icon-plate" cx="32" cy="34" r="9" />
+        <rect className="icon-hot" x="22" y="8" width="4" height="12" />
+        <rect className="icon-hot" x="38" y="8" width="4" height="12" />
+        <rect className="icon-body" x="20" y="8" width="24" height="4" />
+        <path className="icon-hot" d="M29 50h6v8h-6z" />
       </svg>
     );
   }
   if (kind === "box") {
     return (
       <svg {...common}>
-        <rect className="icon-plate" x="2" y="2" width="44" height="44" rx="2" />
-        <path className="icon-body" d="M8 38h32v-10H8z" />
-        <path className="icon-body" d="M11 28V18h26v10z" />
-        <path className="icon-hot" d="M20 18V8h16v10z" />
-        <path className="icon-hot" d="M22 5h4v5h-4z" />
+        <rect className="icon-plate" x="2" y="2" width="60" height="60" rx="3" />
+        <path className="icon-body" d="M8 52h48V36H8z" />
+        <path className="icon-body" d="M12 36V22h40v14z" />
+        <path className="icon-hot" d="M24 22V8h28v14z" />
+        <path className="icon-hot" d="M28 4h8v6h-8z" />
+        <path className="icon-body" d="M12 36h40M8 52h48" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.35" />
       </svg>
     );
   }
   if (kind === "carry") {
     return (
       <svg {...common}>
-        <rect className="icon-plate" x="2" y="2" width="44" height="44" rx="2" />
-        <rect className="icon-body" x="8" y="18" width="3" height="12" />
-        <rect className="icon-body" x="13" y="18" width="3" height="12" />
-        <rect className="icon-body" x="18" y="18" width="3" height="12" />
-        <rect className="icon-body" x="8" y="18" width="13" height="3" />
-        <rect className="icon-body" x="8" y="27" width="13" height="3" />
-        <rect className="icon-body" x="27" y="18" width="3" height="12" />
-        <rect className="icon-body" x="32" y="18" width="3" height="12" />
-        <rect className="icon-body" x="37" y="18" width="3" height="12" />
-        <rect className="icon-body" x="27" y="18" width="13" height="3" />
-        <rect className="icon-body" x="27" y="27" width="13" height="3" />
-        <rect className="icon-hot" x="20" y="22" width="8" height="3" />
+        <rect className="icon-plate" x="2" y="2" width="60" height="60" rx="3" />
+        <rect className="icon-body" x="8" y="22" width="5" height="18" />
+        <rect className="icon-body" x="15" y="22" width="5" height="18" />
+        <rect className="icon-body" x="22" y="22" width="5" height="18" />
+        <rect className="icon-body" x="8" y="22" width="19" height="4" />
+        <rect className="icon-body" x="8" y="36" width="19" height="4" />
+        <rect className="icon-body" x="37" y="22" width="5" height="18" />
+        <rect className="icon-body" x="44" y="22" width="5" height="18" />
+        <rect className="icon-body" x="51" y="22" width="5" height="18" />
+        <rect className="icon-body" x="37" y="22" width="19" height="4" />
+        <rect className="icon-body" x="37" y="36" width="19" height="4" />
+        <rect className="icon-hot" x="26" y="28" width="12" height="5" />
+        <path className="icon-hot" d="M28 18h8v6h-8z" />
       </svg>
     );
   }
   return (
     <svg {...common}>
-      <rect className="icon-plate" x="2" y="2" width="44" height="44" rx="2" />
-      <circle className="icon-body" cx="24" cy="26" r="13" />
-      <circle className="icon-plate" cx="24" cy="26" r="9" />
-      <path className="icon-hot" d="M24 26l7-8h3l-8 10h-2z" />
-      <circle className="icon-hot" cx="24" cy="26" r="2.5" />
-      <rect className="icon-body" x="20" y="5" width="8" height="4" />
+      <rect className="icon-plate" x="2" y="2" width="60" height="60" rx="3" />
+      <circle className="icon-body" cx="32" cy="34" r="18" />
+      <circle className="icon-plate" cx="32" cy="34" r="12" />
+      <path className="icon-hot" d="M32 34l10-12h4L34 38h-2z" />
+      <circle className="icon-hot" cx="32" cy="34" r="3.5" />
+      <rect className="icon-body" x="26" y="6" width="12" height="6" />
     </svg>
   );
 }
 
+/** Eight stations count up while the stage is pinned to the viewport. */
 export function RepCounter() {
   return (
     <section className="counter" id="reps" aria-label="The rep count">
-      <ScrollScrub className="counter__scroll" start="top" end="bottom">
+      <PinnedSection
+        className="counter__pin"
+        stageClassName="counter__stage"
+        length="160vh"
+        start="top"
+        end="bottom"
+      >
         {(progress) => {
-          const reps = Math.round(progress * totalReps);
+          const p = Math.min(1, Math.max(0, progress));
+          const reps = Math.round(p * totalReps);
           const active = Math.min(
             stations.length - 1,
-            Math.floor(progress * stations.length),
+            Math.floor(p * stations.length),
           );
 
           return (
@@ -165,14 +179,14 @@ export function RepCounter() {
 
                 <div className="counter__path">
                   <div className="counter__spine" aria-hidden="true">
-                    <span style={{ width: `${progress * 100}%` }} />
+                    <span style={{ width: `${p * 100}%` }} />
                   </div>
 
                   <div className="counter__stations">
                     {stations.map((station, index) => {
                       const fill = Math.max(
                         0,
-                        Math.min(1, progress * stations.length - index),
+                        Math.min(1, p * stations.length - index),
                       );
 
                       return (
@@ -201,7 +215,7 @@ export function RepCounter() {
 
                   <div
                     className="counter__marker"
-                    style={{ left: `${progress * 100}%` }}
+                    style={{ left: `${p * 100}%` }}
                     aria-hidden="true"
                   />
                 </div>
@@ -209,14 +223,15 @@ export function RepCounter() {
 
               <div className="counter__foot">
                 <span className="eyebrow">
-                  {String(active + 1).padStart(2, "0")} / 08 · {stations[active].name}
+                  {String(active + 1).padStart(2, "0")} / 08 ·{" "}
+                  {stations[active].name}
                 </span>
                 <span className="eyebrow">Reps are counted out loud</span>
               </div>
             </div>
           );
         }}
-      </ScrollScrub>
+      </PinnedSection>
     </section>
   );
 }
