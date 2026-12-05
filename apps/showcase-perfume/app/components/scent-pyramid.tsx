@@ -50,7 +50,7 @@ export function ScentPyramid() {
     <PinnedSection
       className="pyramid"
       stageClassName="pyramid__stage"
-      length="24vh"
+      length="10vh"
       start="top"
       end="bottom"
     >
