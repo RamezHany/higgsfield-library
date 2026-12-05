@@ -155,9 +155,9 @@ export function HeroFlacon() {
         <FlaconBody clip={`${id}-glass`} />
       </g>
 
-      <Leader x1={260} y1={46} x2={410} y2={92} label="TURNED CAP / SPRAYER" />
-      <Leader x1={322} y1={158} x2={420} y2={180} label="HEAVY CLEAR GLASS" />
-      <Leader x1={312} y1={330} x2={424} y2={338} label="PAPER LABEL / STAMPED 07" />
+      <Leader x1={260} y1={46} x2={410} y2={92} label="TURNED CAP" anchor="end" />
+      <Leader x1={322} y1={158} x2={420} y2={180} label="HEAVY GLASS" anchor="end" />
+      <Leader x1={312} y1={330} x2={424} y2={338} label="PAPER LABEL" anchor="end" />
       <HDim x1={104} x2={356} y={462} label="62 MM / HAND-FILLED" />
       <VDim x={78} y1={152} y2={446} label="118 MM" />
       <text className="p-label" x="30" y="468">NOIR / 07 — ATELIER</text>
