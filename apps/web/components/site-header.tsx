@@ -6,7 +6,7 @@ export function SiteHeader() {
       <div className="site-header__inner">
         <Link href="/" className="brand" aria-label="Motion Commons home">
           <span className="brand__mark">HF</span>
-          <span className="brand__name">MOTION LIBRARY</span>
+          <span className="brand__name">MOTION COMMONS</span>
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
           <Link href="/">Showcase</Link>
