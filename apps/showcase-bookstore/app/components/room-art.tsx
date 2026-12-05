@@ -95,7 +95,7 @@ export function FrontTableArt() {
         <path d="M36 118V72" />
         <path d="M28 72h16l-4 10h-8z" fill="var(--oxblood)" stroke="var(--oxblood)" />
       </g>
-      <text x="14" y="20" fill="var(--ink)" fontSize="10" fontFamily="var(--font-plex-mono)">
+      <text x="14" y="20" fill="var(--ink)" fontSize="11" fontFamily="var(--font-mono)">
         NEW BOOKS / FACE UP
       </text>
     </Frame>
@@ -157,7 +157,7 @@ export function LongRoomArt() {
         <path d="M144 170V190M184 170V190" />
         <path d="M146 176H188" strokeWidth="0.8" />
       </g>
-      <text x="14" y="20" fill="var(--ink)" fontSize="10" fontFamily="var(--font-plex-mono)">
+      <text x="14" y="20" fill="var(--ink)" fontSize="11" fontFamily="var(--font-mono)">
         780 POETRY TITLES / 12 PRESSES
       </text>
     </Frame>
@@ -203,7 +203,7 @@ export function BackRoomArt() {
         <path d="M146 70h28l-6 12h-16z" fill="var(--oxblood)" />
       </g>
       <path d="M28 150H292" stroke="var(--ink)" strokeWidth="0.8" opacity="0.5" />
-      <text x="14" y="20" fill="var(--ink)" fontSize="10" fontFamily="var(--font-plex-mono)">
+      <text x="14" y="20" fill="var(--ink)" fontSize="11" fontFamily="var(--font-mono)">
         READING THURSDAY / WORKSHOP SATURDAY
       </text>
     </Frame>

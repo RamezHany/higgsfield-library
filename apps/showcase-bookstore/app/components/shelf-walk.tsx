@@ -46,7 +46,7 @@ export function ShelfWalk() {
     <PinnedSection
       className="shelf-walk"
       stageClassName="shelf-walk__stage"
-      length="170vh"
+      length="120vh"
       start="top"
       end="bottom"
     >
