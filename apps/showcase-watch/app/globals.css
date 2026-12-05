@@ -272,12 +272,19 @@ a {
 /* 02 — Pinned movement chapter */
 
 .movement {
+  position: relative;
+  z-index: 1;
   border-bottom: 1px solid var(--rule);
 }
 
 .movement__stage {
   background: var(--canvas);
   overflow: hidden;
+}
+
+.movement__pin {
+  /* Keep drawing + caption on screen for the whole (shortened) pin. */
+  --hf-pin-length: 95vh;
 }
 
 .movement__inner {
@@ -314,12 +321,14 @@ a {
 
 .movement__count {
   display: block;
+  min-height: 0.78em;
   font-size: clamp(4.5rem, 12vw, 11rem);
   font-weight: 900;
   line-height: 0.78;
   letter-spacing: -0.09em;
   color: var(--ink-strong);
   font-variant-numeric: tabular-nums;
+  transition: opacity 160ms ease;
 }
 
 .movement__count-unit {
@@ -462,14 +471,19 @@ a {
 
 .story {
   position: relative;
+  z-index: 2;
   overflow: hidden;
   padding: clamp(3.5rem, 7vw, 6.5rem) var(--pad);
   border-bottom: 1px solid var(--rule);
+  background: var(--canvas);
+  isolation: isolate;
 }
 
 .story__ghost {
+  /* Sit behind the plate grid — never under the heading box. */
   position: absolute;
-  top: 18%;
+  top: auto;
+  bottom: 6%;
   left: 0;
   right: 0;
   display: flex;
@@ -479,22 +493,26 @@ a {
 }
 
 .story__ghost span {
-  font-size: clamp(5rem, 18vw, 16rem);
+  font-size: clamp(4rem, 14vw, 12rem);
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.09em;
   color: transparent;
   -webkit-text-stroke: 1px #1b1e20;
+  opacity: 0.85;
 }
 
 .story__head {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 1rem 2rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid var(--rule);
+  background: var(--canvas);
 }
 
 .story__head h2 {
@@ -505,6 +523,9 @@ a {
   line-height: 0.9;
   letter-spacing: -0.07em;
   color: var(--ink-strong);
+  position: relative;
+  z-index: 1;
+  background: var(--canvas);
 }
 
 .story__intro {
@@ -730,8 +751,27 @@ a {
   }
 
   .movement__scene {
-    height: 36vh;
-    min-height: 14rem;
+    height: 34vh;
+    min-height: 13rem;
+  }
+
+  .movement__note {
+    font-size: 0.95rem;
+  }
+
+  .movement__count-unit,
+  .movement__spec,
+  .movement__layer-label,
+  .movement__foot-meta {
+    font-size: 0.7rem;
+  }
+
+  .story__ghost {
+    bottom: 4%;
+  }
+
+  .story__ghost span {
+    font-size: clamp(3.2rem, 22vw, 6rem);
   }
 
   .spec__grid {

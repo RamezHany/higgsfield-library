@@ -6,7 +6,7 @@ import { CaseProfile, DialBack, DialFront } from "./watch-illustrations";
 export function Plates() {
   return (
     <section className="story" id="story">
-      <Parallax distance={80} className="story__ghost">
+      <Parallax distance={36} className="story__ghost">
         <span aria-hidden="true">MERIDIAN</span>
       </Parallax>
 
