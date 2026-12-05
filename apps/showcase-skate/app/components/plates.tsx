@@ -30,13 +30,13 @@ const plates = [
 export function Plates() {
   return (
     <section className="build" id="build">
-      <Parallax className="build__ghost" distance={160} axis="y" reverse>
+      <Parallax className="build__ghost" distance={80} axis="y" reverse>
         <span aria-hidden="true">52</span>
       </Parallax>
 
       <div className="build__head">
         <p className="eyebrow">04 / Construction</p>
-        <Reveal variant="clip">
+        <Reveal variant="clip" threshold={0.08}>
           <h2>NOTHING DECORATIVE.</h2>
         </Reveal>
         <p className="build__intro">

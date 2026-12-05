@@ -345,7 +345,7 @@ a {
 }
 
 .flip__track {
-  height: 220svh;
+  height: 150svh;
 }
 
 .flip__inner {
@@ -384,7 +384,7 @@ a {
 
 .deck {
   position: relative;
-  width: clamp(120px, 16vw, 200px);
+  width: clamp(200px, 28vw, 360px);
   aspect-ratio: 220 / 470;
   transform-style: preserve-3d;
 }
@@ -618,26 +618,30 @@ a {
 
 .build {
   position: relative;
-  padding: clamp(5rem, 10vw, 10rem) var(--pad) clamp(4rem, 8vw, 8rem);
+  padding: clamp(3.5rem, 7vw, 7rem) var(--pad) clamp(3rem, 6vw, 6rem);
   border-bottom: 1px solid var(--rule);
   overflow: hidden;
 }
 
 .build__ghost {
   position: absolute;
-  top: 12%;
-  right: -2%;
+  top: 4%;
+  right: 2%;
+  z-index: 0;
+  max-width: 40%;
+  overflow: hidden;
   pointer-events: none;
 }
 
 .build__ghost span {
+  display: block;
   font-family: var(--display);
-  font-size: clamp(10rem, 28vw, 26rem);
+  font-size: clamp(6rem, 16vw, 14rem);
   font-weight: 400;
   line-height: 0.8;
   letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(245, 244, 239, 0.14);
+  -webkit-text-stroke: 1px rgba(245, 244, 239, 0.18);
 }
 
 .build__head {
@@ -976,3 +980,38 @@ a {
     visibility: visible !important;
   }
 }
+
+/* r2-skate-ir */
+.plate__reveal {
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+}
+.plate__reveal .hf-image__clip,
+.plate__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.plate__art {
+  min-height: 200px;
+}
+@media (max-width: 700px) {
+  .deck {
+    width: clamp(160px, 52vw, 240px);
+  }
+  .plates {
+    grid-template-columns: 1fr;
+  }
+  .build__ghost {
+    max-width: 55%;
+    opacity: 0.7;
+  }
+  a.cta, .button, .site-nav a {
+    min-height: 44px;
+  }
+  .eyebrow, figcaption, .flip__face {
+    font-size: max(0.6875rem, 11px);
+  }
+}
+
