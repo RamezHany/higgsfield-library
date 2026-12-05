@@ -36,14 +36,14 @@ const phases = [
   },
 ] as const;
 
-/** Outgoing copy drops instantly; incoming fades in after. No overlap. */
+/** Outgoing clears first; incoming takes the frame with no blank beat. */
 function swapStyle(isActive: boolean): CSSProperties {
   return {
     opacity: isActive ? 1 : 0,
     pointerEvents: isActive ? "auto" : "none",
     transition: isActive
-      ? "opacity 220ms ease 120ms"
-      : "opacity 0ms linear 0ms",
+      ? "opacity 140ms ease 40ms"
+      : "opacity 60ms linear 0ms",
   };
 }
 
@@ -53,17 +53,17 @@ export function SetSequence() {
       <PinnedSection
         className="sets__pin"
         stageClassName="sets__stage"
-        length="160vh"
+        length="100vh"
         start="top"
         end="bottom"
       >
         {(progress) => {
           const p = Math.min(1, Math.max(0, progress));
-          // Map pin progress onto a 45:00 session clock (MM:SS).
-          const totalSeconds = Math.round(p * 45 * 60);
+          // Running session clock — starts mid warm-up, never a dead 00:00.
+          const totalSeconds = Math.round(180 + p * (45 * 60 - 180));
           const minutes = Math.floor(totalSeconds / 60);
           const seconds = totalSeconds % 60;
-          const elapsedMin = p * 45;
+          const elapsedMin = totalSeconds / 60;
 
           let phaseIndex = phases.length - 1;
           for (let index = 0; index < phases.length; index += 1) {
@@ -75,7 +75,7 @@ export function SetSequence() {
           const phase = phases[phaseIndex];
 
           return (
-            <div className="sets__inner shell">
+            <div className="sets__inner">
               <div className="sets__head">
                 <span className="eyebrow">03 / The session</span>
                 <span className="eyebrow">45:00 / 8 stations / 6 coaches</span>
@@ -83,8 +83,12 @@ export function SetSequence() {
 
               <div className="sets__body">
                 <div className="sets__clock">
-                  <span className="sets__clock-key">{phase.key}</span>
-                  <div className="sets__time" aria-hidden="true">
+                  <span className="sets__clock-key">{phase.key} · SESSION CLOCK</span>
+                  <div
+                    className="sets__time"
+                    role="timer"
+                    aria-label={`Elapsed ${String(minutes).padStart(2, "0")} minutes ${String(seconds).padStart(2, "0")} seconds of 45:00`}
+                  >
                     <span>{String(minutes).padStart(2, "0")}</span>
                     <i>:</i>
                     <span>{String(seconds).padStart(2, "0")}</span>

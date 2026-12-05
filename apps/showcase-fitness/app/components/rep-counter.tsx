@@ -139,20 +139,22 @@ export function RepCounter() {
       <PinnedSection
         className="counter__pin"
         stageClassName="counter__stage"
-        length="160vh"
+        length="110vh"
         start="top"
         end="bottom"
       >
         {(progress) => {
           const p = Math.min(1, Math.max(0, progress));
-          const reps = Math.round(p * totalReps);
+          /* Enter already counting — never show a dead 000 board. */
+          const board = Math.min(1, 12 / totalReps + p * (1 - 12 / totalReps));
+          const reps = Math.max(12, Math.round(board * totalReps));
           const active = Math.min(
             stations.length - 1,
-            Math.floor(p * stations.length),
+            Math.max(0, Math.floor(board * stations.length)),
           );
 
           return (
-            <div className="counter__inner shell">
+            <div className="counter__inner">
               <div className="counter__head">
                 <div>
                   <span className="eyebrow">02 / The count</span>
@@ -179,14 +181,14 @@ export function RepCounter() {
 
                 <div className="counter__path">
                   <div className="counter__spine" aria-hidden="true">
-                    <span style={{ width: `${p * 100}%` }} />
+                    <span style={{ width: `${board * 100}%` }} />
                   </div>
 
                   <div className="counter__stations">
                     {stations.map((station, index) => {
                       const fill = Math.max(
                         0,
-                        Math.min(1, p * stations.length - index),
+                        Math.min(1, board * stations.length - index),
                       );
 
                       return (
@@ -215,7 +217,7 @@ export function RepCounter() {
 
                   <div
                     className="counter__marker"
-                    style={{ left: `${p * 100}%` }}
+                    style={{ left: `${board * 100}%` }}
                     aria-hidden="true"
                   />
                 </div>
