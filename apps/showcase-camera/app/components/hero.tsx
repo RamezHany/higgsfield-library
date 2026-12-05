@@ -1,8 +1,7 @@
 "use client";
 
 import { Reveal, TextReveal } from "@higgsfield/motion";
-
-const RIBS = [0, 1, 2, 3, 4, 5, 6];
+import { CameraBody } from "./camera-art";
 
 export function Hero() {
   return (
@@ -66,31 +65,8 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <div className="hero__graphic" aria-hidden="true">
-          <div className="cam">
-            <div className="cam__shell" />
-            <div className="cam__top">
-              <span className="cam__hotshoe" />
-              <span className="cam__prism" />
-              <span className="cam__dial" />
-              <span className="cam__button" />
-            </div>
-            <div className="cam__grip">
-              {RIBS.map((rib) => (
-                <span key={rib} />
-              ))}
-            </div>
-            <div className="cam__mount" />
-            <div className="cam__barrel">
-              <span className="cam__ring cam__ring--outer" />
-              <span className="cam__ring cam__ring--inner" />
-              <span className="cam__glass cam__glass--one" />
-              <span className="cam__glass cam__glass--two" />
-              <span className="cam__glass cam__glass--three" />
-            </div>
-            <div className="cam__eyepiece" />
-            <span className="cam__stamp">35 / 24MP</span>
-          </div>
+        <div className="hero__graphic">
+          <CameraBody />
           <span className="hero__caption">Fig. 35 — Body, mount, glass</span>
         </div>
       </div>

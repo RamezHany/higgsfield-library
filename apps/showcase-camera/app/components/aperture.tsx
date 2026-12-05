@@ -1,6 +1,7 @@
 "use client";
 
 import { clamp, easeOutCubic, ScrollScrub } from "@higgsfield/motion";
+import { IrisArt } from "./camera-art";
 
 const STOPS = [
   { stop: "f/1.4", light: "1/1", state: "WIDE OPEN" },
@@ -11,27 +12,7 @@ const STOPS = [
   { stop: "f/8", light: "1/32", state: "FIVE STOPS DOWN" },
   { stop: "f/11", light: "1/64", state: "SIX STOPS DOWN" },
   { stop: "f/16", light: "1/128", state: "SEVEN STOPS DOWN" },
-];
-
-const BLADES = 8;
-const TICKS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-
-/** One overlapping iris leaf, drawn as a ring wedge with an angled leading edge. */
-function bladeClip(index: number, inner: number, twist: number) {
-  const first = index * 45 + twist;
-  const second = first + 56;
-  const point = (radius: number, degrees: number) => {
-    const radians = (degrees * Math.PI) / 180;
-    return `${(50 + radius * Math.cos(radians)).toFixed(2)}% ${(
-      50 +
-      radius * Math.sin(radians)
-    ).toFixed(2)}%`;
-  };
-  return `polygon(${point(inner, first)}, ${point(inner, second)}, ${point(
-    52,
-    second,
-  )}, ${point(52, first)})`;
-}
+] as const;
 
 export function Aperture() {
   return (
@@ -42,7 +23,7 @@ export function Aperture() {
           const eased = easeOutCubic(p);
           const index = Math.min(STOPS.length - 1, Math.floor(p * STOPS.length));
           const current = STOPS[index] ?? STOPS[0];
-          const opening = 43 - eased * 37;
+          const opening = 172 - eased * 148;
           const twist = eased * 26;
 
           return (
@@ -77,31 +58,8 @@ export function Aperture() {
                   </p>
                 </div>
 
-                <div className="iris" aria-hidden="true">
-                  <div className="iris__ticks">
-                    {TICKS.map((tick) => (
-                      <span
-                        key={tick}
-                        style={{ transform: `translate(-50%, 0) rotate(${tick * 30}deg)` }}
-                      />
-                    ))}
-                  </div>
-                  <div className="iris__ring" />
-                  <div className="iris__well">
-                    <span className="iris__reticle iris__reticle--h" />
-                    <span className="iris__reticle iris__reticle--v" />
-                    {Array.from({ length: BLADES }, (_, blade) => (
-                      <span
-                        key={blade}
-                        className={
-                          blade % 2 === 0
-                            ? "iris__blade iris__blade--light"
-                            : "iris__blade iris__blade--dark"
-                        }
-                        style={{ clipPath: bladeClip(blade, opening, twist) }}
-                      />
-                    ))}
-                  </div>
+                <div className="aperture__iris-wrap">
+                  <IrisArt opening={opening} twist={twist} />
                   <span className="iris__caption">IRIS / REAR ELEMENT</span>
                 </div>
               </div>
