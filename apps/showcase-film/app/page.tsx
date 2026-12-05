@@ -1,4 +1,5 @@
 import { ImageReveal, Parallax, Reveal, TextReveal } from "@higgsfield/motion";
+import { FilmStrip, Sprockets } from "./components/film-strip";
 import { ShotSequence } from "./components/shot-sequence";
 
 const FACTS = [
@@ -141,6 +142,12 @@ export default function Page() {
 
       <ShotSequence />
 
+      <FilmStrip
+        className="shell filmstrip--between"
+        label="FRAME / 24 · ONE SHOT, THREE STATES"
+        frames={["SLATE", "TAKE", "CUT"]}
+      />
+
       <section className="formats" id="formats">
         <div className="shell">
           <div className="section-head">
@@ -204,6 +211,12 @@ export default function Page() {
         </div>
       </section>
 
+      <FilmStrip
+        className="shell filmstrip--between"
+        label="FRAME / 24 · THREE WAYS TO SHOOT IT"
+        frames={["DOCUMENTARY", "NARRATIVE", "BRANDED"]}
+      />
+
       <section className="slate" id="slate">
         <div className="shell">
           <div className="section-head section-head--split">
@@ -222,7 +235,10 @@ export default function Page() {
           <ul className="slate__list">
             {SLATE.map((film) => (
               <li key={film.code}>
-                <span className="slate__code">{film.code}</span>
+                <span className="slate__code">
+                  <Sprockets count={7} />
+                  {film.code}
+                </span>
                 <span className="slate__title">{film.title}</span>
                 <span className="slate__format">{film.format}</span>
                 <span className="slate__window">{film.window}</span>
@@ -276,8 +292,18 @@ export default function Page() {
       </section>
 
       <footer className="site-footer shell">
-        <span>FRAME / 24 · London · Lisbon</span>
-        <span>24 fps · 03 formats · 2026 slate</span>
+        <div className="site-footer__row">
+          <span>FRAME / 24 · London · Lisbon</span>
+          <span>24 fps · 03 formats · 2026 slate</span>
+        </div>
+        <div className="site-footer__credit">
+          <span>Original drawings and code · Built with Higgsfield Motion.</span>
+          <nav className="footer__links" aria-label="Project links">
+            <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+            <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+          </nav>
+        </div>
       </footer>
     </main>
   );

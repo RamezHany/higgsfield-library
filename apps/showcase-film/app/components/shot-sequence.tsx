@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { PinnedSection } from "@higgsfield/motion";
+import { Sprockets } from "./film-strip";
 
 const SHOTS = [
   {
@@ -39,30 +40,37 @@ function timecode(progress: number) {
 function SlateArt({ local }: { local: number }) {
   return (
     <div
-      className="slate"
+      className="clap"
       style={{ "--clap": `${(-24 + local * 24).toFixed(1)}deg` } as CSSProperties}
     >
-      <div className="slate__stick" aria-hidden="true">
+      <div className="clap__stick" aria-hidden="true">
         {Array.from({ length: 6 }, (_, index) => (
           <span key={index} />
         ))}
       </div>
-      <div className="slate__board">
-        <div className="slate__rows">
-          <div className="slate__row">
+      <div className="clap__board">
+        <div className="clap__perf" aria-hidden="true">
+          <Sprockets count={16} />
+        </div>
+        <div className="clap__rows">
+          <div className="clap__row">
             <span>PROD.</span>
             <strong>FRAME / 24</strong>
           </div>
-          <div className="slate__row">
+          <div className="clap__row">
             <span>SCENE</span>
             <strong>04 / TAKE 01</strong>
           </div>
-          <div className="slate__row">
+          <div className="clap__row">
             <span>DATE</span>
             <strong>2026 / SLATE</strong>
           </div>
         </div>
-        <span className="slate__number">24</span>
+        <span className="clap__number">24</span>
+        <div className="clap__perf clap__perf--end" aria-hidden="true">
+          <Sprockets count={16} />
+        </div>
+        <span className="clap__stock">STOCK 24 / 24 FPS / 2.39:1</span>
       </div>
     </div>
   );
@@ -71,6 +79,12 @@ function SlateArt({ local }: { local: number }) {
 function TakeArt({ progress, local }: { progress: number; local: number }) {
   return (
     <div className="viewfinder">
+      <div className="viewfinder__perf" aria-hidden="true">
+        <Sprockets count={18} />
+      </div>
+      <div className="viewfinder__perf viewfinder__perf--bottom" aria-hidden="true">
+        <Sprockets count={18} />
+      </div>
       <span className="viewfinder__corner viewfinder__corner--tl" />
       <span className="viewfinder__corner viewfinder__corner--tr" />
       <span className="viewfinder__corner viewfinder__corner--bl" />
@@ -95,6 +109,9 @@ function TakeArt({ progress, local }: { progress: number; local: number }) {
 function CutArt({ progress }: { progress: number }) {
   return (
     <div className="cutboard">
+      <div className="cutboard__perf" aria-hidden="true">
+        <Sprockets count={20} />
+      </div>
       <div className="cutboard__strip" aria-hidden="true">
         {Array.from({ length: 14 }, (_, index) => (
           <span className={index % 3 === 0 ? "is-cut" : ""} key={index} />
@@ -110,6 +127,9 @@ function CutArt({ progress }: { progress: number }) {
         <span className="cutboard__track cutboard__track--picture" />
         <span className="cutboard__track cutboard__track--sound" />
       </div>
+      <div className="cutboard__perf cutboard__perf--bottom" aria-hidden="true">
+        <Sprockets count={20} />
+      </div>
     </div>
   );
 }
@@ -124,7 +144,6 @@ export function ShotSequence() {
       >
         {(progress) => {
           const step = Math.min(2, Math.floor(progress * 3));
-          const shot = SHOTS[step];
           const local = Math.min(1, progress * 3 - step);
 
           return (
@@ -135,21 +154,49 @@ export function ShotSequence() {
               </div>
 
               <div className="shots__body">
-                <div className="shots__scene" data-shot={shot.id}>
-                  {step === 0 ? <SlateArt local={local} /> : null}
-                  {step === 1 ? (
-                    <TakeArt progress={progress} local={local} />
-                  ) : null}
-                  {step === 2 ? <CutArt progress={progress} /> : null}
+                <div className="shots__scene">
+                  {SHOTS.map((item, index) => {
+                    const active = index === step;
+                    return (
+                      <div
+                        className="shots__scene-layer"
+                        data-active={active}
+                        key={item.id}
+                        style={{ opacity: active ? 1 : 0 } as CSSProperties}
+                      >
+                        {active ? (
+                          <div className="shots__art-in" key={step}>
+                            {index === 0 ? <SlateArt local={local} /> : null}
+                            {index === 1 ? (
+                              <TakeArt progress={progress} local={local} />
+                            ) : null}
+                            {index === 2 ? <CutArt progress={progress} /> : null}
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  })}
                 </div>
 
-                <div className="shots__copy" key={shot.id}>
-                  <span className="eyebrow shots__eyebrow">
-                    {shot.number} / {shot.label}
-                  </span>
-                  <h2 id="shot-title">{shot.title}</h2>
-                  <p>{shot.note}</p>
-                  <span className="shots__readout">{shot.readout}</span>
+                <div className="shots__copy">
+                  {SHOTS.map((item, index) => {
+                    const active = index === step;
+                    return (
+                      <div
+                        className="shots__copy-layer"
+                        data-active={active}
+                        key={item.id}
+                        style={{ opacity: active ? 1 : 0 } as CSSProperties}
+                      >
+                        <span className="eyebrow shots__eyebrow">
+                          {item.number} / {item.label}
+                        </span>
+                        <h2 id={active ? "shot-title" : undefined}>{item.title}</h2>
+                        <p>{item.note}</p>
+                        <span className="shots__readout">{item.readout}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
