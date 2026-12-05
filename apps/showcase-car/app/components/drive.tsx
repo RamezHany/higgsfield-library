@@ -7,7 +7,7 @@ import { TelemetryStrip } from "./car-art";
 export function Drive() {
   return (
     <section className="drive" id="drive">
-      <ScrollScrub className="drive__scrub" start="enter" end="exit">
+      <ScrollScrub className="drive__scrub" start="top" end="bottom">
         {(progress) => {
           const p = Math.min(1, Math.max(0, progress));
           const speed = String(Math.round(p * 260)).padStart(3, "0");
