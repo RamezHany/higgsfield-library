@@ -318,7 +318,7 @@ svg {
 /* Section heads */
 
 .section-head {
-  padding-block: clamp(72px, 9vw, 130px) clamp(28px, 4vw, 48px);
+  padding-block: clamp(48px, 7vw, 96px) clamp(22px, 3.5vw, 40px);
 }
 
 .section-head--split {
@@ -353,7 +353,7 @@ svg {
 
 .walk__scrub {
   position: relative;
-  min-height: 220vh;
+  min-height: 160vh;
 }
 
 .walk__stage {
@@ -620,9 +620,10 @@ svg {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(30px, 6vw, 100px);
+  gap: clamp(36px, 7vw, 110px);
+  overflow: clip;
 }
 
 .chapter__art {
@@ -631,16 +632,21 @@ svg {
   min-width: 0;
   min-height: 0;
   width: 100%;
+  max-width: 100%;
+  overflow: clip;
 }
 
 .figure {
-  width: min(100%, 480px);
-  max-height: min(62svh, 480px);
+  width: min(100%, 400px);
+  max-height: min(48svh, 400px);
   height: auto;
 }
 
 .chapter__copy {
+  position: relative;
+  z-index: 1;
   min-width: 0;
+  max-width: 100%;
 }
 
 .chapter__name {
@@ -654,8 +660,9 @@ svg {
 
 .chapter__heading {
   margin: 12px 0 20px;
+  max-width: 12ch;
   font-family: var(--display);
-  font-size: var(--fs-chapter);
+  font-size: clamp(2.4rem, 5.4vw, 5.5rem);
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -729,7 +736,7 @@ svg {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 4vw, 64px);
-  padding-bottom: clamp(80px, 10vw, 140px);
+  padding-bottom: clamp(48px, 7vw, 96px);
 }
 
 .plates__cell,
@@ -737,6 +744,19 @@ svg {
 .plate__inner {
   min-width: 0;
   display: block;
+}
+
+.plate {
+  position: relative;
+  overflow: hidden;
+}
+
+/* #180: clip lives on inner shell — both shells fill the plate. */
+.plate .hf-image__clip,
+.plate .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .plate__art {

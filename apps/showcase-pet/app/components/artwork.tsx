@@ -9,19 +9,19 @@ export function PawMark({ className }: ArtProps) {
       className={className}
       viewBox="0 0 320 360"
       role="img"
-      aria-label="Measured drawing of a paw print with four toes and a pad"
+      aria-label="Measured line drawing of a paw print with four toes and a pad"
     >
       <circle cx="160" cy="176" r="148" className="art-line art-dash art-faint" />
       <path d="M160 20 V332 M20 176 H300" className="art-line art-faint" />
 
-      {/* Four toes — outer lower, inner higher; oval pads with slight inward lean */}
+      {/* Four toes — thin technical outlines matching leash / bowl / bed plates */}
       <ellipse
         cx="58"
         cy="152"
         rx="26"
         ry="36"
         transform="rotate(-28 58 152)"
-        className="art-ink-fill"
+        className="art-fill"
       />
       <ellipse
         cx="118"
@@ -29,7 +29,7 @@ export function PawMark({ className }: ArtProps) {
         rx="25"
         ry="38"
         transform="rotate(-10 118 88)"
-        className="art-ink-fill"
+        className="art-fill"
       />
       <ellipse
         cx="202"
@@ -37,7 +37,7 @@ export function PawMark({ className }: ArtProps) {
         rx="25"
         ry="38"
         transform="rotate(10 202 88)"
-        className="art-ink-fill"
+        className="art-fill"
       />
       <ellipse
         cx="262"
@@ -45,10 +45,42 @@ export function PawMark({ className }: ArtProps) {
         rx="26"
         ry="36"
         transform="rotate(28 262 152)"
-        className="art-ink-fill"
+        className="art-fill"
+      />
+      <ellipse
+        cx="58"
+        cy="152"
+        rx="14"
+        ry="20"
+        transform="rotate(-28 58 152)"
+        className="art-line art-thin art-dash"
+      />
+      <ellipse
+        cx="118"
+        cy="88"
+        rx="13"
+        ry="22"
+        transform="rotate(-10 118 88)"
+        className="art-line art-thin art-dash"
+      />
+      <ellipse
+        cx="202"
+        cy="88"
+        rx="13"
+        ry="22"
+        transform="rotate(10 202 88)"
+        className="art-line art-thin art-dash"
+      />
+      <ellipse
+        cx="262"
+        cy="152"
+        rx="14"
+        ry="20"
+        transform="rotate(28 262 152)"
+        className="art-line art-thin art-dash"
       />
 
-      {/* Metacarpal pad — lobed base, taller centre */}
+      {/* Metacarpal pad — outline + soft fill, accent smile kept as a thin arc */}
       <path
         d="M160 168
            C142 148 118 148 104 166
@@ -59,11 +91,15 @@ export function PawMark({ className }: ArtProps) {
            C240 248 224 224 202 216
            C220 206 230 184 216 166
            C202 148 178 148 160 168 Z"
-        className="art-ink-fill"
+        className="art-fill"
+      />
+      <path
+        d="M118 214 C132 228 188 228 202 214"
+        className="art-line art-thin art-faint"
       />
       <path
         d="M104 268 C118 292 138 304 160 304 C182 304 202 292 216 268"
-        className="art-accent-line"
+        className="art-accent-line art-thin"
       />
       <path d="M132 214 C146 222 174 222 188 214" className="art-accent-line art-thin" />
 
