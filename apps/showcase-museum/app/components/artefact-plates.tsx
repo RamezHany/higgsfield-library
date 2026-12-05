@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax, Reveal } from "@higgsfield/motion";
+import { ImageReveal, Reveal } from "@higgsfield/motion";
 import { ChairStudyArt, PosterStudyArt, SystemStudyArt } from "./illustrations";
 
 const PLATES = [
@@ -37,9 +37,6 @@ export function ArtefactPlates() {
   return (
     <section className="plates" id="plates" aria-label="Catalogue plates">
       <div className="plates__head">
-        <Parallax distance={90} className="plates__ghost" style={{ position: "absolute" }}>
-          <span aria-hidden="true">220</span>
-        </Parallax>
         <div>
           <span className="label">02 / Catalogue plates</span>
           <Reveal as="h2" className="section-title" threshold={0.08}>

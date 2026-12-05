@@ -368,20 +368,7 @@ ul {
 }
 
 .walk__numeral {
-  position: absolute;
-  z-index: 0;
-  top: 8%;
-  left: 3vw;
-  font-family: var(--display);
-  font-size: clamp(5rem, 11vw, 9rem);
-  letter-spacing: -0.09em;
-  line-height: 1;
-  color: var(--ink);
-  opacity: 0.035;
-  pointer-events: none;
-  user-select: none;
-  max-width: 28vw;
-  overflow: hidden;
+  display: none;
 }
 
 .walk__bay-top {
@@ -446,9 +433,9 @@ ul {
 .walk__plinth {
   position: absolute;
   z-index: 2;
-  right: 5vw;
-  bottom: 12vh;
-  width: min(46vw, 560px);
+  right: 4vw;
+  bottom: 10vh;
+  width: min(58vw, 720px);
   aspect-ratio: 1 / 1.02;
   border: 1px solid var(--ink);
   background: var(--canvas);
@@ -543,22 +530,6 @@ ul {
   z-index: 1;
 }
 
-.plates__ghost {
-  top: auto;
-  bottom: -1.5rem;
-  right: 0;
-  z-index: 0;
-  max-width: 36%;
-  overflow: hidden;
-  font-family: var(--display);
-  font-size: clamp(5rem, 12vw, 12rem);
-  letter-spacing: -0.09em;
-  line-height: 0.8;
-  color: rgba(17, 17, 17, 0.045);
-  pointer-events: none;
-  user-select: none;
-}
-
 .plates__intro {
   max-width: 36ch;
   font-family: var(--display);
@@ -576,9 +547,12 @@ ul {
 }
 
 .plate {
+  position: relative;
   display: flex;
   flex-direction: column;
+  height: auto;
   min-width: 0;
+  overflow: hidden;
   padding: 1rem;
   background: var(--canvas);
 }
@@ -586,22 +560,27 @@ ul {
 .plate__window {
   display: block;
   position: relative;
-  flex: 1;
   overflow: hidden;
 }
 
-/* #180 ImageReveal height chain */
-.plate__window.hf-image,
+.plate__window.hf-image {
+  position: relative !important;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
 .plate__window .hf-image__clip,
 .plate__window .hf-image__inner {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
+  position: absolute;
+  inset: 0;
 }
 
 .plate__art {
   position: relative;
+  width: 100%;
   height: 100%;
   min-height: clamp(360px, 42vw, 520px);
   overflow-x: clip;
@@ -778,7 +757,7 @@ ul {
   }
 
   .walk__plinth {
-    width: min(40vw, 320px);
+    width: min(52vw, 520px);
   }
 
   .walk__bay-title {
