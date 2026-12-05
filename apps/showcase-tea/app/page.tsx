@@ -108,6 +108,7 @@ export default function Page() {
             came from and when it was picked. The card inside tells you how we brewed it.
           </p>
         </div>
+        <TinPlates />
         <div className="tins__rail" aria-hidden="true">
           {Array.from({ length: 12 }, (_, index) => (
             <span className={index < 3 ? "is-lit" : undefined} key={index}>
@@ -115,7 +116,6 @@ export default function Page() {
             </span>
           ))}
         </div>
-        <TinPlates />
       </section>
 
       <section className="ledger" id="visit">

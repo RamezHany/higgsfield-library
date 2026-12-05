@@ -335,7 +335,7 @@ ul {
 }
 
 .tins > .section-head {
-  padding: 4vh 0 3vh;
+  padding: 1vh 0 1.5vh;
 }
 
 /* 03 — Pinned chapters: leaf / water / cup */
@@ -640,25 +640,31 @@ ul {
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  padding: 10vh 5vw 2vh;
+  padding: 4vh 5vw 1vh;
   color: var(--muted);
   border-left: 6px solid var(--accent);
   background: linear-gradient(90deg, rgba(23, 76, 53, 0.08), transparent 55%);
 }
 
 .timer {
-  min-height: 88vh;
-  padding: 0 5vw 8vh;
+  /* Short scrub runway — tins must arrive before a dead empty frame. */
+  min-height: 120vh;
+  padding: 0 5vw 1vh;
 }
 
 .timer__frame {
   position: sticky;
   top: 0;
   display: flex;
-  height: 100svh;
+  /* Content-height sticky panel (not 100svh) so the next section peeks in sooner. */
+  height: auto;
+  min-height: 68vh;
+  max-height: 78svh;
   flex-direction: column;
   justify-content: space-between;
-  padding: 9vh 0 4vh;
+  gap: 1.5rem;
+  padding: 4vh 0 2.5vh;
+  background: var(--paper);
 }
 
 .timer__head {
@@ -753,7 +759,9 @@ ul {
 /* 05 — Tin plates */
 
 .tins {
-  padding: 6vh 5vw 12vh;
+  /* Bring Lots / tins in immediately after the dial — no empty top third. */
+  margin-top: -1vh;
+  padding: 2vh 5vw 12vh;
   overflow-x: clip;
   border-top: 2px solid var(--accent);
 }
@@ -765,7 +773,8 @@ ul {
 .tins__rail {
   display: flex;
   gap: 6px;
-  margin-bottom: 3rem;
+  margin-top: 2rem;
+  margin-bottom: 0;
 }
 
 .tins__rail span {
@@ -793,6 +802,7 @@ ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3vw;
+  margin-top: 0.5rem;
 }
 
 .tin-plate__reveal {
@@ -1168,12 +1178,22 @@ ul {
   }
 
   .tins {
-    padding: 8vh 5vw 10vh;
+    padding: 2vh 5vw 10vh;
+  }
+
+  .timer {
+    min-height: 100vh;
+  }
+
+  .timer__frame {
+    min-height: 62vh;
+    max-height: 72svh;
+    padding: 3vh 0 2vh;
   }
 
   .tins__rail {
     gap: 3px;
-    margin-bottom: 1.6rem;
+    margin-top: 1.4rem;
   }
 
   .tins__rail span {
