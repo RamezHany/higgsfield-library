@@ -1,6 +1,7 @@
 "use client";
 
 import { clamp, easeOutCubic, PinnedSection } from "@higgsfield/motion";
+import type { CSSProperties } from "react";
 
 const CHAPTERS = [
   {
@@ -30,7 +31,7 @@ const CHAPTERS = [
       "A 14 mm grip, a rubber face with seven ribs, and a shutter exactly under the index finger. Controls are placed by reach, not by fashion.",
     spec: "7 ribs / 1 shutter / 1 dial",
   },
-];
+] as const;
 
 export function Chapters() {
   return (
@@ -68,11 +69,11 @@ export function Chapters() {
                 <div className="chapters__assembly">
                   <span
                     className="cutaway cutaway__shell"
-                    style={{ transform: `translateY(${(1 - eased) * 16}px)` }}
+                    style={{ transform: `translateY(${(1 - eased) * 12}px)` }}
                   />
                   <span
                     className="cutaway cutaway__sensor"
-                    style={{ opacity: 0.35 + eased * 0.65 }}
+                    style={{ opacity: 0.45 + eased * 0.55 }}
                   />
                   <span
                     className="cutaway cutaway__mount"
@@ -80,18 +81,20 @@ export function Chapters() {
                   />
                   <span
                     className="cutaway cutaway__element cutaway__element--a"
-                    style={{ transform: `translateX(${(1 - local) * 18}px)` }}
+                    style={{ transform: `translateX(${(1 - local) * 14}px)` }}
                   />
                   <span
                     className="cutaway cutaway__element cutaway__element--b"
-                    style={{ transform: `translateX(${(1 - local) * 34}px)` }}
+                    style={{ transform: `translateX(${(1 - local) * 28}px)` }}
                   />
                   <span
                     className="cutaway cutaway__grip"
-                    style={{ width: `${18 + local * 14}%` }}
+                    style={{ width: `${18 + local * 12}%` }}
                   />
                 </div>
-                <span className="chapters__scene-label">FIG. {current.number} — {current.name}</span>
+                <span className="chapters__scene-label">
+                  FIG. {current.number} — {current.name}
+                </span>
               </div>
 
               <div className="chapters__list">
@@ -111,12 +114,31 @@ export function Chapters() {
               </div>
             </div>
 
-            <div className="chapters__detail" key={current.number}>
-              <h2>{current.headline}</h2>
-              <div className="chapters__detail-foot">
-                <p>{current.fact}</p>
-                <span>{current.spec}</span>
-              </div>
+            {/* One headline at a time: the outgoing layer is hidden before the
+                incoming layer fades in. */}
+            <div className="chapters__detail-stack">
+              {CHAPTERS.map((chapter, index) => {
+                const isActive = index === active;
+                return (
+                  <div
+                    className={isActive ? "chapters__detail is-active" : "chapters__detail"}
+                    key={chapter.number}
+                    style={
+                      {
+                        opacity: isActive ? 1 : 0,
+                        visibility: isActive ? "visible" : "hidden",
+                        pointerEvents: isActive ? "auto" : "none",
+                      } as CSSProperties
+                    }
+                  >
+                    <h2>{chapter.headline}</h2>
+                    <div className="chapters__detail-foot">
+                      <p>{chapter.fact}</p>
+                      <span>{chapter.spec}</span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         );

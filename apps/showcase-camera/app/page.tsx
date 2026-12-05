@@ -82,6 +82,19 @@ export default function Page() {
           <span>LENS / 35 — Object 35</span>
           <span>Body. Glass. Grip.</span>
         </footer>
+        <div className="credit">
+          <span>
+            Original art, copy and code — no borrowed assets. Built with Higgsfield
+            Motion.
+          </span>
+          <nav aria-label="Project links">
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index ↗
+            </a>
+            <a href="https://github.com/ramezhany/higgsfield-library">GitHub ↗</a>
+            <a href="https://github.com/sponsors/ramezhany">Sponsor ↗</a>
+          </nav>
+        </div>
       </section>
     </main>
   );
