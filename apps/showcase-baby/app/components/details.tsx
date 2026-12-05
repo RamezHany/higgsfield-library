@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal, TextReveal } from "@higgsfield/motion";
+import { FabricBoltArt } from "./baby-illustrations";
 
 const SPEC = [
   { term: "Size system", value: "01 — three stages, 0-24 months" },
@@ -39,6 +40,9 @@ export function Details() {
               The 01 size system is not three unrelated pattern blocks. It is one neckline, one snap
               pitch, and one shoulder line at three lengths — 0-3, 3-12, and 12-24 months — so a
               garment that is handed on still fits the way the first one did.
+            </Reveal>
+            <Reveal className="details__bolt" delay={500} variant="scale">
+              <FabricBoltArt />
             </Reveal>
           </div>
 

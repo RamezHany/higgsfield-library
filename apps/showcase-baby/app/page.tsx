@@ -15,9 +15,12 @@ export default function Page() {
           <span className="wordmark">
             SMALL <span className="wordmark__slash">/</span> 01
           </span>
-          <span>Layette · 0-24 months</span>
-          <span>© 2026 SMALL Studio</span>
-          <a href="#top">Back to top ↑</a>
+          <span>Layette · 0-24 months · © 2026 SMALL Studio</span>
+          <nav className="footer__links" aria-label="Project links">
+            <a href="/higgsfield-library/">Back to index</a>
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            <a href="#top">Back to top ↑</a>
+          </nav>
         </div>
       </footer>
     </main>
