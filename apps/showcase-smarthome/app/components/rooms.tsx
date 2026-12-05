@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { clamp, easeOutCubic, PinnedSection } from "@higgsfield/motion";
+import { RoomArt } from "./art";
 
 const SCENES = [
   {
@@ -30,33 +31,16 @@ const SCENES = [
   },
 ];
 
-const SLATS = [0, 1, 2, 3];
-
-function RoomArt({ local, scene }: { local: number; scene: string }) {
-  const sunRise = (1 - easeOutCubic(local)) * 55;
-  const lampWidth = 70 + easeOutCubic(local) * 30;
-
-  return (
-    <div className="rooms__frame" aria-hidden="true">
-      <span className="rooms__wall" />
-      <span className="rooms__window">
-        <span className="rooms__sun" style={{ transform: `translate(-50%, ${sunRise}px)` }} />
-        {SLATS.map((slat) => (
-          <span className="rooms__slat" key={slat} />
-        ))}
-      </span>
-      <span className="rooms__floor" />
-      <span className="rooms__table" />
-      <span className="rooms__chair" />
-      <span
-        className="rooms__lamp"
-        style={{ "--lamp-spread": `${lampWidth}%` } as CSSProperties}
-      />
-      <span className="rooms__node rooms__node--one" />
-      <span className="rooms__node rooms__node--two" />
-      <span className="rooms__stamp">{scene}</span>
-    </div>
-  );
+/* The outgoing layer drops to opacity 0 immediately and stops taking pointer
+   events; only then does the incoming layer fade in. No two headlines overlap. */
+function swapStyle(isActive: boolean): CSSProperties {
+  return {
+    opacity: isActive ? 1 : 0,
+    pointerEvents: isActive ? "auto" : "none",
+    transition: isActive
+      ? "opacity 240ms ease 140ms"
+      : "opacity 0ms linear 0ms",
+  };
 }
 
 export function Rooms() {
@@ -87,10 +71,20 @@ export function Rooms() {
             </div>
 
             <div className="rooms__main">
-              <div className="rooms__index">
-                <span className="rooms__big">{current.number}</span>
-                <span className="rooms__of">/ 03</span>
-                <span className="rooms__clock">{clock}</span>
+              <div className="rooms__index rooms__steps">
+                {SCENES.map((scene, index) => (
+                  <div
+                    className="rooms__step"
+                    key={scene.number}
+                    style={swapStyle(index === active)}
+                  >
+                    <span className="rooms__big">{scene.number}</span>
+                    <span className="rooms__of">/ 03</span>
+                    <span className="rooms__clock">
+                      {index === active ? clock : index === 0 ? "07:10" : index === 1 ? "19:40" : "00:00"}
+                    </span>
+                  </div>
+                ))}
               </div>
 
               <div className="rooms__screen">
@@ -98,15 +92,12 @@ export function Rooms() {
                   <div
                     key={scene.number}
                     className="rooms__scene"
-                    data-scene={scene.name.toLowerCase()}
-                    style={{
-                      opacity: index === active ? 1 : 0,
-                      transform: `translateY(${index === active ? 0 : 18}px) scale(${
-                        index === active ? 1 : 0.99
-                      })`,
-                    }}
+                    style={swapStyle(index === active)}
                   >
-                    <RoomArt local={index === active ? local : 0} scene={scene.name} />
+                    <RoomArt
+                      scene={scene.name}
+                      local={index === active ? local : 0}
+                    />
                   </div>
                 ))}
               </div>
@@ -128,13 +119,24 @@ export function Rooms() {
               </div>
             </div>
 
-            <div className="rooms__detail" key={current.number}>
-              <h2>{current.summary}</h2>
-              <div className="rooms__detail-foot">
-                <p>{current.note}</p>
-                <span>{current.name} / LOCAL</span>
-              </div>
+            <div className="rooms__detail rooms__steps">
+              {SCENES.map((scene, index) => (
+                <div
+                  className="rooms__step"
+                  key={scene.number}
+                  style={swapStyle(index === active)}
+                >
+                  <h2>{scene.summary}</h2>
+                  <div className="rooms__detail-foot">
+                    <p>{scene.note}</p>
+                    <span>{scene.name} / LOCAL</span>
+                  </div>
+                </div>
+              ))}
             </div>
+            <span className="hf-sr-only" aria-live="polite">
+              {current.name}: {current.summary}
+            </span>
           </div>
         );
       }}

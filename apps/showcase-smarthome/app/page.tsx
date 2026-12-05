@@ -3,6 +3,7 @@ import { Hero } from "./components/hero";
 import { Rooms } from "./components/rooms";
 import { Plates } from "./components/plates";
 import { Signal } from "./components/signal";
+import { HubDiagram } from "./components/art";
 
 const SPECIFICATION = [
   { label: "Devices", value: "12: bridge, 4 lamps, 3 sensors, 2 locks, stat, plug" },
@@ -17,7 +18,9 @@ export default function Page() {
   return (
     <main>
       <Hero />
-      <Rooms />
+      <div id="scenes">
+        <Rooms />
+      </div>
       <Plates />
       <Signal />
 
@@ -51,6 +54,7 @@ export default function Page() {
           </table>
 
           <div className="spec__notes">
+            <HubDiagram />
             <h3>Installed, then forgotten</h3>
             <p>
               The bridge is wired once in the study. Every other device joins
@@ -79,8 +83,15 @@ export default function Page() {
         </a>
 
         <footer className="foot">
-          <span>HABITAT — System 01</span>
-          <span>Morning. Evening. Away.</span>
+          <span>HABITAT — System 01 · Morning. Evening. Away.</span>
+          <span className="foot__credit">
+            Original art and copy —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index
+            </a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
         </footer>
       </section>
     </main>
