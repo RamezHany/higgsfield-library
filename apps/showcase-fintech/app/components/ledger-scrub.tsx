@@ -58,11 +58,12 @@ export function LedgerScrub() {
             >
               {volumes.map((volume, index) => {
                 const local = clamp01((progress - index / volumes.length) * 5);
+                const height = Math.min(100, volume * (0.14 + 0.72 * local));
                 return (
                   <div className="ledger__bar" key={days[index]}>
                     <span
                       className={`ledger__fill${index === liveIndex ? " is-live" : ""}`}
-                      style={{ height: `${volume * (0.16 + 0.84 * local)}%` }}
+                      style={{ height: `${height}%` }}
                     />
                     <span className="ledger__date">{days[index]}</span>
                   </div>

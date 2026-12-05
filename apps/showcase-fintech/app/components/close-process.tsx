@@ -50,7 +50,7 @@ export function CloseProcess() {
     <PinnedSection
       className="close"
       stageClassName="close__stage"
-      length="170vh"
+      length="185vh"
       start="top"
       end="bottom"
     >
