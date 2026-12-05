@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { ImageReveal } from "@higgsfield/motion";
 
 /** A tiny engraved garden scene, repeated with a different field for every lot. */
 function TinGarden({ variant }: { variant: number }) {
@@ -95,10 +95,6 @@ const tins = [
 export function TinPlates() {
   return (
     <div className="tins__wrap">
-      <Parallax className="tins__ghost" distance={90} reverse>
-        <span aria-hidden="true">LOTS</span>
-      </Parallax>
-
       <div className="tins__grid">
         {tins.map((tin, index) => (
           <article className="tin-plate" key={tin.number}>
