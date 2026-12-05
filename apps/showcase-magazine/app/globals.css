@@ -999,3 +999,30 @@ h3 {
     transition: none;
   }
 }
+
+/* r4 magazine hero */
+.hero__title {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.hero__line {
+  max-width: 100%;
+}
+.hero__line--indent {
+  padding-left: clamp(0rem, 8vw, 18vw);
+}
+.m-label, .spread__label, .plan-label, text.m-label {
+  font-size: max(11px, 0.6875rem) !important;
+}
+@media (max-width: 700px) {
+  .hero__title {
+    font-size: clamp(2.1rem, 11.5vw, 3.6rem);
+    letter-spacing: -0.04em;
+  }
+  .hero__line--indent {
+    padding-left: 0;
+  }
+  .spread__tabs, .spread__label {
+    font-size: max(11px, 0.75rem);
+  }
+}
