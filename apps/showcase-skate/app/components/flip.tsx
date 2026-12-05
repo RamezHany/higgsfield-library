@@ -1,6 +1,7 @@
 "use client";
 
 import { ScrollScrub } from "@higgsfield/motion";
+import { BoardDrawing } from "./skate-art";
 
 const TICKS = [0, 90, 180, 270, 360];
 
@@ -11,7 +12,7 @@ export function Flip() {
         {(progress) => {
           const degrees = progress * 360;
           const active = Math.min(4, Math.round(progress * 4));
-          const face = progress < 0.5 ? "GRAPHIC / BLACK" : "UNDERSIDE / ORANGE";
+          const face = progress < 0.5 ? "GRIP / BLACK" : "GRAPHIC / ORANGE";
 
           return (
             <div className="flip__inner">
@@ -23,17 +24,13 @@ export function Flip() {
               <div className="flip__stage">
                 <div
                   className="deck"
-                  style={{ transform: `rotateX(${degrees}deg) rotateZ(-10deg)` }}
+                  style={{ transform: `rotateY(${degrees}deg) rotateZ(-8deg)` }}
                 >
                   <div className="deck__face deck__face--top">
-                    <span className="deck__stripe deck__stripe--a" />
-                    <span className="deck__stripe deck__stripe--b" />
-                    <span className="deck__logo">CURB</span>
-                    <span className="deck__square" />
+                    <BoardDrawing variant="grip" />
                   </div>
                   <div className="deck__face deck__face--bottom">
-                    <span className="deck__under-mark">C / 08</span>
-                    <span className="deck__under-rule" />
+                    <BoardDrawing variant="graphic" />
                   </div>
                 </div>
                 <span className="flip__axis" aria-hidden="true" />
@@ -45,7 +42,7 @@ export function Flip() {
                     {String(Math.round(degrees)).padStart(3, "0")}
                     <i>°</i>
                   </span>
-                  <span className="flip__caption">7-PLY MAPLE / 52 MM</span>
+                  <span className="flip__caption">7-PLY MAPLE / 52 MM / 139 MM</span>
                 </div>
                 <ol className="flip__ticks">
                   {TICKS.map((tick, index) => (
