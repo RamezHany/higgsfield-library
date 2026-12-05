@@ -1,5 +1,5 @@
 import { ImageReveal, Reveal } from "@higgsfield/motion";
-import { Produce } from "./css-produce";
+import { BottleArt } from "./bottle-art";
 
 type Tone = "orange" | "paper" | "ink";
 
@@ -54,22 +54,14 @@ export function BottlePlates() {
             duration={1000}
             delay={index * 80}
           >
-            <div className={`bottle-plate__scene bottle-plate__scene--${bottle.number}`}>
-              <span className="bottle-plate__index">LABEL {bottle.number} / 03</span>
-              <Produce kind={bottle.kind} className="bottle-plate__produce" />
-              <div className={`bottle bottle--${bottle.tone}`}>
-                <span className="bottle__cap" />
-                <span className="bottle__neck" />
-                <div className="bottle__body">
-                  <div className="bottle__label">
-                    <span className="bottle__no">PULP / {bottle.number}</span>
-                    <strong>{bottle.name}</strong>
-                    <span className="bottle__subtitle">{bottle.subtitle}</span>
-                    <span className="bottle__bar">100% FRUIT · 300 ML</span>
-                  </div>
-                </div>
-              </div>
-              <span className="bottle-plate__stamp">BOTTLED WITHIN THE HOUR</span>
+            <div className="bottle-plate__scene">
+              <BottleArt
+                number={bottle.number}
+                name={bottle.name}
+                subtitle={bottle.subtitle}
+                kind={bottle.kind}
+                tone={bottle.tone}
+              />
             </div>
           </ImageReveal>
           <Reveal as="div" className="bottle-plate__caption" variant="up" delay={index * 90}>

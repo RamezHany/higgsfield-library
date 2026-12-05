@@ -31,6 +31,10 @@ const blends = [
   },
 ];
 
+/**
+ * Three pinned blends. Panels share one grid cell and swap on a hard
+ * threshold so outgoing copy is fully hidden before the next blend appears.
+ */
 export function BlendChapters() {
   return (
     <section className="chapters" id="blends" aria-labelledby="chapters-heading">
@@ -39,9 +43,12 @@ export function BlendChapters() {
         stageClassName="chapters__stage"
         length="220vh"
       >
-        {(progress) => {
-          const position = Math.min(2.999, progress * 3);
-          const active = Math.min(2, Math.floor(position));
+        {(rawProgress) => {
+          const progress = Math.min(1, Math.max(0, rawProgress));
+          const active = Math.min(
+            blends.length - 1,
+            Math.floor(progress * blends.length + 0.5),
+          );
 
           return (
             <div className="chapters__grid">
@@ -62,18 +69,22 @@ export function BlendChapters() {
 
               <div className="chapters__panels">
                 {blends.map((blend, index) => {
-                  const visibility = Math.max(0, 1 - Math.abs(position - index));
+                  const isActive = index === active;
                   const style = {
-                    opacity: visibility,
-                    transform: `translate3d(0, ${(1 - visibility) * 56}px, 0)`,
+                    opacity: isActive ? 1 : 0,
+                    visibility: isActive ? "visible" : "hidden",
+                    pointerEvents: isActive ? "auto" : "none",
+                    transform: `translate3d(0, ${isActive ? 0 : 18}px, 0)`,
                   } as CSSProperties;
 
                   return (
                     <article
-                      className="chapter__panel"
+                      className={["chapter__panel", isActive ? "is-active" : ""]
+                        .filter(Boolean)
+                        .join(" ")}
                       key={blend.number}
                       style={style}
-                      aria-hidden={index !== active}
+                      aria-hidden={!isActive}
                     >
                       <div className="chapter__copy">
                         <span className="chapter__number">{blend.number} / 03</span>
@@ -87,7 +98,6 @@ export function BlendChapters() {
                         <span className="chapter__finish">{blend.finish}</span>
                       </div>
                       <div className="chapter__visual">
-                        <span className="chapter__frame" aria-hidden="true" />
                         <Produce kind={blend.kind} className="chapter__produce" />
                         <span className="chapter__caption">COLD-PRESSED AT 4°C</span>
                       </div>

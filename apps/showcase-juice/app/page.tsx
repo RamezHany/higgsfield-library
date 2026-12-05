@@ -94,14 +94,11 @@ export default function Page() {
       <section className="story" id="bottles">
         <header className="story__head">
           <span className="eyebrow">04 / The bottles</span>
-          <TextReveal
-            as="h2"
-            className="story__title"
-            text="THREE LABELS. NO FINE PRINT."
-            mode="scroll"
-            split="words"
-            stagger={70}
-          />
+          <Reveal as="h2" variant="up" className="story__title">
+            THREE LABELS.
+            <br />
+            NO FINE PRINT.
+          </Reveal>
           <p>
             Each label carries the recipe, the calorie count, and the day it was
             pressed. The bottle is 300 ml because that is one serving, and a full one
@@ -154,8 +151,18 @@ export default function Page() {
         </div>
 
         <footer className="footer">
-          <span>PULP / 3 · COLD-PRESSED JUICE</span>
-          <span>3 BLENDS · 100% FRUIT · 48H SHELF LIFE</span>
+          <div className="footer__brand">
+            <span>PULP / 3 · COLD-PRESSED JUICE</span>
+            <span>3 BLENDS · 100% FRUIT · 48H SHELF LIFE</span>
+          </div>
+          <div className="footer__credit">
+            <span>Original art and code · Built with Higgsfield Motion.</span>
+            <nav className="footer__links" aria-label="Project links">
+              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+            </nav>
+          </div>
         </footer>
       </section>
     </main>
