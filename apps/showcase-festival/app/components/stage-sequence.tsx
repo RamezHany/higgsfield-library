@@ -229,7 +229,7 @@ export function StageSequence() {
       <PinnedSection
         className="stages__pin"
         stageClassName="stages__stage"
-        length="170vh"
+        length="195vh"
       >
         {(progress) => {
           const p = Math.min(1, Math.max(0, progress));
