@@ -32,7 +32,7 @@ export function Chamber() {
     <PinnedSection
       className="chamber"
       stageClassName="chamber__stage"
-      length="220vh"
+      length="165vh"
     >
       {(progress) => {
         const p = clamp(progress);
@@ -40,7 +40,8 @@ export function Chamber() {
         const local = clamp(p * LAYERS.length - active);
         const current = LAYERS[active] ?? LAYERS[0];
         const percent = String(Math.round(p * 100)).padStart(3, "0");
-        const showDetail = local < 0.92;
+        /* Hold the outgoing line at 0 until the next chapter is ready. */
+        const detailOpacity = local < 0.1 ? local / 0.1 : local > 0.9 ? (1 - local) / 0.1 : 1;
 
         return (
           <div className="chamber__inner">
@@ -72,8 +73,8 @@ export function Chamber() {
               className="chamber__detail"
               key={current.number}
               style={{
-                opacity: showDetail ? 0.45 + local * 0.55 : 0,
-                visibility: showDetail ? "visible" : "hidden",
+                opacity: detailOpacity,
+                visibility: detailOpacity > 0.02 ? "visible" : "hidden",
               }}
             >
               <h2>{current.headline}</h2>
