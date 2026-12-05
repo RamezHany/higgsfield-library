@@ -438,6 +438,20 @@ ul {
   background: var(--paper);
 }
 
+.stack__cut-art {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stack__cut-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
 .stack__cut-svg {
   display: block;
   width: 100%;
@@ -1019,5 +1033,19 @@ ul {
   .carton,
   .tub-labels {
     overflow: hidden;
+  }
+}
+
+/* Round 7 — show the whole cone and scoop stack above the counter lane. */
+@media (max-width: 600px) {
+  .stack__grid {
+    grid-template-rows: auto minmax(21rem, 1fr) auto;
+  }
+
+  .stack__scene {
+    height: auto;
+    max-height: none;
+    min-height: 21rem;
+    contain: none;
   }
 }

@@ -155,17 +155,17 @@ export function ScoopStack() {
                 <p>{current.note}</p>
 
                 <div className="stack__cut" aria-hidden="true">
-                  <svg className="stack__cut-svg" viewBox="0 0 160 100" role="presentation">
-                    <ellipse cx="80" cy="48" rx="54" ry="38" fill={`var(--scoop-${current.flavour}, #fff8ec)`} stroke="var(--ink)" strokeWidth="1.5" />
-                    <path d="M26 48 H134" stroke="var(--ink)" strokeWidth="1" strokeDasharray="3 3" opacity="0.55" />
-                    <path d="M80 10 V86" stroke="var(--ink)" strokeWidth="1" strokeDasharray="3 3" opacity="0.35" />
-                    <text x="8" y="16" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.08em", fill: "var(--ink)" }}>
-                      CROSS-SECTION
-                    </text>
-                    <text x="8" y="96" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.08em", fill: "var(--ink)" }}>
-                      {current.cut.toUpperCase()}
-                    </text>
-                  </svg>
+                  <div className="stack__cut-art">
+                    <svg className="stack__cut-svg" viewBox="0 -12 160 110" role="presentation">
+                      <ellipse cx="80" cy="48" rx="54" ry="38" fill={`var(--scoop-${current.flavour}, #fff8ec)`} stroke="var(--ink)" strokeWidth="1.5" />
+                      <path d="M26 48 H134" stroke="var(--ink)" strokeWidth="1" strokeDasharray="3 3" opacity="0.55" />
+                      <path d="M80 10 V86" stroke="var(--ink)" strokeWidth="1" strokeDasharray="3 3" opacity="0.35" />
+                      <text x="8" y="-2" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.08em", fill: "var(--ink)" }}>
+                        CROSS-SECTION
+                      </text>
+                    </svg>
+                    <span className="stack__cut-caption">{current.cut.toUpperCase()}</span>
+                  </div>
                   <ul className="stack__ingredients">
                     {current.ingredients.map((item) => (
                       <li key={item.label}>
