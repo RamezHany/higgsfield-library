@@ -16,13 +16,13 @@ type Stem = {
 };
 
 const stems: Stem[] = [
-  { name: "FICUS", nursery: "Yard Gate", tilt: -46, length: "62%", size: "clamp(44px, 5.6vw, 86px)", tone: "accent", shape: "oval", at: 0.1 },
-  { name: "MONSTERA", nursery: "Fern Hollow", tilt: -29, length: "78%", size: "clamp(48px, 6vw, 92px)", tone: "ink", shape: "split", at: 0.21 },
-  { name: "POTHOS", nursery: "North Row", tilt: -13, length: "68%", size: "clamp(42px, 5vw, 80px)", tone: "accent", shape: "heart", at: 0.32 },
-  { name: "CALATHEA", nursery: "Quarry Green", tilt: 5, length: "84%", size: "clamp(46px, 5.8vw, 88px)", tone: "ink", shape: "lance", at: 0.43 },
-  { name: "PHILODENDRON", nursery: "Fern Hollow", tilt: 23, length: "71%", size: "clamp(44px, 5.4vw, 84px)", tone: "accent", shape: "round", at: 0.54 },
-  { name: "SANSEVIERIA", nursery: "Yard Gate", tilt: 41, length: "59%", size: "clamp(40px, 5vw, 78px)", tone: "ink", shape: "striped", at: 0.65 },
-  { name: "SPATHIPHYLLUM", nursery: "North Row", tilt: 57, length: "51%", size: "clamp(38px, 4.8vw, 74px)", tone: "accent", shape: "lance", at: 0.76 },
+  { name: "FICUS", nursery: "Yard Gate", tilt: -34, length: "48%", size: "clamp(36px, 4.4vw, 68px)", tone: "accent", shape: "oval", at: 0.1 },
+  { name: "MONSTERA", nursery: "Fern Hollow", tilt: -22, length: "56%", size: "clamp(40px, 4.8vw, 74px)", tone: "ink", shape: "split", at: 0.21 },
+  { name: "POTHOS", nursery: "North Row", tilt: -10, length: "50%", size: "clamp(34px, 4.2vw, 64px)", tone: "accent", shape: "heart", at: 0.32 },
+  { name: "CALATHEA", nursery: "Quarry Green", tilt: 4, length: "58%", size: "clamp(38px, 4.6vw, 70px)", tone: "ink", shape: "lance", at: 0.43 },
+  { name: "PHILODENDRON", nursery: "Fern Hollow", tilt: 16, length: "52%", size: "clamp(36px, 4.4vw, 66px)", tone: "accent", shape: "round", at: 0.54 },
+  { name: "SANSEVIERIA", nursery: "Yard Gate", tilt: 28, length: "46%", size: "clamp(32px, 4vw, 60px)", tone: "ink", shape: "striped", at: 0.65 },
+  { name: "SPATHIPHYLLUM", nursery: "North Row", tilt: 38, length: "42%", size: "clamp(30px, 3.8vw, 56px)", tone: "accent", shape: "lance", at: 0.76 },
 ];
 
 function between(progress: number, start: number, end: number) {
@@ -39,7 +39,7 @@ export function PottingChapter() {
       <PinnedSection
         className="potting__pin"
         stageClassName="potting__stage"
-        length="175vh"
+        length="145vh"
       >
         {(progress) => {
           const placed = stems.filter((stem) => progress > stem.at).length;
