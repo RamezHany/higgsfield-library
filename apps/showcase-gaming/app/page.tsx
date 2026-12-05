@@ -6,6 +6,7 @@ import {
 } from "@higgsfield/motion";
 import { Worlds } from "./components/worlds";
 import { LevelMap } from "./components/level-map";
+import { PlatePixelField, StudioRosterArt } from "./components/pixel-art";
 
 export default function Page() {
   return (
@@ -93,10 +94,8 @@ export default function Page() {
                     <span className="plate__index">PLATE 01 / BASALT GRID</span>
                     <span className="plate__coords">45.50° N / 73.57° W</span>
                   </div>
-                  <div className="plate__field plate__field--one" aria-hidden="true">
-                    {Array.from({ length: 8 }, (_, i) => (
-                      <span key={i} />
-                    ))}
+                  <div className="plate__field" aria-hidden="true">
+                    <PlatePixelField variant="basalt" />
                   </div>
                   <p className="plate__note">
                     Quarry sector, chunk 04-12. Eight-metre step height, sun
@@ -116,10 +115,8 @@ export default function Page() {
                     <span className="plate__index">PLATE 02 / CABLE RUN</span>
                     <span className="plate__coords">DEPTH −240 M</span>
                   </div>
-                  <div className="plate__field plate__field--two" aria-hidden="true">
-                    {Array.from({ length: 8 }, (_, i) => (
-                      <span key={i} />
-                    ))}
+                  <div className="plate__field" aria-hidden="true">
+                    <PlatePixelField variant="cable" />
                   </div>
                   <p className="plate__note">
                     Hollow sector. Service corridors at four widths; light
@@ -139,10 +136,8 @@ export default function Page() {
                     <span className="plate__index">PLATE 03 / THE SPIRE</span>
                     <span className="plate__coords">ALTITUDE +1,800 M</span>
                   </div>
-                  <div className="plate__field plate__field--three" aria-hidden="true">
-                    {Array.from({ length: 12 }, (_, i) => (
-                      <span key={i} />
-                    ))}
+                  <div className="plate__field" aria-hidden="true">
+                    <PlatePixelField variant="spire" />
                   </div>
                   <p className="plate__note">
                     Signal sector. A dead relay tower, climbed on foot, one
@@ -170,6 +165,8 @@ export default function Page() {
               and ship when it is finished.
             </p>
           </div>
+
+          <StudioRosterArt />
 
           <table className="specs">
             <tbody>
@@ -217,8 +214,15 @@ export default function Page() {
       </section>
 
       <footer className="site-footer shell">
-        <span>PIXEL / FORGE · Montréal, QC</span>
-        <span>We make the worlds we want to play.</span>
+        <div className="site-footer__brand">
+          <span>PIXEL / FORGE · Montréal, QC</span>
+          <span>Original art and code · Built with Higgsfield Motion.</span>
+        </div>
+        <nav className="site-footer__links" aria-label="Project links">
+          <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+          <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+          <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+        </nav>
       </footer>
     </main>
   );
