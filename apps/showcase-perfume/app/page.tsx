@@ -1,4 +1,5 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
+import { HeroFlacon } from "./components/drawings";
 import { ScentPyramid } from "./components/scent-pyramid";
 import { FlaconPlates } from "./components/flacon-plates";
 
@@ -26,32 +27,38 @@ export default function Page() {
         </header>
 
         <div className="hero__body">
-          <p className="hero__kicker">Batch 07 — now filling</p>
-          <h1 className="hero__title">
-            <TextReveal as="span" className="hero__word" text="NOIR" split="chars" stagger={65} />
-            <TextReveal
-              as="span"
-              className="hero__word hero__word--secondary"
-              text="/ 07"
-              split="chars"
-              stagger={75}
-            />
-          </h1>
+          <div className="hero__copy">
+            <p className="hero__kicker">Batch 07 — now filling</p>
+            <h1 className="hero__title">
+              <TextReveal as="span" className="hero__word" text="NOIR" split="chars" stagger={65} />
+              <TextReveal
+                as="span"
+                className="hero__word hero__word--secondary"
+                text="/ 07"
+                split="chars"
+                stagger={75}
+              />
+            </h1>
 
-          <Reveal as="p" className="hero__statement" variant="clip" delay={280}>
-            Bergamot first. Iris at the centre. Cedar when the room goes quiet.
-          </Reveal>
+            <Reveal as="p" className="hero__statement" variant="clip" delay={280}>
+              Bergamot first. Iris at the centre. Cedar when the room goes quiet.
+            </Reveal>
 
-          <div className="hero__foot">
-            <p className="hero__lead">
-              A perfume built in three movements and compounded in batches of 200. Every
-              flacon is macerated for six weeks, filtered once, and filled by hand. The
-              batch number is stamped on the neck.
-            </p>
-            <a className="button" href="#pyramid">
-              Follow the pyramid <span aria-hidden="true">↓</span>
-            </a>
+            <div className="hero__foot">
+              <p className="hero__lead">
+                A perfume built in three movements and compounded in batches of 200. Every
+                flacon is macerated for six weeks, filtered once, and filled by hand. The
+                batch number is stamped on the neck.
+              </p>
+              <a className="button" href="#pyramid">
+                Follow the pyramid <span aria-hidden="true">↓</span>
+              </a>
+            </div>
           </div>
+
+          <Reveal className="hero__art" variant="right" delay={160}>
+            <HeroFlacon />
+          </Reveal>
         </div>
 
         <div className="hero__cue">
@@ -138,8 +145,14 @@ export default function Page() {
         </div>
 
         <footer className="footer">
-          <span>NOIR / 07 — Perfume house</span>
-          <span>Bergamot · Iris · Cedar / 22% / 50 ml</span>
+          <span>NOIR / 07 — PERFUME HOUSE</span>
+          <span className="footer__credit">
+            Original vector drawings —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a> ·{" "}
+            <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a> ·{" "}
+            <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
+          <span>BERGAMOT · IRIS · CEDAR / 22% / 50 ML</span>
         </footer>
       </section>
     </main>

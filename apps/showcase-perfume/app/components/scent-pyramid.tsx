@@ -2,6 +2,7 @@
 
 import { PinnedSection, clamp } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { DryFlacon } from "./drawings";
 
 const tiers = [
   {
@@ -62,39 +63,22 @@ export function ScentPyramid() {
             </div>
 
             <div className="pyramid__scene">
-              <span
-                className="pyramid__ghost"
-                aria-hidden="true"
-                style={{ transform: `translate3d(0, ${(0.5 - p) * 8}vh, 0)` }}
-              >
-                07
-              </span>
-
-              <div className="pyramid__flacon" aria-hidden="true">
-                <span className="pyramid__cap" />
-                <span className="pyramid__neck" />
-                <span className="pyramid__body">
-                  <span className="pyramid__liquid" style={{ height: `${14 + p * 74}%` }} />
-                  <span className="pyramid__label">
-                    NOIR
-                    <br />
-                    07
-                  </span>
-                </span>
+              <div className="pyramid__flacon">
+                <DryFlacon progress={p} />
               </div>
 
               <div className="pyramid__tiers">
                 {tiers.map((tier, index) => {
                   const local = clamp((p - index * 0.33) / 0.34);
                   const style: CSSProperties = {
-                    opacity: 0.28 + local * 0.72,
-                    transform: `translate3d(${(1 - local) * -18}px, 0, 0)`,
+                    transform: `translate3d(${(1 - local) * -12}px, 0, 0)`,
                   };
 
                   return (
                     <div
                       className={index === active ? "tier is-active" : "tier"}
                       key={tier.index}
+                      data-active={index === active ? "true" : "false"}
                       style={style}
                     >
                       <span className="tier__index">{tier.index}</span>
