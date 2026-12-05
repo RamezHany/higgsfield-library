@@ -2,6 +2,7 @@
 
 import { PinnedSection, clamp } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { CaskArt } from "./art";
 
 const phases = [
   {
@@ -31,6 +32,18 @@ function phaseFill(progress: number, index: number): number {
   return clamp((progress - index / phases.length) * phases.length);
 }
 
+/* Outgoing copy is hidden instantly and stops taking pointer events; the
+   incoming phase fades in only afterwards. Headlines never share the space. */
+function swapStyle(isActive: boolean): CSSProperties {
+  return {
+    opacity: isActive ? 1 : 0,
+    pointerEvents: isActive ? "auto" : "none",
+    transition: isActive
+      ? "opacity 220ms ease 130ms"
+      : "opacity 0ms linear 0ms",
+  };
+}
+
 /** Layered CSS columns: fills rise, the transfer line opens, the cask comes forward. */
 export function Distillation() {
   return (
@@ -49,9 +62,6 @@ export function Distillation() {
         const spirit = phaseFill(p, 1);
         const cask = phaseFill(p, 2);
         const transfer = clamp((p - 0.16) / 0.34);
-        const ghostStyle: CSSProperties = {
-          transform: `translate3d(0, ${(0.5 - p) * 6}vh, 0)`,
-        };
 
         return (
           <div className="rig__inner">
@@ -61,14 +71,11 @@ export function Distillation() {
             </div>
 
             <div className="rig__scene">
-              <span className="rig__ghost" aria-hidden="true" style={ghostStyle}>
-                03
-              </span>
-
               <div className="rig" aria-hidden="true">
                 <div className={active === 0 ? "column column--wash is-active" : "column column--wash"}>
                   <span className="column__name">WASH / 40%</span>
                   <span className="column__shell">
+                    <span className="column__dome" aria-hidden="true" />
                     <span className="column__fill" style={{ height: `${wash * 100}%` }} />
                     <span className="column__plates">
                       <i />
@@ -76,13 +83,24 @@ export function Distillation() {
                       <i />
                       <i />
                     </span>
+                    <span className="column__rivets">
+                      {Array.from({ length: 8 }, (_, i) => (
+                        <i key={i} />
+                      ))}
+                    </span>
+                    <span className="column__rivets column__rivets--right">
+                      {Array.from({ length: 8 }, (_, i) => (
+                        <i key={i} />
+                      ))}
+                    </span>
                   </span>
-                  <span className="column__base">01</span>
+                  <span className="column__base">01 / CHARGE</span>
                 </div>
 
                 <div className={active === 1 ? "column column--spirit is-active" : "column column--spirit"}>
                   <span className="column__name">SPIRIT / 46%</span>
                   <span className="column__shell">
+                    <span className="column__dome" aria-hidden="true" />
                     <span className="column__fill" style={{ height: `${spirit * 100}%` }} />
                     <span className="column__plates">
                       <i />
@@ -91,8 +109,18 @@ export function Distillation() {
                       <i />
                       <i />
                     </span>
+                    <span className="column__rivets">
+                      {Array.from({ length: 8 }, (_, i) => (
+                        <i key={i} />
+                      ))}
+                    </span>
+                    <span className="column__rivets column__rivets--right">
+                      {Array.from({ length: 8 }, (_, i) => (
+                        <i key={i} />
+                      ))}
+                    </span>
                   </span>
-                  <span className="column__base">02</span>
+                  <span className="column__base">02 / CUT BY NOSE</span>
                 </div>
 
                 <div className="rig__transfer">
@@ -106,26 +134,36 @@ export function Distillation() {
                     <i />
                     <i />
                   </span>
+                  <span className="rig__condenser-base">COLD / 12°C</span>
                 </div>
 
                 <div className={active === 2 ? "rig__cask is-active" : "rig__cask"}>
-                  <span className="rig__cask-name">CASK 08</span>
+                  <span className="rig__cask-name">CASK 08 / FIRST FILL</span>
                   <span className="rig__cask-body">
-                    <span className="rig__cask-band" style={{ width: `${cask * 100}%` }} />
-                    <strong>08</strong>
+                    <CaskArt level={cask} id="rig" compact />
                   </span>
                   <span className="rig__cask-base">{Math.round(cask * 8)} / 8 YEARS</span>
                 </div>
               </div>
 
               <div className="rig__notes">
-                <span className="rig__index">{phase.code} / 03</span>
-                <h3>{phase.name}</h3>
-                <p className="rig__note">{phase.note}</p>
-                <p className="rig__detail">{phase.detail}</p>
-                <div className="rig__readout">
-                  <span>{phase.strength}</span>
-                  <span>{Math.round(p * 100)}%</span>
+                <div className="rig__phases">
+                  {phases.map((entry, index) => (
+                    <div
+                      className="rig__phase-step"
+                      key={entry.code}
+                      style={swapStyle(index === active)}
+                    >
+                      <span className="rig__index">{entry.code} / 03</span>
+                      <h3>{entry.name}</h3>
+                      <p className="rig__note">{entry.note}</p>
+                      <p className="rig__detail">{entry.detail}</p>
+                      <div className="rig__readout">
+                        <span>{entry.strength}</span>
+                        <span>{Math.round(p * 100)}%</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
                 <div className="rig__bar" aria-hidden="true">
                   <span style={{ width: `${phaseFill(p, active) * 100}%` }} />

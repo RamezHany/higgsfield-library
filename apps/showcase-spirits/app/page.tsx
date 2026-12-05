@@ -2,6 +2,7 @@ import { Reveal, TextReveal } from "@higgsfield/motion";
 import { Distillation } from "./components/distillation";
 import { AbvReadout } from "./components/abv-readout";
 import { BottlePlates } from "./components/bottle-plates";
+import { CaskArt, CopperStill } from "./components/art";
 
 const ledger = [
   ["EXPRESSIONS", "03 expressions, once a year"],
@@ -79,18 +80,13 @@ export default function Page() {
             </Reveal>
           </div>
           <Reveal className="house__diagram" variant="fade" delay={120}>
-            <div className="diagram" aria-hidden="true">
-              <span className="diagram__neck" />
-              <span className="diagram__head" />
-              <span className="diagram__pot">
-                <span className="diagram__charge" />
-              </span>
-              <span className="diagram__worm" />
-              <span className="diagram__tag">120 L / ONE STILL</span>
+            <div className="house__drawings">
+              <CopperStill />
+              <CaskArt />
             </div>
             <div className="house__diagram-caption">
               <span>WASH → SPIRIT → CASK</span>
-              <span>2017 → 2025</span>
+              <span>120 L / 8 YEARS / 46% ABV</span>
             </div>
           </Reveal>
         </div>
@@ -115,6 +111,7 @@ export default function Page() {
       </section>
 
       <section className="story" id="bottles">
+        <span className="story__ghost" aria-hidden="true">03</span>
         <header className="story__head">
           <span className="eyebrow">03 / Expressions</span>
           <div>
@@ -162,8 +159,15 @@ export default function Page() {
         </div>
 
         <footer className="footer">
-          <span>DISTIL / 03 — Distillery</span>
-          <span>03 expressions · 8-year cask · 46% ABV · 120L still</span>
+          <span>DISTIL / 03 — Distillery · 03 expressions · 8-year cask · 46% ABV</span>
+          <span className="footer__credit">
+            Original illustrations —{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">
+              Higgsfield Motion index
+            </a>{" "}
+            · <a href="https://github.com/ramezhany/higgsfield-library">GitHub</a>{" "}
+            · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          </span>
         </footer>
       </section>
     </main>
