@@ -110,7 +110,7 @@ export default function Page() {
       </section>
 
       <section className="covers" id="table">
-        <div className="section-head">
+        <div className="section-head section-head--tight">
           <span className="eyebrow">03 / On the table</span>
           <h2>What we are handing people.</h2>
           <p>Three books from this week&apos;s table. Every one came with an argument.</p>
@@ -159,7 +159,7 @@ export default function Page() {
             <span>Original illustrations · Built with Higgsfield Motion.</span>
           </div>
           <nav className="footer__links" aria-label="Project links">
-            <a href="/higgsfield-library/">Back to index</a>
+            <a href="https://ramezhany.github.io/higgsfield-library/">Higgsfield Motion index</a>
             <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
             <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
           </nav>
