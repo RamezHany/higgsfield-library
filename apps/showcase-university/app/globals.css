@@ -453,23 +453,28 @@ li {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-areas: "num text modules";
   gap: 1.25rem 2.5rem;
   align-items: center;
   min-width: 0;
 }
 
+/* The step number is a full-contrast label in its own lane, never a ghost
+   behind a heading. */
 .course__num {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 0;
+  position: relative;
+  left: auto;
+  top: auto;
+  grid-area: num;
+  align-self: center;
+  z-index: 1;
   font-family: var(--display);
-  font-size: clamp(5rem, 16vw, 14rem);
+  font-size: clamp(3rem, 8vw, 7rem);
   font-weight: 700;
   letter-spacing: -0.09em;
   line-height: 0.75;
-  color: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
   pointer-events: none;
   user-select: none;
 }
@@ -484,6 +489,7 @@ li {
 .course__text {
   position: relative;
   z-index: 1;
+  grid-area: text;
   min-width: 0;
 }
 
@@ -511,6 +517,7 @@ li {
 .course__modules {
   position: relative;
   z-index: 1;
+  grid-area: modules;
   list-style: none;
   border-top: 1px solid var(--ink);
   min-width: 0;

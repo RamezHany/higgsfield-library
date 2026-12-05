@@ -50,19 +50,6 @@ function CourseStage({
 
   return (
     <div className="course__room">
-      <div className="course__grid" aria-hidden="true">
-        {Array.from({ length: 7 }, (_, line) => (
-          <span key={`v${line}`} style={{ left: `${(line / 6) * 100}%` }} />
-        ))}
-        {Array.from({ length: 5 }, (_, line) => (
-          <span
-            key={`h${line}`}
-            className="course__grid-h"
-            style={{ top: `${(line / 4) * 100}%` }}
-          />
-        ))}
-      </div>
-
       <div className="course__blueprint" aria-hidden="true">
         <BlueprintRoom className="course__blueprint-svg" />
       </div>
