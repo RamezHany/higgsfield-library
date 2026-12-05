@@ -43,7 +43,7 @@ export function Handoff() {
     <PinnedSection
       className="handoff"
       stageClassName="handoff__stage"
-      length="160vh"
+      length="130vh"
       start="top"
       end="bottom"
     >
@@ -100,6 +100,30 @@ export function Handoff() {
               {active === 1 ? (
                 <div className="scene-layer scene-layer--line scene-layer--in" key="line">
                   <span className="scene__tag">LINE 07 / LYON — MILAN / SEALED</span>
+                  <div className="line__manifest" aria-hidden="true">
+                    <div className="line__manifest-head">
+                      <span>HUB MANIFEST / 04</span>
+                      <span>SEAL 8821</span>
+                    </div>
+                    <div className="line__manifest-grid">
+                      {[
+                        ["01", "RTM", "04:40", "LOADED"],
+                        ["02", "LYS", "09:15", "CROSS-DOCK"],
+                        ["03", "MIL", "16:05", "LINE RELEASE"],
+                        ["04", "BRI", "18:42", "LAST MILE"],
+                      ].map(([n, code, time, note], index) => (
+                        <div
+                          className={`line__manifest-row${line > (index + 1) / 5 ? " is-on" : ""}`}
+                          key={code}
+                        >
+                          <span>{n}</span>
+                          <strong>{code}</strong>
+                          <em>{time}</em>
+                          <span>{note}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                   <div className="line__rail">
                     {TICKS.map((left) => (
                       <span className="line__tick" key={left} style={{ left: `${left}%` }} />
