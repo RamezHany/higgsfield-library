@@ -1347,6 +1347,12 @@ ol {
 }
 
 @media (max-width: 620px) {
+  /* End the roast / grind / mould pin with its last drawing, not on a blank
+     black viewport before the next section. */
+  .making__pin.hf-pin {
+    height: calc(100svh + 30vh) !important;
+  }
+
   .hero__meta:nth-of-type(2) {
     display: none;
   }
