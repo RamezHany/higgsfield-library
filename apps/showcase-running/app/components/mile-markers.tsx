@@ -47,16 +47,18 @@ export function MileMarkers() {
       <PinnedSection
         className="miles__pin"
         stageClassName="miles__stage"
-        length="150vh"
+        length="110vh"
         start="top"
         end="bottom"
       >
         {(progress) => {
           const active = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
           const marker = markers[active];
+          // Hard hand-off: outgoing copy fully leaves before the next section arrives.
+          const exit = progress > 0.88 ? clamp01((1 - progress) / 0.12) : 1;
 
           return (
-            <div className="miles__inner shell">
+            <div className="miles__inner shell" style={{ opacity: exit }}>
               <div className="miles__head">
                 <span className="eyebrow">03 / The markers</span>
                 <span className="eyebrow">Mile 01 · 05 · 10</span>
@@ -98,7 +100,10 @@ export function MileMarkers() {
                           key={index}
                           data-on={clamp01(progress * elevations.length - index) > 0}
                           style={{ height: `${height}%` }}
-                        />
+                          title={`KM ${String(index + 1).padStart(2, "0")}`}
+                        >
+                          <small>{String(index + 1).padStart(2, "0")}</small>
+                        </span>
                       ))}
                     </div>
                   </div>
