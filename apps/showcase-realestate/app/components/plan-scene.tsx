@@ -39,7 +39,7 @@ function phase(progress: number, start: number, end: number) {
 /** Sheets uncover one at a time while the viewport is held in place. */
 export function PlanScene() {
   return (
-    <PinnedSection className="drawing" stageClassName="drawing__stage" length="155vh">
+    <PinnedSection className="drawing" stageClassName="drawing__stage" length="135vh">
       {(progress) => {
         const p = clamp(progress);
         /* First sheet starts visible — never an empty frame at pin entry. */
