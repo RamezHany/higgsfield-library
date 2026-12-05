@@ -2,6 +2,7 @@
 
 import { clamp, easeOutCubic, PinnedSection } from "@higgsfield/motion";
 import type { CSSProperties } from "react";
+import { CameraBody } from "./camera-art";
 
 const CHAPTERS = [
   {
@@ -66,6 +67,9 @@ export function Chapters() {
                 data-chapter={current.name.toLowerCase()}
                 aria-hidden="true"
               >
+                <div className="chapters__full-art" aria-hidden="true">
+                  <CameraBody />
+                </div>
                 <div className="chapters__assembly">
                   <span
                     className="cutaway cutaway__shell"

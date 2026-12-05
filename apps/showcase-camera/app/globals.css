@@ -368,7 +368,27 @@ svg {
 /* 02 — Aperture */
 
 .aperture {
+  overflow-x: clip;
   border-bottom: 1px solid var(--rule);
+}
+
+.aperture__scrub {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Keep the iris inside its lane on narrow screens — no overlap with the stop
+   scale or the chapter bar. */
+@media (max-width: 900px) {
+  .aperture__iris-wrap {
+    width: min(100%, 14rem);
+    overflow: hidden;
+  }
+
+  .iris {
+    width: 100%;
+    max-width: 14rem;
+  }
 }
 
 .aperture__scrub {
@@ -623,6 +643,20 @@ svg {
   border: 1px solid var(--rule);
   background: var(--panel);
   overflow: hidden;
+}
+
+.chapters__full-art {
+  position: absolute;
+  inset: 8%;
+  display: grid;
+  place-items: center;
+  opacity: 0.92;
+}
+
+.chapters__full-art svg {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
 }
 
 .chapters__assembly {
