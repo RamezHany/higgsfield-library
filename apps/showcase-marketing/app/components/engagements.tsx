@@ -1,6 +1,8 @@
 "use client";
 
 import { clamp, PinnedSection } from "@higgsfield/motion";
+import type { CSSProperties } from "react";
+import { ProjectArt } from "./project-art";
 
 const ENGAGEMENTS = [
   {
@@ -31,7 +33,7 @@ export function Engagements() {
     <PinnedSection
       className="chapter"
       stageClassName="chapter__stage"
-      length="200vh"
+      length="220vh"
     >
       {(progress) => {
         const p = clamp(progress);
@@ -39,9 +41,8 @@ export function Engagements() {
           ENGAGEMENTS.length - 1,
           Math.floor(p * ENGAGEMENTS.length),
         );
-        const local = clamp(p * ENGAGEMENTS.length - active);
-        const current = ENGAGEMENTS[active] ?? ENGAGEMENTS[0];
         const percent = String(Math.round(p * 100)).padStart(3, "0");
+        const current = ENGAGEMENTS[active] ?? ENGAGEMENTS[0];
 
         return (
           <div className="chapter__inner">
@@ -51,35 +52,75 @@ export function Engagements() {
             </div>
 
             <div className="chapter__main">
-              <div className="chapter__index">
-                <span className="chapter__big">{current.number}</span>
-                <span className="chapter__of">/ 03</span>
-                <div className="chapter__meter">
-                  <span style={{ width: `${p * 100}%` }} />
+              <div className="chapter__rail">
+                <div className="chapter__index">
+                  <span className="chapter__big">{current.number}</span>
+                  <span className="chapter__of">/ 03</span>
+                  <div className="chapter__meter">
+                    <span style={{ width: `${p * 100}%` }} />
+                  </div>
                 </div>
+
+                <ol className="chapter__list">
+                  {ENGAGEMENTS.map((item, index) => (
+                    <li
+                      key={item.number}
+                      className={index === active ? "is-active" : undefined}
+                    >
+                      <span className="chapter__num">{item.number}</span>
+                      <span className="chapter__client">{item.client}</span>
+                      <span className="chapter__type">{item.discipline}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
 
-              <ol className="chapter__list">
-                {ENGAGEMENTS.map((item, index) => (
-                  <li
-                    key={item.number}
-                    className={index === active ? "is-active" : undefined}
-                  >
-                    <span className="chapter__num">{item.number}</span>
-                    <span className="chapter__client">{item.client}</span>
-                    <span className="chapter__type">{item.discipline}</span>
-                  </li>
-                ))}
-              </ol>
+              <div className="chapter__stage-art" aria-live="polite">
+                {ENGAGEMENTS.map((item, index) => {
+                  const on = index === active;
+                  return (
+                    <div
+                      key={item.number}
+                      className="chapter__art-layer"
+                      data-active={on}
+                      style={
+                        {
+                          opacity: on ? 1 : 0,
+                          visibility: on ? "visible" : "hidden",
+                          pointerEvents: on ? "auto" : "none",
+                        } as CSSProperties
+                      }
+                      aria-hidden={!on}
+                    >
+                      <ProjectArt index={index} />
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            <div
-              className="chapter__detail"
-              key={current.number}
-              style={{ opacity: 0.4 + local * 0.6 }}
-            >
-              <h2>{current.headline}</h2>
-              <p>{current.detail}</p>
+            <div className="chapter__detail-stack">
+              {ENGAGEMENTS.map((item, index) => {
+                const on = index === active;
+                return (
+                  <div
+                    key={item.number}
+                    className="chapter__detail"
+                    data-active={on}
+                    style={
+                      {
+                        opacity: on ? 1 : 0,
+                        visibility: on ? "visible" : "hidden",
+                        pointerEvents: on ? "auto" : "none",
+                      } as CSSProperties
+                    }
+                    aria-hidden={!on}
+                  >
+                    <h2>{item.headline}</h2>
+                    <p>{item.detail}</p>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="chapter__ticks" aria-hidden="true">

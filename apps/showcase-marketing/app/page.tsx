@@ -7,17 +7,20 @@ const SERVICES = [
   {
     number: "01",
     title: "Brand systems",
-    detail: "Positioning, naming, identity grids, type scales, and asset libraries built for teams of twenty or two.",
+    detail:
+      "Positioning, naming, identity grids, type scales, and asset libraries built for teams of twenty or two.",
   },
   {
     number: "02",
     title: "Campaigns",
-    detail: "One idea, engineered for film, retail, and paid media. Delivered as a kit with every crop and cut specified.",
+    detail:
+      "One idea, engineered for film, retail, and paid media. Delivered as a kit with every crop and cut specified.",
   },
   {
     number: "03",
     title: "Motion",
-    detail: "Transition sets, timing rules, and reusable components shipped alongside the identity, never as an afterthought.",
+    detail:
+      "Transition sets, timing rules, and reusable components shipped alongside the identity, never as an afterthought.",
   },
 ];
 
@@ -29,7 +32,7 @@ const STATS = [
 
 export default function Page() {
   return (
-    <main>
+    <main className="site">
       <Hero />
       <Engagements />
       <Plates />
@@ -79,8 +82,15 @@ export default function Page() {
         </a>
 
         <footer className="foot">
-          <span>FIELDWORK / 2026</span>
-          <span>Brand systems, campaigns, motion.</span>
+          <span>FIELDWORK / 2026 — Brand systems, campaigns, motion.</span>
+          <span className="foot__credit">
+            Original drawings &amp; code · Built with Higgsfield Motion ·{" "}
+            <a href="https://ramezhany.github.io/higgsfield-library/">Index</a>
+            {" · "}
+            <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+            {" · "}
+            <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
+          </span>
         </footer>
       </section>
     </main>
