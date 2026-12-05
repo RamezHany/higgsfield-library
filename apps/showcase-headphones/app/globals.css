@@ -264,7 +264,7 @@ a {
 }
 
 .spectrum__scrub {
-  height: 300vh;
+  height: 165vh;
 }
 
 .spectrum__stage {
@@ -467,7 +467,7 @@ a {
   min-width: 0;
   min-height: 0;
   background: var(--panel);
-  opacity: 0.38;
+  opacity: 0.72;
   transition: opacity 180ms linear;
 }
 
@@ -503,8 +503,8 @@ a {
   display: block;
   width: 100%;
   flex: 1;
-  min-height: 0;
-  padding: 0.75rem 1rem 1rem;
+  min-height: 12rem;
+  padding: 1rem 1.1rem 1.2rem;
 }
 
 .layer-svg__frame {
@@ -616,17 +616,19 @@ a {
 
 .drivers__ghost {
   position: absolute;
-  top: 30%;
+  top: 42%;
   left: 0;
   right: 0;
+  z-index: 0;
   display: flex;
   justify-content: center;
+  opacity: 0.4;
   pointer-events: none;
 }
 
 .drivers__ghost span {
   font-family: var(--serif);
-  font-size: clamp(14rem, 42vw, 36rem);
+  font-size: clamp(8rem, 22vw, 18rem);
   line-height: 0.8;
   letter-spacing: -0.08em;
   color: transparent;
@@ -699,8 +701,9 @@ a {
 }
 
 .plate__canvas {
-  height: clamp(18rem, 30vw, 26rem);
+  height: clamp(20rem, 36vw, 28rem);
   border-bottom: 1px solid var(--rule);
+  background: var(--canvas);
 }
 
 .plate figcaption {
@@ -717,7 +720,7 @@ a {
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
-  background: var(--panel);
+  background: #f4f0e8;
 }
 
 .art__label,
@@ -735,7 +738,7 @@ a {
 
 .art-svg {
   display: block;
-  width: min(78%, 15rem);
+  width: min(88%, 17rem);
   margin: auto;
   overflow: visible;
 }

@@ -21,9 +21,10 @@ export function Spectrum() {
       <ScrollScrub className="spectrum__scrub" start="top" end="bottom">
         {(progress) => {
           const p = clamp(progress);
-          const db = Math.round(p * 32);
+          /* Start from a visible −02 dB baseline so the chart is never empty. */
+          const db = Math.max(2, Math.round(2 + p * 30));
           const readout = `-${String(db).padStart(2, "0")}`;
-          const engaged = p > 0.02;
+          const engaged = p > 0.08;
 
           return (
             <div className="spectrum__stage">
@@ -50,12 +51,12 @@ export function Spectrum() {
                 <div className="spectrum__plot">
                   <div className="spectrum__chart" aria-hidden="true">
                     {BANDS.map((band, index) => {
-                      const local = clamp(p * 1.4 - index * 0.05);
-                      const height = band.level * easeOutCubic(local);
+                      const local = clamp(0.22 + p * 1.15 - index * 0.04);
+                      const height = Math.max(14, band.level * easeOutCubic(local));
                       return (
                         <div className="spectrum__band" key={band.label}>
                           <span
-                            className={local > 0.95 ? "spectrum__bar is-lit" : "spectrum__bar"}
+                            className={local > 0.85 ? "spectrum__bar is-lit" : "spectrum__bar"}
                             style={{ height: `${height}%` }}
                           />
                           <span className="spectrum__hz">{band.label}</span>
