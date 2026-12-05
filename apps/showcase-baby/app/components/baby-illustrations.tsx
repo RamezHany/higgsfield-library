@@ -239,7 +239,7 @@ export function WrapShirtArt() {
   return (
     <svg
       className="ill ill-baby"
-      viewBox="0 0 400 460"
+      viewBox="20 40 360 400"
       role="img"
       aria-label="Wrap shirt drawing with flat opening, shoulder snaps and side tie"
     >
@@ -291,7 +291,7 @@ export function TrouserArt() {
   return (
     <svg
       className="ill ill-baby"
-      viewBox="0 0 400 460"
+      viewBox="20 50 360 390"
       role="img"
       aria-label="Footed trouser drawing with gusset, reinforced knees and integrated feet"
     >

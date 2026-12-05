@@ -44,7 +44,7 @@ export function GrowthStages() {
       <PinnedSection
         className="growth__pin"
         stageClassName="growth__stage"
-        length="160vh"
+        length="120vh"
         start="top"
         end="bottom"
       >
@@ -110,9 +110,13 @@ export function GrowthStages() {
                   >
                     <OnesieArt stage={current.stage} />
                   </div>
-                  <span className="growth__measure">
-                    {(50 + p * 36).toFixed(0)} cm centre back
-                  </span>
+                  <div className="growth__measure">
+                    <span>{(50 + p * 36).toFixed(0)} cm centre back</span>
+                    <span>
+                      chest {(42 + p * 10).toFixed(0)} cm · sleeve{" "}
+                      {(14 + p * 8).toFixed(0)} cm
+                    </span>
+                  </div>
                 </div>
               </div>
 
