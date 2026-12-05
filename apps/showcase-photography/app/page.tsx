@@ -6,6 +6,60 @@ import {
 } from "@higgsfield/motion";
 import { SeriesWalk } from "./components/series-walk";
 import { GalleryRail } from "./components/gallery-rail";
+import { SceneArt, type SceneKind } from "./components/scene-art";
+
+const prints: Array<{
+  plate: string;
+  title: string;
+  meta: string;
+  kind: SceneKind;
+  wide?: boolean;
+  direction: "up" | "left" | "right";
+  delay?: number;
+}> = [
+  {
+    plate: "01",
+    title: "LOW TIDE / CASCAIS",
+    meta: "06:14 · ISO 100 · F11 · 40 × 50 CM",
+    kind: "tide",
+    wide: true,
+    direction: "up",
+  },
+  {
+    plate: "02",
+    title: "NORTH WINDOW / COPENHAGEN",
+    meta: "09:02 · ISO 200 · F8 · 60 × 75 CM",
+    kind: "window",
+    direction: "right",
+    delay: 120,
+  },
+  {
+    plate: "03",
+    title: "NIGHT TRANSIT / LISBON",
+    meta: "23:58 · ISO 800 · F2.8 · 40 × 50 CM",
+    kind: "transit",
+    direction: "left",
+    delay: 160,
+  },
+  {
+    plate: "04",
+    title: "NIGHT TRANSIT / BERLIN",
+    meta: "01:15 · ISO 1600 · F4 · 40 × 50 CM",
+    kind: "night",
+    wide: true,
+    direction: "up",
+    delay: 100,
+  },
+];
+
+const contactSheet = [
+  { frame: "01A", series: "LOW TIDE", place: "Cascais", exif: "6×6 · F11 · 1/125", kind: "tide" as SceneKind },
+  { frame: "02C", series: "NORTH WINDOW", place: "Copenhagen", exif: "6×7 · F8 · 1/60", kind: "window" as SceneKind },
+  { frame: "03F", series: "NIGHT TRANSIT", place: "Lisbon", exif: "35mm · F2.8 · 1/15", kind: "transit" as SceneKind },
+  { frame: "04B", series: "NIGHT TRANSIT", place: "Berlin", exif: "35mm · F4 · 8s", kind: "night" as SceneKind },
+  { frame: "01D", series: "LOW TIDE", place: "Cascais", exif: "6×6 · F16 · 1/60", kind: "tide" as SceneKind },
+  { frame: "02A", series: "NORTH WINDOW", place: "Copenhagen", exif: "6×7 · F5.6 · 1/30", kind: "window" as SceneKind },
+];
 
 export default function Page() {
   return (
@@ -89,84 +143,51 @@ export default function Page() {
             </Parallax>
 
             <div className="print-grid">
-              <ImageReveal
-                className="print-wrap print-wrap--wide"
-                direction="up"
-                duration={900}
-              >
-                <article className="print print--tide">
-                  <div className="print__field print__field--tide" aria-hidden="true">
-                    {Array.from({ length: 6 }, (_, i) => (
-                      <span key={i} />
-                    ))}
-                  </div>
-                  <div className="print__caption">
-                    <span className="print__index">PLATE 01</span>
-                    <span className="print__title">LOW TIDE / CASCAIS</span>
-                    <span className="print__meta">06:14 · 2024 · 40 × 50 CM</span>
-                  </div>
-                </article>
-              </ImageReveal>
+              {prints.map((print) => (
+                <ImageReveal
+                  key={print.plate}
+                  className={`print-wrap${print.wide ? " print-wrap--wide" : ""}`}
+                  direction={print.direction}
+                  delay={print.delay}
+                  duration={900}
+                >
+                  <article className={`print print--${print.kind}`}>
+                    <div className="print__mat">
+                      <SceneArt kind={print.kind} />
+                    </div>
+                    <div className="print__caption">
+                      <span className="print__index">PLATE {print.plate}</span>
+                      <span className="print__title">{print.title}</span>
+                      <span className="print__meta">{print.meta}</span>
+                    </div>
+                  </article>
+                </ImageReveal>
+              ))}
+            </div>
+          </div>
 
-              <ImageReveal
-                className="print-wrap"
-                direction="right"
-                delay={120}
-                duration={900}
-              >
-                <article className="print print--window">
-                  <div className="print__field print__field--window" aria-hidden="true">
-                    {Array.from({ length: 8 }, (_, i) => (
-                      <span key={i} />
-                    ))}
+          <div className="contact-sheet">
+            <div className="contact-sheet__head">
+              <span className="eyebrow">Contact sheet / proof set</span>
+              <p>
+                Six frames from the working sheets. Captions carry the series,
+                place, and EXIF as filed in the studio binder.
+              </p>
+            </div>
+            <div className="contact-sheet__grid">
+              {contactSheet.map((cell) => (
+                <figure className="contact-cell" key={cell.frame}>
+                  <div className="contact-cell__frame">
+                    <SceneArt kind={cell.kind} />
                   </div>
-                  <div className="print__caption">
-                    <span className="print__index">PLATE 02</span>
-                    <span className="print__title">NORTH WINDOW / COPENHAGEN</span>
-                    <span className="print__meta">09:02 · 2025 · 60 × 75 CM</span>
-                  </div>
-                </article>
-              </ImageReveal>
-
-              <ImageReveal
-                className="print-wrap"
-                direction="left"
-                delay={160}
-                duration={900}
-              >
-                <article className="print print--transit">
-                  <div className="print__field print__field--transit" aria-hidden="true">
-                    {Array.from({ length: 16 }, (_, i) => (
-                      <span key={i} />
-                    ))}
-                  </div>
-                  <div className="print__caption">
-                    <span className="print__index">PLATE 03</span>
-                    <span className="print__title">NIGHT TRANSIT / LISBON</span>
-                    <span className="print__meta">23:58 · 2026 · 40 × 50 CM</span>
-                  </div>
-                </article>
-              </ImageReveal>
-
-              <ImageReveal
-                className="print-wrap print-wrap--wide"
-                direction="up"
-                delay={100}
-                duration={900}
-              >
-                <article className="print print--last">
-                  <div className="print__field print__field--last" aria-hidden="true">
-                    {Array.from({ length: 10 }, (_, i) => (
-                      <span key={i} />
-                    ))}
-                  </div>
-                  <div className="print__caption">
-                    <span className="print__index">PLATE 04</span>
-                    <span className="print__title">NIGHT TRANSIT / BERLIN</span>
-                    <span className="print__meta">01:15 · 2026 · 40 × 50 CM</span>
-                  </div>
-                </article>
-              </ImageReveal>
+                  <figcaption>
+                    <span className="contact-cell__frame-no">{cell.frame}</span>
+                    <span className="contact-cell__series">{cell.series}</span>
+                    <span className="contact-cell__place">{cell.place}</span>
+                    <span className="contact-cell__exif">{cell.exif}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </div>
@@ -240,7 +261,14 @@ export default function Page() {
 
       <footer className="site-footer shell">
         <span>STILL / HERE · Lisbon · Copenhagen</span>
-        <span>Made to be looked at slowly.</span>
+        <span className="site-footer__credit">
+          Original vector artwork · Built with Higgsfield Motion ·{" "}
+          <a href="https://ramezhany.github.io/higgsfield-library/">Index</a>
+          {" · "}
+          <a href="https://github.com/RamezHany/higgsfield-library">GitHub</a>
+          {" · "}
+          <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
+        </span>
       </footer>
     </main>
   );
