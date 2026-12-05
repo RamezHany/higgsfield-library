@@ -1355,3 +1355,44 @@ svg {
     transition: none;
   }
 }
+
+/* r4 camera */
+.aperture__note {
+  position: relative;
+  z-index: 2;
+  background: var(--canvas, #0f0e0c);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.aperture__foot, .aperture__scale {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.25rem;
+}
+.aperture__body {
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .aperture__body {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .aperture__note {
+    order: 1;
+  }
+  .aperture__iris-wrap {
+    order: 0;
+  }
+  .aperture__scale {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+}
+.chapters__assembly, .cutaway__shell {
+  opacity: 1 !important;
+  transform: none;
+}
+.chapters__scene[data-chapter] .cutaway__shell {
+  transform-origin: center;
+}
+.plates__ghost { display: none !important; }
