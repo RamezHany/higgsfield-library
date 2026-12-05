@@ -621,10 +621,18 @@ ul {
 
 .viewfinder {
   position: relative;
-  width: min(100%, 620px);
+  width: min(100%, 760px);
+  min-height: min(60vh, 480px);
   aspect-ratio: 16 / 9;
   border: 1px solid var(--ivory);
   background: rgba(243, 239, 229, 0.04);
+}
+
+.viewfinder__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .viewfinder__perf {
@@ -676,8 +684,8 @@ ul {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 84px;
-  height: 84px;
+  width: 180px;
+  height: 180px;
   border: 1px solid var(--ivory);
   border-radius: 50%;
   transform: translate(-50%, -50%);
@@ -1033,7 +1041,7 @@ ul {
 
 .frame-art {
   position: relative;
-  height: 190px;
+  height: 260px;
   overflow: hidden;
   border: 1px solid var(--rule);
   background: #0a0a0a;
