@@ -1,5 +1,5 @@
 import { Parallax, Reveal, TextReveal } from "@higgsfield/motion";
-import { Scoop } from "./components/scoop";
+import { HeroCone } from "./components/hero-cone";
 import { ScoopStack } from "./components/scoop-stack";
 import { TubLabels } from "./components/tub-labels";
 
@@ -19,7 +19,7 @@ export default function Page() {
             COLD <span aria-hidden="true">/</span> 5
           </a>
           <span className="hero__meta">ICE CREAM · FOUR PER CENT BUTTERFAT</span>
-          <span className="hero__meta">CHURNED 06:00 &amp; 14:00 · 03 SHOPS</span>
+          <span className="hero__meta hero__meta--desk">CHURNED 06:00 &amp; 14:00 · 03 SHOPS</span>
         </header>
 
         <div className="hero__body">
@@ -36,11 +36,6 @@ export default function Page() {
           </h1>
 
           <aside className="hero__side">
-            <div className="hero__scoops" aria-hidden="true">
-              <Scoop tone="paper" className="hero__scoop hero__scoop--back" />
-              <Scoop tone="cream" className="hero__scoop hero__scoop--mid" />
-              <Scoop tone="accent" className="hero__scoop hero__scoop--front" />
-            </div>
             <p className="hero__lead">
               Five flavours. Four per cent butterfat. Made twice daily and carried to
               three neighbourhood shops before noon. That is the entire range.
@@ -48,6 +43,7 @@ export default function Page() {
             <a className="button" href="#scoops">
               See the five <span aria-hidden="true">↓</span>
             </a>
+            <HeroCone />
           </aside>
         </div>
 
@@ -81,23 +77,20 @@ export default function Page() {
       <section className="story" id="tubs">
         <header className="story__head">
           <span className="eyebrow">03 / The tubs</span>
-          <TextReveal
-            as="h2"
-            className="story__title"
-            text="FIVE LABELS. FULL DISCLOSURE."
-            mode="scroll"
-            split="words"
-            stagger={70}
-          />
+          <Reveal as="h2" variant="up" className="story__title">
+            FIVE LABELS.
+            <br />
+            FULL DISCLOSURE.
+          </Reveal>
           <p>
             Every tub carries its flavour, its churn time and the butterfat figure on
             the front. One litre, six servings, no fine print on the back. The raspberry
-            tub is the only one with a coloured label.
+            tub is the only one with a coloured border.
           </p>
         </header>
 
         <div className="story__quote">
-          <Parallax distance={130} axis="y">
+          <Parallax distance={80} axis="y">
             <span aria-hidden="true">“</span>
             <p>
               A scoop should start to slump before you finish the sentence. If it holds
@@ -142,8 +135,18 @@ export default function Page() {
         </div>
 
         <footer className="footer">
-          <span>COLD / 5 · ICE CREAM</span>
-          <span>5 FLAVOURS · 4% BUTTERFAT · 03 NEIGHBOURHOOD SHOPS</span>
+          <div className="footer__row">
+            <span>COLD / 5 · ICE CREAM</span>
+            <span>5 FLAVOURS · 4% BUTTERFAT · 03 NEIGHBOURHOOD SHOPS</span>
+          </div>
+          <div className="footer__credit">
+            <span>Original drawings and code · Built with Higgsfield Motion.</span>
+            <nav className="footer__links" aria-label="Project links">
+              <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a>
+              <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a>
+              <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+            </nav>
+          </div>
         </footer>
       </section>
     </main>
