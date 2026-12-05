@@ -48,7 +48,7 @@ export function Rooms() {
     <PinnedSection
       className="rooms"
       stageClassName="rooms__stage"
-      length="180vh"
+      length="120vh"
     >
       {(progress) => {
         const p = clamp(progress);
@@ -62,9 +62,11 @@ export function Rooms() {
             : active === 1
               ? `19:${String(40 + Math.round(local * 19)).padStart(2, "0")}`
               : "00:00";
+        // Leave completely before the plates heading arrives.
+        const exit = p > 0.9 ? Math.max(0, (1 - p) / 0.1) : 1;
 
         return (
-          <div className="rooms__inner">
+          <div className="rooms__inner" style={{ opacity: exit }}>
             <div className="rooms__head">
               <span>02 / Three scenes</span>
               <span>Day cycle — {percent}%</span>
