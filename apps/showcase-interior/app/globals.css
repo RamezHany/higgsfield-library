@@ -604,12 +604,27 @@ h2 {
 }
 
 .plate__visual {
+  position: relative;
+  display: block;
   height: clamp(220px, 34vh, 420px);
+  min-height: 220px;
   border: 1px solid var(--ink);
+  overflow: hidden;
+}
+
+/* #180 ImageReveal shell: clip/inner must fill the sized plate. */
+.plate__visual.hf-image,
+.plate__visual .hf-image__clip,
+.plate__visual .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
 }
 
 .swatch {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -886,6 +901,11 @@ h2 {
   .plates__grid,
   .facts__grid {
     grid-template-columns: 1fr;
+  }
+
+  .plate__visual {
+    height: clamp(240px, 42vh, 380px);
+    min-height: 240px;
   }
 
   .room__beat-tab {

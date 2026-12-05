@@ -48,17 +48,18 @@ export function RoomAssembly() {
     <PinnedSection
       className="room"
       stageClassName="room__stage"
-      length="140vh"
+      length="110vh"
       start="top"
       end="bottom"
     >
       {(progress) => {
         const p = clamp01(progress);
         const scaled = p * 3;
-        const wall = clamp01(p / 0.26);
-        const floor = clamp01((p - 0.2) / 0.3);
-        const joinery = clamp01((p - 0.44) / 0.34);
-        const light = clamp01((p - 0.72) / 0.28);
+        /* Room shell (wall + floor) is already drawn on entry; joinery builds in. */
+        const wall = Math.max(0.82, clamp01(p / 0.26));
+        const floor = Math.max(0.72, clamp01((p - 0.08) / 0.28));
+        const joinery = clamp01((p - 0.28) / 0.4);
+        const light = Math.max(0.35, clamp01((p - 0.55) / 0.35));
         const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
 
         return (
