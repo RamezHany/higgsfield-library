@@ -530,7 +530,7 @@ figure {
 /* --- Story and plates --- */
 
 .story {
-  padding: clamp(5rem, 12vh, 11rem) var(--pad) clamp(4rem, 10vh, 9rem);
+  padding: clamp(3.5rem, 8vh, 7rem) var(--pad) clamp(3rem, 7vh, 6rem);
 }
 
 .story__head {
@@ -555,7 +555,7 @@ figure {
 }
 
 .story__quote {
-  margin: clamp(4rem, 9vh, 8rem) 0;
+  margin: clamp(2rem, 5vh, 4rem) 0;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   padding: clamp(2.5rem, 6vh, 5rem) 0;
@@ -781,7 +781,7 @@ figure {
 /* --- Particulars and close --- */
 
 .particulars {
-  padding: clamp(4rem, 10vh, 9rem) var(--pad) 1.5rem;
+  padding: clamp(2.5rem, 6vh, 5rem) var(--pad) 1.5rem;
   background: var(--paper);
 }
 
@@ -1005,6 +1005,10 @@ figure {
   }
 
   .plates,
+  .story__quote {
+    margin: 1.5rem 0;
+  }
+
   .endcap {
     grid-template-columns: 1fr;
   }
