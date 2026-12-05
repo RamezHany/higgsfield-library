@@ -1,6 +1,6 @@
 ![Motion Commons library banner](.github/assets/banner.svg)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-ff4b1f?style=flat-square)](https://opensource.org/licenses/MIT) [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square)](https://nextjs.org/) [![Live demo](https://img.shields.io/badge/live-demo-ff4b1f?style=flat-square)](https://ramezhany.github.io/motion-commons/) [![Sponsor](https://img.shields.io/badge/sponsor-support-ff4b1f?style=flat-square)](https://github.com/sponsors/RamezHany)
+[![License: MIT](https://img.shields.io/badge/license-MIT-ff4b1f?style=flat-square)](https://opensource.org/licenses/MIT) [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square)](https://nextjs.org/) [![Live demo](https://img.shields.io/badge/live-demo-ff4b1f?style=flat-square)](https://ramezhany.github.io/motion-commons/) [![Star on GitHub](https://img.shields.io/github/stars/RamezHany/higgsfield-library?style=flat-square&color=ff4b1f)](https://github.com/RamezHany/higgsfield-library/stargazers) [![Sponsor](https://img.shields.io/badge/sponsor-support-ff4b1f?style=flat-square)](https://github.com/sponsors/RamezHany)
 
 # Motion Commons
 
@@ -182,16 +182,13 @@ Every showcase is a Next.js app in this workspace so each one imports the librar
 
 Use `npm run dev:all` to start every app, or `npm run build` to build all workspaces. Every showcase uses CSS-only visuals; no external images, fonts, or video assets.
 
-Do not use the restricted brand name anywhere in the library, docs, showcases, repo description, or UI.
-
 ## Workflow
 
-Work in small pull requests, one concern per pull request. Merge each when it is ready so the branch stays clean. Do not publish or deploy without saying so in the session.
-
+Work in small pull requests, one concern per pull request. Merge each when it is ready so the branch stays clean.
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for prerequisites, scripts, repo layout, showcase quality bar, and pull request workflow.
 
 ## License
 
-MIT. See [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE). Third-party references are documented in [NOTICE](./NOTICE).

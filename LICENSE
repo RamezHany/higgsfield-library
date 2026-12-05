@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Third-party references
-
-The files under `references/` collect links and notes about third-party sites,
-kits, and tools. Those references keep their original owners' rights. This
-license applies to the code and assets written for Motion Commons, not to the
-third-party material linked or described there. See the source links in
-`references/higgsfield-library-review.csv`, `references/higgsfield-worthy-repos.csv`,
-and `references/higgsfield-kits-and-clones.csv`.
