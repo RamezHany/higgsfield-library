@@ -40,7 +40,7 @@ export default function Page() {
       <section className="close" id="contact">
         <div className="close__head">
           <p className="eyebrow">04 / Engagement</p>
-          <Reveal variant="clip">
+          <Reveal variant="clip" threshold={0.08}>
             <h2>
               ONE STANDARD.
               <br />
