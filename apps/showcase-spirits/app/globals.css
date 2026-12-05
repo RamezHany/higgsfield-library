@@ -715,7 +715,7 @@ dt {
 /* 04 — Scroll-scrubbed ABV readout */
 
 .abv {
-  height: 230vh;
+  height: 155vh;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -726,8 +726,8 @@ dt {
   height: 100svh;
   flex-direction: column;
   gap: clamp(0.4rem, 1vh, 1rem);
-  overflow-x: clip;
-  padding: 4vh 5vw;
+  overflow: clip;
+  padding: 3vh 5vw;
 }
 
 .abv__head {
@@ -761,6 +761,9 @@ dt {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: 100%;
+  overflow: clip;
+  padding-top: 0.5rem;
 }
 
 .abv__label {
@@ -778,10 +781,14 @@ dt {
 }
 
 .abv__value strong {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
   font-family: var(--display);
-  font-size: clamp(6rem, 19vw, 19rem);
+  font-size: clamp(4.5rem, 12vw, 12rem);
   font-weight: 600;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
 }
 
 .abv__value em {
@@ -1212,3 +1219,51 @@ dt {
     scroll-behavior: auto;
   }
 }
+
+/* r2-spirits */
+.plate__reveal, .plates .hf-image, .story .hf-image {
+  position: relative;
+  overflow: hidden;
+}
+.plates .hf-image__clip,
+.plates .hf-image__inner,
+.story .hf-image__clip,
+.story .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.story__ghost {
+  z-index: 0;
+  opacity: 0.14;
+  max-width: 40%;
+  overflow: hidden;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .abv { height: 170vh; }
+  .abv__body { grid-template-columns: 1fr; }
+  .abv__value strong { font-size: clamp(3.5rem, 18vw, 6.5rem); }
+  .button, a.cta { min-height: 44px; }
+  .eyebrow, .abv__label { font-size: max(0.6875rem, 11px); }
+}
+
+/* r2-spirits-ir2 */
+.bottle__reveal {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 320px;
+}
+.bottle__reveal .hf-image__clip,
+.bottle__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.bottle-label__art {
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+}
+

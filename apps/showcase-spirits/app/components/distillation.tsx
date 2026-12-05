@@ -50,7 +50,7 @@ export function Distillation() {
     <PinnedSection
       className="rig-pin"
       stageClassName="rig-pin__stage"
-      length="260vh"
+      length="165vh"
       start="top"
       end="bottom"
     >
