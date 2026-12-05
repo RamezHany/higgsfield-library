@@ -1,5 +1,6 @@
 import { Reveal, TextReveal } from "@higgsfield/motion";
 import { CoverPlates } from "./components/cover-plates";
+import { RouteDiagram } from "./components/drawings";
 import { IssueSpread } from "./components/issue-spread";
 
 const facts = [
@@ -86,15 +87,10 @@ export default function Page() {
       <section className="intro" id="issue">
         <span className="eyebrow">00 / EDITORIAL POSITION</span>
         <div className="intro__content">
-          <TextReveal
-            as="h2"
-            className="intro__title"
-            text="A plan is an argument about movement. We publish the drawings and the doubts."
-            split="words"
-            mode="scroll"
-            stagger={70}
-          />
-          <Reveal as="p" variant="up">
+          <Reveal as="h2" className="intro__title" variant="up">
+            A plan is an argument about movement. We publish the drawings and the doubts.
+          </Reveal>
+          <Reveal as="p" variant="up" delay={120}>
             Every issue takes one building type apart in public: the first room, the
             structural joke, the detail nobody maintained. We print the measured drawing
             next to the interview. Neither is allowed to edit the other.
@@ -108,7 +104,11 @@ export default function Page() {
         <div className="covers__head">
           <span className="eyebrow">01 / RECENT ISSUES</span>
           <div>
-            <h2>Three covers.<br />No renderings.</h2>
+            <h2>
+              Three covers.
+              <br />
+              No renderings.
+            </h2>
             <p>
               Each cover is typeset and ruled in-house. The number is the only image:
               six issues a year, printed in one run, wrapped in uncoated paper.
@@ -120,14 +120,29 @@ export default function Page() {
 
       <section className="network">
         <span className="eyebrow">02 / FOUR CORRESPONDENTS</span>
-        <div className="network__list">
-          {correspondents.map((item, index) => (
-            <Reveal as="div" className="network__row" key={item.city} variant="right" delay={index * 80}>
-              <span className="network__index">0{index + 1}</span>
-              <h3>{item.city}</h3>
-              <p>{item.beat}</p>
-            </Reveal>
-          ))}
+        <div>
+          <div className="network__list">
+            {correspondents.map((item, index) => (
+              <Reveal
+                as="div"
+                className="network__row"
+                key={item.city}
+                variant="right"
+                delay={index * 80}
+              >
+                <span className="network__index">0{index + 1}</span>
+                <h3>{item.city}</h3>
+                <p>{item.beat}</p>
+              </Reveal>
+            ))}
+          </div>
+          <div className="network__map">
+            <RouteDiagram />
+            <p>
+              Correspondents file measured drawings with the copy. The route between cities
+              is the magazine&apos;s only map — four desks, one issue.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -145,8 +160,13 @@ export default function Page() {
 
       <footer className="footer">
         <span>SECTION — INDEPENDENT ARCHITECTURE MAGAZINE</span>
-        <span>Six issues a year / 180 pages / print and digital</span>
-        <span>Published in English / Printed in Ghent</span>
+        <span className="footer__credit">
+          Original drawings and code · Built with Higgsfield Motion.{" "}
+          <a href="https://ramezhany.github.io/higgsfield-library/">Index ↗</a> ·{" "}
+          <a href="https://github.com/RamezHany/higgsfield-library">GitHub ↗</a> ·{" "}
+          <a href="https://github.com/sponsors/RamezHany">Sponsor ↗</a>
+        </span>
+        <span>Six issues / 180 pages / print + digital</span>
       </footer>
     </main>
   );
