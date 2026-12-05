@@ -38,7 +38,7 @@ export function WaxLayers() {
     <PinnedSection
       className="layers"
       stageClassName="layers__stage"
-      length="150vh"
+      length="125vh"
       start="top"
       end="bottom"
     >
