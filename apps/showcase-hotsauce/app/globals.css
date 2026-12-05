@@ -295,14 +295,14 @@ ol {
 
 .heat__scrub {
   display: flex;
-  min-height: 150vh;
+  min-height: 120vh;
 }
 
 .heat__grid {
   width: 100%;
   min-width: 0;
   display: grid;
-  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
   grid-template-rows: auto 1fr;
   align-content: center;
   column-gap: clamp(1.5rem, 5vw, 6rem);
@@ -328,51 +328,14 @@ ol {
 
 .heat__scale {
   display: grid;
-  grid-template-columns: minmax(4.5rem, 6rem) minmax(0, 1fr);
+  grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr);
   gap: clamp(0.75rem, 2vw, 1.5rem);
-  min-height: 28rem;
+  min-height: 26rem;
   min-width: 0;
   align-self: stretch;
 }
 
-.heat__track {
-  grid-column: 2;
-  grid-row: 1;
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  border: 1px solid var(--cream);
-}
-
-.heat__fill {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--accent);
-}
-
-.heat__cursor {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--cream);
-}
-
-.heat__cursor::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: -0.3rem;
-  width: 0.7rem;
-  height: 0.7rem;
-  background: var(--accent);
-}
-
 .heat__ticks {
-  grid-column: 1;
-  grid-row: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -380,9 +343,10 @@ ol {
 }
 
 .heat__ticks li {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.45rem;
   border-bottom: 1px solid var(--rule);
   padding: 0.35rem 0;
   opacity: 0.65;
@@ -392,6 +356,111 @@ ol {
 .heat__ticks li.is-active {
   color: var(--accent);
   opacity: 1;
+}
+
+.heat__tick-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heat__tick-shu {
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.heat__track {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--cream);
+  background:
+    repeating-linear-gradient(
+      to top,
+      transparent 0,
+      transparent calc(12.5% - 1px),
+      rgba(242, 234, 217, 0.12) calc(12.5% - 1px),
+      rgba(242, 234, 217, 0.12) 12.5%
+    );
+  overflow: hidden;
+}
+
+.heat__marks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.heat__mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(50%);
+}
+
+.heat__mark i {
+  width: 0.55rem;
+  height: 1px;
+  background: var(--cream);
+  opacity: 0.7;
+}
+
+.heat__mark em {
+  padding-right: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.7;
+}
+
+.heat__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  background: linear-gradient(to top, #8a120c 0%, var(--accent) 55%, #ef5a3c 100%);
+}
+
+.heat__cursor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.heat__chili {
+  position: relative;
+  width: 3.4rem;
+  max-width: 42%;
+  transform: translateY(55%) rotate(-18deg);
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));
+}
+
+.heat__track-caption {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.55rem;
+  z-index: 3;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.55;
 }
 
 .heat__readout {
@@ -411,7 +480,7 @@ ol {
   margin-top: 1rem;
   color: var(--accent);
   font-family: var(--display);
-  font-size: clamp(2.6rem, 8vw, 8rem);
+  font-size: clamp(2.6rem, 7vw, 7rem);
   line-height: 0.92;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -419,6 +488,31 @@ ol {
 
 .heat__unit {
   margin-top: 0.6rem;
+}
+
+.heat__meter {
+  position: relative;
+  height: 0.55rem;
+  margin-top: 1.25rem;
+  border: 1px solid var(--cream);
+  background: var(--paper);
+}
+
+.heat__meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.heat__meter-end {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
 }
 
 .heat__current {
@@ -669,9 +763,10 @@ ol {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: clamp(11rem, 17vw, 15rem);
+  height: clamp(12rem, 18vw, 16rem);
   margin: 0.75rem 0 1rem;
   overflow: hidden;
+  background: rgba(13, 12, 11, 0.35);
 }
 
 .blend__reveal {
@@ -679,15 +774,19 @@ ol {
   height: 100%;
 }
 
+/* #180: clip lives on .hf-image__clip — keep both shells filling the plate. */
+.blend__reveal .hf-image__clip,
 .blend__reveal .hf-image__inner {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  width: 100%;
   height: 100%;
 }
 
 .blend__reveal .ill--bottle {
   height: 100%;
+  width: auto;
 }
 
 .blend__info {
@@ -852,11 +951,12 @@ ol {
   }
 
   .heat__scale {
+    grid-template-columns: minmax(8.5rem, 11rem) minmax(0, 1fr);
     min-height: 22rem;
   }
 
   .heat__scrub {
-    min-height: 140vh;
+    min-height: 110vh;
   }
 
   .chapter__panel {
@@ -891,6 +991,16 @@ ol {
 
   .blends__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .blend__art {
+    height: 13.5rem;
+  }
+
+  .blend__detail {
+    font-size: 0.8125rem;
+    min-height: 0;
   }
 
   .particulars__list li {
@@ -928,16 +1038,38 @@ ol {
     display: none;
   }
 
+  .blends__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .blend {
+    padding: 0.75rem;
+  }
+
+  .blend__art {
+    height: 12rem;
+    margin: 0.55rem 0 0.75rem;
+  }
+
+  .blend__name {
+    font-size: 1.35rem;
+  }
+
+  .blend__detail,
+  .blend__shu,
+  .blend__top {
+    font-size: 0.6875rem;
+  }
+
   .heat__ticks li {
     font-size: 0.6875rem;
   }
 
-  .blends__grid {
-    gap: 0.75rem;
-  }
-
-  .blend__art {
-    height: 11rem;
+  .heat__mark em,
+  .heat__track-caption,
+  .heat__meter-end {
+    font-size: 0.6875rem;
   }
 
   .chapters__foot,

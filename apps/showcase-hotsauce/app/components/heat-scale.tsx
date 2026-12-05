@@ -1,6 +1,7 @@
 "use client";
 
 import { ScrollScrub } from "@higgsfield/motion";
+import { Chili } from "./css-visuals";
 
 const levels = [
   {
@@ -59,7 +60,7 @@ const levels = [
   },
 ];
 
-/** Scrubs a nine-stop CSS scale (0–8) and a live Scoville readout. */
+/** Scrubs a nine-stop Scoville thermometer with labelled ticks and a live readout. */
 export function HeatScale() {
   return (
     <section className="heat" id="heat" aria-labelledby="heat-title">
@@ -81,24 +82,50 @@ export function HeatScale() {
               </div>
 
               <div className="heat__scale" aria-hidden="true">
-                <div className="heat__track">
-                  <span className="heat__fill" style={{ height }} />
-                  <span className="heat__cursor" style={{ bottom: height }} />
-                </div>
                 <ol className="heat__ticks">
-                  {levels.map((item, index) => (
-                    <li key={item.step} className={index === step ? "is-active" : undefined}>
-                      <span>{String(item.step).padStart(2, "0")}</span>
-                      <span>{item.name}</span>
-                    </li>
-                  ))}
+                  {[...levels].reverse().map((item) => {
+                    const index = item.step;
+                    return (
+                      <li key={item.step} className={index === step ? "is-active" : undefined}>
+                        <span>{String(item.step).padStart(2, "0")}</span>
+                        <span className="heat__tick-name">{item.name}</span>
+                        <span className="heat__tick-shu">
+                          {item.shu === 0 ? "0" : item.shu.toLocaleString("en-US")}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ol>
+
+                <div className="heat__track">
+                  <div className="heat__marks">
+                    {levels.map((item) => (
+                      <span
+                        key={item.step}
+                        className="heat__mark"
+                        style={{ bottom: `${(item.step / 8) * 100}%` }}
+                      >
+                        <i />
+                        <em>{item.shu === 0 ? "0 SHU" : `${(item.shu / 1000).toFixed(0)}k`}</em>
+                      </span>
+                    ))}
+                  </div>
+                  <span className="heat__fill" style={{ height }} />
+                  <span className="heat__cursor" style={{ bottom: height }}>
+                    <Chili className="heat__chili" />
+                  </span>
+                  <span className="heat__track-caption">SCOVILLE / LAB SCALE</span>
+                </div>
               </div>
 
               <div className="heat__readout">
                 <span className="heat__label">SCOVILLE / LAB-MEASURED</span>
                 <span className="heat__number">{level.shu.toLocaleString("en-US")}</span>
-                <span className="heat__unit">SHU</span>
+                <span className="heat__unit">SHU · STEP {String(step).padStart(2, "0")} / 08</span>
+                <div className="heat__meter" aria-hidden="true">
+                  <span className="heat__meter-fill" style={{ width: height }} />
+                  <span className="heat__meter-end">1,000,000</span>
+                </div>
                 <div className="heat__current">
                   <span className="heat__current-title">
                     {String(step).padStart(2, "0")} / 08 · {level.name}

@@ -63,7 +63,7 @@ export function Chapters() {
       <PinnedSection
         className="chapters__pin"
         stageClassName="chapters__stage"
-        length="240vh"
+        length="180vh"
       >
         {(rawProgress) => {
           const progress = Math.min(1, Math.max(0, rawProgress));
