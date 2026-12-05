@@ -92,8 +92,9 @@ export function CompartmentStudy() {
                         <div
                           className="bay__inside"
                           style={{
-                            opacity: opens[index],
-                            transform: `translate3d(0, ${(1 - opens[index]) * 14}px, 0)`,
+                            /* Art always readable — never empty outlined boxes. */
+                            opacity: 0.55 + opens[index] * 0.45,
+                            transform: `translate3d(0, ${(1 - opens[index]) * 6}px, 0)`,
                           }}
                         >
                           <BayDiagram kind={index} />
@@ -102,7 +103,8 @@ export function CompartmentStudy() {
                         <div
                           className="bay__flap"
                           style={{
-                            transform: `translate3d(0, ${-opens[index] * 101}%, 0)`,
+                            transform: `translate3d(0, ${-opens[index] * 110}%, 0)`,
+                            opacity: 1 - opens[index] * 0.85,
                           }}
                         >
                           <span className="bay__zip" />
