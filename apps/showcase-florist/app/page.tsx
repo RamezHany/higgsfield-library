@@ -93,14 +93,7 @@ export default function Page() {
       <section className="story" id="plates">
         <header className="story__head">
           <span className="eyebrow">03 / Three plates</span>
-          <TextReveal
-            as="h2"
-            className="story__title"
-            text="ONE HAND, THREE ANSWERS."
-            mode="scroll"
-            split="words"
-            stagger={70}
-          />
+          <h2 className="story__title">ONE HAND, THREE ANSWERS.</h2>
           <p>
             The same five stems, arranged three ways. Each plate is a shape for a place:
             a table, a doorway, a hand. We photograph nothing and sell the arrangement
