@@ -43,7 +43,7 @@ export function CompartmentStudy() {
       <PinnedSection
         className="bays__pin"
         stageClassName="bays__stage"
-        length="150vh"
+        length="120vh"
         start="top"
         end="bottom"
       >
