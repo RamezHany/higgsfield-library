@@ -12,7 +12,7 @@ export function Plates() {
 
       <div className="story__head">
         <p className="eyebrow">04 / 05 — The machine, in three plates</p>
-        <Reveal variant="clip">
+        <Reveal variant="clip" threshold={0.08}>
           <h2>
             FORM FOLLOWS
             <br />

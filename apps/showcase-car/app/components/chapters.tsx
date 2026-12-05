@@ -33,19 +33,20 @@ const CHAPTERS = [
  * titles never share the frame. Art uses a hard cut on the active index so
  * the plate never goes blank between chapters (backdrop stays drawn too).
  */
-const FADE_IN = 0.1;
-const HOLD_END = 0.9;
-const FADE_OUT = 0.1;
+/* Outgoing reaches 0 at t=1.0; next starts after that — never overlapping. */
+const FADE_IN = 0.12;
+const HOLD_END = 0.88;
+const FADE_OUT = 0.12;
 
 function textOpacity(progress: number, index: number, count: number) {
   const u = progress * count;
   const t = u - index;
-  if (t < 0) return 0;
+  if (t < 0 || t > 1) return 0;
   const fadeIn = index === 0 ? 0 : FADE_IN;
   if (t < fadeIn) return t / fadeIn;
   if (index === count - 1) return 1;
   if (t <= HOLD_END) return 1;
-  if (t >= HOLD_END + FADE_OUT) return 0;
+  if (t >= 1) return 0;
   return 1 - (t - HOLD_END) / FADE_OUT;
 }
 
@@ -53,7 +54,7 @@ export function Chapters() {
   return (
     <section className="chapters" id="chapters">
       <PinnedSection
-        length="240vh"
+        length="170vh"
         className="chapters__pin"
         stageClassName="chapters__stage"
       >

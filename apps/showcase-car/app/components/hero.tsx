@@ -30,14 +30,14 @@ export function Hero() {
             as="h1"
             className="hero__title"
           />
-          <Reveal variant="up" delay={260}>
+          <Reveal variant="up" delay={260} threshold={0.08}>
             <p className="hero__sub">
               VOLT / 01 is a dual-motor electric grand tourer: 480 hp, 620
               kilometres of range, and a chassis tuned for the long way home.
               It makes no sound and asks for no compromise.
             </p>
           </Reveal>
-          <Reveal variant="clip" delay={420}>
+          <Reveal variant="clip" delay={420} threshold={0.08}>
             <a className="cta" href="#drive">
               Read the numbers <span aria-hidden="true">↓</span>
             </a>
