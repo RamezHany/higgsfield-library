@@ -155,7 +155,7 @@ export function MakingChapters() {
       <PinnedSection
         className="making__pin"
         stageClassName="making__stage"
-        length="170vh"
+        length="140vh"
       >
         {(progress) => {
           const active = Math.min(2, Math.floor(progress * 3));
@@ -167,6 +167,7 @@ export function MakingChapters() {
             <GrindScene key="grind" local={grind} />,
             <MouldScene key="mould" local={mould} />,
           ];
+          const words = ["Roast.", "Grind.", "Mould."] as const;
 
           return (
             <div className="making__grid">
@@ -179,11 +180,20 @@ export function MakingChapters() {
 
               <div className="making__copy">
                 <h2 id="making-heading" className="making__heading">
-                  Roast.
-                  <br />
-                  Grind.
-                  <br />
-                  <em>Mould.</em>
+                  {words.map((word, index) => (
+                    <span
+                      key={word}
+                      className={
+                        index === active
+                          ? "making__word is-active"
+                          : index < active
+                            ? "making__word is-done"
+                            : "making__word"
+                      }
+                    >
+                      {index === 2 ? <em>{word}</em> : word}
+                    </span>
+                  ))}
                 </h2>
                 <p className="making__body">
                   Twelve kilos of Huila beans go into the drum at 145°C for twenty-two
