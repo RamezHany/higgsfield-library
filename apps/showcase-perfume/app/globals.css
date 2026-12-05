@@ -456,7 +456,12 @@ dt {
 /* 03 — Pinned pyramid chapter */
 
 .chapter {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  isolation: isolate;
   border-bottom: 1px solid var(--rule);
+  background: var(--canvas);
 }
 
 .chapter__head,
@@ -485,10 +490,13 @@ dt {
 
 .pyramid {
   position: relative;
+  z-index: 1;
 }
 
 .pyramid__stage {
   background: var(--surface);
+  /* Contain the flacon so it cannot poke into the next chapter. */
+  overflow: hidden;
 }
 
 .pyramid__inner {
@@ -616,12 +624,24 @@ dt {
 }
 
 .pyramid__foot {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 1.4fr) auto;
+  align-items: end;
+  gap: 1.5rem 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.pyramid__timeline {
+  min-width: 0;
+}
+
+.pyramid__clock-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
 }
 
 .pyramid__clock {
@@ -630,8 +650,50 @@ dt {
   letter-spacing: -0.03em;
 }
 
+.pyramid__clock-end {
+  font: 500 0.68rem/1 var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.pyramid__scale {
+  position: relative;
+  height: 2px;
+  margin-top: 1.15rem;
+  background: var(--rule);
+}
+
+.pyramid__scale-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.pyramid__mark {
+  position: absolute;
+  top: 0.55rem;
+  transform: translateX(-50%);
+  font: 500 0.62rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pyramid__mark.is-active {
+  color: var(--accent);
+}
+
+.pyramid__mark:first-of-type {
+  transform: translateX(0);
+}
+
+.pyramid__mark:last-of-type {
+  transform: translateX(-100%);
+}
+
 .pyramid__foot p {
   max-width: 50ch;
+  margin: 0;
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.5;
@@ -643,7 +705,7 @@ dt {
 
 .pyramid__track {
   height: 1px;
-  margin-top: 1rem;
+  margin-top: 1.75rem;
   background: var(--rule);
 }
 
@@ -656,7 +718,17 @@ dt {
 /* 04 — Plates */
 
 .story {
+  position: relative;
+  z-index: 2;
   padding: 14vh 5vw;
+  background: var(--canvas);
+  isolation: isolate;
+}
+
+.story__head {
+  position: relative;
+  z-index: 2;
+  background: var(--canvas);
 }
 
 .plates {
@@ -669,12 +741,14 @@ dt {
 .plate {
   position: relative;
   min-width: 0;
+  overflow: hidden;
 }
 
 .plate__drift {
+  /* Keep ghost numerals inside the art plate — never over section headings. */
   position: absolute;
-  top: -2.5rem;
-  left: 0;
+  top: 3.25rem;
+  left: 0.75rem;
   z-index: 0;
   pointer-events: none;
 }
@@ -682,11 +756,11 @@ dt {
 .plate__drift span {
   color: var(--ivory);
   font-family: var(--serif);
-  font-size: clamp(5rem, 10vw, 9rem);
+  font-size: clamp(4rem, 8vw, 7rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.06em;
-  opacity: 0.07;
+  opacity: 0.055;
   pointer-events: none;
 }
 
@@ -743,6 +817,8 @@ dt {
 }
 
 .plate__title {
+  position: relative;
+  z-index: 2;
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--ivory);
@@ -750,6 +826,7 @@ dt {
   font-size: clamp(1.5rem, 2.4vw, 2.2rem);
   font-weight: 400;
   color: var(--ivory);
+  background: var(--canvas);
 }
 
 .plate__copy {
@@ -885,8 +962,8 @@ dt {
   }
 
   .pyramid__foot {
-    flex-direction: column;
-    gap: 0.75rem;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
   }
 }
 
@@ -899,9 +976,48 @@ dt {
     font-size: clamp(3.5rem, 18vw, 7rem);
   }
 
+  .pyramid__inner {
+    padding: 3vh 5vw 2vh;
+  }
+
+  .pyramid__flacon {
+    width: min(100%, 160px);
+    padding: 0.45rem;
+  }
+
+  /* One scent row at a time — no stacked TOP/HEART/BASE overlap at 390. */
+  .pyramid__tiers {
+    position: relative;
+    min-height: 10.5rem;
+  }
+
   .tier {
+    position: absolute;
+    inset: 0;
     grid-template-columns: 1.8rem 1fr;
-    padding: 1.1rem 0;
+    padding: 0.85rem 0;
+    border-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+  }
+
+  .tier.is-active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tier:last-child {
+    border-bottom: 0;
+  }
+
+  .tier.is-active:last-child {
+    border-bottom: 1px solid var(--rule);
   }
 
   .tier__window,
@@ -909,21 +1025,35 @@ dt {
     grid-column: 2;
   }
 
-  /* Keep the clock off the BASE heading — foot sits below tiers only. */
+  .tier__name {
+    font-size: clamp(1.35rem, 8vw, 1.85rem);
+  }
+
+  .tier__notes,
+  .tier__window,
+  .tier__index {
+    font-size: 0.7rem;
+  }
+
   .pyramid__foot {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0.75rem 1.25rem;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 
   .pyramid__clock {
-    order: -1;
-    width: 100%;
     font-size: 1.35rem;
+  }
+
+  .pyramid__mark {
+    font-size: 0.58rem;
   }
 
   .tier__detail {
     font-size: 0.95rem;
+  }
+
+  .plate__drift {
+    top: 2.75rem;
   }
 
   .button,
