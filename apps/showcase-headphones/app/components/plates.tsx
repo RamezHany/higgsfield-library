@@ -69,15 +69,58 @@ export function Plates() {
             <div className="plate__canvas">
               <div className="art">
                 <span className="art__label">Plate 02 / Cup, section</span>
-                <svg className="art-svg" viewBox="20 26 160 148" aria-hidden="true">
-                  <path className="art-svg__shell" d="M 30 36 H 170 V 164 H 30 Z" />
-                  <path className="art-svg__shell-wall" d="M 30 36 H 170 V 52 H 46 V 148 H 170 V 164 H 30 Z" />
-                  <rect className="art-svg__damper" x="52" y="70" width="96" height="36" />
-                  <circle className="art-svg__dome" cx="100" cy="88" r="12" />
-                  <rect className="art-svg__pad-block" x="52" y="128" width="96" height="20" />
-                  <text className="art-svg__anno" x="56" y="64">SHELL</text>
-                  <text className="art-svg__anno" x="56" y="94">DAMPER</text>
-                  <text className="art-svg__anno" x="56" y="142">PAD</text>
+                {/* Full-plate cup section — line art only, fills cream plate like 01. */}
+                <svg className="art-svg" viewBox="0 0 200 200" aria-hidden="true">
+                  {/* Outer shell silhouette */}
+                  <path
+                    className="art-svg__shell"
+                    d="M 28 22 H 172 V 178 H 28 Z"
+                    fill="none"
+                  />
+                  {/* Shell wall (section cut) */}
+                  <path
+                    className="art-svg__shell"
+                    d="M 28 22 H 172 V 38 H 44 V 162 H 172 V 178 H 28 Z"
+                    fill="none"
+                  />
+                  {/* Damper chamber */}
+                  <rect
+                    className="art-svg__shell"
+                    x="52"
+                    y="58"
+                    width="100"
+                    height="48"
+                    fill="none"
+                  />
+                  <circle className="art-svg__rim-inner" cx="102" cy="82" r="16" />
+                  <circle className="art-svg__dome" cx="102" cy="82" r="6" />
+                  {/* Pad section */}
+                  <path
+                    className="art-svg__shell"
+                    d="M 52 138 H 152 V 162 H 52 Z"
+                    fill="none"
+                  />
+                  <path
+                    className="art-svg__rim-mid"
+                    d="M 60 146 H 144 M 60 154 H 144"
+                    fill="none"
+                  />
+                  {/* Dimension ticks */}
+                  <line className="art-svg__spoke" x1="180" y1="22" x2="180" y2="178" />
+                  <line className="art-svg__spoke" x1="176" y1="22" x2="184" y2="22" />
+                  <line className="art-svg__spoke" x1="176" y1="178" x2="184" y2="178" />
+                  <text className="art-svg__anno" x="56" y="52">
+                    SHELL
+                  </text>
+                  <text className="art-svg__anno" x="56" y="112">
+                    DAMPER
+                  </text>
+                  <text className="art-svg__anno" x="56" y="134">
+                    PAD
+                  </text>
+                  <text className="art-svg__anno" x="164" y="104" transform="rotate(90 164 104)">
+                    1.2 MM
+                  </text>
                 </svg>
                 <span className="art__caption">1.2 mm wall / sealed rear</span>
               </div>
@@ -96,13 +139,62 @@ export function Plates() {
             <div className="plate__canvas">
               <div className="art">
                 <span className="art__label">Plate 03 / Hinge, side view</span>
-                <svg className="art-svg" viewBox="16 32 172 166" aria-hidden="true">
-                  <path className="art-svg__band-line" d="M 24 48 H 176" fill="none" strokeWidth="10" strokeLinecap="round" />
-                  <path className="art-svg__yoke-line" d="M 100 48 L 100 88 L 128 118" fill="none" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle className="art-svg__pivot" cx="128" cy="118" r="12" />
-                  <circle className="art-svg__core" cx="128" cy="118" r="4" />
-                  <path className="art-svg__cup-side" d="M 128 130 L 168 148 L 168 178 L 112 168 Z" />
-                  <rect className="art-svg__pad-block" x="108" y="150" width="28" height="36" rx="4" />
+                {/* Full-plate hinge/yoke/cup — line art filling the cream plate. */}
+                <svg className="art-svg" viewBox="0 0 200 200" aria-hidden="true">
+                  {/* Headband arc */}
+                  <path
+                    className="art-svg__band-line"
+                    d="M 18 36 Q 100 8 182 36"
+                    fill="none"
+                    strokeWidth="8"
+                    strokeLinecap="round"
+                  />
+                  {/* Yoke drop */}
+                  <path
+                    className="art-svg__yoke-line"
+                    d="M 100 28 L 100 78 L 128 112"
+                    fill="none"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  {/* Pivot */}
+                  <circle className="art-svg__rim" cx="128" cy="112" r="14" fill="none" />
+                  <circle className="art-svg__rim-inner" cx="128" cy="112" r="5" fill="none" />
+                  {/* Cup body outline */}
+                  <path
+                    className="art-svg__shell"
+                    d="M 128 126
+                       C 148 132, 168 142, 174 158
+                       L 174 186
+                       L 108 176
+                       L 108 148
+                       Z"
+                    fill="none"
+                  />
+                  {/* Inner pad line */}
+                  <path
+                    className="art-svg__rim-mid"
+                    d="M 118 142 L 160 154 L 160 176 L 118 168 Z"
+                    fill="none"
+                  />
+                  {/* Cable stub */}
+                  <path
+                    className="art-svg__rim-mid"
+                    d="M 174 172 C 186 176, 192 182, 196 190"
+                    fill="none"
+                  />
+                  {/* Annotation ticks */}
+                  <line className="art-svg__spoke" x1="40" y1="78" x2="96" y2="78" />
+                  <text className="art-svg__anno" x="40" y="74">
+                    YOKE
+                  </text>
+                  <text className="art-svg__anno" x="142" y="108">
+                    PIVOT
+                  </text>
+                  <text className="art-svg__anno" x="112" y="196">
+                    CUP / PAD
+                  </text>
                 </svg>
                 <span className="art__caption">250 g complete / 40 h battery</span>
               </div>
