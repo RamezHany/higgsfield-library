@@ -10,14 +10,21 @@ export function TerrainPin() {
   return (
     <section className="traverse" id="traverse">
       <PinnedSection
-        length="240vh"
+        length="165vh"
         className="traverse__pin"
         stageClassName="traverse__stage"
       >
         {(progress) => {
           const p = Math.min(1, Math.max(0, progress));
           const km = (p * 12).toFixed(1);
-          const stage = STAGES[Math.min(STAGES.length - 1, Math.floor(p * STAGES.length))];
+          const stageIndex = Math.min(STAGES.length - 1, Math.floor(p * STAGES.length));
+          const stage = STAGES[stageIndex];
+          const copy =
+            stage === "TRAILHEAD"
+              ? "Gate, gravel, and the first switchback. The pack is closed; the poles are still clipped."
+              : stage === "RIDGE"
+                ? "Wind on the spine. Poles planted, mid-layer on, the far valley flattened under cloud."
+                : "Pitch before dark. Tent up, stove lit, twelve pieces accounted for on the groundsheet.";
 
           return (
             <div className="traverse__inner" style={{ "--p": p } as CSSProperties}>
@@ -29,6 +36,7 @@ export function TerrainPin() {
               <div className="traverse__field">
                 <TerrainArt
                   className="traverse__art"
+                  stage={stage}
                   back={-p * 4}
                   mid={-p * 9}
                   front={-p * 15}
@@ -37,12 +45,9 @@ export function TerrainPin() {
                 <span className="traverse__marker" aria-hidden="true">
                   <span className="traverse__marker-label">YOU ARE HERE</span>
                 </span>
-                <div className="traverse__legend">
+                <div className="traverse__legend" key={stage}>
                   <span className="traverse__stage-name">{stage}</span>
-                  <p>
-                    Three seasons, one pack. The ground moves at four speeds:
-                    sky, far ridge, near ridge, and the metre under your boot.
-                  </p>
+                  <p>{copy}</p>
                 </div>
               </div>
 

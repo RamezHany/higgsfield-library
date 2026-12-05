@@ -12,7 +12,7 @@ export function Plates() {
 
       <div className="story__head">
         <p className="eyebrow">03 / 05 — Three plates from the kit</p>
-        <Reveal variant="clip">
+        <Reveal variant="clip" threshold={0.08}>
           <h2>
             MADE TO
             <br />
