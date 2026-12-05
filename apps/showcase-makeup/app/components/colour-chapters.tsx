@@ -35,7 +35,7 @@ const chapters = [
 export function ColourChapters() {
   return (
     <PinnedSection
-      length="170vh"
+      length="130vh"
       className="method__pin"
       stageClassName="method__stage"
     >

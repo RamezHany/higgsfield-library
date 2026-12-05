@@ -295,6 +295,58 @@ ul {
   padding-bottom: clamp(2rem, 4vh, 3.5rem);
 }
 
+.method-head__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.method-head__steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--rule);
+  background: var(--canvas);
+}
+
+.method-head__steps li {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 0.35rem 0.85rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.method-head__steps li:last-child {
+  border-bottom: 0;
+}
+
+.method-head__steps span {
+  grid-row: 1 / span 2;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: max(0.6875rem, 11px);
+  letter-spacing: 0.12em;
+}
+
+.method-head__steps strong {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.method-head__steps em {
+  grid-column: 2;
+  font-style: normal;
+  color: var(--muted);
+  font-size: max(0.8125rem, 11px);
+  line-height: 1.45;
+}
+
 .section-head h2,
 .details__head h2,
 .endcap h2 {
@@ -320,7 +372,7 @@ ul {
 }
 
 .spectrum__scrub {
-  height: 180vh;
+  height: 130vh;
   background: var(--canvas);
 }
 
@@ -677,25 +729,6 @@ ul {
   min-width: 0;
 }
 
-.plate__ghost {
-  position: absolute;
-  top: -2.5rem;
-  left: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.plate__ghost span {
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: clamp(6rem, 11vw, 11rem);
-  font-weight: 400;
-  letter-spacing: -0.1em;
-  line-height: 1;
-  opacity: 0.045;
-  pointer-events: none;
-}
-
 .plate__reveal {
   position: relative;
   z-index: 1;
@@ -703,12 +736,14 @@ ul {
   overflow: hidden;
 }
 
-/* #180: clip lives on inner shell — keep both shells filling the plate. */
+/* #180 ImageReveal height chain */
+.plate__reveal.hf-image,
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .plate__card {
@@ -944,6 +979,10 @@ ul {
   .details__head {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+  }
+
+  .method-head__grid {
+    grid-template-columns: 1fr;
   }
 
   .intro__copy {
