@@ -427,6 +427,8 @@ a {
   grid-row: 2;
   min-height: 0;
   min-width: 0;
+  max-height: 100%;
+  overflow: hidden;
   border-left: 1px solid var(--rule);
 }
 
@@ -461,9 +463,10 @@ a {
   position: absolute;
   z-index: 1;
   left: 50%;
-  bottom: 24%;
+  bottom: 22%;
   width: 3px;
   height: var(--length);
+  max-height: 58%;
   background: transparent;
   transform-origin: 50% 100%;
   transform: translateX(-50%) rotate(var(--tilt)) scaleY(var(--grow));
@@ -643,12 +646,14 @@ a {
   overflow: hidden;
 }
 
-/* #180: clip lives on inner shell — keep both shells filling the plate. */
+/* #180 ImageReveal height chain */
+.plate__window.hf-image,
 .plate__window .hf-image__clip,
 .plate__window .hf-image__inner {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .plate__scene {
