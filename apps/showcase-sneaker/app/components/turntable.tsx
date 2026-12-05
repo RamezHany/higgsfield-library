@@ -27,7 +27,8 @@ export function Turntable() {
     <section className="turntable" id="turntable">
       <ScrollScrub className="turntable__scroll" start="top" end="bottom">
         {(progress) => {
-          const angle = Math.round(progress * 360);
+          /* First readable angle on entry — never a stuck 000° widget. */
+          const angle = Math.min(359, Math.round(24 + progress * 335));
           const view = shoeView(angle);
           const tilt = Math.sin((angle * Math.PI) / 180) * 8;
 
