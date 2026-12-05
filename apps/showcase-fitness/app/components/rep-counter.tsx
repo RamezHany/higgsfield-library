@@ -139,7 +139,7 @@ export function RepCounter() {
       <PinnedSection
         className="counter__pin"
         stageClassName="counter__stage"
-        length="110vh"
+        length="80vh"
         start="top"
         end="bottom"
       >

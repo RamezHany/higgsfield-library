@@ -53,7 +53,7 @@ export function SetSequence() {
       <PinnedSection
         className="sets__pin"
         stageClassName="sets__stage"
-        length="100vh"
+        length="55vh"
         start="top"
         end="bottom"
       >

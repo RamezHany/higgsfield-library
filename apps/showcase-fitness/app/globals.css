@@ -802,28 +802,31 @@ ul {
   position: relative;
   display: block;
   min-width: 0;
-  aspect-ratio: 1 / 1.12;
+  height: auto;
   overflow: hidden;
 }
 
-.floor__wrap.hf-image,
+.floor__wrap.hf-image {
+  position: relative;
+}
+
 .floor__wrap .hf-image__clip,
 .floor__wrap .hf-image__inner {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: inherit;
+  height: auto;
 }
 
 .floor-plate {
   position: relative;
   display: flex;
   width: 100%;
-  height: 100%;
-  min-height: 100%;
+  height: auto;
+  min-height: 0;
   flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
+  justify-content: flex-start;
+  gap: 1rem;
+  overflow: visible;
   padding: 1.2rem;
   border: 1px solid var(--rule);
   background: #121211;
@@ -840,9 +843,11 @@ ul {
 }
 
 .floor-plate__art {
-  position: absolute;
-  inset: 14% 8% 24%;
+  position: relative;
   z-index: 1;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  margin: 0.5rem 0;
   pointer-events: none;
 }
 
