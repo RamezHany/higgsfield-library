@@ -351,35 +351,39 @@ a {
 
 .story__ghost {
   position: absolute;
-  top: 12%;
-  left: 0;
-  right: 0;
+  top: auto;
+  bottom: 4%;
+  left: auto;
+  right: 2%;
   z-index: 0;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
+  max-width: 42%;
+  overflow: hidden;
   pointer-events: none;
 }
 
 .story__ghost span {
   font-family: var(--display);
-  font-size: clamp(5rem, 16vw, 14rem);
+  font-size: clamp(4rem, 12vw, 10rem);
   font-weight: 600;
   line-height: 0.8;
   letter-spacing: -0.02em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(27, 33, 27, 0.12);
+  -webkit-text-stroke: 1.5px rgba(27, 33, 27, 0.1);
   pointer-events: none;
   user-select: none;
 }
 
 .story__head {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 0.75rem 2rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid var(--rule);
+  background: var(--canvas);
 }
 
 .story__head h2 {
@@ -423,12 +427,14 @@ a {
   overflow: hidden;
 }
 
-/* #180: clip lives on inner shell — keep both shells filling the plate. */
+/* #180 ImageReveal height chain */
+.plate__reveal.hf-image,
 .plate__reveal .hf-image__clip,
 .plate__reveal .hf-image__inner {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: inherit;
 }
 
 .plate__canvas {
@@ -750,7 +756,9 @@ a {
   }
 
   .story__ghost {
-    top: 6%;
+    top: auto;
+    bottom: 2%;
+    max-width: 55%;
   }
 
   .cta,

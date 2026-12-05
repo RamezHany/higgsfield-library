@@ -10,7 +10,7 @@ export function TerrainPin() {
   return (
     <section className="traverse" id="traverse">
       <PinnedSection
-        length="165vh"
+        length="140vh"
         className="traverse__pin"
         stageClassName="traverse__stage"
       >
