@@ -518,8 +518,13 @@ ul {
 
 .chapter__produce {
   position: relative;
-  width: min(88%, 24rem);
-  max-height: 85%;
+  width: min(100%, 26rem);
+  max-height: none;
+}
+
+/* The first press drawing is on screen as soon as this section enters. */
+.chapter__visual {
+  min-height: min(48vh, 26rem);
 }
 
 .chapter__produce .produce__svg {
