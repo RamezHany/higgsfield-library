@@ -91,8 +91,7 @@ export default function Page() {
         </footer>
         <div className="credit">
           <span>
-            Original art, copy and code — no borrowed assets. Built with Higgsfield
-            Motion.
+            Original art, copy and code — no borrowed assets. Built with Motion Commons.
           </span>
           <nav aria-label="Project links">
             <a href="https://ramezhany.github.io/motion-commons/">

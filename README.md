@@ -14,7 +14,7 @@ Version 0.1 contains only original implementations. No component, image, or asse
 
 ## Source catalog
 
-- `references/motion-commons-review.csv` — 43 repos of sites and games built with or using Higgsfield.
+- `references/higgsfield-library-review.csv` — 43 repos of sites and games built with or using Higgsfield.
 - `references/higgsfield-kits-and-clones.csv` — 12 kits, skills, and alternatives.
 - `references/higgsfield-worthy-repos.csv` — same 43 repos without the library-pick column.
 
