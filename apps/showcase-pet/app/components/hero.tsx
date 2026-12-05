@@ -1,13 +1,16 @@
 "use client";
 
 import { Reveal, TextReveal } from "@higgsfield/motion";
+import { PawMark } from "./artwork";
 
 export function Hero() {
   return (
     <section className="hero" id="top">
       <div className="wrap">
         <nav className="hero__nav" aria-label="Primary">
-          <span className="wordmark">PAW <span className="wordmark__slash">/</span> 03</span>
+          <span className="wordmark">
+            PAW <span className="wordmark__slash">/</span> 03
+          </span>
           <span className="hero__nav-meta">Walk · Feed · Rest</span>
           <a className="hero__nav-link" href="#line">
             The 2026 line <span aria-hidden="true">↗</span>
@@ -40,13 +43,11 @@ export function Hero() {
           </div>
 
           <Reveal className="hero__mark" variant="scale" delay={260} duration={1100}>
-            <div className="paw" aria-hidden="true">
-              <span className="paw__toe paw__toe--a" />
-              <span className="paw__toe paw__toe--b" />
-              <span className="paw__toe paw__toe--c" />
-              <span className="paw__toe paw__toe--d" />
-              <span className="paw__pad" />
-              <span className="paw__tag">03</span>
+            <PawMark className="paw" />
+            <div className="hero__plate" aria-hidden="true">
+              <span>Pad / 01</span>
+              <span>42 sizes</span>
+              <span>2026</span>
             </div>
           </Reveal>
         </div>

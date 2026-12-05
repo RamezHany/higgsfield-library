@@ -1,13 +1,14 @@
 "use client";
 
 import { ImageReveal, Parallax } from "@higgsfield/motion";
+import { BedArt, BowlArt, LeashArt } from "./artwork";
 
 const PLATES = [
   {
     no: "01",
     name: "Field Leash",
     note: "Cotton webbing, padded grip, swivel clasp. Made in 42 sizes.",
-    art: "strap",
+    art: "leash",
     direction: "up" as const,
   },
   {
@@ -24,7 +25,13 @@ const PLATES = [
     art: "bed",
     direction: "up" as const,
   },
-];
+] as const;
+
+function PlateArt({ kind }: { kind: (typeof PLATES)[number]["art"] }) {
+  if (kind === "leash") return <LeashArt className="plate__svg" />;
+  if (kind === "bowl") return <BowlArt className="plate__svg" />;
+  return <BedArt className="plate__svg" />;
+}
 
 export function Plates() {
   return (
@@ -52,7 +59,7 @@ export function Plates() {
                 <figure className="plate__inner">
                   <div className={`plate__art plate__art--${plate.art}`} aria-hidden="true">
                     <span className="plate__index">{plate.no} / 03</span>
-                    <span className="plate__shape" />
+                    <PlateArt kind={plate.art} />
                     <span className="plate__seal" />
                   </div>
                   <figcaption className="plate__meta">
