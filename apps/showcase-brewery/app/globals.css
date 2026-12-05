@@ -6,8 +6,8 @@
   --muted: #6c6352;
   --rule: #c7baa0;
   --amber: #b86018;
-  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
+  --sans: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: var(--font-serif), Georgia, "Times New Roman", serif;
 }
 
 *,
@@ -63,7 +63,7 @@ dt {
 .can-label__meta,
 .spec__row dt,
 .footer {
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   line-height: 1.4;
@@ -76,6 +76,7 @@ dt {
   display: inline-flex;
   align-items: center;
   gap: 1.4rem;
+  min-height: 44px;
   padding: 0.95rem 1.2rem;
   border: 1px solid var(--ink);
   white-space: nowrap;
@@ -102,7 +103,7 @@ dt {
 
 .hero {
   display: flex;
-  min-height: 100svh;
+  min-height: 88svh;
   flex-direction: column;
   padding: 3vh 5vw 2.5vh;
   border-bottom: 1px solid var(--ink);
@@ -264,12 +265,41 @@ dt {
 }
 
 .tank-row i {
+  position: relative;
   flex: 1;
   height: 52%;
   border-top: 1px solid var(--ink);
   border-right: 1px solid var(--rule);
   border-left: 1px solid var(--rule);
-  background: var(--surface);
+  background:
+    linear-gradient(90deg, rgba(25, 23, 16, 0.06), transparent 30%, transparent 70%, rgba(25, 23, 16, 0.08)),
+    var(--surface);
+}
+
+.tank-row i::before {
+  content: "";
+  position: absolute;
+  top: -0.45rem;
+  left: 18%;
+  right: 18%;
+  height: 0.45rem;
+  border: 1px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: var(--cream);
+}
+
+.tank-row i::after {
+  content: "";
+  position: absolute;
+  top: 22%;
+  right: 22%;
+  width: 0.28rem;
+  height: 38%;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: rgba(245, 239, 225, 0.65);
+  opacity: 0.8;
 }
 
 .tank-row i:nth-child(4n + 1) {
@@ -361,15 +391,17 @@ dt {
 
 .brew__ghost {
   position: absolute;
-  top: 34%;
+  top: 8%;
   left: -2vw;
+  z-index: 0;
   color: var(--ink);
-  font-size: clamp(16rem, 46vw, 46rem);
+  font-size: clamp(14rem, 40vw, 40rem);
   font-weight: 800;
   line-height: 0.7;
   letter-spacing: -0.1em;
-  opacity: 0.04;
+  opacity: 0.035;
   pointer-events: none;
+  user-select: none;
 }
 
 .brew__vessels {
@@ -386,7 +418,48 @@ dt {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.45rem;
+}
+
+.vessel__dome {
+  position: relative;
+  width: 72%;
+  height: 1.35rem;
+  border: 1px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: linear-gradient(to bottom, var(--surface), var(--cream));
+}
+
+.vessel__hatch {
+  position: absolute;
+  top: -0.35rem;
+  left: 50%;
+  width: 1.1rem;
+  height: 0.55rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px 2px 0 0;
+  background: var(--amber);
+  transform: translateX(-50%);
+}
+
+.vessel__valve {
+  position: absolute;
+  top: 0.15rem;
+  right: -0.55rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.vessel__valve::after {
+  content: "";
+  position: absolute;
+  inset: 20%;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
 }
 
 .vessel__lip {
@@ -399,10 +472,12 @@ dt {
 .vessel__body {
   position: relative;
   width: 100%;
-  height: min(32vh, 300px);
+  height: min(30vh, 280px);
   overflow: hidden;
   border: 1px solid var(--ink);
-  background: var(--cream);
+  background:
+    linear-gradient(90deg, rgba(25, 23, 16, 0.06), transparent 18%, transparent 82%, rgba(25, 23, 16, 0.08)),
+    var(--cream);
 }
 
 .vessel__fill {
@@ -410,8 +485,38 @@ dt {
   right: 0;
   bottom: 0;
   left: 0;
-  background: var(--amber);
+  background: linear-gradient(to top, #8a450f 0%, var(--amber) 70%, #d4843a 100%);
   transition: height 140ms linear;
+}
+
+.vessel__sight {
+  position: absolute;
+  z-index: 2;
+  top: 18%;
+  right: 10%;
+  bottom: 18%;
+  width: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: rgba(245, 239, 225, 0.72);
+}
+
+.vessel__sight i {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.35;
+}
+
+.vessel.is-active .vessel__sight i:nth-child(3) {
+  background: var(--amber);
+  opacity: 1;
 }
 
 .vessel__ticks {
@@ -425,13 +530,47 @@ dt {
 
 .vessel__ticks i {
   height: 1px;
-  margin: 0 12%;
+  margin: 0 18% 0 12%;
   background: var(--ink);
   opacity: 0.32;
 }
 
+.vessel__gauge {
+  position: absolute;
+  z-index: 2;
+  left: 0.45rem;
+  bottom: 0.45rem;
+  padding: 0.15rem 0.35rem;
+  border: 1px solid var(--ink);
+  background: rgba(245, 239, 225, 0.92);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.vessel.is-active .vessel__gauge {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.vessel__legs {
+  display: flex;
+  justify-content: space-between;
+  width: 78%;
+  height: 0.7rem;
+}
+
+.vessel__legs i {
+  width: 0.2rem;
+  height: 100%;
+  background: var(--ink);
+}
+
 .vessel__label {
   color: var(--muted);
+  font-size: 0.6875rem;
 }
 
 .vessel.is-active .vessel__label {
@@ -440,11 +579,22 @@ dt {
 
 .vessel__pipe {
   position: absolute;
-  top: 42%;
+  top: 48%;
   left: 100%;
   width: 4vw;
-  height: 1px;
+  height: 2px;
   background: var(--ink);
+}
+
+.vessel__flange {
+  position: absolute;
+  top: -0.35rem;
+  left: 35%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
 }
 
 .vessel:last-child .vessel__pipe {
@@ -454,9 +604,17 @@ dt {
 .brew__notes {
   position: relative;
   z-index: 1;
+  min-height: 22rem;
+}
+
+.brew__notes-unit {
+  position: absolute;
+  inset: 0 auto auto 0;
   display: flex;
+  width: 100%;
   flex-direction: column;
   align-items: flex-start;
+  pointer-events: none;
 }
 
 .brew__index {
@@ -571,24 +729,35 @@ dt {
 
 .can__drift {
   position: absolute;
-  top: -3rem;
-  left: 0;
+  top: -2.5rem;
+  right: 0;
+  left: auto;
   z-index: 0;
   pointer-events: none;
 }
 
 .can__drift span {
   color: var(--ink);
-  font-size: clamp(5rem, 9vw, 10rem);
+  font-size: clamp(4rem, 7vw, 7rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.09em;
-  opacity: 0.05;
+  opacity: 0.04;
+  user-select: none;
 }
 
 .can__reveal {
   position: relative;
   z-index: 1;
+  overflow: hidden;
+}
+
+/* #180: clip lives on inner shell — keep both shells filling the plate. */
+.can__reveal .hf-image__clip,
+.can__reveal .hf-image__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .can-label {
@@ -606,6 +775,7 @@ dt {
   gap: 0.5rem;
   padding: 1rem 1.1rem;
   color: var(--muted);
+  font-size: 0.6875rem;
 }
 
 .can-label__top {
@@ -622,26 +792,53 @@ dt {
   flex: 1;
   align-items: center;
   justify-content: center;
+  min-height: 14rem;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(184, 96, 24, 0.08), transparent 55%),
+    var(--paper);
 }
 
 .can-art {
   display: flex;
-  width: 128px;
-  height: 250px;
+  width: 132px;
+  height: 262px;
   flex-direction: column;
   align-items: center;
 }
 
-.can-art__lid,
-.can-art__base {
-  width: 100%;
-  height: 12px;
+.can-art__rim {
+  width: 78%;
+  height: 6px;
   border: 1px solid var(--ink);
-  border-radius: 50%;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
   background: var(--surface);
 }
 
+.can-art__lid,
+.can-art__base {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: linear-gradient(to bottom, var(--surface), var(--cream));
+}
+
+.can-art__lid i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--amber);
+  transform: translate(-50%, -50%);
+}
+
 .can-art__body {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -650,40 +847,52 @@ dt {
   margin: -1px 0;
   border-right: 1px solid var(--ink);
   border-left: 1px solid var(--ink);
-  background: var(--paper);
+  background: linear-gradient(90deg, rgba(25, 23, 16, 0.05), transparent 20%, transparent 80%, rgba(25, 23, 16, 0.07)),
+    var(--paper);
+}
+
+.can-art__seam {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: 50%;
+  width: 1px;
+  background: var(--rule);
+  opacity: 0.7;
 }
 
 .can-art__band {
   display: flex;
-  height: 46%;
+  height: 48%;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem;
+  gap: 0.25rem;
+  margin-top: 12%;
   background: var(--amber);
   color: var(--cream);
 }
 
 .can-art__band strong {
-  font-size: 3.6rem;
+  font-size: 3.4rem;
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.08em;
 }
 
 .can-art__band em {
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   font-style: normal;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
 }
 
 .can-art__note {
-  padding: 0 0 1.2rem;
+  padding: 0 0.4rem 1.1rem;
   color: var(--muted);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-align: center;
 }
 
@@ -771,13 +980,39 @@ dt {
 }
 
 .footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem 2rem;
   padding: 2rem 0 3rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.footer__brand,
+.footer__credit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.footer__links a:hover {
+  color: var(--amber);
+  border-color: var(--amber);
 }
 
 /* 06 — Narrow viewports */
@@ -786,6 +1021,10 @@ dt {
   .cans {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 5vw 3vw;
+  }
+
+  .can-label {
+    min-height: 380px;
   }
 }
 
@@ -813,6 +1052,10 @@ dt {
     font-size: 60vw;
   }
 
+  .brew__notes {
+    min-height: 16rem;
+  }
+
   .brew__notes h3 {
     font-size: clamp(2.6rem, 9vw, 5rem);
   }
@@ -837,8 +1080,36 @@ dt {
   }
 
   .cans {
-    grid-template-columns: 1fr;
-    gap: 5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 0.85rem;
+  }
+
+  .can-label {
+    min-height: 320px;
+  }
+
+  .can-art {
+    width: 96px;
+    height: 200px;
+  }
+
+  .can-art__band strong {
+    font-size: 2.4rem;
+  }
+
+  .can-art__band em,
+  .can-art__note,
+  .can-label__top,
+  .can-label__meta {
+    font-size: 0.6875rem;
+  }
+
+  .can__title {
+    font-size: 1.2rem;
+  }
+
+  .can__copy {
+    font-size: 0.8125rem;
   }
 
   .vessel__pipe {
@@ -848,6 +1119,14 @@ dt {
   .brew__foot {
     flex-direction: column;
     gap: 0.75rem;
+  }
+
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .button {
+    min-height: 44px;
   }
 }
 
